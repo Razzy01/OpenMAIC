@@ -1,0 +1,152 @@
+/* =============================================================================
+   Brand theme
+   -----------------------------------------------------------------------------
+   Product palette: navy #022B42, teal #12B8A1, coral #EE4623, yellow #F5D65B.
+
+   Kept in its own file so upstream updates to globals.css and to the
+   components merge without conflicts:
+   - The upstream UI paints its accent with Tailwind's purple / violet (and
+     indigo / fuchsia in gradients). Those palettes are re-pointed here to the
+     brand ramps, so every existing class picks up the brand without editing
+     the components.
+   - The semantic tokens (--primary, --background, ...) are overridden with a
+     more specific selector than globals.css (:root:not(.dark) / :root.dark),
+     because this file is imported before globals.css declares its own.
+   ============================================================================= */
+
+@theme {
+  /* Brand colors, usable directly: bg-brand-navy, text-brand-teal, ... */
+  --color-brand-navy: #022b42;
+  --color-brand-teal: #12b8a1;
+  --color-brand-coral: #ee4623;
+  --color-brand-yellow: #f5d65b;
+
+  /* Teal ramp (was the purple accent). 400 is the brand teal. */
+  --color-purple-50: #ebfaf7;
+  --color-purple-100: #cdf3eb;
+  --color-purple-200: #9de7d8;
+  --color-purple-300: #55d2bc;
+  --color-purple-400: #12b8a1;
+  --color-purple-500: #0ea28e;
+  --color-purple-600: #0b8676;
+  --color-purple-700: #0a6c60;
+  --color-purple-800: #0b574f;
+  --color-purple-900: #0c4842;
+  --color-purple-950: #032b28;
+
+  --color-violet-50: #ebfaf7;
+  --color-violet-100: #cdf3eb;
+  --color-violet-200: #9de7d8;
+  --color-violet-300: #55d2bc;
+  --color-violet-400: #12b8a1;
+  --color-violet-500: #0ea28e;
+  --color-violet-600: #0b8676;
+  --color-violet-700: #0a6c60;
+  --color-violet-800: #0b574f;
+  --color-violet-900: #0c4842;
+  --color-violet-950: #032b28;
+
+  /* Ocean ramp (was indigo): teal-blue deepening into the brand navy, so the
+     upstream purple-to-indigo gradients become teal-to-ocean. */
+  --color-indigo-50: #e7f4f8;
+  --color-indigo-100: #c4e4ee;
+  --color-indigo-200: #90cadc;
+  --color-indigo-300: #58abc4;
+  --color-indigo-400: #2b8bab;
+  --color-indigo-500: #146f90;
+  --color-indigo-600: #0c5878;
+  --color-indigo-700: #084660;
+  --color-indigo-800: #06384e;
+  --color-indigo-900: #032c40;
+  --color-indigo-950: #021c29;
+
+  /* Coral ramp (was fuchsia). 500 is the brand coral. */
+  --color-fuchsia-50: #fef0ec;
+  --color-fuchsia-100: #fddad0;
+  --color-fuchsia-200: #fab3a1;
+  --color-fuchsia-300: #f6866a;
+  --color-fuchsia-400: #f2613f;
+  --color-fuchsia-500: #ee4623;
+  --color-fuchsia-600: #d63a19;
+  --color-fuchsia-700: #b12f15;
+  --color-fuchsia-800: #8c2715;
+  --color-fuchsia-900: #722314;
+  --color-fuchsia-950: #3e0f07;
+}
+
+/* Light theme */
+:root:not(.dark) {
+  --background: #ffffff;
+  --foreground: #0b2a3c;
+  --card: #ffffff;
+  --card-foreground: #0b2a3c;
+  --popover: #ffffff;
+  --popover-foreground: #0b2a3c;
+  /* Coral for primary actions, a shade deeper than #EE4623 so white labels
+     stay readable. */
+  --primary: #de3f1c;
+  --primary-foreground: #ffffff;
+  --secondary: #eef5f7;
+  --secondary-foreground: #022b42;
+  --muted: #f2f7f9;
+  --muted-foreground: #587080;
+  --accent: #e6f8f4;
+  --accent-foreground: #0a6c60;
+  --destructive: #c8213d;
+  --border: #dfe8ec;
+  --input: #d4e0e6;
+  --ring: #12b8a1;
+  --chart-1: #12b8a1;
+  --chart-2: #ee4623;
+  --chart-3: #f5d65b;
+  --chart-4: #146f90;
+  --chart-5: #022b42;
+  --sidebar: #f5f9fa;
+  --sidebar-foreground: #0b2a3c;
+  --sidebar-primary: #022b42;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6f8f4;
+  --sidebar-accent-foreground: #0a6c60;
+  --sidebar-border: #dfe8ec;
+  --sidebar-ring: #12b8a1;
+}
+
+/* Dark theme: the brand navy as the canvas. */
+:root.dark {
+  --background: #021e2e;
+  --foreground: #e9f2f5;
+  --card: #042a3e;
+  --card-foreground: #e9f2f5;
+  --popover: #063149;
+  --popover-foreground: #e9f2f5;
+  --primary: #ee4623;
+  --primary-foreground: #ffffff;
+  --secondary: #0a3650;
+  --secondary-foreground: #e9f2f5;
+  --muted: #08314a;
+  --muted-foreground: #8ea8b6;
+  --accent: #0a3a4f;
+  --accent-foreground: #7fe0d0;
+  --destructive: #ff5a70;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #12b8a1;
+  --chart-1: #12b8a1;
+  --chart-2: #ee4623;
+  --chart-3: #f5d65b;
+  --chart-4: #58abc4;
+  --chart-5: #e9f2f5;
+  --sidebar: #022435;
+  --sidebar-foreground: #e9f2f5;
+  --sidebar-primary: #12b8a1;
+  --sidebar-primary-foreground: #022b42;
+  --sidebar-accent: #0a3650;
+  --sidebar-accent-foreground: #e9f2f5;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #12b8a1;
+}
+
+/* Brand-colored text selection. */
+::selection {
+  background: color-mix(in srgb, #12b8a1 28%, transparent);
+}

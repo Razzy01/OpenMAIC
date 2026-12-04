@@ -4,6 +4,8 @@
 /* Workbench chat (agent workbench surface): scoped .wbchat tokens + prose skin. */
 @import '../components/workbench/chat/workbench-chat.css';
 @import '../components/workbench/composer-input.css';
+/* Product brand colors (overrides the default purple theme). */
+@import './brand-theme.css';
 
 /* Streamdown (AI sidebar markdown) styles itself with Tailwind utilities —
    Tailwind must scan its dist so those classes get generated. */
