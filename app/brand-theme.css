@@ -265,3 +265,18 @@ html .ws-root .ws-composer:focus-within {
   border-color: transparent;
   box-shadow: var(--ws-lift-focus);
 }
+
+/* =============================================================================
+   Logo
+   The lockup is drawn for light grounds (navy "study"). Upstream inverts it on
+   dark surfaces with a filter, which would also flip the brand colors, so
+   dark mode swaps in the light-ink version instead.
+   ============================================================================= */
+html.dark .ws-root .ws-wordmark {
+  filter: none;
+}
+
+html.dark img[src='/studyzi-logo.svg'],
+html.dark img[src='/logo-horizontal.png'] {
+  content: url('/studyzi-logo-dark.svg');
+}

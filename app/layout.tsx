@@ -54,9 +54,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'OpenMAIC',
+  title: 'Studyzi',
   description:
-    'The open-source AI interactive classroom. Upload a PDF to instantly generate an immersive, multi-agent learning experience.',
+    'Your AI classroom. Say what you want to learn, or upload your notes, and Studyzi makes an interactive class with an AI teacher and classmates.',
 };
 
 export default async function RootLayout({

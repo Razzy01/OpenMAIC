@@ -25,10 +25,10 @@ export interface BrandConfig {
 
 /** The default brand: the product itself, with no vendor overrides. */
 export const DEFAULT_BRAND: BrandConfig = {
-  productName: 'OpenMAIC',
-  shortName: 'OpenMAIC',
-  logoSrc: '/logo-horizontal.png',
+  productName: 'Studyzi',
+  shortName: 'Studyzi',
+  logoSrc: '/studyzi-logo.svg',
   logoHasWordmark: true,
-  markSrc: '/openmaic-mark.png',
+  markSrc: '/studyzi-mark.svg',
   themeColor: '#022b42',
 };
