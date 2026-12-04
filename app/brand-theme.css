@@ -150,3 +150,89 @@
 ::selection {
   background: color-mix(in srgb, #12b8a1 28%, transparent);
 }
+
+/* =============================================================================
+   Workbench (home, library, chat) surfaces
+   components/workbench/workspace-shell.css carries its own violet/slate
+   palette. These selectors are one element more specific than its rules
+   (html / html.dark prefix), so they win without editing that file.
+   ============================================================================= */
+
+/* Tokens: light */
+html:not(.dark) .ws-root {
+  --ws-canvas-top: #f7fbfc;
+  --ws-canvas-bottom: #eef5f7;
+  --ws-ink: #0b2a3c;
+  --ws-ink-soft: #2c4a5b;
+  --ws-ink-mute: #587080;
+  --ws-ink-faint: #93a9b5;
+  --ws-line: rgba(2, 43, 66, 0.11);
+  --ws-line-soft: rgba(2, 43, 66, 0.065);
+  --ws-tint: rgba(2, 43, 66, 0.05);
+  --ws-tint-strong: rgba(2, 43, 66, 0.085);
+  --ws-accent: #0b8676;
+  --ws-accent-thread: rgba(18, 184, 161, 0.42);
+  --ws-accent-wash: rgba(18, 184, 161, 0.12);
+  --ws-lift-focus:
+    0 0 0 1px var(--ws-accent-thread), 0 0 0 4px var(--ws-accent-wash),
+    0 2px 3px -1px rgba(2, 43, 66, 0.04), 0 8px 16px -4px rgba(2, 43, 66, 0.055),
+    0 22px 40px -14px rgba(2, 43, 66, 0.08), 0 40px 70px -34px rgba(18, 184, 161, 0.22);
+}
+
+/* Tokens: dark (navy) */
+html.dark .ws-root {
+  --ws-canvas-top: #021b29;
+  --ws-canvas-bottom: #022b42;
+  --ws-rail: rgba(2, 36, 53, 0.7);
+  --ws-surface: rgba(4, 42, 62, 0.82);
+  --ws-ink: #f2f8fa;
+  --ws-ink-soft: #c6d8e0;
+  --ws-ink-mute: #8ea8b6;
+  --ws-ink-faint: #56727f;
+  --ws-raised: #073550;
+  --ws-accent: #2fd0b8;
+  --ws-accent-thread: rgba(18, 184, 161, 0.5);
+  --ws-accent-wash: rgba(18, 184, 161, 0.14);
+  --ws-lift-focus:
+    0 0 0 1px var(--ws-accent-thread), 0 0 0 4px var(--ws-accent-wash),
+    0 2px 4px -1px rgba(0, 0, 0, 0.3), 0 10px 20px -5px rgba(0, 0, 0, 0.36),
+    0 26px 48px -16px rgba(0, 0, 0, 0.44), 0 44px 76px -36px rgba(18, 184, 161, 0.28);
+}
+
+/* The canvas: brand light pools, teal behind the hero, coral low right, a
+   warm yellow low left, the same three accents as the brand mark. */
+html:not(.dark) .ws-root .ws-canvas,
+html:not(.dark) .ws-root .ws-mobile-bar {
+  background-color: #f6fafb;
+  background-image:
+    radial-gradient(900px 420px at 50% 18%, rgba(18, 184, 161, 0.16), transparent 70%),
+    radial-gradient(700px 500px at 92% 85%, rgba(238, 70, 35, 0.08), transparent 70%),
+    radial-gradient(600px 400px at 6% 70%, rgba(245, 214, 91, 0.16), transparent 70%);
+}
+
+html.dark .ws-root .ws-canvas,
+html.dark .ws-root .ws-mobile-bar {
+  background-color: #021e2e;
+  background-image:
+    radial-gradient(900px 420px at 50% 18%, rgba(18, 184, 161, 0.16), transparent 70%),
+    radial-gradient(700px 500px at 92% 85%, rgba(238, 70, 35, 0.1), transparent 70%),
+    radial-gradient(600px 400px at 6% 70%, rgba(245, 214, 91, 0.07), transparent 70%);
+}
+
+/* Rail */
+html:not(.dark) .ws-root .ws-rail {
+  background-color: rgba(249, 252, 253, 0.94);
+  box-shadow: inset -1px 0 0 0 rgba(2, 43, 66, 0.07);
+}
+
+html.dark .ws-root .ws-rail {
+  background-color: rgba(2, 33, 49, 0.9);
+}
+
+html .ws-root .ws-new:hover {
+  border-color: rgba(18, 184, 161, 0.45);
+}
+
+html .ws-nav-item:hover {
+  background: rgba(18, 184, 161, 0.08);
+}
