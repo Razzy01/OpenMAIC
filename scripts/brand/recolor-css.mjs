@@ -113,6 +113,7 @@ const hexRe = new RegExp(`(${Object.keys(HEX).join('|')})(?![0-9a-f])`, 'gi');
  * tints stay pale.
  */
 const TEAL_HUE = 178; // OKLCH hue of #12b8a1
+const NAVY_HUE = 236; // OKLCH hue of #022b42
 
 const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const toGam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
@@ -146,10 +147,13 @@ function oklchToRgb(L, C, h) {
 /** Returns the teal equivalent, or null when the color is not violet. */
 function shiftViolet(r, g, b) {
   const [L, C, h] = rgbToOklch(r, g, b);
-  if (h < 270 || h > 330 || C < 0.03) return null;
+  if (h < 270 || h > 330 || C < 0.015) return null;
+  // Accents and tints go teal; near-neutral greys and dark surfaces go to
+  // the navy family, so dark mode stays blue-black rather than green.
+  const hue = C >= 0.03 && L >= 0.35 ? TEAL_HUE : NAVY_HUE;
   // Reduce chroma until the teal version fits in sRGB.
   for (let c = C; c >= 0; c -= 0.002) {
-    const rgb = oklchToRgb(L, c, TEAL_HUE);
+    const rgb = oklchToRgb(L, c, hue);
     if (rgb.every((v) => v >= -0.0005 && v <= 1.0005)) {
       return rgb.map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255));
     }

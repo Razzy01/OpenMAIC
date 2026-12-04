@@ -2329,7 +2329,7 @@
 }
 
 .ws-account-summary {
-  background: linear-gradient(135deg, #f6f3ff, #eef4ff);
+  background: linear-gradient(135deg, #ebf7ff, #eef4ff);
   color: rgb(15 23 42);
 }
 
@@ -2503,7 +2503,7 @@
 }
 
 .dark .ws-card-more-btn {
-  background: rgba(30, 30, 40, 0.85);
+  background: rgba(22, 33, 39, 0.85);
 }
 
 .ws-course-card[aria-disabled='true'] {
@@ -2536,7 +2536,7 @@
 .ws-course-card-blank {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #f3f0ff, #eef4ff);
+  background: linear-gradient(135deg, #e6f5fe, #eef4ff);
 }
 
 .dark .ws-course-card-blank {
@@ -2553,7 +2553,7 @@
   height: 20px;
   padding: 0 7px;
   border-radius: 9999px;
-  background: rgba(40, 40, 55, 0.62);
+  background: rgba(28, 44, 54, 0.62);
   color: #fff;
   font-size: 11px;
   backdrop-filter: blur(4px);

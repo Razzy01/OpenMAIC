@@ -39,7 +39,7 @@
   --cab-thread: rgba(47, 208, 184, 0.36);
   --cab-wash: rgba(47, 208, 184, 0.1);
   --cab-ring-fill: rgba(47, 208, 184, 0.09);
-  --cab-ink: #eeedf9;
+  --cab-ink: #e5f1f8;
   --cab-ink-soft: #cbd5e1;
   --cab-ink-mute: #6e988e;
   --cab-seg: rgba(255, 255, 255, 0.06);
@@ -220,7 +220,7 @@ button.cab-main:focus-visible,
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(10, 12, 24, 0.42);
+  background: rgba(3, 15, 23, 0.42);
 }
 
 .cab-prog {
@@ -491,7 +491,7 @@ button.cab-main:focus-visible,
 }
 
 .cab-card[data-status='failed'][data-kind='image'] .cab-scrim {
-  background: rgba(120, 120, 135, 0.35);
+  background: rgba(109, 124, 134, 0.35);
 }
 
 /* Parse failed (the file still goes): a lighter amber hairline, nothing more. */
@@ -554,7 +554,7 @@ button.cab-main:focus-visible,
 .cab-card[data-kind='image'] .cab-rm {
   width: 16px;
   height: 16px;
-  background: rgba(24, 24, 32, 0.52);
+  background: rgba(18, 26, 31, 0.52);
   -webkit-backdrop-filter: blur(6px) saturate(140%);
   backdrop-filter: blur(6px) saturate(140%);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
@@ -571,7 +571,7 @@ button.cab-main:focus-visible,
 }
 
 .cab-card[data-kind='image'] .cab-rm:hover {
-  background: rgba(24, 24, 32, 0.72);
+  background: rgba(18, 26, 31, 0.72);
 }
 
 /* The drop slot: where the files being dragged will go, after the last card. */
@@ -1017,7 +1017,7 @@ button.cab-main:focus-visible,
 
 /* ── Image preview ── */
 .cab-lb-overlay {
-  background: rgba(8, 10, 18, 0.74);
+  background: rgba(4, 12, 17, 0.74);
   backdrop-filter: none;
 }
 
@@ -1073,7 +1073,7 @@ button.cab-main:focus-visible,
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 9px;
-  background: rgba(20, 22, 30, 0.6);
+  background: rgba(15, 24, 29, 0.6);
   color: #f1f5f9;
   cursor: pointer;
 }

@@ -280,7 +280,7 @@
   --pbl-overview-ink: #05382f;
   --pbl-overview-muted: #487369;
   --pbl-overview-accent: #047564;
-  --pbl-overview-surface: #f3edff;
+  --pbl-overview-surface: #e3f3fe;
   --pbl-overview-surface-border: #93d2c3;
   overflow-wrap: anywhere;
   color: var(--pbl-overview-ink);
@@ -305,7 +305,7 @@
   pointer-events: none;
 }
 .dark .pbl-workbench .pbl-project-overview {
-  --pbl-overview-ink: #eee9fb;
+  --pbl-overview-ink: #ddeffb;
   --pbl-overview-muted: #a6ccc3;
   --pbl-overview-accent: #56d6bd;
   --pbl-overview-surface: #074b40;
@@ -445,7 +445,7 @@
   --pbl-advance-start: #2a6e61;
   --pbl-advance-middle: #376c61;
   --pbl-advance-end: #426878;
-  --pbl-advance-ink: #f5f0ff;
+  --pbl-advance-ink: #e8f5fe;
   --pbl-advance-edge: #54c6af;
 }
 .pbl-workbench .pbl-advance-bar::before {

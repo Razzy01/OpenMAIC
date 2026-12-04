@@ -475,7 +475,7 @@ body[data-maic-editor='true'] .editable-element-text li,
     radial-gradient(circle at 92% 12%, rgb(103 232 249 / 0.2), transparent 28%),
     linear-gradient(
       145deg,
-      rgb(245 243 255 / 0.7),
+      rgb(235 247 254 / 0.7),
       rgb(239 246 255 / 0.5) 54%,
       rgb(236 254 255 / 0.56)
     );
@@ -509,7 +509,7 @@ body[data-maic-editor='true'] .editable-element-text li,
     linear-gradient(
       145deg,
       rgb(255 255 255 / 0.48),
-      rgb(238 242 255 / 0.34),
+      rgb(232 245 253 / 0.34),
       rgb(236 254 255 / 0.3)
     ),
     rgb(255 255 255 / 0.2);

@@ -287,7 +287,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
     border-color 0.2s;
 }
 .dark .mobile-roundtable-role {
-  background: #17161f;
+  background: #0f191e;
 }
 .mobile-roundtable-role strong {
   max-width: 68px;
@@ -313,7 +313,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
 }
 .mobile-roundtable-role[data-active='true'] {
   border-color: rgb(18 184 161 / 0.45);
-  background: #f2edfc;
+  background: #e3f2fc;
 }
 .dark .mobile-roundtable-role[data-active='true'] {
   background: #012922;
@@ -325,7 +325,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #efe9fc;
+  background: #ddf0fc;
 }
 .mobile-roundtable-avatar > * {
   border-radius: 50%;
@@ -396,7 +396,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   text-align: start;
   padding: 10px 12px;
   border-radius: 16px;
-  background: #f2edfc;
+  background: #e3f2fc;
 }
 .dark .mobile-roundtable-speech {
   background: #012922;
@@ -419,7 +419,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   font-weight: 600;
 }
 .mobile-roundtable-status {
-  color: #888493;
+  color: #7a8993;
   font-size: 11px;
   margin-inline-start: 8px;
 }
@@ -463,7 +463,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   padding-inline-start: 12px;
 }
 .dark .mobile-roundtable-input {
-  background: #20202a;
+  background: #192329;
 }
 .mobile-roundtable-input textarea {
   flex: 1;
@@ -585,7 +585,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   padding: 12px;
 }
 .dark [data-mobile-notes] {
-  background: #111019;
+  background: #091318;
 }
 [data-mobile-notes] > [data-scene-id] {
   background: var(--background);
