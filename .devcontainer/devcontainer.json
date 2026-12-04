@@ -8,6 +8,14 @@
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "shutdownAction": "stopCompose",
 
+  // The base image's Node 22 can lag behind; OpenMAIC needs >= 22.19.0
+  // (package.json engines), so install the latest Node 22 on top.
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+
   // The first compile is memory hungry; 4 cores / 16 GB keeps it to minutes.
   "hostRequirements": {
     "cpus": 4,
