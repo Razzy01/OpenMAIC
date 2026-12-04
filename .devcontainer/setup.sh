@@ -4,6 +4,15 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# The base image's Node 22 can lag behind; OpenMAIC needs >= 22.19.0
+# (package.json engines). Upgrade in place to the latest Node 22 if needed.
+if ! node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=19)?0:1)'; then
+  echo "Upgrading Node $(node -v) to the latest 22.x"
+  sudo npm install -g n
+  sudo "$(npm prefix -g)/bin/n" 22
+  hash -r
+fi
+
 # pnpm at the version pinned in package.json's packageManager field.
 sudo corepack enable
 corepack install
