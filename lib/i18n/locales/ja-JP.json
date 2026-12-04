@@ -26,7 +26,7 @@
     "examplesLabel": "テーマの例",
     "examplePython": "Python を基礎から学ぶ",
     "exampleFourier": "フーリエ変換を直感的に学ぶ",
-    "slogan": "マルチエージェント対話型教室で生成的に学ぶ",
+    "slogan": "何でも、かんたんに学べる。AI先生が待っています。",
     "greetingWithName": "こんにちは、{{name}}さん"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "保存しました",
       "language": "言語",
       "about": "Studyzi について",
-      "aboutBody": "どんなテーマでも、AI の先生とクラスメートがいるインタラクティブな教室に変えるオープンソースのプラットフォームです。MIT ライセンスで公開しています。",
+      "aboutBody": "Studyziは、どんなテーマもAI先生とAIクラスメイトがいるインタラクティブな授業に変えます。オープンソースのOpenMAICプロジェクト（MITライセンス）がベースです。",
       "viewOnGithub": "GitHub で見る",
       "docs": "ドキュメント",
       "signOut": "ログアウト",

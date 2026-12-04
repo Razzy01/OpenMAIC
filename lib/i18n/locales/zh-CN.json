@@ -26,7 +26,7 @@
     "examplesLabel": "试试这些主题",
     "examplePython": "零基础学习 Python",
     "exampleFourier": "用直观的例子讲解傅里叶变换",
-    "slogan": "Generative Learning in Multi-Agent Interactive Classroom",
+    "slogan": "轻松学习任何知识。你的 AI 老师已就位。",
     "greetingWithName": "嗨，{{name}}"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "已保存",
       "language": "语言",
       "about": "关于 Studyzi",
-      "aboutBody": "开源的多智能体互动课堂平台：输入任何主题，AI 老师和同学陪你一起学。基于 MIT 许可证发布。",
+      "aboutBody": "Studyzi 能把任何主题变成一堂由 AI 老师和 AI 同学陪伴的互动课。基于开源项目 OpenMAIC（MIT 许可证）构建。",
       "viewOnGithub": "在 GitHub 上查看",
       "docs": "文档",
       "signOut": "退出登录",

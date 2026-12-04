@@ -26,7 +26,7 @@
     "examplesLabel": "Thử một chủ đề",
     "examplePython": "Học Python từ đầu",
     "exampleFourier": "Hiểu biến đổi Fourier qua ví dụ trực quan",
-    "slogan": "Học tập sinh tạo trong lớp học tương tác đa tác nhân",
+    "slogan": "Học mọi thứ thật dễ dàng. Giáo viên AI của bạn đã sẵn sàng.",
     "greetingWithName": "Chào {{name}}"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "Đã lưu",
       "language": "Ngôn ngữ",
       "about": "Giới thiệu Studyzi",
-      "aboutBody": "Nền tảng mã nguồn mở biến mọi chủ đề thành một lớp học tương tác với giáo viên và bạn học AI. Phát hành theo giấy phép MIT.",
+      "aboutBody": "Studyzi biến mọi chủ đề thành một lớp học tương tác với giáo viên và bạn học AI. Xây dựng trên dự án mã nguồn mở OpenMAIC (giấy phép MIT).",
       "viewOnGithub": "Xem trên GitHub",
       "docs": "Tài liệu",
       "signOut": "Đăng xuất",

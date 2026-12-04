@@ -26,7 +26,7 @@
     "examplesLabel": "Beispielthemen",
     "examplePython": "Python von Grund auf lernen",
     "exampleFourier": "Fourier-Transformation mit anschaulichen Beispielen",
-    "slogan": "Generatives Lernen im interaktiven Lernraum mit mehreren KI-Agenten",
+    "slogan": "Lerne alles – ganz einfach. Deine KI-Lehrkraft ist bereit.",
     "greetingWithName": "Hallo, {{name}}"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "Gespeichert",
       "language": "Sprache",
       "about": "Über Studyzi",
-      "aboutBody": "Eine Open-Source-Plattform, die jedes Thema in ein interaktives Klassenzimmer mit KI-Lehrkräften und -Mitschülern verwandelt. Veröffentlicht unter der MIT-Lizenz.",
+      "aboutBody": "Studyzi macht aus jedem Thema eine interaktive Unterrichtsstunde mit KI-Lehrkraft und KI-Mitschülern. Basiert auf dem Open-Source-Projekt OpenMAIC (MIT-Lizenz).",
       "viewOnGithub": "Auf GitHub ansehen",
       "docs": "Dokumentation",
       "signOut": "Abmelden",

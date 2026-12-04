@@ -26,7 +26,7 @@
     "examplesLabel": "Примеры тем",
     "examplePython": "Python с нуля",
     "exampleFourier": "Преобразование Фурье на простых примерах",
-    "slogan": "Generative Learning in Multi-Agent Interactive Classroom",
+    "slogan": "Учитесь чему угодно — легко. Ваш ИИ-учитель уже готов.",
     "greetingWithName": "Привет, {{name}}"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "Сохранено",
       "language": "Язык",
       "about": "Об Studyzi",
-      "aboutBody": "Платформа с открытым исходным кодом, которая превращает любую тему в интерактивный класс с ИИ-преподавателями и одноклассниками. Распространяется по лицензии MIT.",
+      "aboutBody": "Studyzi превращает любую тему в интерактивный урок с ИИ-учителем и одноклассниками. Основано на проекте с открытым исходным кодом OpenMAIC (лицензия MIT).",
       "viewOnGithub": "Открыть на GitHub",
       "docs": "Документация",
       "signOut": "Выйти",

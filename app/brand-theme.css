@@ -280,3 +280,14 @@ html.dark img[src='/studyzi-logo.svg'],
 html.dark img[src='/logo-horizontal.png'] {
   content: url('/studyzi-logo-dark.svg');
 }
+
+/* =============================================================================
+   Upstream project links
+   The hero pill, the account menu and the About dialog link to the upstream
+   repository and docs. Customers have no use for them, so they are hidden
+   here rather than removed from the components (keeps upstream merges clean).
+   ============================================================================= */
+a[href^='https://github.com/THU-MAIC/'],
+[data-testid='workspace-account-docs'] {
+  display: none !important;
+}

@@ -26,7 +26,7 @@
     "examplesLabel": "Exemples de sujets",
     "examplePython": "Apprendre Python de zéro",
     "exampleFourier": "Comprendre la transformée de Fourier par des exemples",
-    "slogan": "L’apprentissage génératif en classe interactive multi-agents",
+    "slogan": "Apprenez tout, simplement. Votre professeur IA est prêt.",
     "greetingWithName": "Bonjour, {{name}}"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "Enregistré",
       "language": "Langue",
       "about": "À propos d’Studyzi",
-      "aboutBody": "Une plateforme open source qui transforme n’importe quel sujet en classe interactive, avec des enseignants et des camarades IA. Publiée sous licence MIT.",
+      "aboutBody": "Studyzi transforme n'importe quel sujet en cours interactif avec un professeur et des camarades IA. Basé sur le projet open source OpenMAIC (licence MIT).",
       "viewOnGithub": "Voir sur GitHub",
       "docs": "Documentation",
       "signOut": "Se déconnecter",

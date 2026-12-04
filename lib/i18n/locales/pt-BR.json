@@ -26,7 +26,7 @@
     "examplesLabel": "Experimente um tema",
     "examplePython": "Aprender Python do zero",
     "exampleFourier": "Transformada de Fourier com exemplos intuitivos",
-    "slogan": "Aprendizagem Generativa em Sala de Aula Interativa Multi-Agente",
+    "slogan": "Aprenda qualquer coisa, do jeito fácil. Seu professor de IA está pronto.",
     "greetingWithName": "Olá, {{name}}"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "Salvo",
       "language": "Idioma",
       "about": "Sobre o Studyzi",
-      "aboutBody": "Uma plataforma de código aberto que transforma qualquer tema em uma sala de aula interativa com professores e colegas de IA. Publicada sob a licença MIT.",
+      "aboutBody": "O Studyzi transforma qualquer assunto em uma aula interativa com professor e colegas de IA. Baseado no projeto de código aberto OpenMAIC (licença MIT).",
       "viewOnGithub": "Ver no GitHub",
       "docs": "Documentação",
       "signOut": "Sair",

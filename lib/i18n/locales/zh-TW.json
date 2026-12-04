@@ -26,7 +26,7 @@
     "examplesLabel": "試試這些主題",
     "examplePython": "從零學習 Python",
     "exampleFourier": "用直觀的例子講解傅立葉轉換",
-    "slogan": "多智能體互動課室中的生成式學習",
+    "slogan": "輕鬆學習任何知識。你的 AI 老師已就位。",
     "greetingWithName": "嗨，{{name}}"
   },
   "toolbar": {
@@ -2686,7 +2686,7 @@
       "profileSaved": "已儲存",
       "language": "語言",
       "about": "關於 Studyzi",
-      "aboutBody": "開源的多智慧體互動課堂平台：輸入任何主題，AI 老師和同學陪你一起學。以 MIT 授權條款發布。",
+      "aboutBody": "Studyzi 能把任何主題變成一堂由 AI 老師和 AI 同學陪伴的互動課。基於開源專案 OpenMAIC（MIT 授權）打造。",
       "viewOnGithub": "在 GitHub 上查看",
       "docs": "文件",
       "signOut": "登出",
