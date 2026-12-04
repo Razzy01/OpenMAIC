@@ -302,7 +302,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   align-items: center;
   gap: 4px;
   font-size: 10px;
-  color: #858398;
+  color: #728c86;
 }
 .mobile-roundtable-role[data-role='teacher'] .mobile-roundtable-role-label,
 .mobile-roundtable-role[data-active='true'] .mobile-roundtable-role-label {
@@ -316,7 +316,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   background: #f2edfc;
 }
 .dark .mobile-roundtable-role[data-active='true'] {
-  background: #241b3b;
+  background: #012922;
 }
 .mobile-roundtable-avatar {
   display: block;
@@ -399,7 +399,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   background: #f2edfc;
 }
 .dark .mobile-roundtable-speech {
-  background: #241b3b;
+  background: #012922;
 }
 .mobile-roundtable-speech[data-has-tip='true']::before {
   content: '';
@@ -450,7 +450,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   display: flex;
   align-items: center;
   gap: 2px;
-  color: #858398;
+  color: #728c86;
   font-size: 10px;
   margin-top: 5px;
 }
@@ -630,7 +630,7 @@ body:has([data-classroom-stage][data-mobile='true']) {
   gap: 4px;
   min-width: 44px;
   min-height: 44px;
-  color: #8a879e;
+  color: #75918a;
   font-size: 14px;
 }
 .mobile-classroom-nav button > svg {

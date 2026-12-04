@@ -195,7 +195,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #7053e9;
+  background: #088774;
   z-index: -1;
 }
 .home-page[data-mobile='true'] .home-send:disabled::before {

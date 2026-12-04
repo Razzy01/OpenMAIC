@@ -55,8 +55,10 @@ const COPY = {
       'Studyzi превращает любую тему в интерактивный урок с ИИ-учителем и одноклассниками. Основано на проекте с открытым исходным кодом OpenMAIC (лицензия MIT).',
     'vi-VN':
       'Studyzi biến mọi chủ đề thành một lớp học tương tác với giáo viên và bạn học AI. Xây dựng trên dự án mã nguồn mở OpenMAIC (giấy phép MIT).',
-    'zh-CN': 'Studyzi 能把任何主题变成一堂由 AI 老师和 AI 同学陪伴的互动课。基于开源项目 OpenMAIC（MIT 许可证）构建。',
-    'zh-TW': 'Studyzi 能把任何主題變成一堂由 AI 老師和 AI 同學陪伴的互動課。基於開源專案 OpenMAIC（MIT 授權）打造。',
+    'zh-CN':
+      'Studyzi 能把任何主题变成一堂由 AI 老师和 AI 同学陪伴的互动课。基于开源项目 OpenMAIC（MIT 许可证）构建。',
+    'zh-TW':
+      'Studyzi 能把任何主題變成一堂由 AI 老師和 AI 同學陪伴的互動課。基於開源專案 OpenMAIC（MIT 授權）打造。',
   },
 };
 

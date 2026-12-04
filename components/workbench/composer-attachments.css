@@ -10,9 +10,9 @@
   --cab-thread: rgba(14, 162, 142, 0.32);
   --cab-wash: rgba(14, 162, 142, 0.08);
   --cab-ring-fill: rgba(14, 162, 142, 0.05);
-  --cab-ink: #1c1a33;
+  --cab-ink: #02241e;
   --cab-ink-soft: #334155;
-  --cab-ink-mute: #75728f;
+  --cab-ink-mute: #597f76;
   --cab-seg: rgba(15, 23, 42, 0.05);
   --cab-surface: #ffffff;
   --cab-line: rgba(15, 23, 42, 0.09);
@@ -35,13 +35,13 @@
 
 .dark .cab {
   --cab-accent: #2fd0b8;
-  --cab-accent-ink: #b9a3fc;
+  --cab-accent-ink: #3cceb4;
   --cab-thread: rgba(47, 208, 184, 0.36);
   --cab-wash: rgba(47, 208, 184, 0.1);
   --cab-ring-fill: rgba(47, 208, 184, 0.09);
   --cab-ink: #eeedf9;
   --cab-ink-soft: #cbd5e1;
-  --cab-ink-mute: #8c8aab;
+  --cab-ink-mute: #6e988e;
   --cab-seg: rgba(255, 255, 255, 0.06);
   --cab-surface: rgba(127, 224, 208, 0.06);
   --cab-line: rgba(255, 255, 255, 0.1);
@@ -104,7 +104,7 @@
   --cab-kind: #ea6a12;
 }
 .cab-card[data-file-kind='document'] {
-  --cab-kind: #4f46e5;
+  --cab-kind: #087766;
 }
 .cab-card[data-file-kind='sheet'] {
   --cab-kind: #059669;
@@ -113,7 +113,7 @@
   --cab-kind: #0284c7;
 }
 .cab-card[data-file-kind='audio'] {
-  --cab-kind: #c026d3;
+  --cab-kind: #0c927e;
 }
 .cab-card[data-file-kind='video'] {
   --cab-kind: #2563eb;
@@ -128,7 +128,7 @@
   --cab-kind: #fb923c;
 }
 .dark .cab-card[data-file-kind='document'] {
-  --cab-kind: #818cf8;
+  --cab-kind: #07b198;
 }
 .dark .cab-card[data-file-kind='video'] {
   --cab-kind: #60a5fa;
@@ -140,7 +140,7 @@
   --cab-kind: #38bdf8;
 }
 .dark .cab-card[data-file-kind='audio'] {
-  --cab-kind: #e879f9;
+  --cab-kind: #06c9ad;
 }
 
 .cab-main {
@@ -470,7 +470,7 @@ button.cab-main:focus-visible,
 }
 
 .dark .cab-alert {
-  --cab-surface-solid: #1c2033;
+  --cab-surface-solid: #0a2721;
 }
 
 .cab-alert[data-size='lg'] {
@@ -606,9 +606,9 @@ button.cab-main:focus-visible,
   --cab-pop-ink: #1e293b;
   --cab-pop-sep: rgba(15, 23, 42, 0.12);
   --cab-pop-tone: #e0315b;
-  --cab-pop-act-bg: #17172b;
+  --cab-pop-act-bg: #011f1a;
   --cab-pop-act-ink: #ffffff;
-  --cab-pop-act-hover: #2a2a45;
+  --cab-pop-act-hover: #0a352d;
   z-index: 50;
   display: flex;
   min-height: 36px;
@@ -637,7 +637,7 @@ button.cab-main:focus-visible,
 }
 
 .dark .cab-pop {
-  --cab-pop-bg: #24233f;
+  --cab-pop-bg: #012f27;
   --cab-pop-line: rgba(255, 255, 255, 0.12);
   --cab-pop-ink: #e5e7f0;
   --cab-pop-sep: rgba(255, 255, 255, 0.14);
@@ -932,7 +932,7 @@ button.cab-main:focus-visible,
 
 .dark [data-attach-dragging='true'] {
   --cab-accent: #2fd0b8;
-  --cab-accent-ink: #b9a3fc;
+  --cab-accent-ink: #3cceb4;
   --cab-wash: rgba(47, 208, 184, 0.1);
   --cab-drop-ground: rgba(15, 23, 42, 0.82);
 }
@@ -968,9 +968,9 @@ button.cab-main:focus-visible,
 
 /* Dark: a light violet pill with dark text, so it reads against the glow. */
 .dark .cab-drop-label {
-  background: linear-gradient(135deg, #b39dfb, #9d7cf8);
+  background: linear-gradient(135deg, #1dcaae, #0dae96);
   box-shadow: 0 6px 18px -6px rgba(18, 184, 161, 0.55);
-  color: #120e26;
+  color: #001712;
 }
 
 @keyframes cab-pop {

@@ -302,7 +302,7 @@ body[data-maic-editor='true'] .editable-element-text li,
 /* PBL v2 workspace scrollbars: scoped so the rest of OpenMAIC keeps native behavior. */
 [data-pbl-workspace='true'] .pbl-v2-scrollbar,
 [data-pbl-workspace='true'] .pbl-v2-scroll-fade {
-  scrollbar-color: rgb(224 231 255 / 0.44) transparent;
+  scrollbar-color: rgb(209 240 232 / 0.44) transparent;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
@@ -326,16 +326,16 @@ body[data-maic-editor='true'] .editable-element-text li,
 
 [data-pbl-workspace='true'] .pbl-v2-scrollbar::-webkit-scrollbar-thumb,
 [data-pbl-workspace='true'] .pbl-v2-scroll-fade::-webkit-scrollbar-thumb {
-  background-color: rgb(224 231 255 / 0.38);
+  background-color: rgb(209 240 232 / 0.38);
   background: linear-gradient(
       180deg,
-      rgb(224 231 255 / 0.08) 0,
-      rgb(224 231 255 / 0.26) 15%,
-      rgb(199 210 254 / 0.5) 34%,
+      rgb(209 240 232 / 0.08) 0,
+      rgb(209 240 232 / 0.26) 15%,
+      rgb(168 226 212 / 0.5) 34%,
       rgb(165 243 252 / 0.42) 52%,
-      rgb(199 210 254 / 0.5) 70%,
-      rgb(224 231 255 / 0.26) 86%,
-      rgb(224 231 255 / 0.08) 100%
+      rgb(168 226 212 / 0.5) 70%,
+      rgb(209 240 232 / 0.26) 86%,
+      rgb(209 240 232 / 0.08) 100%
     )
     content-box;
   background-clip: content-box;
@@ -351,13 +351,13 @@ body[data-maic-editor='true'] .editable-element-text li,
 [data-pbl-workspace='true'] .pbl-v2-scroll-fade::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(
       180deg,
-      rgb(224 231 255 / 0.12) 0,
-      rgb(224 231 255 / 0.34) 14%,
-      rgb(216 203 255 / 0.62) 32%,
+      rgb(209 240 232 / 0.12) 0,
+      rgb(209 240 232 / 0.34) 14%,
+      rgb(160 228 212 / 0.62) 32%,
       rgb(165 243 252 / 0.5) 52%,
-      rgb(216 203 255 / 0.62) 70%,
-      rgb(224 231 255 / 0.34) 86%,
-      rgb(224 231 255 / 0.12) 100%
+      rgb(160 228 212 / 0.62) 70%,
+      rgb(209 240 232 / 0.34) 86%,
+      rgb(209 240 232 / 0.12) 100%
     )
     content-box;
 }
@@ -403,7 +403,7 @@ body[data-maic-editor='true'] .editable-element-text li,
 
 [data-pbl-workspace='true'] .pbl-v2-task-review-markdown :where(code):not(pre code) {
   background: rgb(255 255 255 / 0.34);
-  border: 1px solid rgb(165 180 252 / 0.34);
+  border: 1px solid rgb(101 207 185 / 0.34);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
     0 6px 14px rgb(51 65 85 / 0.1);
@@ -419,7 +419,7 @@ body[data-maic-editor='true'] .editable-element-text li,
   overflow: hidden;
   border: 1px solid rgb(147 197 253 / 0.2);
   background:
-    radial-gradient(circle at 8% 0%, rgb(157 140 255 / 0.16), transparent 34%),
+    radial-gradient(circle at 8% 0%, rgb(13 185 160 / 0.16), transparent 34%),
     radial-gradient(circle at 96% 15%, rgb(34 211 238 / 0.1), transparent 30%),
     linear-gradient(145deg, rgb(22 35 62 / 0.78), rgb(17 31 56 / 0.72) 58%, rgb(15 28 50 / 0.8));
   box-shadow:
@@ -438,7 +438,7 @@ body[data-maic-editor='true'] .editable-element-text li,
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(165 180 252 / 0.55),
+    rgb(101 207 185 / 0.55),
     rgb(103 232 249 / 0.34),
     transparent
   );
@@ -462,14 +462,14 @@ body[data-maic-editor='true'] .editable-element-text li,
 }
 
 [data-pbl-workspace='true'] .pbl-v2-instructor-label {
-  color: rgb(165 180 252 / 0.82);
+  color: rgb(101 207 185 / 0.82);
   letter-spacing: 0.04em;
 }
 
 [data-pbl-workspace='true'] .pbl-v2-task-review-shell {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgb(199 210 254 / 0.55);
+  border: 1px solid rgb(168 226 212 / 0.55);
   background:
     radial-gradient(circle at 12% 0%, rgb(47 208 184 / 0.26), transparent 34%),
     radial-gradient(circle at 92% 12%, rgb(103 232 249 / 0.2), transparent 28%),
@@ -504,7 +504,7 @@ body[data-maic-editor='true'] .editable-element-text li,
 }
 
 [data-pbl-workspace='true'] .pbl-v2-task-review-card {
-  border: 1px solid rgb(199 210 254 / 0.52);
+  border: 1px solid rgb(168 226 212 / 0.52);
   background:
     linear-gradient(
       145deg,
@@ -516,7 +516,7 @@ body[data-maic-editor='true'] .editable-element-text li,
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.58),
     0 16px 38px rgb(4 20 28 / 0.14),
-    0 0 30px rgb(129 140 248 / 0.12);
+    0 0 30px rgb(7 177 152 / 0.12);
   backdrop-filter: blur(12px) saturate(1.05);
 }
 
