@@ -1,0 +1,25 @@
+# Dev container services: the workspace container and its PostgreSQL.
+# `app` shares the database container's network, so the app reaches
+# PostgreSQL at 127.0.0.1:5432 exactly as on a local machine.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: openmaic
+      POSTGRES_USER: openmaic
+      # Development-only password; the database is not reachable from outside
+      # the codespace.
+      POSTGRES_PASSWORD: openmaic-dev
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

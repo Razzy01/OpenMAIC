@@ -1,0 +1,21 @@
+# Model configuration for the development container. setup.sh copies it to
+# ./openmaic.yml (gitignored) when that file does not exist yet.
+# No secrets here: keys are read from the environment (Codespaces secrets).
+# Full reference: packages/docs/content/docs/configuration.mdx
+
+providers:
+  deepseek:
+    preset: deepseek
+    apiKey: ${DEEPSEEK_API_KEY}
+    baseUrl: https://api.deepseek.com/v1
+    models: [deepseek-flash, deepseek-v4-pro]
+
+  # Text to speech with the same DeepSeek key (voices: stella, tide).
+  deepseek-tts:
+    preset: deepseek-tts
+    apiKey: ${DEEPSEEK_API_KEY}
+    baseUrl: https://api.deepseek.com/v1
+
+slots:
+  llm: deepseek:deepseek-flash
+  tts: deepseek-tts

@@ -1,0 +1,57 @@
+{
+  // Cloud development environment for GitHub Codespaces (also works with the
+  // VS Code Dev Containers extension). It starts the app container and a
+  // PostgreSQL container, installs dependencies once, then runs `pnpm dev`.
+  "name": "OpenMAIC",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
+
+  // The first compile is memory hungry; 4 cores / 16 GB keeps it to minutes.
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+
+  // Codespaces asks for these when the codespace is created. Store them as
+  // Codespaces secrets on GitHub, never in the repository.
+  "secrets": {
+    "DEEPSEEK_API_KEY": {
+      "description": "DeepSeek API key, used by openmaic.yml for chat and text to speech.",
+      "documentationUrl": "https://platform.deepseek.com/api_keys"
+    }
+  },
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "OpenMAIC",
+      "onAutoForward": "openBrowser"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
+  },
+
+  "containerEnv": {
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": {
+    "server": "pnpm dev"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}
