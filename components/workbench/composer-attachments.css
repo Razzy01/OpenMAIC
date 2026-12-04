@@ -5,11 +5,11 @@
    (`"chat"`), so both themes follow. */
 
 .cab {
-  --cab-accent: #7c3aed;
-  --cab-accent-ink: #6d28d9;
-  --cab-thread: rgba(124, 58, 237, 0.32);
-  --cab-wash: rgba(124, 58, 237, 0.08);
-  --cab-ring-fill: rgba(124, 58, 237, 0.05);
+  --cab-accent: #0b8676;
+  --cab-accent-ink: #0a6c60;
+  --cab-thread: rgba(14, 162, 142, 0.32);
+  --cab-wash: rgba(14, 162, 142, 0.08);
+  --cab-ring-fill: rgba(14, 162, 142, 0.05);
   --cab-ink: #1c1a33;
   --cab-ink-soft: #334155;
   --cab-ink-mute: #75728f;
@@ -17,7 +17,7 @@
   --cab-surface: #ffffff;
   --cab-line: rgba(15, 23, 42, 0.09);
   --cab-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -3px rgba(15, 23, 42, 0.07);
-  --cab-lift: 0 8px 20px -8px rgba(124, 58, 237, 0.3), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --cab-lift: 0 8px 20px -8px rgba(14, 162, 142, 0.3), 0 1px 2px rgba(15, 23, 42, 0.05);
   --cab-hover-fill: rgba(15, 23, 42, 0.06);
   --cab-img-ground: #f1f1f4;
   --cab-img-edge: rgba(15, 23, 42, 0.1);
@@ -34,19 +34,19 @@
 }
 
 .dark .cab {
-  --cab-accent: #a78bfa;
+  --cab-accent: #2fd0b8;
   --cab-accent-ink: #b9a3fc;
-  --cab-thread: rgba(167, 139, 250, 0.36);
-  --cab-wash: rgba(167, 139, 250, 0.1);
-  --cab-ring-fill: rgba(167, 139, 250, 0.09);
+  --cab-thread: rgba(47, 208, 184, 0.36);
+  --cab-wash: rgba(47, 208, 184, 0.1);
+  --cab-ring-fill: rgba(47, 208, 184, 0.09);
   --cab-ink: #eeedf9;
   --cab-ink-soft: #cbd5e1;
   --cab-ink-mute: #8c8aab;
   --cab-seg: rgba(255, 255, 255, 0.06);
-  --cab-surface: rgba(196, 181, 253, 0.06);
+  --cab-surface: rgba(127, 224, 208, 0.06);
   --cab-line: rgba(255, 255, 255, 0.1);
   --cab-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 12px -6px rgba(0, 0, 0, 0.4);
-  --cab-lift: 0 10px 24px -10px rgba(139, 92, 246, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --cab-lift: 0 10px 24px -10px rgba(18, 184, 161, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
   --cab-hover-fill: rgba(255, 255, 255, 0.08);
   --cab-img-ground: #222226;
   --cab-img-edge: rgba(255, 255, 255, 0.12);
@@ -916,13 +916,13 @@ button.cab-main:focus-visible,
    from the chat box's utilities; `!important` is what lets this transient
    state win over all of them without restating each selector. ── */
 [data-attach-dragging='true'] {
-  --cab-accent: #7c3aed;
-  --cab-accent-ink: #6d28d9;
-  --cab-wash: rgba(124, 58, 237, 0.08);
+  --cab-accent: #0b8676;
+  --cab-accent-ink: #0a6c60;
+  --cab-wash: rgba(14, 162, 142, 0.08);
   border-color: var(--cab-accent) !important;
   box-shadow:
     0 0 0 4px var(--cab-wash),
-    0 10px 40px -14px rgba(108, 92, 231, 0.3) !important;
+    0 10px 40px -14px rgba(14, 162, 142, 0.3) !important;
   background-color: color-mix(
     in srgb,
     var(--cab-wash) 55%,
@@ -931,9 +931,9 @@ button.cab-main:focus-visible,
 }
 
 .dark [data-attach-dragging='true'] {
-  --cab-accent: #a78bfa;
+  --cab-accent: #2fd0b8;
   --cab-accent-ink: #b9a3fc;
-  --cab-wash: rgba(167, 139, 250, 0.1);
+  --cab-wash: rgba(47, 208, 184, 0.1);
   --cab-drop-ground: rgba(15, 23, 42, 0.82);
 }
 
@@ -954,8 +954,8 @@ button.cab-main:focus-visible,
   gap: 6px;
   padding: 5px 13px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-  box-shadow: 0 6px 16px -6px rgba(124, 58, 237, 0.6);
+  background: linear-gradient(135deg, #0ea28e, #0b8676);
+  box-shadow: 0 6px 16px -6px rgba(14, 162, 142, 0.6);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -969,7 +969,7 @@ button.cab-main:focus-visible,
 /* Dark: a light violet pill with dark text, so it reads against the glow. */
 .dark .cab-drop-label {
   background: linear-gradient(135deg, #b39dfb, #9d7cf8);
-  box-shadow: 0 6px 18px -6px rgba(139, 92, 246, 0.55);
+  box-shadow: 0 6px 18px -6px rgba(18, 184, 161, 0.55);
   color: #120e26;
 }
 
@@ -992,14 +992,14 @@ button.cab-main:focus-visible,
   height: 72px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(196, 181, 253, 0.6);
+  border: 1px solid rgba(127, 224, 208, 0.6);
   border-radius: 10px;
   background: #f1f1f4;
   cursor: zoom-in;
 }
 
 .dark .cab-sent-img {
-  border-color: rgba(196, 181, 253, 0.25);
+  border-color: rgba(127, 224, 208, 0.25);
   background: #222226;
 }
 
@@ -1011,7 +1011,7 @@ button.cab-main:focus-visible,
 }
 
 .cab-sent-img:focus-visible {
-  outline: 2px solid #7c3aed;
+  outline: 2px solid #0b8676;
   outline-offset: 2px;
 }
 
@@ -1088,7 +1088,7 @@ button.cab-main:focus-visible,
 }
 
 .cab-lb-btn:focus-visible {
-  outline: 2px solid #a78bfa;
+  outline: 2px solid #2fd0b8;
   outline-offset: 2px;
 }
 
