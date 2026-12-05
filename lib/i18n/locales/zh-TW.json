@@ -3741,6 +3741,13 @@
     "play": "播放",
     "pause": "暫停",
     "replay": "重播",
-    "newTopic": "換個主題"
+    "newTopic": "換個主題",
+    "offer": "用動畫講給我看",
+    "myVideos": "我的影片",
+    "savedHint": "已儲存到我的影片",
+    "homeTitle": "視覺化任何主題",
+    "noVideos": "你產生的影片會儲存在這台裝置上。",
+    "stepCount": "{{count}} 步",
+    "delete": "刪除"
   }
 }

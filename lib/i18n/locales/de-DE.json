@@ -3741,6 +3741,13 @@
     "play": "Abspielen",
     "pause": "Pause",
     "replay": "Nochmal",
-    "newTopic": "Anderes Thema"
+    "newTopic": "Anderes Thema",
+    "offer": "Zeig es mir visuell",
+    "myVideos": "Meine Videos",
+    "savedHint": "In „Meine Videos“ gespeichert",
+    "homeTitle": "Beliebiges Thema visualisieren",
+    "noVideos": "Deine Videos werden hier auf diesem Gerät gespeichert.",
+    "stepCount": "{{count}} Schritte",
+    "delete": "Löschen"
   }
 }

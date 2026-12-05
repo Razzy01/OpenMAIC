@@ -203,12 +203,16 @@ function graphMarkup(g: GraphVisual, b: StepBuilder) {
   const sx = niceStep(x1 - x0);
   for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) {
     if (Math.abs(x) < sx / 2) continue;
-    axis.push(`<line x1="${round(px(x))}" y1="${round(ay - 10)}" x2="${round(px(x))}" y2="${round(ay + 10)}"/>`);
+    axis.push(
+      `<line x1="${round(px(x))}" y1="${round(ay - 10)}" x2="${round(px(x))}" y2="${round(ay + 10)}"/>`,
+    );
   }
   const sy = niceStep(y1 - y0);
   for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) {
     if (Math.abs(y) < sy / 2) continue;
-    axis.push(`<line x1="${round(ax - 10)}" y1="${round(py(y))}" x2="${round(ax + 10)}" y2="${round(py(y))}"/>`);
+    axis.push(
+      `<line x1="${round(ax - 10)}" y1="${round(py(y))}" x2="${round(ax + 10)}" y2="${round(py(y))}"/>`,
+    );
   }
 
   const overlays: string[] = [];
@@ -532,7 +536,9 @@ export function compileStoryboard(
     }
     if (step.swap) {
       const at = round(start + step.swap.at);
-      js.push(`tl.to(${S(`#${step.swap.fromId}`)}, { opacity: 0, duration: 0.35, ease: "power2.inOut" }, ${at});`);
+      js.push(
+        `tl.to(${S(`#${step.swap.fromId}`)}, { opacity: 0, duration: 0.35, ease: "power2.inOut" }, ${at});`,
+      );
       js.push(
         `tl.fromTo(${S(`#${step.swap.toId}`)}, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, ${round(at + 0.15)});`,
       );

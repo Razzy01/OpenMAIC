@@ -3741,6 +3741,13 @@
     "play": "Play",
     "pause": "Pause",
     "replay": "Replay",
-    "newTopic": "Try another topic"
+    "newTopic": "Try another topic",
+    "offer": "Show me visually",
+    "myVideos": "My videos",
+    "savedHint": "Saved to My videos",
+    "homeTitle": "Visualise any topic",
+    "noVideos": "Videos you make are kept here on this device.",
+    "stepCount": "{{count}} steps",
+    "delete": "Delete"
   }
 }

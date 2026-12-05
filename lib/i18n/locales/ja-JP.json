@@ -3741,6 +3741,13 @@
     "play": "再生",
     "pause": "一時停止",
     "replay": "もう一度",
-    "newTopic": "別のトピック"
+    "newTopic": "別のトピック",
+    "offer": "図解で見せて",
+    "myVideos": "マイ動画",
+    "savedHint": "マイ動画に保存しました",
+    "homeTitle": "どんなトピックでも可視化",
+    "noVideos": "作成した動画はこの端末に保存されます。",
+    "stepCount": "{{count}} ステップ",
+    "delete": "削除"
   }
 }

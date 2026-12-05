@@ -3741,6 +3741,13 @@
     "play": "Reproduzir",
     "pause": "Pausar",
     "replay": "Rever",
-    "newTopic": "Outro tema"
+    "newTopic": "Outro tema",
+    "offer": "Mostre visualmente",
+    "myVideos": "Meus vídeos",
+    "savedHint": "Salvo em Meus vídeos",
+    "homeTitle": "Visualize qualquer tema",
+    "noVideos": "Os vídeos que você cria ficam salvos aqui neste dispositivo.",
+    "stepCount": "{{count}} etapas",
+    "delete": "Excluir"
   }
 }

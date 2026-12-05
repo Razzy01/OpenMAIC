@@ -2,6 +2,7 @@ import type { AgentTool } from '@earendil-works/pi-agent-core';
 import { Type, type Static } from 'typebox';
 import type { StatelessEvent } from '@/lib/types/chat';
 import { normalizeCueUserOptions } from '@/lib/chat/cue-user-options';
+import { encodeVisualiseOffer, isVisualiseOffer } from '@/lib/visualise/offer';
 
 // Length and count bounds are guidance for the model, not schema constraints:
 // an over-limit call is normalized in execute (trimmed, capped, deduplicated)
@@ -17,6 +18,12 @@ const CueUserParams = Type.Object({
     Type.Array(Type.String(), {
       description:
         'Two to four short, mutually exclusive suggested replies, each at most 60 characters. Omit for open-ended questions. Extra, duplicate, empty or over-long items are dropped or truncated.',
+    }),
+  ),
+  visualiseTopic: Type.Optional(
+    Type.String({
+      description:
+        'Optional. Set it when the learner seems stuck on an idea that a short animated step-by-step video would explain better than more words (a graph, a geometric picture, a process or a multi-step method in maths or science). A few words naming exactly that idea, e.g. "partial fractions with repeated factors" or "how a catalyst lowers activation energy". The learner gets a "Show me visually" choice that makes the video. Omit it otherwise.',
     }),
   ),
 });
@@ -73,7 +80,9 @@ export function buildCueUserTool(opts: {
         };
       }
 
-      const options = normalizeCueUserOptions(params.options);
+      const offer = params.visualiseTopic ? encodeVisualiseOffer(params.visualiseTopic) : undefined;
+      const replies = params.options?.filter((option) => !isVisualiseOffer(option));
+      const options = normalizeCueUserOptions(offer ? [offer, ...(replies ?? [])] : replies);
       const fromAgentId = opts.getLastAgentId();
       const prompt = params.prompt?.trim().slice(0, 240);
       const emitted = await opts.cueUser({

@@ -37,6 +37,7 @@ import { useBrand, useIsDesktop } from '@/lib/brand/brand-context';
 import { ProLaunchPanel, type PromptSeed } from '@/components/workbench/ProLaunchPanel';
 import type { CourseMentionSource } from '@/lib/workbench/course-mention';
 import type { MaterialSeed } from '@/components/workbench/compose-extras';
+import { HomeVisualiseBox } from '@/components/visualise/home-visualise-box';
 
 export function WorkspaceHome({
   composerReset,
@@ -156,6 +157,7 @@ export function WorkspaceHome({
               onPromptSeedConsumed={onPromptSeedConsumed}
             />
           </div>
+          <HomeVisualiseBox className="ws-enter ws-d2 mt-4" />
         </section>
 
         {/* The featured feed. It no longer waits below the fold: `.ws-featured`

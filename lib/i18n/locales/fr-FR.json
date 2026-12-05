@@ -3741,6 +3741,13 @@
     "play": "Lire",
     "pause": "Pause",
     "replay": "Revoir",
-    "newTopic": "Autre sujet"
+    "newTopic": "Autre sujet",
+    "offer": "Montre-le-moi en images",
+    "myVideos": "Mes vidéos",
+    "savedHint": "Enregistrée dans Mes vidéos",
+    "homeTitle": "Visualiser n’importe quel sujet",
+    "noVideos": "Les vidéos que vous créez sont gardées ici, sur cet appareil.",
+    "stepCount": "{{count}} étapes",
+    "delete": "Supprimer"
   }
 }

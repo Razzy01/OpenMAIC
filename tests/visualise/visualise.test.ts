@@ -65,7 +65,9 @@ describe('validateStoryboard', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.problems.some((p) => p.includes('curves[0].expr'))).toBe(true);
-      expect(result.problems.some((p) => p.includes('curves[1]') && p.includes('window'))).toBe(true);
+      expect(result.problems.some((p) => p.includes('curves[1]') && p.includes('window'))).toBe(
+        true,
+      );
     }
   });
 

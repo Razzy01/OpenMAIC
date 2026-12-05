@@ -3741,6 +3741,13 @@
     "play": "Phát",
     "pause": "Tạm dừng",
     "replay": "Xem lại",
-    "newTopic": "Chủ đề khác"
+    "newTopic": "Chủ đề khác",
+    "offer": "Cho tôi xem trực quan",
+    "myVideos": "Video của tôi",
+    "savedHint": "Đã lưu vào Video của tôi",
+    "homeTitle": "Trực quan hóa mọi chủ đề",
+    "noVideos": "Video bạn tạo được lưu tại đây trên thiết bị này.",
+    "stepCount": "{{count}} bước",
+    "delete": "Xóa"
   }
 }

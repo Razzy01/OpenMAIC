@@ -10,8 +10,7 @@ export const PARTIAL_FRACTIONS_EXAMPLE: Storyboard = {
   steps: [
     {
       heading: 'You can already add fractions',
-      narration:
-        'To add a half and a third, rewrite both over the same bottom, then add the tops.',
+      narration: 'To add a half and a third, rewrite both over the same bottom, then add the tops.',
       visual: {
         kind: 'transform',
         from: '\\frac{1}{2} + \\frac{1}{3}',
@@ -21,8 +20,7 @@ export const PARTIAL_FRACTIONS_EXAMPLE: Storyboard = {
     },
     {
       heading: 'Algebra works the same way',
-      narration:
-        'Two algebraic fractions combine into one over the product of their denominators.',
+      narration: 'Two algebraic fractions combine into one over the product of their denominators.',
       visual: {
         kind: 'equation',
         lines: [

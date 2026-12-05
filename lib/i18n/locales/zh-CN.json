@@ -3741,6 +3741,13 @@
     "play": "播放",
     "pause": "暂停",
     "replay": "重播",
-    "newTopic": "换个主题"
+    "newTopic": "换个主题",
+    "offer": "用动画讲给我看",
+    "myVideos": "我的视频",
+    "savedHint": "已保存到我的视频",
+    "homeTitle": "可视化任何主题",
+    "noVideos": "你生成的视频会保存在这台设备上。",
+    "stepCount": "{{count}} 步",
+    "delete": "删除"
   }
 }
