@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Nhận diện chương",
           "desc": "Nhận diện các chương và mục trong tài liệu dài."
+        },
+        "visualise": {
+          "name": "Trực quan hóa",
+          "desc": "Lên kế hoạch cho các video giải thích hoạt hình từng bước mà học sinh yêu cầu."
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "Tôi",
     "listening": "Đang nghe",
     "whiteboardTitle": "Bảng lớp học"
+  },
+  "visualise": {
+    "button": "Trực quan hóa",
+    "buttonHint": "Biến một chủ đề thành video giải thích hoạt hình từng bước",
+    "title": "Trực quan hóa một khái niệm",
+    "description": "Hãy nói điều bạn muốn xem. Studyzi sẽ lên kế hoạch và tạo một đoạn giải thích ngắn từng bước.",
+    "topicLabel": "Chủ đề hoặc câu hỏi",
+    "topicPlaceholder": "vd: phân thức riêng phần, hoàn thành bình phương",
+    "generate": "Tạo",
+    "generating": "Đang lên kế hoạch video…",
+    "generatingHint": "Thường mất chưa đến một phút.",
+    "failed": "Không thể tạo video này. Hãy diễn đạt chủ đề theo cách khác.",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "replay": "Xem lại",
+    "newTopic": "Chủ đề khác"
   }
 }

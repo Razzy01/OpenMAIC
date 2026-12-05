@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import {
   Archive,
   Download,
+  Eye,
   FileCode,
   FileDown,
   Film,
@@ -47,6 +48,7 @@ import {
 import { cn } from '@/lib/utils';
 import type { StageMode } from '@/lib/types/stage';
 import { ClassroomModeSwitch } from '@/components/workbench/ClassroomModeSwitch';
+import { VisualiseDialog } from '@/components/visualise/visualise-dialog';
 
 interface ExportMenuItemProps {
   readonly icon: ReactNode;
@@ -145,6 +147,13 @@ export function HeaderControls({
   const { theme, setTheme } = useTheme();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [videoDialogOpen, setVideoDialogOpen] = useState(false);
+  const [visualiseOpen, setVisualiseOpen] = useState(false);
+  const [visualiseMounted, setVisualiseMounted] = useState(false);
+  const stageName = useStageStore((s) => s.stage?.name);
+  const currentSceneTitle = useStageStore(
+    (s) => s.scenes.find((scene) => scene.id === s.currentSceneId)?.title,
+  );
+  const currentSceneId = useStageStore((s) => s.currentSceneId);
 
   // Export plumbing — uses the stage / media task stores to check
   // readiness, then hands off to the export hooks. Available in both
@@ -526,6 +535,25 @@ export function HeaderControls({
           widths, so morphing made the pill visibly drift). Where the
           workbench is part of the build, the control is its Learn | Edit
           switch instead, followed by the way into the workspace. */}
+      <button
+        type="button"
+        data-testid="classroom-visualise"
+        onClick={() => {
+          setVisualiseMounted(true);
+          setVisualiseOpen(true);
+        }}
+        title={t('visualise.buttonHint')}
+        aria-label={t('visualise.button')}
+        className={cn(
+          'inline-flex shrink-0 items-center gap-1.5 rounded-lg border text-[13px] font-semibold transition-colors',
+          'border-teal-500/50 text-teal-700 dark:text-teal-300 bg-white/70 dark:bg-gray-800/60',
+          'hover:bg-teal-50 dark:hover:bg-teal-500/10 hover:border-teal-500',
+          compact ? 'h-8 px-2 sm:px-2.5' : 'h-9 px-2 sm:px-3',
+        )}
+      >
+        <Eye className="size-4 shrink-0" aria-hidden="true" />
+        <span className="hidden sm:inline whitespace-nowrap">{t('visualise.button')}</span>
+      </button>
       {makeOwnCourseHref ? (
         <Link
           href={makeOwnCourseHref}
@@ -592,6 +620,15 @@ export function HeaderControls({
       {workbenchControls ? null : exportMenu}
 
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
+      {visualiseMounted ? (
+        <VisualiseDialog
+          key={currentSceneId ?? 'none'}
+          open={visualiseOpen}
+          onOpenChange={setVisualiseOpen}
+          initialTopic={currentSceneTitle}
+          context={[stageName, currentSceneTitle].filter(Boolean).join(' · ') || undefined}
+        />
+      ) : null}
       {videoExportEnabled && (
         <VideoExportDialog open={videoDialogOpen} onOpenChange={setVideoDialogOpen} />
       )}

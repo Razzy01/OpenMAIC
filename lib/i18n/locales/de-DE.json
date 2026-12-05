@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Kapitelerkennung",
           "desc": "Erkennt Kapitel und Abschnitte in langen Dokumenten."
+        },
+        "visualise": {
+          "name": "Visualisieren",
+          "desc": "Plant die schrittweisen Erklärvideos, die Lernende anfordern."
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "Ich",
     "listening": "Hört zu",
     "whiteboardTitle": "Unterrichtstafel"
+  },
+  "visualise": {
+    "button": "Visualisieren",
+    "buttonHint": "Ein Thema als schrittweises Erklärvideo animieren",
+    "title": "Ein Konzept visualisieren",
+    "description": "Beschreibe, was du sehen möchtest. Studyzi plant und animiert ein kurzes Erklärvideo.",
+    "topicLabel": "Thema oder Frage",
+    "topicPlaceholder": "z. B. Partialbruchzerlegung, quadratische Ergänzung",
+    "generate": "Erstellen",
+    "generating": "Dein Video wird geplant…",
+    "generatingHint": "Das dauert meist weniger als eine Minute.",
+    "failed": "Dieses Video konnte nicht erstellt werden. Formuliere das Thema anders.",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "replay": "Nochmal",
+    "newTopic": "Anderes Thema"
   }
 }

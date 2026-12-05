@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "章構成の認識",
           "desc": "長い資料の章と節を認識します。"
+        },
+        "visualise": {
+          "name": "可視化",
+          "desc": "学習者が求めるステップごとのアニメーション解説を計画します。"
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "自分",
     "listening": "聴講中",
     "whiteboardTitle": "授業ホワイトボード"
+  },
+  "visualise": {
+    "button": "可視化",
+    "buttonHint": "トピックをステップごとのアニメーション解説にする",
+    "title": "概念を可視化",
+    "description": "見たい内容を入力してください。Studyzi が短いステップごとの解説を計画してアニメーションにします。",
+    "topicLabel": "トピックまたは質問",
+    "topicPlaceholder": "例：部分分数分解、平方完成",
+    "generate": "生成",
+    "generating": "動画を計画しています…",
+    "generatingHint": "通常は1分以内で完了します。",
+    "failed": "この動画を作成できませんでした。トピックを言い換えてください。",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "もう一度",
+    "newTopic": "別のトピック"
   }
 }

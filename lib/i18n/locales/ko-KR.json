@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "챕터 인식",
           "desc": "긴 문서의 장과 절을 식별합니다."
+        },
+        "visualise": {
+          "name": "시각화",
+          "desc": "학생이 요청한 단계별 애니메이션 설명을 계획합니다."
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "나",
     "listening": "청강 중",
     "whiteboardTitle": "수업 화이트보드"
+  },
+  "visualise": {
+    "button": "시각화",
+    "buttonHint": "주제를 단계별 애니메이션 설명으로 만들기",
+    "title": "개념 시각화",
+    "description": "보고 싶은 내용을 입력하세요. Studyzi가 짧은 단계별 설명을 계획하고 애니메이션으로 만듭니다.",
+    "topicLabel": "주제 또는 질문",
+    "topicPlaceholder": "예: 부분분수, 완전제곱식",
+    "generate": "생성",
+    "generating": "동영상을 계획하는 중…",
+    "generatingHint": "보통 1분 이내에 끝납니다.",
+    "failed": "이 동영상을 만들지 못했습니다. 주제를 다르게 적어 보세요.",
+    "play": "재생",
+    "pause": "일시정지",
+    "replay": "다시 보기",
+    "newTopic": "다른 주제"
   }
 }

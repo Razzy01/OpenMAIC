@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "章节识别",
           "desc": "识别长资料中的章和节。"
+        },
+        "visualise": {
+          "name": "可视化",
+          "desc": "规划学生请求的分步动画讲解。"
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "我",
     "listening": "旁听中",
     "whiteboardTitle": "课堂白板"
+  },
+  "visualise": {
+    "button": "可视化",
+    "buttonHint": "把一个主题变成分步动画讲解",
+    "title": "可视化一个概念",
+    "description": "说出你想看的内容，Studyzi 会规划并制作一段简短的分步动画讲解。",
+    "topicLabel": "主题或问题",
+    "topicPlaceholder": "例如：部分分式、配方法",
+    "generate": "生成",
+    "generating": "正在规划视频…",
+    "generatingHint": "通常不到一分钟。",
+    "failed": "无法生成此视频，请换一种说法。",
+    "play": "播放",
+    "pause": "暂停",
+    "replay": "重播",
+    "newTopic": "换个主题"
   }
 }

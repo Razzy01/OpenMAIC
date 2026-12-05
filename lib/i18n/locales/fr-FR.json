@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Reconnaissance des chapitres",
           "desc": "Identifie les chapitres et sections des documents longs."
+        },
+        "visualise": {
+          "name": "Visualiser",
+          "desc": "Planifie les vidéos explicatives animées demandées par les élèves."
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "Moi",
     "listening": "À l’écoute",
     "whiteboardTitle": "Tableau du cours"
+  },
+  "visualise": {
+    "button": "Visualiser",
+    "buttonHint": "Transformer un sujet en vidéo explicative animée",
+    "title": "Visualiser une notion",
+    "description": "Dites ce que vous voulez voir. Studyzi planifie et anime une courte explication pas à pas.",
+    "topicLabel": "Sujet ou question",
+    "topicPlaceholder": "ex. décomposition en éléments simples, forme canonique",
+    "generate": "Générer",
+    "generating": "Préparation de votre vidéo…",
+    "generatingHint": "Cela prend généralement moins d’une minute.",
+    "failed": "Impossible de créer cette vidéo. Reformulez le sujet.",
+    "play": "Lire",
+    "pause": "Pause",
+    "replay": "Revoir",
+    "newTopic": "Autre sujet"
   }
 }

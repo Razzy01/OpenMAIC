@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Reconhecimento de capítulos",
           "desc": "Identifica capítulos e seções em documentos longos."
+        },
+        "visualise": {
+          "name": "Visualizar",
+          "desc": "Planeja os vídeos explicativos animados que os alunos pedem."
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "Eu",
     "listening": "Ouvindo",
     "whiteboardTitle": "Quadro da aula"
+  },
+  "visualise": {
+    "button": "Visualizar",
+    "buttonHint": "Transforme um tema em um vídeo explicativo animado",
+    "title": "Visualize um conceito",
+    "description": "Diga o que você quer ver. O Studyzi planeja e anima uma explicação curta passo a passo.",
+    "topicLabel": "Tema ou pergunta",
+    "topicPlaceholder": "ex.: frações parciais, completar quadrados",
+    "generate": "Gerar",
+    "generating": "Planejando seu vídeo…",
+    "generatingHint": "Geralmente leva menos de um minuto.",
+    "failed": "Não foi possível criar este vídeo. Tente reformular o tema.",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "replay": "Rever",
+    "newTopic": "Outro tema"
   }
 }

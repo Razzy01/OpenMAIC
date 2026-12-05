@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "章節辨識",
           "desc": "辨識長資料中的章與節。"
+        },
+        "visualise": {
+          "name": "視覺化",
+          "desc": "規劃學生要求的分步動畫講解。"
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "我",
     "listening": "旁聽中",
     "whiteboardTitle": "課堂白板"
+  },
+  "visualise": {
+    "button": "視覺化",
+    "buttonHint": "把一個主題變成分步動畫講解",
+    "title": "視覺化一個概念",
+    "description": "說出你想看的內容，Studyzi 會規劃並製作一段簡短的分步動畫講解。",
+    "topicLabel": "主題或問題",
+    "topicPlaceholder": "例如：部分分式、配方法",
+    "generate": "產生",
+    "generating": "正在規劃影片…",
+    "generatingHint": "通常不到一分鐘。",
+    "failed": "無法產生此影片，請換個說法。",
+    "play": "播放",
+    "pause": "暫停",
+    "replay": "重播",
+    "newTopic": "換個主題"
   }
 }

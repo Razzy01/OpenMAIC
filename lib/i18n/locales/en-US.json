@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Chapter recognition",
           "desc": "Identifies chapters and sections in long documents."
+        },
+        "visualise": {
+          "name": "Visualise",
+          "desc": "Plans the step-by-step animated explainers students ask for."
         }
       },
       "source": {
@@ -3722,5 +3726,21 @@
     "me": "Me",
     "listening": "Listening",
     "whiteboardTitle": "Classroom whiteboard"
+  },
+  "visualise": {
+    "button": "Visualise",
+    "buttonHint": "Turn a topic into a step-by-step animated explainer",
+    "title": "Visualise a concept",
+    "description": "Say what you want to see. Studyzi plans and animates a short step-by-step explainer.",
+    "topicLabel": "Topic or question",
+    "topicPlaceholder": "e.g. partial fractions, completing the square, how a catalyst works",
+    "generate": "Generate",
+    "generating": "Planning your video…",
+    "generatingHint": "This usually takes under a minute.",
+    "failed": "Couldn't make this video. Try rewording the topic.",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "newTopic": "Try another topic"
   }
 }
