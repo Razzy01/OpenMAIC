@@ -1,6 +1,7 @@
 /**
  * "My videos": the visualisations a student has generated, kept on this
- * device so they can be rewatched without asking a model again.
+ * device so they can be rewatched without asking a model again. New items are
+ * tutor lessons; items made before lessons existed are compiled videos.
  *
  * A database of its own (`studyzi-visualise`), separate from the app's device
  * cache, so adding or clearing it never migrates anything else. A video is its
@@ -9,6 +10,7 @@
  */
 import Dexie, { type EntityTable } from 'dexie';
 
+import type { Lesson } from './lesson';
 import type { Storyboard } from './storyboard';
 
 export interface SavedVisualStep {
@@ -26,8 +28,11 @@ export interface SavedVisualisation {
   createdAt: number;
   durationSec: number;
   steps: SavedVisualStep[];
-  html: string;
-  storyboard: Storyboard;
+  /** A tutor lesson, played step by step on the board. */
+  lesson?: Lesson;
+  /** Older items: a compiled HyperFrames video and the storyboard it came from. */
+  html?: string;
+  storyboard?: Storyboard;
 }
 
 /** Oldest videos are dropped past this, so the library cannot grow without bound. */

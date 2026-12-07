@@ -15,7 +15,7 @@ import {
 import { useI18n } from '@/lib/hooks/use-i18n';
 
 import { useVisualiseGenerator } from './use-visualise-generator';
-import { VisualisePlayer } from './visualise-player';
+import { VisualiseViewer } from './visualise-viewer';
 
 interface VisualiseDialogProps {
   open: boolean;
@@ -109,7 +109,7 @@ export function VisualiseDialog({
 
         {video && phase === 'ready' ? (
           <div className="flex flex-col gap-3">
-            <VisualisePlayer key={video.id + video.createdAt} video={video} />
+            <VisualiseViewer key={video.id + video.createdAt} video={video} />
             <div className="flex flex-wrap items-center gap-2">
               <Button type="button" variant="ghost" size="sm" onClick={reset}>
                 {t('visualise.newTopic')}

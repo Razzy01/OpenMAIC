@@ -14,7 +14,8 @@ import {
 } from '@/lib/visualise/library';
 
 import { useVisualiseGenerator } from './use-visualise-generator';
-import { formatVisualiseClock, VisualisePlayer } from './visualise-player';
+import { formatVisualiseClock } from './visualise-player';
+import { VisualiseViewer } from './visualise-viewer';
 
 export function VisualiseLibraryPage() {
   const { t, locale } = useI18n();
@@ -134,7 +135,7 @@ export function VisualiseLibraryPage() {
       {playing ? (
         <section ref={playerRef} className="flex scroll-mt-20 flex-col gap-3">
           <h2 className="text-lg font-semibold">{playing.title}</h2>
-          <VisualisePlayer key={playing.id + playing.createdAt} video={playing} />
+          <VisualiseViewer key={playing.id + playing.createdAt} video={playing} />
         </section>
       ) : null}
 

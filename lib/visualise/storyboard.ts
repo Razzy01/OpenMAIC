@@ -43,7 +43,7 @@ const graphCurve = z.object({
   label: latex.optional(),
 });
 
-const graphVisual = z.object({
+export const graphVisualSchema = z.object({
   kind: z.literal('graph'),
   xRange: z.tuple([z.number(), z.number()]),
   yRange: z.tuple([z.number(), z.number()]),
@@ -90,7 +90,7 @@ const bulletsVisual = z.object({
 export const visualSchema = z.discriminatedUnion('kind', [
   equationVisual,
   transformVisual,
-  graphVisual,
+  graphVisualSchema,
   stepsVisual,
   resultVisual,
   bulletsVisual,
@@ -114,5 +114,5 @@ export const storyboardSchema = z.object({
 export type Visual = z.infer<typeof visualSchema>;
 export type StoryStep = z.infer<typeof storyStepSchema>;
 export type Storyboard = z.infer<typeof storyboardSchema>;
-export type GraphVisual = z.infer<typeof graphVisual>;
+export type GraphVisual = z.infer<typeof graphVisualSchema>;
 export type StepsVisual = z.infer<typeof stepsVisual>;

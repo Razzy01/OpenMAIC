@@ -1,10 +1,9 @@
 /**
  * Visualise API
  *
- * POST: plans a short step-by-step explainer for a topic with the model the
- * workspace assigned to the `visualise` slot (falling back like every other
- * slot), checks the plan, and returns it compiled to a HyperFrames
- * composition the client plays in a sandboxed frame.
+ * POST: plans a tutor-style whiteboard lesson for a topic or question with the
+ * model the workspace assigned to the `visualise` slot (falling back like every
+ * other slot), checks it, and returns it for the client's step-by-step board.
  */
 import type { NextRequest } from 'next/server';
 
@@ -12,7 +11,9 @@ import { callLLM } from '@/lib/ai/llm';
 import { createLogger } from '@/lib/logger';
 import { apiError, apiSuccess, modelAuthorizationResponse } from '@/lib/server/api-response';
 import { resolveModelFromRequest } from '@/lib/server/resolve-model';
-import { generateVisualisation, VisualiseGenerationError } from '@/lib/visualise/generate';
+import { VisualiseGenerationError } from '@/lib/visualise/generate';
+import { lessonSeconds, stepLabel } from '@/lib/visualise/lesson';
+import { generateLesson } from '@/lib/visualise/lesson-generate';
 
 const log = createLogger('Visualise');
 
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
       'visualise',
     );
 
-    const result = await generateVisualisation(
+    const result = await generateLesson(
       {
         topic,
         context: text(body.context, 500),
@@ -64,13 +65,12 @@ export async function POST(req: NextRequest) {
     );
 
     log.info(
-      `Visualised "${topic.slice(0, 60)}" with ${modelString} in ${result.attempts} attempt(s), ${result.compiled.durationSec}s`,
+      `Visualised "${topic.slice(0, 60)}" with ${modelString} in ${result.attempts} attempt(s), ${result.lesson.steps.length} steps`,
     );
     return apiSuccess({
-      storyboard: result.storyboard,
-      html: result.compiled.html,
-      durationSec: result.compiled.durationSec,
-      steps: result.compiled.steps,
+      lesson: result.lesson,
+      durationSec: lessonSeconds(result.lesson),
+      steps: result.lesson.steps.map((step) => ({ heading: stepLabel(step), start: 0, duration: 0 })),
       attempts: result.attempts,
     });
   } catch (error) {

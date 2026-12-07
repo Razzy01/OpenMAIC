@@ -4,19 +4,18 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { saveVisualisation, type SavedVisualisation } from '@/lib/visualise/library';
-import type { Storyboard } from '@/lib/visualise/storyboard';
+import type { Lesson } from '@/lib/visualise/lesson';
 
 export type VisualisePhase = 'idle' | 'loading' | 'ready' | 'error';
 
 interface ApiReply {
-  storyboard: Storyboard;
-  html: string;
+  lesson: Lesson;
   durationSec: number;
   steps: SavedVisualisation['steps'];
 }
 
 /**
- * Asks /api/visualise for a video and saves every one it gets to "My videos".
+ * Asks /api/visualise for a tutor lesson and saves every one it gets to "My videos".
  * Saving is best effort: a browser without IndexedDB still plays the video.
  */
 export function useVisualiseGenerator(
@@ -61,15 +60,14 @@ export function useVisualiseGenerator(
           signal: controller.signal,
         });
         const data = (await res.json().catch(() => null)) as ApiReply | null;
-        if (!res.ok || !data?.html) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok || !data?.lesson) throw new Error(`HTTP ${res.status}`);
         const made = {
           topic: wanted,
-          title: data.storyboard?.title ?? wanted,
-          subtitle: data.storyboard?.subtitle,
+          title: data.lesson.title || wanted,
+          subtitle: data.lesson.subtitle,
           durationSec: data.durationSec,
           steps: data.steps,
-          html: data.html,
-          storyboard: data.storyboard,
+          lesson: data.lesson,
         };
         let saved: SavedVisualisation;
         try {

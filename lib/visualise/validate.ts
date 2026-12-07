@@ -20,7 +20,7 @@ export function extractJson(text: string): unknown {
   return JSON.parse(body.slice(start, end + 1));
 }
 
-function checkLatex(source: string, where: string, problems: string[]) {
+export function checkLatex(source: string, where: string, problems: string[]) {
   try {
     renderVisualLatex(source);
   } catch (error) {
@@ -40,7 +40,7 @@ function visibleShare(fn: (x: number) => number, x0: number, x1: number, y0: num
   return inside / (n + 1);
 }
 
-function checkVisual(visual: Visual, where: string, problems: string[]) {
+export function checkVisual(visual: Visual, where: string, problems: string[]) {
   switch (visual.kind) {
     case 'equation':
       visual.lines.forEach((line, i) => checkLatex(line, `${where}.lines[${i}]`, problems));
