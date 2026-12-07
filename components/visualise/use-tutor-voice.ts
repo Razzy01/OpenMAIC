@@ -77,9 +77,10 @@ function speakInBrowser(text: string, locale: string, isCurrent: () => boolean):
       setTimeout(resolve, speakingSeconds(text) * 1000);
       return;
     }
-    const sentences = text.match(/[^.!?]+[.!?]*\s*/g)?.map((s) => s.trim()).filter(Boolean) ?? [
-      text,
-    ];
+    const sentences = text
+      .match(/[^.!?]+[.!?]*\s*/g)
+      ?.map((s) => s.trim())
+      .filter(Boolean) ?? [text];
     const voice = pickBrowserVoice(locale);
     let i = 0;
     const next = () => {

@@ -231,7 +231,9 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
             {index < 0 ? (
               <div className="flex min-h-[12rem] flex-col items-center justify-center gap-4 text-center">
                 <p className="text-xl font-semibold sm:text-2xl">{lesson.title}</p>
-                {lesson.subtitle ? <p className="text-sm text-[#9FB6C2]">{lesson.subtitle}</p> : null}
+                {lesson.subtitle ? (
+                  <p className="text-sm text-[#9FB6C2]">{lesson.subtitle}</p>
+                ) : null}
                 <Button
                   type="button"
                   size="lg"
@@ -288,7 +290,9 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
                     line={line}
                     animate
                     dim={false}
-                    delay={0.4 + lineGap(speakingSeconds(explanation.say), explanation.write.length) * j}
+                    delay={
+                      0.4 + lineGap(speakingSeconds(explanation.say), explanation.write.length) * j
+                    }
                   />
                 ))}
               </div>
@@ -317,7 +321,10 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
             aria-live="polite"
           >
             <Volume2
-              className={cn('mt-0.5 size-4 shrink-0 text-[#12B8A1]', voice.speaking && 'animate-pulse')}
+              className={cn(
+                'mt-0.5 size-4 shrink-0 text-[#12B8A1]',
+                voice.speaking && 'animate-pulse',
+              )}
               aria-hidden="true"
             />
             <p>{caption}</p>
@@ -328,7 +335,10 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
       {index >= 0 ? (
         <div className="flex flex-wrap items-center gap-2">
           {phase === 'asking' ? (
-            <Button type="button" onClick={() => void playStep(index, { skipAsk: true, afterAsk: true })}>
+            <Button
+              type="button"
+              onClick={() => void playStep(index, { skipAsk: true, afterAsk: true })}
+            >
               <Lightbulb className="size-4" aria-hidden="true" />
               {t('visualise.showMe')}
             </Button>

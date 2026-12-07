@@ -70,7 +70,11 @@ export async function POST(req: NextRequest) {
     return apiSuccess({
       lesson: result.lesson,
       durationSec: lessonSeconds(result.lesson),
-      steps: result.lesson.steps.map((step) => ({ heading: stepLabel(step), start: 0, duration: 0 })),
+      steps: result.lesson.steps.map((step) => ({
+        heading: stepLabel(step),
+        start: 0,
+        duration: 0,
+      })),
       attempts: result.attempts,
     });
   } catch (error) {

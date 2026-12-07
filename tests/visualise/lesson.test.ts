@@ -46,7 +46,12 @@ describe('visualise lessons', () => {
 
   it('explains a step again', async () => {
     const explanation = await explainStep(
-      { lessonTitle: 'Completing the square', said: 'Add nine to both sides.', board: [], written: [] },
+      {
+        lessonTitle: 'Completing the square',
+        said: 'Add nine to both sides.',
+        board: [],
+        written: [],
+      },
       async () => '{"say":"Nine is three times three.","write":[{"latex":"3 \\\\times 3 = 9"}]}',
     );
     expect(explanation.write[0].latex).toBe('3 \\times 3 = 9');

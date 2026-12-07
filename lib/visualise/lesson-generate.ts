@@ -33,7 +33,7 @@ export function validateLesson(raw: unknown): LessonValidation {
   lesson.steps.forEach((step, i) => {
     const where = `steps[${i}]`;
     step.write.forEach((line, j) => checkLatex(line.latex, `${where}.write[${j}].latex`, problems));
-    if (step.graph) checkVisual({ kind: 'graph', ...step.graph }, `${where}.graph`, problems);
+    if (step.graph) checkVisual(step.graph, `${where}.graph`, problems);
     if (SPOKEN_MARKUP.test(step.say)) {
       problems.push(
         `${where}.say is read aloud, so it must be plain words without LaTeX or symbols (say "x squared", not "x^2")`,
