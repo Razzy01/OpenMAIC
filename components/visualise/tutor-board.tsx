@@ -36,6 +36,10 @@ const BOARD_CSS = `
 .tutor-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tutor-draw 1.8s ease-in-out forwards; }
 .tutor-board .katex-display { margin: 0; text-align: left; }
 .tutor-board .katex-display > .katex { text-align: left; }
+.tutor-board { scrollbar-color: rgba(255,255,255,.25) transparent; scrollbar-width: thin; }
+.tutor-board ::-webkit-scrollbar { width: 6px; height: 6px; }
+.tutor-board ::-webkit-scrollbar-track { background: transparent; }
+.tutor-board ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .tutor-write, .tutor-note, .tutor-pop, .tutor-draw { animation-duration: .01s !important; animation-delay: 0s !important; }
 }`;
@@ -69,22 +73,26 @@ function Line({
   return (
     <div
       className={cn(
-        'grid grid-cols-1 items-center gap-x-6 gap-y-1 py-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]',
+        // The note sits beside the line when there is room and drops under it when not.
+        'flex flex-wrap items-center gap-x-6 gap-y-0.5 py-1.5',
         dim && 'opacity-70',
       )}
     >
       <div
-        className={cn('overflow-x-auto text-lg sm:text-2xl', animate && 'tutor-write')}
+        className={cn(
+          'max-w-full overflow-x-auto overflow-y-hidden py-1 text-lg sm:text-xl lg:text-2xl',
+          animate && 'tutor-write',
+        )}
         style={animate ? { animationDelay: `${delay}s` } : undefined}
       >
         <BoardTex source={line.latex} />
       </div>
       {line.note ? (
         <div
-          className={cn('text-sm italic text-[#9FB6C2]', animate && 'tutor-note')}
+          className={cn('min-w-[10rem] flex-1 text-sm italic text-[#9FB6C2]', animate && 'tutor-note')}
           style={animate ? { animationDelay: `${delay + WRITE_SECONDS * 0.7}s` } : undefined}
         >
-          ← {line.note}
+          <span className="text-[#12B8A1] not-italic">✎</span> {line.note}
         </div>
       ) : null}
     </div>
