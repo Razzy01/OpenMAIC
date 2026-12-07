@@ -186,12 +186,16 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
       setExplanation(data.explanation);
       setWriteRun((n) => n + 1);
       setCaption(data.explanation.say);
+      // The buttons come back while the tutor talks, as they do on a normal step.
+      setPhase(index === last ? 'done' : 'waiting');
       await voice.speak(data.explanation.say);
     } catch (error) {
       console.warn('[visualise] explain failed', error);
-      if (runRef.current === run) setLostError(true);
+      if (runRef.current === run) {
+        setLostError(true);
+        setPhase(index === last ? 'done' : 'waiting');
+      }
     }
-    if (runRef.current === run) setPhase(index === last ? 'done' : 'waiting');
   }, [index, last, lesson.problem, lesson.title, locale, steps, voice]);
 
   // Keep the newest writing in view.
