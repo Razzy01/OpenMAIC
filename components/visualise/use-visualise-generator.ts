@@ -32,8 +32,10 @@ export function useVisualiseGenerator(
     onSavedRef.current = options.onSaved;
   }, [options.onSaved]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
-
+  // No abort on unmount: React's development double mount would cancel a
+  // request that an auto-start had just made, and a student who leaves the
+  // page mid-generation still gets the video saved to "My videos". Callers
+  // cancel explicitly (the dialog does when it closes).
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
   const reset = useCallback(() => {
