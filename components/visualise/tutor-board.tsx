@@ -89,7 +89,10 @@ function Line({
       </div>
       {line.note ? (
         <div
-          className={cn('min-w-[10rem] flex-1 text-sm italic text-[#9FB6C2]', animate && 'tutor-note')}
+          className={cn(
+            'min-w-[10rem] flex-1 text-sm italic text-[#9FB6C2]',
+            animate && 'tutor-note',
+          )}
           style={animate ? { animationDelay: `${delay + WRITE_SECONDS * 0.7}s` } : undefined}
         >
           <span className="text-[#12B8A1] not-italic">✎</span> {line.note}
