@@ -86,7 +86,7 @@ class Parser {
   private readonly tokens: Token[];
 
   constructor(tokens: Token[]) {
-    this.tokens = tokens.flatMap((t) =>
+    this.tokens = tokens.flatMap((t): Token[] =>
       t.type === 'id'
         ? splitIdentifier(t.value).map((value) => ({ type: 'id' as const, value }))
         : [t],
