@@ -129,6 +129,23 @@ describe('page and static checks', () => {
     expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(/s2-eq \("\\frac\{A\}\{x-1\}"\)/);
     expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([expect.stringMatching(/contrast/)]);
   });
+
+  it('groups findings on the pieces of an equation into one, with the text and where it is', () => {
+    const piece = (text: string, x: number) => ({
+      code: 'content_overlap',
+      severity: 'error',
+      message: 'Two text blocks overlap',
+      selector: 'span.mord',
+      time: 11.6,
+      text,
+      bbox: { x, y: 341, width: 40, height: 91 },
+    });
+    const findings = parseFindings(JSON.stringify([piece('y', 340), piece('=', 402), piece('5', 847)]));
+    const lines = sceneFindings(findings, timed.scenes[0], scene(1));
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toContain('Text: "y" "=" "5".');
+    expect(lines[0]).toContain('Around x 340..887, y 341..432.');
+  });
 });
 
 describe('generateVideo', () => {

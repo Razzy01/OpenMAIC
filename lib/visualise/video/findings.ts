@@ -13,12 +13,26 @@ export interface Finding {
   selector?: string;
   time?: number;
   fixHint?: string;
+  /** The text the finding is about, when it names one (e.g. one KaTeX character). */
+  text?: string;
+  /** Where on the 1920x1080 canvas. */
+  box?: { x: number; y: number; width: number; height: number };
   /** The whole finding as JSON: element ids can sit in any of its fields. */
   raw: string;
 }
 
 /** Findings we never send back: about our skeleton, not the model's drawing. */
 const IGNORED = new Set(['composition_file_too_large']);
+
+function readBox(value: unknown): Finding['box'] {
+  if (!value || typeof value !== 'object') return undefined;
+  const b = value as Record<string, unknown>;
+  const x = Number(b.x ?? b.left);
+  const y = Number(b.y ?? b.top);
+  const width = Number(b.width);
+  const height = Number(b.height);
+  return [x, y, width, height].every(Number.isFinite) ? { x, y, width, height } : undefined;
+}
 
 /** Reads `hyperframes check --json` output, whatever its nesting. */
 export function parseFindings(raw: string): Finding[] {
@@ -48,6 +62,8 @@ export function parseFindings(raw: string): Finding[] {
         selector: typeof v.selector === 'string' ? v.selector : undefined,
         time: Number.isFinite(time) ? time : undefined,
         fixHint: typeof hint === 'string' ? hint : undefined,
+        text: typeof v.text === 'string' ? v.text : undefined,
+        box: readBox(v.bbox ?? v.rect),
         raw: JSON.stringify(v),
       });
       return;
@@ -75,15 +91,31 @@ export function sceneFindings(findings: Finding[], scene: TimedScene, parts: Sce
     const t = f.time;
     return !/#s\d+-/.test(text) && t !== undefined && t >= scene.start && t < scene.end;
   });
-  const lines = mine.map((f) => {
-    const ids = [...new Set((f.raw.match(/#s\d+-[\w-]+/g) ?? []).map((s) => s.slice(1)))];
+  // Findings about pieces inside one of our elements (each character of a typeset
+  // equation, say) carry no id of ours: group them by problem and moment, and
+  // say what text it is and where, so the model can tell which block to move.
+  const groups = new Map<string, Finding[]>();
+  for (const f of mine) {
+    const key = /#s\d+-/.test(f.raw) ? f.raw : `${f.code}@${f.time ?? ''}`;
+    groups.set(key, [...(groups.get(key) ?? []), f]);
+  }
+  const lines = [...groups.values()].map((group) => {
+    const f = group[0];
+    const ids = [...new Set(group.flatMap((g) => g.raw.match(/#s\d+-[\w-]+/g) ?? []).map((s) => s.slice(1)))];
     const named = ids.map((id) => {
       const text = elementText(parts.html, id);
       return text ? `${id} ("${text}")` : id;
     });
+    const texts = [...new Set(group.map((g) => g.text).filter(Boolean))].slice(0, 12);
+    const boxes = group.map((g) => g.box).filter((b): b is NonNullable<Finding['box']> => Boolean(b));
+    const area = boxes.length
+      ? ` Around x ${Math.round(Math.min(...boxes.map((b) => b.x)))}..${Math.round(Math.max(...boxes.map((b) => b.x + b.width)))}, y ${Math.round(Math.min(...boxes.map((b) => b.y)))}..${Math.round(Math.max(...boxes.map((b) => b.y + b.height)))}.`
+      : '';
     return [
       `- [${f.severity}] ${f.code}: ${f.message}`,
       named.length ? ` Elements: ${named.join(' and ')}.` : '',
+      !named.length && texts.length ? ` Text: ${texts.map((t) => `"${t}"`).join(' ')}.` : '',
+      area,
       f.time !== undefined ? ` At ${f.time}s.` : '',
       f.fixHint ? ` Fix: ${f.fixHint}` : '',
     ].join('');
@@ -92,7 +124,7 @@ export function sceneFindings(findings: Finding[], scene: TimedScene, parts: Sce
 }
 
 export const FIX_HINTS = `How to fix:
-- content_overlap: move one of the two labels to free space (keep it next to its part, with a leader line), or dim/remove the label from an earlier step before the new one arrives. Never shrink text below 28px.
+- content_overlap: two blocks share the same spot at that moment (often an equation placed where an earlier one still shows). Move one to free space, or hide() the earlier one before the new one appears. For labels: move one of the two labels to free space (keep it next to its part, with a leader line), or dim/remove the label from an earlier step before the new one arrives. Never shrink text below 28px.
 - canvas_overflow / container_overflow: pull the element inside x 100..1820, y 200..1000.
 - contrast: use ink ${PALETTE.ink}, teal text ${PALETTE.tealText} or focus ${PALETTE.coral} for text; never teal ${PALETTE.teal} or yellow for text.
 - invalid_inline_script_syntax: your js does not parse; fix the line named.
