@@ -1,0 +1,156 @@
+{
+  "ok": true,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 501 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/workspaces/OpenMAIC/spike-out/photosynthesis/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 68.264,
+        "selector": "#s3-lab-adp",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1470,
+          "top": 289,
+          "right": 1596.86,
+          "bottom": 326,
+          "width": 126.86,
+          "height": 37
+        },
+        "containerSelector": "#s3-lab-atp > b:nth-of-type(1)",
+        "text": "ADP + Pᵢ",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1470,
+          "y": 289,
+          "width": 126.86,
+          "height": 37
+        },
+        "firstSeen": 68.264,
+        "lastSeen": 68.264,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 78.576,
+        "selector": "#s3-lab-nadp",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1050,
+          "top": 224,
+          "right": 1153.28,
+          "bottom": 261,
+          "width": 103.28,
+          "height": 37
+        },
+        "containerSelector": "#s3-lab-nadph > b:nth-of-type(1)",
+        "text": "NADP⁺",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1050,
+          "y": 224,
+          "width": 103.28,
+          "height": 37
+        },
+        "firstSeen": 78.576,
+        "lastSeen": 78.576,
+        "occurrences": 1
+      }
+    ],
+    "duration": 87,
+    "samples": [
+      4.833,
+      14.5,
+      24.167,
+      33.833,
+      43.5,
+      53.167,
+      62.833,
+      72.5,
+      82.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.833,
+      24.167,
+      43.5,
+      62.833,
+      82.167
+    ],
+    "checked": 44,
+    "passed": 44
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}

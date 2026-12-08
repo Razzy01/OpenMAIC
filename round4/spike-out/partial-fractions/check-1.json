@@ -1,0 +1,110 @@
+{
+  "ok": false,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 74.329,
+        "selector": "span.mrel",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1177.58,
+          "top": 532,
+          "right": 1230.3,
+          "bottom": 611,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "span.mrel",
+        "text": "",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1177.58,
+          "y": 532,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 74.329,
+        "lastSeen": 96.838,
+        "occurrences": 142
+      }
+    ],
+    "duration": 97,
+    "samples": [
+      5.389,
+      16.167,
+      26.944,
+      37.722,
+      48.5,
+      59.278,
+      70.056,
+      80.833,
+      91.611
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.389,
+      26.944,
+      48.5,
+      70.056,
+      91.611
+    ],
+    "checked": 167,
+    "passed": 167
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}
