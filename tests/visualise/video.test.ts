@@ -521,6 +521,14 @@ describe('worked maths', () => {
     if (!checked.ok) expect(checked.problems.join('\n')).toMatch(/4 scenes; a diagram video has 2 to 3/);
   });
 
+  it('catches LaTeX backslashes that a js string would eat', () => {
+    const html = '<div id="s2-graph"></div>';
+    const bad = "graph('#s2-graph', { x: [0, 1], y: [0, 1], notes: [{ id: 's2-n', at: [0, 0], tex: '(0,\\,-\\frac12)' }] });";
+    const good = "graph('#s2-graph', { x: [0, 1], y: [0, 1], notes: [{ id: 's2-n', at: [0, 0], tex: '(0,\\\\,-\\\\frac12)' }] });";
+    expect(staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js: bad }).join('\n')).toMatch(/backslash must be written twice/);
+    expect(staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js: good }).join('\n')).not.toMatch(/backslash/);
+  });
+
   it('sends back a maths step that writes several lines, and loose working outside a work box', () => {
     expect(newLines('The line becomes 6 = 3A + 0; then 6 = 3A; then A = 2.')).toBe(3);
     expect(newLines("Write 'Let x = 1:' below; then substitute: 5(1) + 1 = A(1 + 2) + B(0).")).toBe(1);

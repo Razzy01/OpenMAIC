@@ -42,6 +42,15 @@ function graphProblems(parts: SceneParts, prefix: string, htmlIds: string[]): st
       problems.push(`${error instanceof Error ? error.message : String(error)}; write it in x with + - * / ^, brackets and sin cos tan sqrt abs ln log exp`);
     }
   }
+  // In a js string a single backslash is eaten: '\frac12' arrives as a form feed and "rac12".
+  const eaten = [...parts.js.matchAll(/\btex\s*:\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g)]
+    .map((m) => m[2])
+    .filter((tex) => /(^|[^\\])\\[a-zA-Z,;!]/.test(tex.replace(/\\\\/g, '')));
+  if (eaten.length) {
+    problems.push(
+      `graph note tex is inside a js string, so every LaTeX backslash must be written twice: ${eaten[0].slice(0, 40)} must be ${eaten[0].slice(0, 40).replace(/\\/g, '\\\\')}`,
+    );
+  }
   const partIds = [...parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
   const foreign = partIds.filter((id) => !id.startsWith(prefix));
   if (foreign.length) problems.push(`graph part ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
