@@ -37,9 +37,21 @@ async function preparePage(html: string): Promise<string> {
   return dir;
 }
 
+/**
+ * The project's own pinned HyperFrames CLI. Not `npx`: the page folder is
+ * outside the project, where npx would fetch whatever version is newest.
+ */
+const HYPERFRAMES_BIN = path.join(
+  process.cwd(),
+  'node_modules',
+  '.bin',
+  process.platform === 'win32' ? 'hyperframes.cmd' : 'hyperframes',
+);
+
 async function hyperframes(dir: string, args: string[]): Promise<string> {
   try {
-    const { stdout } = await run('npx', ['--no-install', 'hyperframes', ...args], {
+    const { stdout } = await run(HYPERFRAMES_BIN, args, {
+      shell: process.platform === 'win32',
       cwd: dir,
       maxBuffer: 32 * 1024 * 1024,
       timeout: CLI_TIMEOUT_MS,
