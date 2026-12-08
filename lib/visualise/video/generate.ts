@@ -174,6 +174,7 @@ export async function generateVideo(
   async function drawScene(i: number): Promise<SceneParts> {
     let user = `${brief(i)}\n\nWrite the three blocks.`;
     let last: SceneParts | undefined;
+    let lastProblems: string[] = [];
     for (let attempt = 1; attempt <= limits.drawAttempts; attempt++) {
       const reply = await ask(drawSystem, user);
       try {
@@ -181,14 +182,17 @@ export async function generateVideo(
         const found = staticProblems(script!, timed.scenes[i], parts);
         if (!found.length) return parts;
         if (!syntaxProblem(parts.js)) last = parts;
+        lastProblems = found;
         user = `${brief(i)}\n\nYour previous blocks:\n${showBlocks(parts)}\n\nProblems:\n${found.map((p) => `- ${p}`).join('\n')}\nReply with the three corrected blocks.`;
       } catch (error) {
-        user = `${brief(i)}\n\nYour previous reply could not be used: ${error instanceof Error ? error.message : String(error)}. Reply with exactly the three fenced blocks.`;
+        const reason = error instanceof Error ? error.message : String(error);
+        lastProblems = [`${reason} (reply of ${reply.length} characters)`];
+        user = `${brief(i)}\n\nYour previous reply could not be used: ${reason}. Reply with exactly the three fenced blocks.`;
       }
     }
     // Small leftover problems are better than no scene; broken code is not.
     if (last) return last;
-    throw new VisualiseGenerationError(`Scene ${i + 1} could not be drawn`, []);
+    throw new VisualiseGenerationError(`Scene ${i + 1} could not be drawn`, lastProblems);
   }
   const drawn = await Promise.all(timed.scenes.map((_, i) => drawScene(i)));
 

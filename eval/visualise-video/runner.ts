@@ -14,6 +14,7 @@
  *                          DEEPSEEK_API_KEY with --env-file=.env.local); the key itself
  *                          never goes on the command line
  *   EVAL_VISUALISE_LOOK=0  skip the image review even when the model can see images
+ *   EVAL_VISUALISE_THINKING=off  turn the model's thinking off (on: the model's default)
  *
  * Usage:
  *   EVAL_VISUALISE_MODEL=<provider:model> pnpm eval:visualise-video [topic ...]
@@ -44,7 +45,11 @@ async function main() {
   if (!modelString) throw new Error('Set EVAL_VISUALISE_MODEL, e.g. deepseek:deepseek-chat');
   const keyEnv = process.env.EVAL_VISUALISE_KEY_ENV;
   const resolved = await resolveModel({ modelString, apiKey: keyEnv ? process.env[keyEnv] : undefined });
-  const { model, thinkingConfig, serverManaged } = resolved;
+  const { model, serverManaged } = resolved;
+  const thinkingOff = process.env.EVAL_VISUALISE_THINKING === 'off';
+  const thinkingConfig = thinkingOff ? { enabled: false } : resolved.thinkingConfig;
+  // Thinking spends output tokens before the blocks are written: leave room for both.
+  const maxOutputTokens = thinkingOff ? 12_000 : 32_000;
   const canSee = Boolean(resolved.modelInfo?.capabilities?.vision) && process.env.EVAL_VISUALISE_LOOK !== '0';
   const runDir = createRunDir(OUTPUT_DIR, modelString);
   const skill = loadVisualiseSkill();
@@ -56,7 +61,7 @@ async function main() {
 
   const callModel = async (system: string, prompt: string) => {
     const reply = await callLLM(
-      { model, system, prompt, maxOutputTokens: 12_000 },
+      { model, system, prompt, maxOutputTokens },
       'visualise',
       undefined,
       thinkingConfig,
@@ -70,7 +75,7 @@ async function main() {
       {
         model,
         system,
-        maxOutputTokens: 12_000,
+        maxOutputTokens,
         messages: [
           {
             role: 'user',
@@ -100,7 +105,9 @@ async function main() {
     `| Topic | Length | Errors | Warnings | Model calls | Time |`,
     `|---|---|---|---|---|---|`,
   ];
-  console.log(`Model ${modelString}; image review ${canSee ? 'on' : 'off'}; results in ${runDir}`);
+  console.log(
+    `Model ${modelString}; image review ${canSee ? 'on' : 'off'}; thinking ${thinkingOff ? 'off' : 'default'}; results in ${runDir}`,
+  );
 
   for (const topic of topics) {
     const dir = path.join(runDir, topic.slug);
