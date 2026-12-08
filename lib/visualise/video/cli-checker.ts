@@ -1,0 +1,94 @@
+/**
+ * A VideoChecker that runs the HyperFrames CLI on this machine: each page is
+ * written to a fresh temporary folder with KaTeX and GSAP copied beside it (no
+ * network), then `hyperframes check` / `snapshot` run there. Used by the eval
+ * runner and development; production moves these two calls to the render
+ * service (stage 2) behind the same interface.
+ */
+import 'server-only';
+import { execFile } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import { promisify } from 'node:util';
+
+import { parseFindings } from './findings';
+import type { VideoChecker } from './generate';
+import type { PageAssets } from './page';
+
+const run = promisify(execFile);
+const CLI_TIMEOUT_MS = 300_000;
+
+export const LOCAL_ASSETS: PageAssets = {
+  katexCss: 'assets/katex/katex.min.css',
+  katexJs: 'assets/katex/katex.min.js',
+  gsapJs: 'assets/gsap.min.js',
+};
+
+async function preparePage(html: string): Promise<string> {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'visualise-'));
+  const require = createRequire(path.join(process.cwd(), 'package.json'));
+  const katexDist = path.dirname(require.resolve('katex/dist/katex.min.js'));
+  await mkdir(path.join(dir, 'assets'), { recursive: true });
+  await cp(katexDist, path.join(dir, 'assets/katex'), { recursive: true });
+  await cp(path.join(process.cwd(), 'public/vendor/gsap.min.js'), path.join(dir, 'assets/gsap.min.js'));
+  await writeFile(path.join(dir, 'index.html'), html);
+  return dir;
+}
+
+async function hyperframes(dir: string, args: string[]): Promise<string> {
+  try {
+    const { stdout } = await run('npx', ['--no-install', 'hyperframes', ...args], {
+      cwd: dir,
+      maxBuffer: 32 * 1024 * 1024,
+      timeout: CLI_TIMEOUT_MS,
+    });
+    return stdout;
+  } catch (error) {
+    // `check` exits non-zero when it finds errors; its JSON is still on stdout.
+    const stdout = (error as { stdout?: string }).stdout;
+    if (stdout) return stdout;
+    throw error;
+  }
+}
+
+export interface CliCheckerOptions {
+  /** Keep each page's folder (and its check output) under this directory. */
+  keepIn?: string;
+}
+
+export function createCliChecker(options: CliCheckerOptions = {}): VideoChecker {
+  let count = 0;
+  const finish = async (dir: string, label: string) => {
+    if (options.keepIn) {
+      const target = path.join(options.keepIn, `${String(++count).padStart(2, '0')}-${label}`);
+      await mkdir(options.keepIn, { recursive: true });
+      await cp(dir, target, { recursive: true, filter: (src) => !src.includes(`${path.sep}assets`) });
+    }
+    await rm(dir, { recursive: true, force: true });
+  };
+  return {
+    assets: LOCAL_ASSETS,
+    async check(html) {
+      const dir = await preparePage(html);
+      try {
+        const raw = await hyperframes(dir, ['check', '--json']);
+        await writeFile(path.join(dir, 'check.json'), raw);
+        return parseFindings(raw);
+      } finally {
+        await finish(dir, 'check');
+      }
+    },
+    async snapshot(html, seconds) {
+      const dir = await preparePage(html);
+      try {
+        await hyperframes(dir, ['snapshot', '--at', seconds.join(','), '--no-end', '--describe', 'false', '-o', 'shots']);
+        const files = (await readdir(path.join(dir, 'shots'))).filter((f) => f.endsWith('.png')).sort();
+        return await Promise.all(files.map((f) => readFile(path.join(dir, 'shots', f))));
+      } finally {
+        await finish(dir, 'snapshot');
+      }
+    },
+  };
+}

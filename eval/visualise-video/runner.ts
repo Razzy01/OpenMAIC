@@ -1,0 +1,156 @@
+/**
+ * Visualise video — real-model run over the stage-1 topics.
+ *
+ * For each topic it runs the generator (script -> timings -> draw -> check ->
+ * fixes -> look when the model can see images) with the app's own model call
+ * and the local HyperFrames CLI, then saves the page, the log and one frame at
+ * the end of every step.
+ *
+ * Required env:
+ *   EVAL_VISUALISE_MODEL   e.g. deepseek:deepseek-v4-flash, anthropic:claude-..., google:gemini-...
+ * Optional:
+ *   EVAL_VISUALISE_LOOK=0  skip the image review even when the model can see images
+ *
+ * Usage:
+ *   EVAL_VISUALISE_MODEL=<provider:model> pnpm eval:visualise-video [topic ...]
+ *
+ * Output: eval/visualise-video/results/<model>/<timestamp>/<topic>/
+ */
+import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+
+import { callLLM } from '@/lib/ai/llm';
+import { createCliChecker, LOCAL_ASSETS } from '@/lib/visualise/video/cli-checker';
+import { generateVideo, type LookModel } from '@/lib/visualise/video/generate';
+import { buildPage } from '@/lib/visualise/video/page';
+import { loadVisualiseSkill } from '@/lib/visualise/video/skill';
+import { resolveEvalModel } from '../shared/resolve-model';
+import { createRunDir } from '../shared/run-dir';
+import { TOPICS } from './topics';
+
+const OUTPUT_DIR = 'eval/visualise-video/results';
+
+async function main() {
+  const wanted = process.argv.slice(2);
+  const topics = wanted.length ? TOPICS.filter((t) => wanted.includes(t.slug)) : TOPICS;
+  if (!topics.length) throw new Error(`No such topic. Topics: ${TOPICS.map((t) => t.slug).join(', ')}`);
+
+  const resolved = await resolveEvalModel('EVAL_VISUALISE_MODEL');
+  const { model, thinkingConfig, serverManaged, modelString } = resolved;
+  const canSee = Boolean(resolved.modelInfo?.capabilities?.vision) && process.env.EVAL_VISUALISE_LOOK !== '0';
+  const runDir = createRunDir(OUTPUT_DIR, modelString);
+  const skill = loadVisualiseSkill();
+  const usage = { input: 0, output: 0 };
+  const count = (u: { inputTokens?: number; outputTokens?: number } | undefined) => {
+    usage.input += u?.inputTokens ?? 0;
+    usage.output += u?.outputTokens ?? 0;
+  };
+
+  const callModel = async (system: string, prompt: string) => {
+    const reply = await callLLM(
+      { model, system, prompt, maxOutputTokens: 12_000 },
+      'visualise',
+      undefined,
+      thinkingConfig,
+      { serverManaged },
+    );
+    count(reply.usage);
+    return reply.text;
+  };
+  const lookModel: LookModel = async (system, prompt, images) => {
+    const reply = await callLLM(
+      {
+        model,
+        system,
+        maxOutputTokens: 12_000,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: prompt },
+              ...images.map((image) => ({ type: 'image' as const, image, mediaType: 'image/png' })),
+            ],
+          },
+        ],
+      },
+      'visualise',
+      undefined,
+      thinkingConfig,
+      { serverManaged },
+    );
+    count(reply.usage);
+    return reply.text;
+  };
+
+  const require = createRequire(path.join(process.cwd(), 'package.json'));
+  const katexDist = path.dirname(require.resolve('katex/dist/katex.min.js'));
+  const summary: string[] = [
+    `# Visualise video run`,
+    ``,
+    `Model: ${modelString}${canSee ? ' (with image review)' : ' (text only, no image review)'}`,
+    ``,
+    `| Topic | Length | Errors | Warnings | Model calls | Time |`,
+    `|---|---|---|---|---|---|`,
+  ];
+  console.log(`Model ${modelString}; image review ${canSee ? 'on' : 'off'}; results in ${runDir}`);
+
+  for (const topic of topics) {
+    const dir = path.join(runDir, topic.slug);
+    await mkdir(dir, { recursive: true });
+    const started = Date.now();
+    console.log(`== ${topic.slug}`);
+    try {
+      const result = await generateVideo(topic.request, {
+        skill,
+        callModel,
+        lookModel: canSee ? lookModel : undefined,
+        checker: createCliChecker({ keepIn: path.join(dir, 'checks') }),
+        onProgress: (stage, detail) => console.log(`  ${stage}${detail ? ` ${detail}` : ''}`),
+      });
+      const seconds = Math.round((Date.now() - started) / 1000);
+      // A page that opens from this folder, and one frame at the end of every step.
+      const localPage = buildPage(result.timed, result.drawn, {
+        topic: result.script.title,
+        language: topic.request.language,
+        assets: LOCAL_ASSETS,
+      });
+      await writeFile(path.join(dir, 'index.html'), localPage);
+      await mkdir(path.join(dir, 'assets'), { recursive: true });
+      await cp(katexDist, path.join(dir, 'assets/katex'), { recursive: true });
+      await cp(path.join(process.cwd(), 'public/vendor/gsap.min.js'), path.join(dir, 'assets/gsap.min.js'));
+      await writeFile(path.join(dir, 'script.json'), JSON.stringify({ ...result.script, timed: result.timed }, null, 2));
+      await writeFile(path.join(dir, 'findings.json'), JSON.stringify(result.findings, null, 2));
+      await writeFile(path.join(dir, 'log.txt'), result.log.join('\n'));
+      const ends = result.timed.scenes.flatMap((s) =>
+        s.steps.map((step) => Math.round(Math.max(step.start + 0.2, step.end - 0.4) * 10) / 10),
+      );
+      const frames = await createCliChecker().snapshot(localPage, ends);
+      await mkdir(path.join(dir, 'shots'), { recursive: true });
+      await Promise.all(
+        frames.map((png, i) =>
+          writeFile(path.join(dir, 'shots', `frame-${String(i).padStart(2, '0')}-at-${ends[i]}s.png`), png),
+        ),
+      );
+      result.log.forEach((line) => console.log(`  ${line}`));
+      console.log(`  ${result.errors} errors, ${result.warnings} warnings, ${result.modelCalls} calls, ${seconds}s`);
+      summary.push(
+        `| ${topic.slug} | ${result.timed.total}s | ${result.errors} | ${result.warnings} | ${result.modelCalls} | ${seconds}s |`,
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const problems = (error as { problems?: string[] }).problems ?? [];
+      console.log(`  FAILED: ${message}${problems.length ? `\n  ${problems.join('\n  ')}` : ''}`);
+      await writeFile(path.join(dir, 'error.txt'), [message, ...problems].join('\n'));
+      summary.push(`| ${topic.slug} | failed | | | | ${Math.round((Date.now() - started) / 1000)}s |`);
+    }
+  }
+  summary.push('', `Tokens: ${usage.input} input, ${usage.output} output.`);
+  await writeFile(path.join(runDir, 'report.md'), summary.join('\n'));
+  console.log(`Tokens: ${usage.input} input, ${usage.output} output. Report: ${path.join(runDir, 'report.md')}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

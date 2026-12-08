@@ -1,0 +1,124 @@
+/**
+ * The script of a Visualise video: 2-3 scenes, each one picture that grows,
+ * and the timing of every step. The voice is the clock: a step lasts as long
+ * as its spoken line (measured from the voice clip when there is one), plus a
+ * short hold.
+ */
+import { z } from 'zod';
+
+export const MIN_SCENES = 2;
+export const MAX_SCENES = 3;
+export const MIN_STEPS = 6;
+export const MAX_STEPS = 10;
+
+const stepSchema = z.object({
+  say: z.string().trim().min(1).max(400),
+  show: z.string().trim().min(1).max(600),
+});
+
+const sceneSchema = z.object({
+  title: z.string().trim().min(1).max(80),
+  picture: z.string().trim().min(1).max(800),
+  steps: z.array(stepSchema).min(2).max(4),
+});
+
+export const videoScriptSchema = z.object({
+  title: z.string().trim().min(1).max(120),
+  idea: z.string().trim().min(1).max(400),
+  kind: z.enum(['diagram', 'maths']),
+  scenes: z.array(sceneSchema).min(MIN_SCENES).max(MAX_SCENES),
+});
+
+export type VideoScript = z.infer<typeof videoScriptSchema>;
+export type ScriptStep = z.infer<typeof stepSchema>;
+
+export interface TimedStep extends ScriptStep {
+  /** 1-based number of the step in the whole video. */
+  n: number;
+  start: number;
+  end: number;
+}
+
+export interface TimedScene {
+  /** 1-based scene number; ids in the scene start with `s{n}-`. */
+  n: number;
+  title: string;
+  picture: string;
+  start: number;
+  end: number;
+  steps: TimedStep[];
+}
+
+export interface TimedScript {
+  scenes: TimedScene[];
+  /** Whole seconds. */
+  total: number;
+}
+
+const SYMBOLS = /[\\^_{}$]/;
+export const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+
+export type ScriptValidation = { ok: true; script: VideoScript } | { ok: false; problems: string[] };
+
+export function validateScript(raw: unknown): ScriptValidation {
+  const parsed = videoScriptSchema.safeParse(raw);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      problems: parsed.error.issues
+        .slice(0, 12)
+        .map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`),
+    };
+  }
+  const script = parsed.data;
+  const problems: string[] = [];
+  const steps = script.scenes.flatMap((scene) => scene.steps);
+  if (steps.length < MIN_STEPS || steps.length > MAX_STEPS) {
+    problems.push(`there are ${steps.length} steps; use ${MIN_STEPS} to ${MAX_STEPS} in all`);
+  }
+  steps.forEach((step, i) => {
+    if (SYMBOLS.test(step.say)) {
+      problems.push(`step ${i + 1} "say" is read aloud: write symbols as words, no LaTeX`);
+    }
+    const words = countWords(step.say);
+    if (words > 28) problems.push(`step ${i + 1} "say" has ${words} words; at most 24`);
+  });
+  return problems.length ? { ok: false, problems } : { ok: true, script };
+}
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+/** Speaking time when there is no voice clip to measure: about 2.3 words a second. */
+export const estimateSpeechSeconds = (say: string) => countWords(say) / 2.3 + 0.8;
+
+/** Hold after each spoken line, and the breath at a scene change. */
+const STEP_HOLD = 1.2;
+const SCENE_BREATH = 0.8;
+const LEAD_IN = 0.6;
+const TAIL = 1.5;
+
+/**
+ * Absolute timings for every scene and step. `speechSeconds[i]` is the measured
+ * length of step i's voice clip (in script order); missing entries are estimated.
+ */
+export function timeScript(script: VideoScript, speechSeconds: number[] = []): TimedScript {
+  let t = LEAD_IN;
+  let n = 0;
+  const scenes: TimedScene[] = script.scenes.map((scene, si) => {
+    if (si > 0) t += SCENE_BREATH;
+    const start = r1(si === 0 ? 0 : t - SCENE_BREATH);
+    const steps = scene.steps.map((step) => {
+      const measured = speechSeconds[n];
+      const speech = measured && measured > 0 ? measured : estimateSpeechSeconds(step.say);
+      const duration = speech + STEP_HOLD;
+      const timed: TimedStep = { n: ++n, ...step, start: r1(t), end: r1(t + duration) };
+      t += duration;
+      return timed;
+    });
+    return { n: si + 1, title: scene.title, picture: scene.picture, start, end: 0, steps };
+  });
+  scenes.forEach((scene, i) => {
+    scene.end = i + 1 < scenes.length ? scenes[i + 1].start : r1(t + TAIL);
+  });
+  return { scenes, total: Math.ceil(t + TAIL) };
+}
