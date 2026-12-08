@@ -3,15 +3,16 @@ import path from 'node:path';
 import { Script } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
+import { boardProblems, compileBoard, parseBoard, type Board } from '@/lib/visualise/video/board';
 import { parseFindings, sceneFindings, type Finding } from '@/lib/visualise/video/findings';
 import { emptyFrameFindings, inkShare, stepEnds } from '@/lib/visualise/video/frames';
 import { generateVideo, type VideoChecker, type VideoLimits } from '@/lib/visualise/video/generate';
 import { compileExpression, EXPR_JS, GRAPH_JS } from '@/lib/visualise/video/graph';
-import { buildPage, CLASSROOM_ASSETS, PALETTE, type SceneParts } from '@/lib/visualise/video/page';
+import { BOARD_PALETTE, buildPage, CLASSROOM_ASSETS, PALETTE, type SceneParts } from '@/lib/visualise/video/page';
 import { newLines, timeScript, validateScript, type VideoScript } from '@/lib/visualise/video/script';
 import { parseVisualiseSkill } from '@/lib/visualise/video/skill';
 import { staticProblems, syntaxProblem } from '@/lib/visualise/video/static-check';
-import { prepTex, texTags } from '@/lib/visualise/video/work';
+import { prepTex, texMacros, texTags } from '@/lib/visualise/video/work';
 
 const SKILL = parseVisualiseSkill(readFileSync(path.join(process.cwd(), 'skills/visualise/SKILL.md'), 'utf8'));
 
@@ -152,6 +153,8 @@ describe('page and static checks', () => {
 });
 
 describe('generateVideo', () => {
+  // Blocks are how diagrams are drawn; worked maths goes on the board (tested below).
+  const DIAGRAM: VideoScript = { ...SCRIPT, kind: 'diagram' };
   const limits: VideoLimits = { scriptAttempts: 3, drawAttempts: 3, checkRounds: 3, lookRounds: 1, modelCalls: 20, timeMs: 60_000 };
   const overlap: Finding = {
     severity: 'error',
@@ -177,11 +180,11 @@ describe('generateVideo', () => {
   }
 
   it('repairs the script, draws, fixes the scene the checker blamed and keeps the clean version', async () => {
-    const bad = structuredClone(SCRIPT);
+    const bad = structuredClone(DIAGRAM);
     bad.scenes[0].steps[0].say = 'We split \\frac{1}{2}.';
     const fixed = { ...scene(2), css: '#s2-eq { position: absolute; left: 900px; top: 600px; }' };
     const prompts: string[] = [];
-    const replies = [JSON.stringify(bad), JSON.stringify(SCRIPT), blocks(scene(1)), blocks(scene(2)), blocks(fixed)];
+    const replies = [JSON.stringify(bad), JSON.stringify(DIAGRAM), blocks(scene(1)), blocks(scene(2)), blocks(fixed)];
     const checker = fakeChecker([[overlap], []]);
     const result = await generateVideo(
       { topic: 'Partial fractions', level: 'A-level maths' },
@@ -221,7 +224,7 @@ describe('generateVideo', () => {
           if (prompt.includes('HyperFrames check found')) return blocks({ ...scene(2), js: 'appear(' });
           if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
           if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
-          return JSON.stringify(SCRIPT);
+          return JSON.stringify(DIAGRAM);
         },
       },
       { ...limits, checkRounds: 2 },
@@ -251,7 +254,7 @@ describe('generateVideo', () => {
         callModel: async (_system, prompt) => {
           if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
           if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
-          return JSON.stringify(SCRIPT);
+          return JSON.stringify(DIAGRAM);
         },
         lookModel: async (_system, prompt, images) => {
           looked.push(images.length);
@@ -292,7 +295,7 @@ describe('generateVideo', () => {
           if (prompt.includes('DRAW SCENE 2') && prompt.includes('[error] frame_mostly_empty')) return blocks(fixed);
           if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
           if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
-          return JSON.stringify(SCRIPT);
+          return JSON.stringify(DIAGRAM);
         },
       },
       limits,
@@ -542,5 +545,170 @@ describe('worked maths', () => {
       js: "appear('#s2-a', S[0]); appear('#s2-b', S[1]);",
     });
     expect(loose.join('\n')).toMatch(/put the lines in a <div class="work"> box/);
+  });
+});
+
+describe('maths board', () => {
+  const timed = timeScript(SCRIPT);
+  const scene2 = timed.scenes[1];
+  // Scene 2 has three steps: multiply out, x = 1, x = -2.
+  const BOARD: Board = {
+    pin: '5x+1 \\equiv A\\yellow{(x+2)} + B\\teal{(x-1)}',
+    rows: [
+      { id: 'r1', tex: '5(1)+1 = A(1+2) + [[b:B(1-1)]]' },
+      { id: 'r2', from: 'r1', tex: '6 = 3A + [[b:\\coral{B \\times 0}]]' },
+      { id: 'r3', from: 'r2', tex: '6 = 3A \\Rightarrow [[a:A = 2]]' },
+    ],
+    steps: [
+      { caption: 'Why $x = 1$? It makes $\\teal{(x-1)}$ **zero**.', do: ['pulse pin'] },
+      { do: ['write r1', 'strike r1.b', 'write r2'] },
+      { caption: 'Divide both sides by 3: **A = 2**.', do: ['write r3', 'mark r3.a'] },
+    ],
+  };
+  const problemsOf = (board: unknown) => {
+    const parsed = parseBoard(JSON.stringify(board));
+    return parsed.ok ? boardProblems(parsed.board, scene2) : parsed.problems;
+  };
+
+  it('accepts a good board and puts back backslashes JSON ate', () => {
+    expect(problemsOf(BOARD)).toEqual([]);
+    // "\frac" written with one backslash arrives as a form feed and "rac".
+    const parsed = parseBoard('{"pin": "\\frac{1}{2}", "rows": [], "steps": [{"caption": "x", "do": []}]}');
+    expect(parsed.ok && parsed.board.pin).toBe('\\frac{1}{2}');
+  });
+
+  it('catches moves out of order, missing pieces and wrong step counts', () => {
+    const bad = structuredClone(BOARD);
+    bad.steps = [
+      { do: ['strike r1.b', 'write r1'] },
+      { do: ['write r1', 'pulse r2.zz', 'write r2', 'fly r3'] },
+    ];
+    const text = problemsOf(bad).join('\n');
+    expect(text).toMatch(/"steps" has 2 entries; this scene has 3 steps/);
+    expect(text).toMatch(/r1 is not written yet/);
+    expect(text).toMatch(/r1 is written twice/);
+    expect(text).toMatch(/r2 is not written yet/);
+    expect(text).toMatch(/r2 has no piece tagged \[\[zz:/);
+    expect(text).toMatch(/a move is "verb target"/);
+    expect(text).toMatch(/rows never written: r3/);
+  });
+
+  it('catches broken LaTeX, rows that carry nothing down, and LaTeX loose in a caption', () => {
+    const bad = structuredClone(BOARD);
+    bad.rows[1].tex = '6 = 3A + \\frac{1}{';
+    bad.rows[2].tex = '6 = 3A \\Rightarrow A = 2';
+    bad.steps[0].caption = 'Put \\frac{1}{2} here';
+    const text = problemsOf(bad).join('\n');
+    expect(text).toMatch(/row r2: the LaTeX does not read/);
+    expect(text).toMatch(/row r3 comes from r2 but no tagged piece carries over/);
+    expect(text).toMatch(/step 1 caption has LaTeX outside \$/);
+  });
+
+  it('builds graphs one part at a time and checks every part is shown', () => {
+    const graph: Board = {
+      pin: 'y = \\frac{5x+1}{(x-1)(x+2)}',
+      rows: [],
+      graph: {
+        x: [-6, 5],
+        y: [-6, 6],
+        curves: [{ id: 'curve', f: '(5x+1)/((x-1)(x+2))' }],
+        dots: [],
+        guides: [{ id: 'va', x: 1, dashed: true }],
+        notes: [{ id: 'van', at: [1, 5], tex: 'x = 1', place: 'right' }],
+      },
+      steps: [{ do: ['show axes'] }, { do: ['show va', 'show van'] }, { do: ['show curve'] }],
+    };
+    expect(problemsOf(graph)).toEqual([]);
+    const unshown = structuredClone(graph);
+    unshown.steps[2].do = [];
+    unshown.graph!.curves[0].f = '(5x+1)/(x-1)(x+2';
+    const text = problemsOf(unshown).join('\n');
+    expect(text).toMatch(/graph parts never shown: curve/);
+    expect(text).toMatch(/curve curve: cannot read the formula/);
+    const parts = compileBoard(graph, scene2);
+    expect(parts.js).toContain("appear('#s2-graph-axes'");
+    expect(parts.js).toContain("draw('#s2-va'");
+    expect(parts.js).toContain("trace('#s2-curve'");
+    expect(parts.js).toContain('"id":"s2-curve"');
+  });
+
+  it('lays the board out on fixed places and times each move inside its step', () => {
+    const parts = compileBoard(BOARD, scene2, scene2.steps.map((s) => s.say));
+    expect(parts.html).toContain('<div class="bd-pin" id="s2-pin"');
+    expect(parts.html).toContain('<div class="bd-row" id="s2-r2" data-from="s2-r1"');
+    // A step with no caption of its own shows what is said.
+    expect(parts.html).toContain(`<p class="cap" id="s2-c2">${scene2.steps[1].say}</p>`);
+    expect(parts.html).toContain('<span class="ctex" data-tex="\\teal{(x-1)}"></span> <b>zero</b>');
+    expect(parts.js).toContain("write('#s2-r1'");
+    expect(parts.js).toContain("strike('#s2-r1 .wk-b'");
+    expect(parts.js).toContain("transform('#s2-r2'");
+    expect(parts.js).toContain("mark('#s2-r3 .wk-a'");
+    const times = [...parts.js.matchAll(/'#s2-r[123][^']*', ([\d.]+)\)/g)].map((m) => Number(m[1]));
+    const step2 = scene2.steps[1];
+    expect(times.slice(0, 3).every((t) => t >= step2.start && t < step2.end)).toBe(true);
+    expect(times[0] < times[1] && times[1] < times[2]).toBe(true);
+  });
+
+  it('holds back a piece until it is revealed', () => {
+    const board = structuredClone(BOARD);
+    board.steps[2].do = ['write r3', 'reveal r3.a'];
+    expect(problemsOf(board)).toEqual([]);
+    const parts = compileBoard(board, scene2);
+    expect(parts.js).toContain("holdBack('#s2-r3 .wk-a');");
+    expect(parts.js).toContain("reveal('#s2-r3 .wk-a'");
+    board.steps[2].do = ['write r3', 'reveal r3.zz'];
+    expect(problemsOf(board).join('\n')).toMatch(/r3 has no piece tagged/);
+  });
+
+  it('builds a dark board page whose script parses, with the colour macros', () => {
+    const parts = compileBoard(BOARD, scene2);
+    const html = buildPage(timed, [compileBoard({ ...BOARD, steps: BOARD.steps }, timed.scenes[0]), parts], {
+      topic: 'Partial fractions',
+      assets: CLASSROOM_ASSETS,
+      theme: 'board',
+    });
+    expect(html).toContain('<div id="root" class="board"');
+    expect(html).toContain(BOARD_PALETTE.ground);
+    expect(html).not.toContain('class="topic"');
+    const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
+    expect(inline).toContain("'\\\\teal': '\\\\textcolor{#' + COLORS.tealText");
+    expect(inline).toContain('function pulse(');
+    expect(() => new Script(inline)).not.toThrow();
+    expect(texMacros({ tealText: '#12B8A1', yellow: '#F5D65B', coral: '#EE4623' })['\\teal']).toBe('\\textcolor{##12B8A1}{#1}');
+  });
+
+  it('draws a maths video on the board, and sends a board back with its problems', async () => {
+    const prompts: string[] = [];
+    const wrong = { ...BOARD, steps: BOARD.steps.slice(0, 2) };
+    let firstScene2 = true;
+    const result = await generateVideo(
+      { topic: 'Partial fractions' },
+      {
+        skill: SKILL,
+        checker: {
+          assets: CLASSROOM_ASSETS,
+          check: async () => [],
+          snapshot: async (_html, seconds) => seconds.map(() => new Uint8Array([1])),
+        },
+        callModel: async (system, prompt) => {
+          prompts.push(prompt);
+          if (prompt.includes('LAY OUT SCENE 1')) return JSON.stringify(BOARD);
+          if (prompt.includes('LAY OUT SCENE 2')) {
+            if (firstScene2) {
+              firstScene2 = false;
+              return JSON.stringify(wrong);
+            }
+            return JSON.stringify(BOARD);
+          }
+          return JSON.stringify({ ...SCRIPT, colors: { teal: 'the factor (x-1)', yellow: 'the factor (x+2)' } });
+        },
+      },
+      { scriptAttempts: 3, drawAttempts: 3, checkRounds: 1, lookRounds: 0, modelCalls: 20, timeMs: 60_000 },
+    );
+    expect(result.theme).toBe('board');
+    expect(result.html).toContain('class="board"');
+    expect(result.drawn[1].html).toContain('id="s2-r3"');
+    expect(prompts.some((p) => p.includes('LAY OUT SCENE 2') && /Problems:\n- "steps" has 2 entries/.test(p))).toBe(true);
+    expect(prompts.some((p) => p.includes('\\teal marks the factor (x-1)'))).toBe(true);
   });
 });

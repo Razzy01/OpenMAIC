@@ -145,7 +145,7 @@ function missingTargets(parts: SceneParts, htmlIds: string[]): string[] {
   for (const line of texElements(parts.html)) for (const tag of texTags(line.tex)) classes.add(`wk-${tag}`);
   for (const m of parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)) ids.add(`${m[2]}-pen`);
   const missing = new Set<string>();
-  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera|write|transform|strike|mark|trace)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
+  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera|write|transform|strike|mark|trace|pulse)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
     const selector = m[2];
     if (selector.includes('${')) continue;
     for (const [token] of selector.matchAll(/[#.][\w-]+/g)) {

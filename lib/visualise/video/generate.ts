@@ -9,9 +9,11 @@
 import type { CallModel } from '../generate';
 import { VisualiseGenerationError } from '../generate';
 import { extractJson } from '../validate';
+import { boardProblems, compileBoard, parseBoard } from './board';
+import { BOARD_FIX_HINTS, BOARD_LOOK_INSTRUCTIONS, boardBrief, boardSystemPrompt, showBoard } from './board-prompts';
 import { FIX_HINTS, sceneFindings, type Finding } from './findings';
 import { emptyFrameFindings, stepEnds } from './frames';
-import { buildPage, CLASSROOM_ASSETS, type PageAssets, type SceneParts } from './page';
+import { buildPage, CLASSROOM_ASSETS, type PageAssets, type PageTheme, type SceneParts } from './page';
 import {
   drawSystemPrompt,
   LOOK_INSTRUCTIONS,
@@ -23,7 +25,7 @@ import {
   showBlocks,
   type VideoRequest,
 } from './prompts';
-import { timeScript, validateScript, type TimedScript, type VideoScript } from './script';
+import { timeScript, validateScript, type TimedScene, type TimedScript, type VideoScript } from './script';
 import type { VisualiseSkill } from './skill';
 import { staticProblems, syntaxProblem } from './static-check';
 
@@ -80,6 +82,8 @@ export interface VideoResult {
   timed: TimedScript;
   /** Each scene's css, html and js; rebuild the page for any destination with buildPage. */
   drawn: SceneParts[];
+  /** How the page is drawn: paper for diagrams, the board for worked maths. */
+  theme: PageTheme;
   /** The page for the classroom player. */
   html: string;
   /** Check findings of the version returned. */
@@ -108,6 +112,74 @@ class Budget {
     if (!this.open) throw new VisualiseGenerationError('The video job ran out of its time or model-call budget', []);
     this.calls++;
   }
+}
+
+/** One scene as the model wrote it: the page parts, and the text we show it back. */
+interface Drawing {
+  parts: SceneParts;
+  source: string;
+}
+
+/**
+ * How the model draws a scene. A diagram is written as css, html and js blocks;
+ * worked maths is a JSON board we lay out ourselves (board.ts).
+ */
+interface SceneFormat {
+  theme: PageTheme;
+  system: string;
+  brief(i: number): string;
+  /** Problems found without a browser; drawing is undefined when the reply can't be used at all. */
+  read(reply: string, i: number): { drawing?: Drawing; problems: string[] };
+  write: string;
+  correct: string;
+  hints: string;
+  look: string;
+}
+
+function blocksFormat(skill: VisualiseSkill, script: VideoScript, timed: TimedScript, request: VideoRequest): SceneFormat {
+  return {
+    theme: 'paper',
+    system: drawSystemPrompt(skill),
+    brief: (i) => sceneBrief(script, timed, timed.scenes[i], request),
+    read(reply, i) {
+      let parts: SceneParts;
+      try {
+        parts = parseBlocks(reply);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        return { problems: [`${reason} (reply of ${reply.length} characters); reply with exactly the three fenced blocks`] };
+      }
+      const problems = staticProblems(script, timed.scenes[i], parts);
+      // Broken code is never used, even as a last resort.
+      return { drawing: syntaxProblem(parts.js) ? undefined : { parts, source: showBlocks(parts) }, problems };
+    },
+    write: 'Write the three blocks.',
+    correct: 'Reply with the three corrected blocks.',
+    hints: FIX_HINTS,
+    look: `${LOOK_INSTRUCTIONS}\nReply with the three blocks.`,
+  };
+}
+
+function boardFormat(skill: VisualiseSkill, script: VideoScript, timed: TimedScript, request: VideoRequest): SceneFormat {
+  const says = (scene: TimedScene) => scene.steps.map((step) => step.say);
+  return {
+    theme: 'board',
+    system: boardSystemPrompt(skill),
+    brief: (i) => boardBrief(script, timed, timed.scenes[i], request),
+    read(reply, i) {
+      const scene = timed.scenes[i];
+      const parsed = parseBoard(reply);
+      if (!parsed.ok) return { problems: parsed.problems };
+      return {
+        drawing: { parts: compileBoard(parsed.board, scene, says(scene)), source: showBoard(parsed.board) },
+        problems: boardProblems(parsed.board, scene),
+      };
+    },
+    write: 'Fill in the board: reply with the JSON only.',
+    correct: 'Reply with the corrected board JSON only.',
+    hints: BOARD_FIX_HINTS,
+    look: `${BOARD_LOOK_INSTRUCTIONS}\nReply with the board JSON only.`,
+  };
 }
 
 const score = (findings: Finding[]) => ({
@@ -172,36 +244,38 @@ export async function generateVideo(
 
   // 3. Draw every scene (in parallel), with the checks that need no browser.
   progress('draw');
-  const drawSystem = drawSystemPrompt(deps.skill);
-  const brief = (n: number) => sceneBrief(script!, timed, timed.scenes[n], request);
-  async function drawScene(i: number): Promise<SceneParts> {
-    let user = `${brief(i)}\n\nWrite the three blocks.`;
-    let last: SceneParts | undefined;
+  const format =
+    script.kind === 'maths'
+      ? boardFormat(deps.skill, script, timed, request)
+      : blocksFormat(deps.skill, script, timed, request);
+  const drawSystem = format.system;
+  const brief = format.brief;
+  async function drawScene(i: number): Promise<Drawing> {
+    let user = `${brief(i)}\n\n${format.write}`;
+    let last: Drawing | undefined;
     let lastProblems: string[] = [];
     for (let attempt = 1; attempt <= limits.drawAttempts; attempt++) {
       const reply = await ask(drawSystem, user);
-      try {
-        const parts = parseBlocks(reply);
-        const found = staticProblems(script!, timed.scenes[i], parts);
-        if (!found.length) return parts;
-        if (!syntaxProblem(parts.js)) last = parts;
-        lastProblems = found;
-        user = `${brief(i)}\n\nYour previous blocks:\n${showBlocks(parts)}\n\nProblems:\n${found.map((p) => `- ${p}`).join('\n')}\nReply with the three corrected blocks.`;
-      } catch (error) {
-        const reason = error instanceof Error ? error.message : String(error);
-        lastProblems = [`${reason} (reply of ${reply.length} characters)`];
-        user = `${brief(i)}\n\nYour previous reply could not be used: ${reason}. Reply with exactly the three fenced blocks.`;
-      }
+      const { drawing, problems: found } = format.read(reply, i);
+      if (drawing && !found.length) return drawing;
+      if (drawing) last = drawing;
+      lastProblems = found;
+      log.push(`draw scene ${i + 1} attempt ${attempt}: ${found.slice(0, 4).join('; ')}`);
+      user = drawing
+        ? `${brief(i)}\n\nYour previous answer:\n${drawing.source}\n\nProblems:\n${found.map((p) => `- ${p}`).join('\n')}\n${format.correct}`
+        : `${brief(i)}\n\nYour previous reply could not be used: ${found.join('; ')}. ${format.correct}`;
     }
     // Small leftover problems are better than no scene; broken code is not.
     if (last) return last;
     throw new VisualiseGenerationError(`Scene ${i + 1} could not be drawn`, lastProblems);
   }
-  const drawn = await Promise.all(timed.scenes.map((_, i) => drawScene(i)));
+  const drawings = await Promise.all(timed.scenes.map((_, i) => drawScene(i)));
+  const drawn = drawings.map((d) => d.parts);
+  const sources = drawings.map((d) => d.source);
 
   // 4. Check, send each scene only its own problems, keep the best version.
   const page = (parts: SceneParts[], assets: PageAssets) =>
-    buildPage(timed, parts, { topic: script!.title, language: request.language, assets });
+    buildPage(timed, parts, { topic: script!.title, language: request.language, assets, theme: format.theme });
   // HyperFrames' findings plus frames that went blank, both at every step end.
   const times = stepEnds(timed);
   const inspect = async (parts: SceneParts[]) => {
@@ -220,12 +294,12 @@ export async function generateVideo(
     }
     return [...findings, ...emptyFrameFindings(timed, shares)];
   };
-  let best = { drawn: [...drawn], findings: [] as Finding[], ...score([]) };
+  let best = { drawn: [...drawn], sources: [...sources], findings: [] as Finding[], ...score([]) };
   for (let round = 1; round <= limits.checkRounds; round++) {
     progress('check', `round ${round}`);
     const findings = await inspect(drawn);
     const now = score(findings);
-    if (round === 1 || better(now, best)) best = { drawn: [...drawn], findings, ...now };
+    if (round === 1 || better(now, best)) best = { drawn: [...drawn], sources: [...sources], findings, ...now };
     const perScene = timed.scenes.map((scene, i) => sceneFindings(findings, scene, drawn[i]));
     log.push(`check ${round}: ${now.errors} errors, ${now.warnings} warnings (by scene: ${perScene.map((l) => l.length).join('/')})`);
     if (perScene.every((lines) => lines.length === 0) || round === limits.checkRounds || !budget.open) break;
@@ -234,15 +308,15 @@ export async function generateVideo(
         if (!perScene[i].length || !budget.open) return;
         const reply = await ask(
           drawSystem,
-          `${brief(i)}\n\nYour current blocks:\n${showBlocks(drawn[i])}\n\nHyperFrames check found these problems in this scene:\n${perScene[i]
+          `${brief(i)}\n\nYour current answer:\n${sources[i]}\n\nHyperFrames check found these problems in this scene:\n${perScene[i]
             .slice(0, 20)
-            .join('\n')}\n\n${FIX_HINTS}\n\nKeep the same drawing and timing; fix every problem. Reply with the three corrected blocks.`,
+            .join('\n')}\n\n${format.hints}\n\nKeep the same drawing and timing; fix every problem. ${format.correct}`,
         );
-        try {
-          const next = parseBlocks(reply);
-          if (!staticProblems(script!, timed.scenes[i], next).length) drawn[i] = next;
-        } catch {
-          // keep the current version
+        // Only a fix with no problems of its own replaces the current version.
+        const { drawing, problems: found } = format.read(reply, i);
+        if (drawing && !found.length) {
+          drawn[i] = drawing.parts;
+          sources[i] = drawing.source;
         }
       }),
     );
@@ -253,6 +327,7 @@ export async function generateVideo(
     for (let round = 1; round <= limits.lookRounds && budget.open; round++) {
       progress('look', `round ${round}`);
       const looked = [...best.drawn];
+      const lookedSources = [...best.sources];
       const html = page(looked, deps.checker.assets);
       for (const [i, scene] of timed.scenes.entries()) {
         if (!budget.open) break;
@@ -262,11 +337,15 @@ export async function generateVideo(
           budget.take();
           const reply = await deps.lookModel(
             drawSystem,
-            `${brief(i)}\n\nYour current blocks:\n${showBlocks(looked[i])}\n\n${LOOK_INSTRUCTIONS}\nReply with the three blocks.`,
+            `${brief(i)}\n\nYour current answer:\n${lookedSources[i]}\n\n${format.look}`,
             images,
           );
-          const next = parseBlocks(reply);
-          if (!staticProblems(script, scene, next).length) looked[i] = next;
+          const { drawing, problems: found } = format.read(reply, i);
+          if (!drawing) throw new Error(found.join('; '));
+          if (!found.length) {
+            looked[i] = drawing.parts;
+            lookedSources[i] = drawing.source;
+          }
         } catch (error) {
           log.push(`look scene ${scene.n}: ${error instanceof Error ? error.message : String(error)}`);
         }
@@ -275,7 +354,7 @@ export async function generateVideo(
       const now = score(findings);
       log.push(`after look ${round}: ${now.errors} errors, ${now.warnings} warnings`);
       // The look fixes what the checker can't see; it must not add what it can.
-      if (now.errors <= best.errors) best = { drawn: looked, findings, ...now };
+      if (now.errors <= best.errors) best = { drawn: looked, sources: lookedSources, findings, ...now };
     }
   }
 
@@ -284,6 +363,7 @@ export async function generateVideo(
     script,
     timed,
     drawn: best.drawn,
+    theme: format.theme,
     html: page(best.drawn, CLASSROOM_ASSETS),
     findings: best.findings,
     errors: best.errors,

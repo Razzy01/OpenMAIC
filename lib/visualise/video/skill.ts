@@ -12,6 +12,8 @@ export interface VisualiseSkill {
   planning: string;
   script: string;
   drawing: string;
+  /** How worked maths looks on the board (optional: older copies of the skill have none). */
+  board: string;
   chat: string;
 }
 
@@ -28,7 +30,13 @@ export function parseVisualiseSkill(markdown: string): VisualiseSkill {
     if (!text) throw new Error(`The visualise skill has no "## ${name}" section`);
     return text;
   };
-  return { planning: get('planning'), script: get('script'), drawing: get('drawing'), chat: get('chat') };
+  return {
+    planning: get('planning'),
+    script: get('script'),
+    drawing: get('drawing'),
+    board: sections.get('board') ?? '',
+    chat: get('chat'),
+  };
 }
 
 let cached: VisualiseSkill | undefined;

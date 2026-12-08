@@ -128,6 +128,7 @@ async function main() {
         topic: result.script.title,
         language: topic.request.language,
         assets: LOCAL_ASSETS,
+        theme: result.theme,
       });
       await writeFile(path.join(dir, 'index.html'), localPage);
       await mkdir(path.join(dir, 'assets'), { recursive: true });

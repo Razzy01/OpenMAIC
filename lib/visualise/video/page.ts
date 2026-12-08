@@ -23,6 +23,42 @@ export const PALETTE = {
   dim: '#5B6B75',
 } as const;
 
+/**
+ * The board, for worked maths: a dark navy board like a lecture hall's, where
+ * colour carries meaning (teal and yellow for the two things being followed,
+ * coral for what vanishes, cancels or is found).
+ */
+export const BOARD_PALETTE = {
+  ground: '#022B42',
+  ink: '#F3F6F8',
+  teal: '#12B8A1',
+  tealText: '#12B8A1',
+  coral: '#EE4623',
+  coralFill: '#EE4623',
+  yellow: '#F5D65B',
+  soft: 'rgba(255,255,255,0.06)',
+  dim: '#9FB6C6',
+  glow: 'rgba(238,70,35,0.55)',
+} as const;
+
+/** paper: diagrams drawn by the model; board: worked maths laid out by us (board.ts). */
+export type PageTheme = 'paper' | 'board';
+
+const BOARD_CSS = `
+  #root.board { background: radial-gradient(1300px 850px at 50% 42%, #063a57, ${BOARD_PALETTE.ground} 72%); }
+  #root.board #stage { font-family: "KaTeX_Main", "Times New Roman", serif; color: ${BOARD_PALETTE.ink}; }
+  #root.board .scene-title { left: 110px; top: 64px; font: 400 30px "KaTeX_Main", serif; letter-spacing: 0.14em; text-transform: uppercase; color: ${BOARD_PALETTE.teal}; }
+  .bd-pin { position: absolute; left: 100px; right: 100px; top: 140px; text-align: center; font-size: 50px; white-space: nowrap; }
+  .bd-pin-left { left: 110px; right: auto; top: 130px; text-align: left; font-size: 46px; }
+  .bd-rows { position: absolute; left: 100px; right: 100px; top: 270px; height: 610px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 36px; }
+  .bd-rows-full { top: 170px; height: 710px; }
+  .bd-row { font-size: 60px; white-space: nowrap; padding: 4px 18px; border-radius: 12px; }
+  .bd-graph { position: absolute; left: 560px; top: 150px; width: 1260px; height: 760px; }
+  .cap { position: absolute; left: 160px; right: 160px; top: 926px; margin: 0; text-align: center; font-size: 44px; line-height: 1.25; color: #DFE8EE; }
+  .cap b { font-weight: 400; color: ${BOARD_PALETTE.yellow}; }
+  .cap .ctex { font-size: 44px; }
+`;
+
 export interface SceneParts {
   css: string;
   html: string;
@@ -47,7 +83,7 @@ export const CLASSROOM_ASSETS: PageAssets = {
 };
 
 /** The names the model's js may use; anything else is ours. */
-export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph', 'write', 'transform', 'strike', 'mark', 'trace'];
+export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph', 'write', 'transform', 'strike', 'mark', 'trace', 'pulse'];
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -56,12 +92,17 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 export function buildPage(
   timed: TimedScript,
   drawn: SceneParts[],
-  options: { topic: string; language?: string; assets: PageAssets },
+  options: { topic: string; language?: string; assets: PageAssets; theme?: PageTheme },
 ): string {
   const { assets } = options;
+  const board = options.theme === 'board';
+  const colors = board ? BOARD_PALETTE : PALETTE;
   const css = drawn.map((parts) => parts.css).join('\n');
   const headings = timed.scenes
-    .map((s) => `<h1 class="scene-title" id="title-${s.n}">${escapeHtml(s.title)}</h1>`)
+    .map(
+      (s) =>
+        `<h1 class="scene-title" id="title-${s.n}">${board ? `${s.n} · ` : ''}${escapeHtml(s.title)}</h1>`,
+    )
     .join('\n');
   const sections = timed.scenes
     .map((s, i) => `<section class="scene" id="scene-${s.n}">\n${drawn[i].html}\n</section>`)
@@ -88,6 +129,10 @@ ${drawn[i].js}
         last
           ? ''
           : `  tl.to('#scene-${s.n}, #title-${s.n}', { opacity: 0, duration: 0.5, ease: 'power3.in' }, ${r1(s.end - 0.5)});`,
+        // On the board the scene drifts very slowly closer, so a still frame never looks frozen.
+        board
+          ? `  tl.fromTo('#scene-${s.n}', { scale: 1 }, { scale: 1.025, duration: ${r1(s.end - s.start)}, ease: 'none', transformOrigin: '50% 45%', immediateRender: false }, ${s.start});`
+          : '',
       ]
         .filter(Boolean)
         .join('\n');
@@ -112,13 +157,14 @@ ${drawn[i].js}
   .katex { color: inherit; white-space: nowrap; }
   [data-tex] { white-space: nowrap; font-size: 56px; }
 ${workCss(PALETTE.coral)}
+${board ? BOARD_CSS : ''}
 ${css}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="${timed.total}" data-width="1920" data-height="1080">
+<div id="root"${board ? ' class="board"' : ''} data-composition-id="main" data-start="0" data-duration="${timed.total}" data-width="1920" data-height="1080">
   <div id="stage">
-<p class="topic" id="topic">${escapeHtml(options.topic)}</p>
+${board ? '' : `<p class="topic" id="topic">${escapeHtml(options.topic)}</p>`}
 ${headings}
 ${sections}
   </div>
@@ -126,7 +172,7 @@ ${sections}
 <script>
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
-  const COLORS = ${JSON.stringify(PALETTE)};
+  const COLORS = ${JSON.stringify(colors)};
   // Worked maths: tags, notes, work boxes and the moves that write lines.
 ${WORK_JS}
   // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
@@ -167,6 +213,8 @@ ${GRAPH_JS}
     // fit), and a wide equation shrinks to the width it was given (data-maxw)
     // or to the right edge of the safe area. Measured once, before any tween.
     document.querySelectorAll('[data-tex]').forEach(function (el) {
+      // Caption maths matches the caption's text size.
+      if (el.closest('.cap')) return;
       if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
       const box = el.getBoundingClientRect();
       const root = document.getElementById('root').getBoundingClientRect();
@@ -181,6 +229,17 @@ ${GRAPH_JS}
         const size = parseFloat(getComputedStyle(el).fontSize) || 56;
         el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
       }
+    });
+    // Board rows that don't fit their height together shrink together.
+    document.querySelectorAll('.bd-rows').forEach(function (box) {
+      var rows = Array.prototype.slice.call(box.children);
+      var gap = parseFloat(getComputedStyle(box).rowGap) || 0;
+      var need = rows.reduce(function (sum, row) { return sum + row.offsetHeight; }, 0) + gap * Math.max(0, rows.length - 1);
+      if (need <= box.clientHeight) return;
+      var k = (box.clientHeight - gap * Math.max(0, rows.length - 1)) / (need - gap * Math.max(0, rows.length - 1));
+      rows.forEach(function (row) {
+        row.style.fontSize = Math.max(34, Math.floor((parseFloat(getComputedStyle(row).fontSize) || 60) * k)) + 'px';
+      });
     });
 ${sceneSwitches}
 ${sceneJs}

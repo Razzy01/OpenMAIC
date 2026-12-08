@@ -31,6 +31,10 @@ export const videoScriptSchema = z.object({
   title: z.string().trim().min(1).max(120),
   idea: z.string().trim().min(1).max(400),
   kind: z.enum(['diagram', 'maths']),
+  /** Worked maths: what teal and yellow mark in every scene, e.g. "(x-1)" and "(x+2)". */
+  colors: z
+    .object({ teal: z.string().trim().max(80).optional(), yellow: z.string().trim().max(80).optional() })
+    .optional(),
   scenes: z.array(sceneSchema).min(2).max(4),
 });
 

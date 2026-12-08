@@ -35,7 +35,8 @@ Reply with ONE JSON object, no prose, no code fence:
 { "title": string,
   "idea": string,                 // the one thing the student must understand, one sentence
   "kind": "diagram" | "maths",    // maths = the picture is equations written line by line
-  "scenes": [                     // diagram: ${d.scenes[0]}-${d.scenes[1]} scenes; maths: ${m.scenes[0]}-${m.scenes[1]}
+  "colors": { "teal": string, "yellow": string },  // maths only: the two things the student follows, each with one colour in every scene, e.g. "the factor (x-1)" and "the factor (x+2)"
+  "scenes": [                    // diagram: ${d.scenes[0]}-${d.scenes[1]} scenes; maths: ${m.scenes[0]}-${m.scenes[1]}
     { "title": string,            // 2-6 words, shown as the heading while the scene plays
       "picture": string,          // the picture this scene starts from and how it is laid out, concretely
       "steps": [                  // diagram: ${d.stepsPerScene[0]}-${d.stepsPerScene[1]} per scene, ${d.steps[0]}-${d.steps[1]} in all; maths: ${m.stepsPerScene[0]}-${m.stepsPerScene[1]} per scene, ${m.steps[0]}-${m.steps[1]} in all

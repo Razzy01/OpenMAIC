@@ -32,7 +32,10 @@ function prepTex(src) {
 }
 function texOptions() {
   // \htmlClass is an HTML extension: allowed for our tags, without KaTeX's strict-mode warning.
+  // \teal{..}, \yellow{..}, \coral{..}: a colour that means the same thing all video.
   return { throwOnError: false, displayMode: false, output: 'html',
+    macros: { '\\teal': '\\textcolor{#' + COLORS.tealText + '}{#1}', '\\yellow': '\\textcolor{#' + COLORS.yellow + '}{#1}',
+      '\\coral': '\\textcolor{#' + COLORS.coral + '}{#1}' },
     trust: function (ctx) { return ctx.command === '\\htmlClass'; },
     strict: function (code) { return code === 'htmlExtension' ? 'ignore' : 'warn'; } };
 }
@@ -89,6 +92,7 @@ function transform(sel, t) {
     var ink = getComputedStyle(el).color;
     var flown = 0;
     el.querySelectorAll('[class*="wk-"]').forEach(function (piece) {
+      if (piece.hasAttribute('data-reveal')) return;
       var tag = tagOf(piece);
       var old = from.querySelector('.' + tag);
       if (!old) { tl.fromTo(piece, { opacity: 0 }, { opacity: 1, duration: 0.5 }, t + 1.2); return; }
@@ -108,6 +112,16 @@ function transform(sel, t) {
     tl.to(from, { opacity: 0.45, duration: 0.6 }, after + 0.4);
   });
 }
+// A piece held back while its line is written, and shown later by reveal().
+function holdBack(sel) {
+  document.querySelectorAll(sel).forEach(function (el) { el.setAttribute('data-reveal', ''); });
+  tl.set(sel, { opacity: 0 }, 0);
+}
+function reveal(sel, t) { tl.to(sel, { opacity: 1, duration: 0.5, ease: 'power2.out' }, t); }
+function pulse(sel, t, k) {
+  tl.fromTo(sel, { scale: 1 }, { scale: k || 1.15, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut',
+    transformOrigin: '50% 50%', immediateRender: false }, t);
+}
 function strike(sel, t) {
   tl.fromTo(sel, { backgroundImage: 'linear-gradient(' + COLORS.coral + ',' + COLORS.coral + ')', backgroundRepeat: 'no-repeat',
     backgroundPosition: '0% 55%', backgroundSize: '0% 5px' },
@@ -115,7 +129,7 @@ function strike(sel, t) {
 }
 function mark(sel, t) {
   tl.fromTo(sel, { boxShadow: '0 0 0 0px rgba(217,58,23,0)' },
-    { boxShadow: '0 0 0 5px ' + COLORS.coral, duration: 0.6, ease: 'expo.out' }, t);
+    { boxShadow: '0 0 0 5px ' + COLORS.coral + (COLORS.glow ? ', 0 0 34px ' + COLORS.glow : ''), duration: 0.6, ease: 'expo.out' }, t);
 }
 function trace(sel, t, dur) {
   dur = dur || 3;
@@ -163,6 +177,7 @@ export const WORK_SETUP_JS = String.raw`
     box.setAttribute('data-layout-allow-overlap', '');
     roll.setAttribute('data-layout-allow-overlap', '');
   });
+  document.querySelectorAll('.bd-rows, .bd-rows *').forEach(function (el) { el.setAttribute('data-layout-allow-overlap', ''); });
 `;
 
 export const workCss = (coral: string) => `
@@ -172,6 +187,16 @@ export const workCss = (coral: string) => `
   [class*="wk-"] { display: inline-block; border-radius: 6px; }
   .why { margin-left: 44px; font: 600 32px "Inter", sans-serif; color: ${coral}; white-space: nowrap; }
 `;
+
+/**
+ * The colour macros as KaTeX options (for the static check; the page builds the
+ * same from COLORS). "##" is a literal # inside a KaTeX macro.
+ */
+export const texMacros = (c: { tealText: string; yellow: string; coral: string }) => ({
+  '\\teal': `\\textcolor{#${c.tealText}}{#1}`,
+  '\\yellow': `\\textcolor{#${c.yellow}}{#1}`,
+  '\\coral': `\\textcolor{#${c.coral}}{#1}`,
+});
 
 /** The tags written in a line, for the static check: "[[a:...]]" gives "a". */
 export const texTags = (tex: string) => [...tex.matchAll(/\[\[([A-Za-z]\w*):/g)].map((m) => m[1]);

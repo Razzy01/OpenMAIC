@@ -105,6 +105,32 @@ draws in from the top-left onto the photosystem; the label "Light" appears at th
 arrow's tail; the photosystem's own label turns to the focus colour while the
 earlier "Thylakoid membrane" label dims.
 
+## Board
+
+Worked maths is drawn on the board: the generator lays out the rows, the
+captions and the moves you choose, so the craft is in what you choose.
+
+- **The caption leads, the board obeys.** Each step's caption says one thing,
+  and the move that goes with it happens as it says it: "(x − 1) cancels" and the
+  line goes through (x − 1); "A = 2" and the box goes round it. Never a move the
+  caption doesn't mention, never a caption about something that doesn't move.
+- **Show the multiplication itself.** When both sides are multiplied, write
+  each term multiplied out as its own row, strike the factors that cancel, then
+  reveal what is left. The student sees why the fractions disappear.
+- **Colour means the same thing all video.** The two things the student follows
+  (usually the two factors) keep their colours in every scene, in rows and
+  captions alike. Coral only for what cancels, becomes zero or is just found.
+- **Say why a value is chosen** in the caption before the substitution row is
+  written ("x = 1 makes (x − 1) zero…"), then strike the term that vanishes.
+- **Few rows, big maths.** At most five rows a scene; the line the scene works
+  from goes in the pin, not repeated as a row. Start a new scene rather than
+  crowding.
+- **Check the answer** in the last scene of the working: add the parts back, the
+  original appears, mark it.
+- **A graph is built like a teacher draws it:** axes; the asymptotes, each with
+  its caption saying why; the crossings, each with how it was found; then the
+  curve traced branch by branch.
+
 ## Chat
 
 When a student asks to see something visually ("show me", "I can't picture
