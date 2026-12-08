@@ -1,0 +1,167 @@
+{
+  "title": "How Enzymes Speed Up Reactions",
+  "idea": "An enzyme speeds up a reaction by its active site changing shape slightly to grip the substrate, lowering the activation energy needed, then releasing the products unchanged.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Substrate Meets Enzyme",
+      "picture": "A large enzyme molecule drawn as a rounded shape with a small notch (active site) on its surface. A substrate molecule is shown as a small shape that roughly matches the notch, floating nearby.",
+      "steps": [
+        {
+          "say": "Here is an enzyme with a notch called the active site, and a substrate molecule floating nearby.",
+          "show": "Enzyme with labeled active site, substrate labeled and separate."
+        },
+        {
+          "say": "The substrate collides with the active site and begins to fit into it.",
+          "show": "Substrate moves toward the active site and touches it."
+        },
+        {
+          "say": "The active site changes shape slightly to grip the substrate tightly, like a hand closing.",
+          "show": "Active site edges curve inward around the substrate; label 'induced fit' appears."
+        },
+        {
+          "say": "Now the enzyme and substrate are locked together as an enzyme-substrate complex.",
+          "show": "Label 'enzyme-substrate complex' points to the combined structure."
+        }
+      ]
+    },
+    {
+      "title": "Lowering Activation Energy",
+      "picture": "A simple energy graph: vertical axis labeled 'energy', horizontal axis labeled 'progress of reaction'. A curve shows the energy needed for the reaction without an enzyme (high peak).",
+      "steps": [
+        {
+          "say": "Without an enzyme, the reaction needs a lot of energy to get started. This is the activation energy.",
+          "show": "Curve with high peak, label 'activation energy' with a bracket from start to peak."
+        },
+        {
+          "say": "When the enzyme grips the substrate, it strains the bonds and lowers the energy needed.",
+          "show": "A second, lower curve appears with a smaller peak; label 'with enzyme'."
+        },
+        {
+          "say": "The reaction can now happen easily at normal body temperature.",
+          "show": "Arrow shows reaction proceeding from substrate to products along the lower curve."
+        }
+      ]
+    },
+    {
+      "title": "Products Leave, Enzyme Reused",
+      "picture": "The enzyme-substrate complex from scene one. The substrate is now split into two smaller product molecules, still held in the active site.",
+      "steps": [
+        {
+          "say": "The substrate has been converted into two product molecules.",
+          "show": "Substrate shape changes into two smaller product shapes, labeled 'products'."
+        },
+        {
+          "say": "The active site relaxes and releases the products, and the enzyme is unchanged and reused.",
+          "show": "Products move away from the enzyme; label 'products leave, enzyme reused'."
+        },
+        {
+          "say": "But high temperature denatures the enzyme, so the active site loses its shape and the substrate no longer fits.",
+          "show": "Enzyme shape distorts, active site misshapen; label 'denatured by high temperature'."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Substrate Meets Enzyme",
+        "picture": "A large enzyme molecule drawn as a rounded shape with a small notch (active site) on its surface. A substrate molecule is shown as a small shape that roughly matches the notch, floating nearby.",
+        "start": 0,
+        "end": 33.4,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is an enzyme with a notch called the active site, and a substrate molecule floating nearby.",
+            "show": "Enzyme with labeled active site, substrate labeled and separate.",
+            "start": 0.6,
+            "end": 10
+          },
+          {
+            "n": 2,
+            "say": "The substrate collides with the active site and begins to fit into it.",
+            "show": "Substrate moves toward the active site and touches it.",
+            "start": 10,
+            "end": 17.6
+          },
+          {
+            "n": 3,
+            "say": "The active site changes shape slightly to grip the substrate tightly, like a hand closing.",
+            "show": "Active site edges curve inward around the substrate; label 'induced fit' appears.",
+            "start": 17.6,
+            "end": 26.2
+          },
+          {
+            "n": 4,
+            "say": "Now the enzyme and substrate are locked together as an enzyme-substrate complex.",
+            "show": "Label 'enzyme-substrate complex' points to the combined structure.",
+            "start": 26.2,
+            "end": 33.4
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Lowering Activation Energy",
+        "picture": "A simple energy graph: vertical axis labeled 'energy', horizontal axis labeled 'progress of reaction'. A curve shows the energy needed for the reaction without an enzyme (high peak).",
+        "start": 33.4,
+        "end": 58.9,
+        "steps": [
+          {
+            "n": 5,
+            "say": "Without an enzyme, the reaction needs a lot of energy to get started. This is the activation energy.",
+            "show": "Curve with high peak, label 'activation energy' with a bracket from start to peak.",
+            "start": 34.2,
+            "end": 44
+          },
+          {
+            "n": 6,
+            "say": "When the enzyme grips the substrate, it strains the bonds and lowers the energy needed.",
+            "show": "A second, lower curve appears with a smaller peak; label 'with enzyme'.",
+            "start": 44,
+            "end": 52.5
+          },
+          {
+            "n": 7,
+            "say": "The reaction can now happen easily at normal body temperature.",
+            "show": "Arrow shows reaction proceeding from substrate to products along the lower curve.",
+            "start": 52.5,
+            "end": 58.9
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Products Leave, Enzyme Reused",
+        "picture": "The enzyme-substrate complex from scene one. The substrate is now split into two smaller product molecules, still held in the active site.",
+        "start": 58.9,
+        "end": 85.9,
+        "steps": [
+          {
+            "n": 8,
+            "say": "The substrate has been converted into two product molecules.",
+            "show": "Substrate shape changes into two smaller product shapes, labeled 'products'.",
+            "start": 59.7,
+            "end": 65.6
+          },
+          {
+            "n": 9,
+            "say": "The active site relaxes and releases the products, and the enzyme is unchanged and reused.",
+            "show": "Products move away from the enzyme; label 'products leave, enzyme reused'.",
+            "start": 65.6,
+            "end": 74.1
+          },
+          {
+            "n": 10,
+            "say": "But high temperature denatures the enzyme, so the active site loses its shape and the substrate no longer fits.",
+            "show": "Enzyme shape distorts, active site misshapen; label 'denatured by high temperature'.",
+            "start": 74.1,
+            "end": 84.4
+          }
+        ]
+      }
+    ],
+    "total": 86
+  }
+}

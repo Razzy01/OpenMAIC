@@ -1,0 +1,167 @@
+{
+  "title": "Partial Fractions with Two Linear Factors",
+  "idea": "A rational expression with distinct linear factors in the denominator can be split into partial fractions by solving for the unknown numerators.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Setting Up the Identity",
+      "picture": "The fraction (5x + 1) over ((x - 1)(x + 2)) written on the left, an equals sign, and blank space on the right for the partial fractions.",
+      "steps": [
+        {
+          "say": "We want to split this fraction into two simpler fractions with denominators x minus one and x plus two.",
+          "show": "Write the expression (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) with A and B as unknowns."
+        },
+        {
+          "say": "Multiply both sides by the product of the denominators to clear the fractions.",
+          "show": "Write (5x + 1) = A(x + 2) + B(x - 1)."
+        },
+        {
+          "say": "This equation must hold for all values of x, so we can choose convenient values to find A and B.",
+          "show": "Highlight the equation and add a note: 'true for all x'."
+        }
+      ]
+    },
+    {
+      "title": "Finding A and B",
+      "picture": "The equation (5x + 1) = A(x + 2) + B(x - 1) displayed prominently, with space below for substituting values.",
+      "steps": [
+        {
+          "say": "Substitute x equals one to eliminate B, since the term with B becomes zero.",
+          "show": "Write: Let x = 1. Then 5(1) + 1 = A(1 + 2) + B(1 - 1), so 6 = 3A."
+        },
+        {
+          "say": "Solving gives A equals two.",
+          "show": "Write A = 2 next to the equation."
+        },
+        {
+          "say": "Now substitute x equals minus two to eliminate A and find B.",
+          "show": "Write: Let x = -2. Then 5(-2) + 1 = A(-2 + 2) + B(-2 - 1), so -9 = -3B."
+        },
+        {
+          "say": "Solving gives B equals three.",
+          "show": "Write B = 3 next to the equation."
+        }
+      ]
+    },
+    {
+      "title": "The Final Answer",
+      "picture": "The original fraction on the left, an equals sign, and the partial fractions with A and B filled in on the right.",
+      "steps": [
+        {
+          "say": "Now substitute the values of A and B back into the partial fractions.",
+          "show": "Write (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2)."
+        },
+        {
+          "say": "So the original fraction splits into two simpler fractions, each with a linear denominator.",
+          "show": "Box the final answer: 2/(x - 1) + 3/(x + 2)."
+        },
+        {
+          "say": "The key idea is that distinct linear factors allow us to split the fraction and solve for the constants.",
+          "show": "Display the final answer with a checkmark and the note: 'Distinct linear factors → partial fractions with constants A and B.'"
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Setting Up the Identity",
+        "picture": "The fraction (5x + 1) over ((x - 1)(x + 2)) written on the left, an equals sign, and blank space on the right for the partial fractions.",
+        "start": 0,
+        "end": 29.2,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We want to split this fraction into two simpler fractions with denominators x minus one and x plus two.",
+            "show": "Write the expression (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) with A and B as unknowns.",
+            "start": 0.6,
+            "end": 10.9
+          },
+          {
+            "n": 2,
+            "say": "Multiply both sides by the product of the denominators to clear the fractions.",
+            "show": "Write (5x + 1) = A(x + 2) + B(x - 1).",
+            "start": 10.9,
+            "end": 18.5
+          },
+          {
+            "n": 3,
+            "say": "This equation must hold for all values of x, so we can choose convenient values to find A and B.",
+            "show": "Highlight the equation and add a note: 'true for all x'.",
+            "start": 18.5,
+            "end": 29.2
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Finding A and B",
+        "picture": "The equation (5x + 1) = A(x + 2) + B(x - 1) displayed prominently, with space below for substituting values.",
+        "start": 29.2,
+        "end": 53.7,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Substitute x equals one to eliminate B, since the term with B becomes zero.",
+            "show": "Write: Let x = 1. Then 5(1) + 1 = A(1 + 2) + B(1 - 1), so 6 = 3A.",
+            "start": 30,
+            "end": 38.1
+          },
+          {
+            "n": 5,
+            "say": "Solving gives A equals two.",
+            "show": "Write A = 2 next to the equation.",
+            "start": 38.1,
+            "end": 42.3
+          },
+          {
+            "n": 6,
+            "say": "Now substitute x equals minus two to eliminate A and find B.",
+            "show": "Write: Let x = -2. Then 5(-2) + 1 = A(-2 + 2) + B(-2 - 1), so -9 = -3B.",
+            "start": 42.3,
+            "end": 49.5
+          },
+          {
+            "n": 7,
+            "say": "Solving gives B equals three.",
+            "show": "Write B = 3 next to the equation.",
+            "start": 49.5,
+            "end": 53.7
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "The Final Answer",
+        "picture": "The original fraction on the left, an equals sign, and the partial fractions with A and B filled in on the right.",
+        "start": 53.7,
+        "end": 82,
+        "steps": [
+          {
+            "n": 8,
+            "say": "Now substitute the values of A and B back into the partial fractions.",
+            "show": "Write (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2).",
+            "start": 54.5,
+            "end": 62.1
+          },
+          {
+            "n": 9,
+            "say": "So the original fraction splits into two simpler fractions, each with a linear denominator.",
+            "show": "Box the final answer: 2/(x - 1) + 3/(x + 2).",
+            "start": 62.1,
+            "end": 70.2
+          },
+          {
+            "n": 10,
+            "say": "The key idea is that distinct linear factors allow us to split the fraction and solve for the constants.",
+            "show": "Display the final answer with a checkmark and the note: 'Distinct linear factors → partial fractions with constants A and B.'",
+            "start": 70.2,
+            "end": 80.5
+          }
+        ]
+      }
+    ],
+    "total": 82
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "severity": "warning",
+    "code": "container_overflow",
+    "message": "Element extends outside a clipping layout container.",
+    "selector": "#s3-half-top",
+    "time": 73.9,
+    "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+    "box": {
+      "x": 145,
+      "y": -195,
+      "width": 1630,
+      "height": 815
+    },
+    "raw": "{\"code\":\"container_overflow\",\"severity\":\"warning\",\"time\":73.9,\"selector\":\"#s3-half-top\",\"message\":\"Element extends outside a clipping layout container.\",\"rect\":{\"left\":145,\"top\":-195,\"right\":1775,\"bottom\":620,\"width\":1630,\"height\":815},\"containerSelector\":\"#s3-wrap > svg:nth-of-type(1)\",\"fixHint\":\"Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.\",\"containerRect\":{\"left\":0,\"top\":0,\"right\":1920,\"bottom\":1080,\"width\":1920,\"height\":1080},\"overflow\":{\"top\":195},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":145,\"y\":-195,\"width\":1630,\"height\":815},\"firstSeen\":73.9,\"lastSeen\":93.5,\"occurrences\":3}"
+  },
+  {
+    "severity": "warning",
+    "code": "container_overflow",
+    "message": "Element extends outside a clipping layout container.",
+    "selector": "#s3-half-bot",
+    "time": 73.9,
+    "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+    "box": {
+      "x": 145,
+      "y": 620,
+      "width": 1630,
+      "height": 815
+    },
+    "raw": "{\"code\":\"container_overflow\",\"severity\":\"warning\",\"time\":73.9,\"selector\":\"#s3-half-bot\",\"message\":\"Element extends outside a clipping layout container.\",\"rect\":{\"left\":145,\"top\":620,\"right\":1775,\"bottom\":1435,\"width\":1630,\"height\":815},\"containerSelector\":\"#s3-wrap > svg:nth-of-type(1)\",\"fixHint\":\"Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.\",\"containerRect\":{\"left\":0,\"top\":0,\"right\":1920,\"bottom\":1080,\"width\":1920,\"height\":1080},\"overflow\":{\"bottom\":355},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":145,\"y\":620,\"width\":1630,\"height\":815},\"firstSeen\":73.9,\"lastSeen\":93.5,\"occurrences\":3}"
+  }
+]

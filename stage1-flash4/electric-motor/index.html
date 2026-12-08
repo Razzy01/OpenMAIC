@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { font-family: "Inter", system-ui, sans-serif; }
+.s1-label {
+  position: absolute;
+  font-size: 32px;
+  font-weight: 700;
+  color: #022B42;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.s1-grade {
+  font-size: 30px;
+  font-weight: 400;
+  color: #0A7466;
+}
+.s1-force-label {
+  font-size: 32px;
+  font-weight: 700;
+  color: #D93A17;
+}
+
+#s2-root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+#s2-root text, #s2-root .s2-lab { font-family: Inter, sans-serif; }
+.s2-lab { position: absolute; font-size: 32px; font-weight: 700; color: #022B42; white-space: nowrap; }
+.s2-sub { position: absolute; font-size: 30px; font-weight: 400; color: #5B6B75; white-space: nowrap; }
+#s2-labN, #s2-labS { font-size: 46px; }
+
+#s3-wrap { font-family: "Inter", system-ui, sans-serif; }
+#s3-wrap .s3-lbl { font-size: 32px; font-weight: 700; fill: #022B42; }
+#s3-wrap .s3-lbl-focus { font-size: 32px; font-weight: 700; fill: #D93A17; }
+#s3-wrap .s3-lbl-dim { font-size: 32px; font-weight: 400; fill: #5B6B75; }
+#s3-wrap .s3-name { font-size: 30px; font-weight: 400; fill: #5B6B75; }
+#s3-eq { position: absolute; left: 100px; top: 860px; width: 1720px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">How a DC Motor Turns</p>
+<h1 class="scene-title" id="title-1">Forces on the Coil</h1>
+<h1 class="scene-title" id="title-2">The Coil Turns</h1>
+<h1 class="scene-title" id="title-3">The Split-Ring Commutator</h1>
+<section class="scene" id="scene-1">
+<section id="s1-scene" style="position:absolute;inset:0;overflow:hidden;background:#FBF8F1;">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;">
+    <!-- North pole (left) -->
+    <rect id="s1-north" x="150" y="300" width="150" height="460" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+    <!-- South pole (right) -->
+    <rect id="s1-south" x="1620" y="300" width="150" height="460" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+
+    <!-- Coil: left vertical side -->
+    <line id="s1-left-side" x1="720" y1="360" x2="720" y2="720" stroke="#0A7466" stroke-width="9" stroke-linecap="round"/>
+    <!-- Coil: right vertical side -->
+    <line id="s1-right-side" x1="1200" y1="360" x2="1200" y2="720" stroke="#0A7466" stroke-width="9" stroke-linecap="round"/>
+    <!-- Coil: top wire -->
+    <line id="s1-top-wire" x1="720" y1="360" x2="1200" y2="360" stroke="#0A7466" stroke-width="9" stroke-linecap="round"/>
+    <!-- Coil: bottom wire -->
+    <line id="s1-bottom-wire" x1="720" y1="720" x2="1200" y2="720" stroke="#0A7466" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- Battery symbol at bottom -->
+    <line id="s1-batt-lead-left" x1="900" y1="840" x2="900" y2="865" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-batt-lead-right" x1="1020" y1="840" x2="1020" y2="865" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-batt-long" x1="885" y1="865" x2="935" y2="865" stroke="#022B42" stroke-width="5"/>
+    <line id="s1-batt-short" x1="905" y1="895" x2="1017" y2="895" stroke="#022B42" stroke-width="5"/>
+    <line id="s1-batt-join-left" x1="720" y1="720" x2="720" y2="880" stroke="#0A7466" stroke-width="6"/>
+    <line id="s1-batt-h-left" x1="720" y1="880" x2="905" y2="880" stroke="#0A7466" stroke-width="6"/>
+    <line id="s1-batt-join-right" x1="1200" y1="720" x2="1200" y2="915" stroke="#0A7466" stroke-width="6"/>
+    <line id="s1-batt-h-right" x1="1017" y1="915" x2="1200" y2="915" stroke="#0A7466" stroke-width="6"/>
+    <line id="s1-batt-v1" x1="905" y1="880" x2="905" y2="865" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-batt-v2" x1="1017" y1="915" x2="1017" y2="895" stroke="#022B42" stroke-width="4"/>
+
+    <!-- Current arrows: up the left side -->
+    <line id="s1-cur-left" x1="640" y1="620" x2="640" y2="460" stroke="#0A7466" stroke-width="5" stroke-linecap="round"/>
+    <!-- Current arrows: down the right side -->
+    <line id="s1-cur-right" x1="1280" y1="460" x2="1280" y2="620" stroke="#0A7466" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Force up (left) -->
+    <line id="s1-force-up" x1="720" y1="600" x2="720" y2="240" stroke="#D93A17" stroke-width="8" stroke-linecap="round"/>
+    <!-- Force down (right) -->
+    <line id="s1-force-down" x1="1200" y1="480" x2="1200" y2="840" stroke="#D93A17" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Pole labels -->
+  <div id="s1-n-label" class="s1-label" style="left:200px; top:790px;">N</div>
+  <div id="s1-s-label" class="s1-label" style="left:1670px; top:790px;">S</div>
+
+  <!-- Coil label -->
+  <div id="s1-coil-label" class="s1-label" style="left:820px; top:430px; color:#0A7466; font-size:30px;">Current-carrying coil</div>
+  <div id="s1-batt-label" class="s1-label" style="left:800px; top:945px; color:#022B42; font-size:30px;">Battery</div>
+
+  <!-- Current direction labels -->
+  <div id="s1-cur-up-label" class="s1-label s1-grade" style="left:420px; top:520px;">current up</div>
+  <div id="s1-cur-down-label" class="s1-label s1-grade" style="left:1310px; top:520px;">current down</div>
+
+  <!-- Force labels -->
+  <div id="s1-force-up-label" class="s1-label s1-force-label" style="left:760px; top:205px;">Force up</div>
+  <div id="s1-force-down-label" class="s1-label s1-force-label" style="left:1250px; top:830px;">Force down</div>
+</section>
+
+</section>
+<section class="scene" id="scene-2">
+<div id="s2-root">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- Magnet poles, bigger, centred vertically on the coil axis -->
+    <rect id="s2-poleN" x="140" y="270" width="170" height="560" rx="12" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+    <rect id="s2-poleS" x="1610" y="270" width="170" height="560" rx="12" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+
+    <!-- Coil group (flat, seen edge-on) -->
+    <g id="s2-coilg" stroke="#022B42" stroke-width="4" fill="none" stroke-linejoin="round">
+      <line id="s2-sideL" x1="620" y1="350" x2="620" y2="770" stroke-width="12" stroke="#12B8A1"/>
+      <line id="s2-sideR" x1="1300" y1="350" x2="1300" y2="770" stroke-width="12" stroke="#12B8A1"/>
+      <line id="s2-top" x1="620" y1="350" x2="1300" y2="350" stroke-width="4"/>
+      <line id="s2-bot" x1="620" y1="770" x2="1300" y2="770" stroke-width="4"/>
+    </g>
+
+    <!-- Rotated coil (half turn, same orientation drawn faint) -->
+    <g id="s2-coilg2" stroke="#5B6B75" stroke-width="4" fill="none" stroke-linejoin="round">
+      <line id="s2-r-sideL" x1="620" y1="350" x2="620" y2="770" stroke-width="12" stroke="#0A7466"/>
+      <line id="s2-r-sideR" x1="1300" y1="350" x2="1300" y2="770" stroke-width="12" stroke="#0A7466"/>
+      <line id="s2-r-top" x1="620" y1="350" x2="1300" y2="350"/>
+      <line id="s2-r-bot" x1="620" y1="770" x2="1300" y2="770"/>
+    </g>
+
+    <!-- Axis dot -->
+    <circle id="s2-axis" cx="960" cy="560" r="18" fill="#D93A17"/>
+
+    <!-- Force arrows on the side wires -->
+    <g id="s2-forceR">
+      <line x1="1300" y1="350" x2="1300" y2="200" stroke="#D93A17" stroke-width="6"/>
+      <polygon points="1288,222 1312,222 1300,192" fill="#D93A17"/>
+    </g>
+    <g id="s2-forceL">
+      <line x1="620" y1="770" x2="620" y2="920" stroke="#D93A17" stroke-width="6"/>
+      <polygon points="608,898 632,898 620,928" fill="#D93A17"/>
+    </g>
+
+    <!-- Curved clockwise arrow around axis -->
+    <path id="s2-cwArc" d="M 1010 410 A 170 170 0 0 1 1140 540" fill="none" stroke="#D93A17" stroke-width="7"/>
+    <polygon id="s2-cwHead" points="1126,424 1148,548 1120,540" fill="#D93A17"/>
+
+    <!-- Wobble double-headed arc (step 7) -->
+    <path id="s2-wobArc" d="M 760 400 A 250 250 0 0 0 760 720" fill="none" stroke="#D93A17" stroke-width="7"/>
+    <polygon id="s2-wobH1" points="744,404 776,420 752,436" fill="#D93A17"/>
+    <polygon id="s2-wobH2" points="744,716 752,684 776,700" fill="#D93A17"/>
+  </svg>
+
+  <div class="s2-lab" id="s2-labN" style="left:180px; top:196px">N</div>
+  <div class="s2-lab" id="s2-labS" style="left:1648px; top:196px">S</div>
+  <div class="s2-lab" id="s2-labUp" style="left:1350px; top:290px; color:#D93A17">up</div>
+  <div class="s2-lab" id="s2-labDown" style="left:450px; top:850px; color:#D93A17">down</div>
+  <div class="s2-lab" id="s2-labAxis" style="left:1004px; top:610px">axis</div>
+  <div class="s2-lab" id="s2-labQ" style="left:986px; top:232px; font-size:60px; color:#D93A17">?</div>
+</div>
+
+</section>
+<section class="scene" id="scene-3">
+<div id="s3-wrap" style="position:absolute;inset:0">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+  <!-- battery / circuit feed -->
+  <path id="s3-wire-left" d="M 300 980 L 300 620 L 700 620" fill="none" stroke="#022B42" stroke-width="4"/>
+  <path id="s3-wire-right" d="M 1620 980 L 1620 620 L 1220 620" fill="none" stroke="#022B42" stroke-width="4"/>
+  <rect id="s3-bat" x="860" y="940" width="200" height="70" rx="8" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+  <path id="s3-bat-minus" d="M 900 975 L 940 975" stroke="#022B42" stroke-width="4"/>
+  <path id="s3-bat-plus" d="M 980 955 L 980 995 M 960 975 L 1000 975" stroke="#022B42" stroke-width="4"/>
+
+  <!-- fixed brushes -->
+  <rect id="s3-brush-top" x="880" y="470" width="160" height="44" rx="6" fill="#022B42" stroke="#022B42" stroke-width="4"/>
+  <rect id="s3-brush-bot" x="880" y="726" width="160" height="44" rx="6" fill="#022B42" stroke="#022B42" stroke-width="4"/>
+
+  <!-- split ring around the axis -->
+  <circle id="s3-ring-bg" cx="960" cy="620" r="150" fill="none" stroke="#E3EEF2" stroke-width="4"/>
+  <path id="s3-half-top" d="M 145 620 A 150 150 0 0 1 1775 620" fill="none" stroke="#12B8A1" stroke-width="18" stroke-linecap="butt"/>
+  <path id="s3-half-bot" d="M 1775 620 A 150 150 0 0 1 145 620" fill="none" stroke="#12B8A1" stroke-width="18" stroke-linecap="butt"/>
+  <circle id="s3-axis" cx="960" cy="620" r="12" fill="#022B42"/>
+  <path id="s3-coil-l" d="M 600 620 L 700 620" fill="none" stroke="#022B42" stroke-width="4"/>
+  <path id="s3-coil-r" d="M 1220 620 L 1320 620" fill="none" stroke="#022B42" stroke-width="4"/>
+
+  <!-- current arrows on coil -->
+  <path id="s3-cur-a" d="M 660 560 L 700 560" fill="none" stroke="#D93A17" stroke-width="4"/>
+  <path id="s3-cur-a-head" d="M 700 560 L 686 552 M 700 560 L 686 568" fill="none" stroke="#D93A17" stroke-width="4"/>
+  <path id="s3-cur-b" d="M 1220 680 L 1260 680" fill="none" stroke="#D93A17" stroke-width="4"/>
+  <path id="s3-cur-b-head" d="M 1260 680 L 1246 672 M 1260 680 L 1246 688" fill="none" stroke="#D93A17" stroke-width="4"/>
+
+  <!-- force arrows step 10 -->
+  <path id="s3-f-up" d="M 700 460 L 700 340" fill="none" stroke="#EE4623" stroke-width="6"/>
+  <path id="s3-f-up-head" d="M 700 340 L 686 360 M 700 340 L 714 360" fill="none" stroke="#EE4623" stroke-width="6"/>
+  <path id="s3-f-dn" d="M 1220 780 L 1220 900" fill="none" stroke="#EE4623" stroke-width="6"/>
+  <path id="s3-f-dn-head" d="M 1220 900 L 1206 880 M 1220 900 L 1234 880" fill="none" stroke="#EE4623" stroke-width="6"/>
+
+  <!-- rotation arc -->
+  <path id="s3-rot" d="M 1140 470 A 170 170 0 0 1 1230 530" fill="none" stroke="#D93A17" stroke-width="5"/>
+  <path id="s3-rot-head" d="M 1230 530 L 1208 522 M 1230 530 L 1218 512" fill="none" stroke="#D93A17" stroke-width="5"/>
+</svg>
+
+<!-- labels -->
+<div id="s3-l-top" style="position:absolute;left:1120px;top:340px" class="s3-lbl">Split ring</div>
+<div id="s3-l-bot" style="position:absolute;left:1120px;top:830px" class="s3-lbl">Split ring</div>
+<div id="s3-l-brush" style="position:absolute;left:640px;top:452px" class="s3-lbl">Brush</div>
+<div id="s3-l-brush2" style="position:absolute;left:640px;top:742px" class="s3-lbl">Brush</div>
+<div id="s3-l-cur" style="position:absolute;left:560px;top:500px" class="s3-lbl">Current</div>
+<div id="s3-l-rev" style="position:absolute;left:520px;top:620px" class="s3-lbl-focus">Current reversed</div>
+<div id="s3-l-spin" style="position:absolute;left:1240px;top:360px" class="s3-lbl-focus">Keeps turning</div>
+</div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  // Graphs: the model describes them, this code plots every point.
+  const COLORS = {"ground":"#FBF8F1","ink":"#022B42","teal":"#12B8A1","tealText":"#0A7466","coral":"#D93A17","coralFill":"#EE4623","yellow":"#F5D65B","soft":"#E3EEF2","dim":"#5B6B75"};
+
+function compileExpr(src) {
+  var s = String(src).replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/[·×]/g, '*').replace(/−/g, '-').replace(/π/g, 'pi');
+  var i = 0;
+  var FN = {
+    asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+    sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, abs: Math.abs, exp: Math.exp,
+    ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; }
+  };
+  var NAMES = ['asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'exp', 'ln', 'log'];
+  function fail(m) { throw new Error('cannot read the formula "' + src + '": ' + m); }
+  function bin(op, a, b) {
+    if (op === '+') return function (x) { return a(x) + b(x); };
+    if (op === '-') return function (x) { return a(x) - b(x); };
+    if (op === '*') return function (x) { return a(x) * b(x); };
+    if (op === '/') return function (x) { return a(x) / b(x); };
+    return function (x) { return Math.pow(a(x), b(x)); };
+  }
+  function startsFactor(c) { return c !== undefined && /[0-9.a-zA-Z(]/.test(c); }
+  function expr() {
+    var f = term();
+    while (s[i] === '+' || s[i] === '-') { var op = s[i++]; f = bin(op, f, term()); }
+    return f;
+  }
+  function term() {
+    var f = unary();
+    for (;;) {
+      var c = s[i];
+      if (c === '*' || c === '/') { i++; f = bin(c, f, unary()); }
+      else if (startsFactor(c)) f = bin('*', f, power());
+      else return f;
+    }
+  }
+  function unary() {
+    if (s[i] === '-') { i++; var f = unary(); return function (x) { return -f(x); }; }
+    if (s[i] === '+') { i++; return unary(); }
+    return power();
+  }
+  function power() {
+    var b = atom();
+    if (s[i] === '^') { i++; return bin('^', b, unary()); }
+    return b;
+  }
+  function atom() {
+    var c = s[i];
+    if (c === undefined) fail('it ends too early');
+    if (c === '(') {
+      i++;
+      var inner = expr();
+      if (s[i] !== ')') fail('a bracket is not closed');
+      i++;
+      return inner;
+    }
+    var num = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if (num) { i += num[0].length; var n = parseFloat(num[0]); return function () { return n; }; }
+    var word = /^[a-zA-Z]+/.exec(s.slice(i));
+    if (!word) fail('unexpected "' + c + '"');
+    var w = word[0];
+    for (var k = 0; k < NAMES.length; k++) {
+      if (w.indexOf(NAMES[k]) === 0) {
+        var g = FN[NAMES[k]];
+        i += NAMES[k].length;
+        var arg = s[i] === '(' ? atom() : power();
+        return function (x) { return g(arg(x)); };
+      }
+    }
+    if (w.indexOf('pi') === 0) { i += 2; return function () { return Math.PI; }; }
+    if (w[0] === 'x') { i++; return function (x) { return x; }; }
+    if (w[0] === 'e') { i++; return function () { return Math.E; }; }
+    fail('unknown name "' + w + '" (write the formula in x)');
+  }
+  var f = expr();
+  if (i < s.length) fail('unexpected "' + s[i] + '"');
+  return f;
+}
+
+
+function graph(sel, spec) {
+  try { drawGraph(sel, spec || {}); } catch (err) { console.error('graph(' + sel + '): ' + (err && err.message)); }
+}
+function drawGraph(sel, spec) {
+  var host = document.querySelector(sel);
+  if (!host) throw new Error('there is no element ' + sel + ' in the html');
+  var id = host.id;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  function range(r, name) {
+    if (!r || r.length !== 2 || !(Number(r[0]) < Number(r[1]))) throw new Error(name + ' must be [smallest, largest]');
+    return [Number(r[0]), Number(r[1])];
+  }
+  var xr = range(spec.x, 'x'), yr = range(spec.y, 'y');
+  var W = host.clientWidth || 900, H = host.clientHeight || 600;
+  var L = 76, R = 40, T = 30, B = 56;
+  function X(v) { return L + (v - xr[0]) / (xr[1] - xr[0]) * (W - L - R); }
+  function Y(v) { return H - B - (v - yr[0]) / (yr[1] - yr[0]) * (H - T - B); }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function nice(span) {
+    var raw = span / 8, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), unit = raw / mag;
+    return (unit < 1.5 ? 1 : unit < 3.5 ? 2 : unit < 7.5 ? 5 : 10) * mag;
+  }
+  function ticks(r, step) {
+    var out = [], first = Math.ceil(r[0] / step - 1e-9);
+    for (var k = first; k * step <= r[1] + 1e-9; k++) out.push(Math.round(k * step * 1e6) / 1e6);
+    return out;
+  }
+  function fmt(v) { var t = Math.round(v * 1000) / 1000; if (t === 0) t = 0; return String(t).replace('-', '−'); }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function color(name, fallback) { return COLORS[name] || fallback; }
+  var step = spec.step || [], xs = Number(step[0]) || nice(xr[1] - xr[0]), ys = Number(step[1]) || nice(yr[1] - yr[0]);
+  var ax = xr[0] <= 0 && xr[1] >= 0 ? X(0) : L, ay = yr[0] <= 0 && yr[1] >= 0 ? Y(0) : H - B;
+  var ink = COLORS.ink, dim = COLORS.dim, soft = COLORS.soft;
+  var svg = [];
+  svg.push('<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0;overflow:visible">');
+  svg.push('<defs><clipPath id="' + id + '-clip"><rect x="' + (L - 4) + '" y="' + (T - 4) + '" width="' + (W - L - R + 8) + '" height="' + (H - T - B + 8) + '"/></clipPath>');
+  svg.push('<marker id="' + id + '-tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + ink + '"/></marker></defs>');
+  svg.push('<g id="' + id + '-axes">');
+  ticks(xr, xs).forEach(function (v) {
+    svg.push('<line x1="' + r1(X(v)) + '" y1="' + T + '" x2="' + r1(X(v)) + '" y2="' + (H - B) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(X(v) - ax) > 1) svg.push('<text x="' + r1(X(v)) + '" y="' + r1(ay + 34) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  ticks(yr, ys).forEach(function (v) {
+    svg.push('<line x1="' + L + '" y1="' + r1(Y(v)) + '" x2="' + (W - R) + '" y2="' + r1(Y(v)) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(Y(v) - ay) > 1) svg.push('<text x="' + r1(ax - 12) + '" y="' + r1(Y(v) + 8) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  svg.push('<line x1="' + (L - 10) + '" y1="' + r1(ay) + '" x2="' + (W - R + 14) + '" y2="' + r1(ay) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<line x1="' + r1(ax) + '" y1="' + (H - B + 10) + '" x2="' + r1(ax) + '" y2="' + (T - 14) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<text x="' + (W - R + 18) + '" y="' + r1(ay + 10) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.xLabel || 'x') + '</text>');
+  svg.push('<text x="' + r1(ax + 14) + '" y="' + (T - 4) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.yLabel || 'y') + '</text>');
+  svg.push('</g>');
+
+  var span = yr[1] - yr[0];
+  var defaults = ['teal', 'coral', 'ink'];
+  (spec.curves || []).forEach(function (c, n) {
+    if (!c.id) throw new Error('every curve needs an id');
+    var d = '';
+    if (c.f) {
+      var f = compileExpr(c.f);
+      var from = c.from !== undefined ? Number(c.from) : xr[0], to = c.to !== undefined ? Number(c.to) : xr[1];
+      var steps = 480, pen = false, last = null;
+      for (var k = 0; k <= steps; k++) {
+        var x = from + (to - from) * k / steps, y = f(x);
+        var ok = isFinite(y) && y > yr[0] - 3 * span && y < yr[1] + 3 * span && !(last !== null && Math.abs(y - last) > span);
+        if (ok) { d += (pen ? 'L' : 'M') + r1(X(x)) + ',' + r1(Y(y)); pen = true; } else pen = false;
+        last = isFinite(y) ? y : null;
+      }
+    } else if (c.points && c.points.length > 1) {
+      var p = c.points.map(function (q) { return [X(Number(q[0])), Y(Number(q[1]))]; });
+      d = 'M' + r1(p[0][0]) + ',' + r1(p[0][1]);
+      for (var j = 0; j < p.length - 1; j++) {
+        if (c.smooth === false || p.length < 3) { d += 'L' + r1(p[j + 1][0]) + ',' + r1(p[j + 1][1]); continue; }
+        var p0 = p[j - 1] || p[j], p1 = p[j], p2 = p[j + 1], p3 = p[j + 2] || p2;
+        d += 'C' + r1(p1[0] + (p2[0] - p0[0]) / 6) + ',' + r1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
+          r1(p2[0] - (p3[0] - p1[0]) / 6) + ',' + r1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + r1(p2[0]) + ',' + r1(p2[1]);
+      }
+    } else throw new Error('curve ' + c.id + ' needs f (a formula in x) or points');
+    if (!d) throw new Error('curve ' + c.id + ' has no point inside the y range; widen y');
+    svg.push('<path id="' + esc(c.id) + '" d="' + d + '" fill="none" stroke="' + color(c.color, COLORS[defaults[n % 3]]) + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#' + id + '-clip)"/>');
+  });
+  (spec.guides || []).forEach(function (g) {
+    if (!g.id) throw new Error('every guide needs an id');
+    var line;
+    if (g.x !== undefined) line = [X(g.x), ay, X(g.x), g.to !== undefined ? Y(g.to) : T];
+    else if (g.y !== undefined) line = [ax, Y(g.y), g.to !== undefined ? X(g.to) : W - R, Y(g.y)];
+    else throw new Error('guide ' + g.id + ' needs x or y');
+    svg.push('<line id="' + esc(g.id) + '" x1="' + r1(line[0]) + '" y1="' + r1(line[1]) + '" x2="' + r1(line[2]) + '" y2="' + r1(line[3]) + '" stroke="' + color(g.color, dim) + '" stroke-width="3" stroke-linecap="round"/>');
+  });
+  (spec.dots || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every dot needs an id and at: [x, y]');
+    svg.push('<circle id="' + esc(o.id) + '" cx="' + r1(X(o.at[0])) + '" cy="' + r1(Y(o.at[1])) + '" r="11" fill="' + color(o.color, COLORS.coral) + '" stroke="' + COLORS.ground + '" stroke-width="3"/>');
+  });
+  svg.push('</svg>');
+  host.innerHTML = svg.join('');
+
+  // Notes are HTML so they can hold typeset maths; placed beside their point.
+  (spec.notes || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every note needs an id and at: [x, y]');
+    var el = document.createElement('div');
+    el.id = o.id;
+    el.style.cssText = 'position:absolute;white-space:nowrap;color:' + color(o.color, ink) + ';font:600 30px Inter, sans-serif;';
+    if (o.tex) { el.style.fontSize = '40px'; katex.render(String(o.tex), el, { throwOnError: false, output: 'html' }); }
+    else el.textContent = String(o.text || '');
+    host.appendChild(el);
+    var px = X(o.at[0]), py = Y(o.at[1]), w = el.offsetWidth, h = el.offsetHeight, gap = 18;
+    var place = o.place || 'above-right';
+    var left = place.indexOf('left') >= 0 ? px - w - gap : place.indexOf('right') >= 0 ? px + gap : px - w / 2;
+    var top = place.indexOf('above') >= 0 ? py - h - gap : place.indexOf('below') >= 0 ? py + gap : py - h / 2;
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+  });
+}
+
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 34.6);
+  appear('#scene-2, #title-2', 35.3, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 63.2);
+  appear('#scene-3, #title-3', 63.9, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph) {
+  {
+// Pole labels appear first — the opening picture for step 1
+appear('#s1-n-label', S[0], 'rise');
+appear('#s1-s-label', S[0] + 0.15, 'rise');
+appear('#s1-coil-label', S[0] + 0.3, 'fade');
+
+// Step 2: battery + current
+appear('#s1-batt-label', S[1], 'fade');
+appear('#s1-cur-up-label', S[1] + 0.2, 'fade');
+appear('#s1-cur-down-label', S[1] + 0.35, 'fade');
+draw('#s1-cur-left', S[1] + 0.1, 0.8);
+draw('#s1-cur-right', S[1] + 0.1, 0.8);
+
+// Step 3: force up on the left
+appear('#s1-force-up-label', S[2], 'rise');
+draw('#s1-force-up', S[2] + 0.1, 0.8);
+
+// Step 4: force down on the right
+appear('#s1-force-down-label', S[3], 'rise');
+draw('#s1-force-down', S[3] + 0.1, 0.8);
+
+  }
+  })([0.6,9.6,18.9,26.6], 0, 35.1, appear, draw, travel, dim, focus, hide, camera, graph);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph) {
+  {
+// Opening picture: the coil between poles with forces already present (context from Scene 1)
+appear('#s2-poleN', T0 + 0.1);
+appear('#s2-poleS', T0 + 0.1);
+draw('#s2-sideL', T0 + 0.2, 0.7);
+draw('#s2-sideR', T0 + 0.2, 0.7);
+draw('#s2-top', T0 + 0.4, 0.7);
+draw('#s2-bot', T0 + 0.4, 0.7);
+draw('#s2-forceR', T0 + 0.8, 0.7);
+draw('#s2-forceL', T0 + 0.8, 0.7);
+appear('#s2-labN', T0 + 0.1, 'fade');
+appear('#s2-labS', T0 + 0.1, 'fade');
+appear('#s2-labUp', T0 + 0.9, 'fade');
+appear('#s2-labDown', T0 + 0.9, 'fade');
+
+// Step 5 (S[0] = 35.9): axis dot + clockwise curved arrow
+appear('#s2-axis', S[0] + 0.3, 'pop');
+appear('#s2-labAxis', S[0] + 0.5, 'fade');
+draw('#s2-cwArc', S[0] + 0.7, 0.8);
+appear('#s2-cwHead', S[0] + 1.2, 'pop');
+
+// Step 6 (S[1] = 45.3): half-turn coil swapped, arc removed, question mark
+dim('#s2-sideL', S[1] + 0.2);
+dim('#s2-sideR', S[1] + 0.2);
+dim('#s2-top', S[1] + 0.2);
+dim('#s2-bot', S[1] + 0.2);
+draw('#s2-r-sideL', S[1] + 0.3, 0.8);
+draw('#s2-r-sideR', S[1] + 0.3, 0.8);
+draw('#s2-r-top', S[1] + 0.5, 0.8);
+draw('#s2-r-bot', S[1] + 0.5, 0.8);
+hide('#s2-cwArc', S[1] + 0.2);
+hide('#s2-cwHead', S[1] + 0.2);
+appear('#s2-labQ', S[1] + 1.0, 'pop');
+dim('#s2-forceR', S[1] + 0.2);
+dim('#s2-forceL', S[1] + 0.2);
+dim('#s2-labUp', S[1] + 0.2);
+dim('#s2-labDown', S[1] + 0.2);
+
+// Step 7 (S[2] = 55.1): wobble double-headed arc
+hide('#s2-labQ', S[2] + 0.2);
+dim('#s2-r-sideL', S[2] + 0.2);
+dim('#s2-r-sideR', S[2] + 0.2);
+dim('#s2-r-top', S[2] + 0.2);
+dim('#s2-r-bot', S[2] + 0.2);
+draw('#s2-wobArc', S[2] + 0.4, 0.9);
+appear('#s2-wobH1', S[2] + 1.0, 'pop');
+appear('#s2-wobH2', S[2] + 1.0, 'pop');
+dim('#s2-axis', S[2] + 0.2);
+dim('#s2-labAxis', S[2] + 0.2);
+
+  }
+  })([35.9,45.3,55.1], 35.1, 63.7, appear, draw, travel, dim, focus, hide, camera, graph);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph) {
+  {
+draw('#s3-half-top', S[0], 0.8);
+draw('#s3-half-bot', S[0] + 0.15, 0.8);
+appear('#s3-axis', S[0] + 0.1, 'pop');
+draw('#s3-wire-left', S[0] + 0.3, 0.7);
+draw('#s3-wire-right', S[0] + 0.3, 0.7);
+draw('#s3-bat', S[0] + 0.45, 0.6);
+appear('#s3-bat-minus', S[0] + 0.6);
+appear('#s3-bat-plus', S[0] + 0.6);
+draw('#s3-brush-top', S[0] + 0.55, 0.6);
+draw('#s3-brush-bot', S[0] + 0.55, 0.6);
+appear('#s3-l-top', S[0] + 0.85, 'rise');
+appear('#s3-l-bot', S[0] + 0.9, 'rise');
+appear('#s3-l-brush', S[0] + 1.0, 'fade');
+appear('#s3-l-brush2', S[0] + 1.05, 'fade');
+
+draw('#s3-coil-l', S[1], 0.7);
+draw('#s3-coil-r', S[1], 0.7);
+draw('#s3-cur-a', S[1] + 0.5, 0.6);
+appear('#s3-cur-a-head', S[1] + 0.9);
+draw('#s3-cur-b', S[1] + 0.5, 0.6);
+appear('#s3-cur-b-head', S[1] + 0.9);
+appear('#s3-l-cur', S[1] + 1.0, 'fade');
+dim('#s3-l-top', S[1] + 1.0);
+dim('#s3-l-bot', S[1] + 1.05);
+dim('#s3-l-brush', S[1] + 0.95);
+dim('#s3-l-brush2', S[1] + 1.0);
+appear('#s3-l-rev', S[1] + 1.1, 'pop');
+
+draw('#s3-f-up', S[2], 0.7);
+appear('#s3-f-up-head', S[2] + 0.6);
+draw('#s3-f-dn', S[2], 0.7);
+appear('#s3-f-dn-head', S[2] + 0.6);
+draw('#s3-rot', S[2] + 0.7, 0.8);
+appear('#s3-rot-head', S[2] + 1.3);
+dim('#s3-l-rev', S[2] + 0.6);
+dim('#s3-l-cur', S[2] + 0.4);
+appear('#s3-l-spin', S[2] + 0.8, 'pop');
+
+  }
+  })([64.5,74.3,83.7], 63.7, 95.4, appear, draw, travel, dim, focus, hide, camera, graph);
+    tl.set({}, {}, 96);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

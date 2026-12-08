@@ -1,0 +1,167 @@
+{
+  "title": "How a DC Motor Turns",
+  "idea": "Opposite forces on the two sides of a current-carrying coil make it turn, and a split-ring commutator reverses the current every half turn so the turning continues in the same direction.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Forces on the Coil",
+      "picture": "Side view: a rectangular coil seen edge-on between two flat magnet poles, North on the left labelled N, South on the right labelled S; the coil has two vertical sides, left side and right side, joined by top and bottom wires; no arrows yet.",
+      "steps": [
+        {
+          "say": "Here is a coil of wire sitting between the north and south poles of a magnet.",
+          "show": "Coil rectangle drawn between the two poles; labels N on the left pole and S on the right pole appear."
+        },
+        {
+          "say": "A battery sends current around the coil, going up the left side and down the right side.",
+          "show": "A battery symbol is added at the bottom; small arrows on the coil show current rising on the left side and falling on the right side."
+        },
+        {
+          "say": "Using Fleming's left-hand rule, the left side feels a force pushing it upwards.",
+          "show": "A bold upward arrow appears on the left side of the coil, labelled Force up."
+        },
+        {
+          "say": "The right side carries current the other way, so its force points downwards, exactly opposite.",
+          "show": "A bold downward arrow appears on the right side, labelled Force down, matching the length of the left arrow."
+        }
+      ]
+    },
+    {
+      "title": "The Coil Turns",
+      "picture": "The same side view of coil between N and S poles, now shown with a centre pivot point and the up and down force arrows still on the two sides.",
+      "steps": [
+        {
+          "say": "One side is pushed up and the other pushed down, so the coil spins about its centre.",
+          "show": "A dot marks the turning axis at the centre; a curved arrow appears around it showing clockwise rotation."
+        },
+        {
+          "say": "After half a turn the sides have swapped places, so the same forces would now pull it back.",
+          "show": "The coil is redrawn rotated half a turn, with curved arrow changing to show it would reverse; a small question mark appears."
+        },
+        {
+          "say": "So a plain coil would stop and rock back and forth instead of going round.",
+          "show": "A double-headed curved arrow shows the coil wobbling back and forth between two positions."
+        }
+      ]
+    },
+    {
+      "title": "The Split-Ring Commutator",
+      "picture": "Zoom into the coil ends at the axis, where a two-piece split ring (two half rings with a gap) touches two fixed carbon brushes connected to the battery.",
+      "steps": [
+        {
+          "say": "The coil ends connect to a split ring, made of two half circles separated by a small gap.",
+          "show": "Two half rings drawn around the axis with a visible gap; labels Split ring on each half. Two brush blocks touch the ring, labelled Brush, with wires from the battery."
+        },
+        {
+          "say": "At each half turn the gap passes the brushes, so the current in the coil reverses direction.",
+          "show": "Coil shown at the half-turn position: brushes touching the opposite half ring; current arrows on the coil flip direction."
+        },
+        {
+          "say": "The force on each side now points the same way as before, so the coil keeps turning one way.",
+          "show": "Up and down force arrows reappear, now always pushing the coil the same rotational way; curved arrow shows continuous spinning in one direction."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Forces on the Coil",
+        "picture": "Side view: a rectangular coil seen edge-on between two flat magnet poles, North on the left labelled N, South on the right labelled S; the coil has two vertical sides, left side and right side, joined by top and bottom wires; no arrows yet.",
+        "start": 0,
+        "end": 35.1,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is a coil of wire sitting between the north and south poles of a magnet.",
+            "show": "Coil rectangle drawn between the two poles; labels N on the left pole and S on the right pole appear.",
+            "start": 0.6,
+            "end": 9.6
+          },
+          {
+            "n": 2,
+            "say": "A battery sends current around the coil, going up the left side and down the right side.",
+            "show": "A battery symbol is added at the bottom; small arrows on the coil show current rising on the left side and falling on the right side.",
+            "start": 9.6,
+            "end": 18.9
+          },
+          {
+            "n": 3,
+            "say": "Using Fleming's left-hand rule, the left side feels a force pushing it upwards.",
+            "show": "A bold upward arrow appears on the left side of the coil, labelled Force up.",
+            "start": 18.9,
+            "end": 26.6
+          },
+          {
+            "n": 4,
+            "say": "The right side carries current the other way, so its force points downwards, exactly opposite.",
+            "show": "A bold downward arrow appears on the right side, labelled Force down, matching the length of the left arrow.",
+            "start": 26.6,
+            "end": 35.1
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "The Coil Turns",
+        "picture": "The same side view of coil between N and S poles, now shown with a centre pivot point and the up and down force arrows still on the two sides.",
+        "start": 35.1,
+        "end": 63.7,
+        "steps": [
+          {
+            "n": 5,
+            "say": "One side is pushed up and the other pushed down, so the coil spins about its centre.",
+            "show": "A dot marks the turning axis at the centre; a curved arrow appears around it showing clockwise rotation.",
+            "start": 35.9,
+            "end": 45.3
+          },
+          {
+            "n": 6,
+            "say": "After half a turn the sides have swapped places, so the same forces would now pull it back.",
+            "show": "The coil is redrawn rotated half a turn, with curved arrow changing to show it would reverse; a small question mark appears.",
+            "start": 45.3,
+            "end": 55.1
+          },
+          {
+            "n": 7,
+            "say": "So a plain coil would stop and rock back and forth instead of going round.",
+            "show": "A double-headed curved arrow shows the coil wobbling back and forth between two positions.",
+            "start": 55.1,
+            "end": 63.7
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "The Split-Ring Commutator",
+        "picture": "Zoom into the coil ends at the axis, where a two-piece split ring (two half rings with a gap) touches two fixed carbon brushes connected to the battery.",
+        "start": 63.7,
+        "end": 95.4,
+        "steps": [
+          {
+            "n": 8,
+            "say": "The coil ends connect to a split ring, made of two half circles separated by a small gap.",
+            "show": "Two half rings drawn around the axis with a visible gap; labels Split ring on each half. Two brush blocks touch the ring, labelled Brush, with wires from the battery.",
+            "start": 64.5,
+            "end": 74.3
+          },
+          {
+            "n": 9,
+            "say": "At each half turn the gap passes the brushes, so the current in the coil reverses direction.",
+            "show": "Coil shown at the half-turn position: brushes touching the opposite half ring; current arrows on the coil flip direction.",
+            "start": 74.3,
+            "end": 83.7
+          },
+          {
+            "n": 10,
+            "say": "The force on each side now points the same way as before, so the coil keeps turning one way.",
+            "show": "Up and down force arrows reappear, now always pushing the coil the same rotational way; curved arrow shows continuous spinning in one direction.",
+            "start": 83.7,
+            "end": 93.9
+          }
+        ]
+      }
+    ],
+    "total": 96
+  }
+}

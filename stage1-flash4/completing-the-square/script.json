@@ -1,0 +1,167 @@
+{
+  "title": "Completing the Square: Finding the Turning Point",
+  "idea": "Completing the square rewrites a quadratic to reveal its turning point at (−3, −4) for y = x² + 6x + 5.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Start with the quadratic",
+      "picture": "Equation y = x² + 6x + 5 written large at the top, with space below for working.",
+      "steps": [
+        {
+          "say": "We begin with the quadratic y equals x squared plus 6x plus 5, and we want to find its turning point.",
+          "show": "Equation y = x² + 6x + 5 appears at the top."
+        },
+        {
+          "say": "Focus on the x squared and 6x terms, and halve the coefficient of x, which is 6, to get 3.",
+          "show": "Highlight x² + 6x, and below write: half of 6 is 3."
+        },
+        {
+          "say": "This gives us x plus 3 all squared, which expands to x squared plus 6x plus 9.",
+          "show": "(x + 3)² is written, with a small expansion showing x² + 6x + 9."
+        }
+      ]
+    },
+    {
+      "title": "Complete the square",
+      "picture": "The expression x² + 6x is shown, with an arrow leading to (x + 3)² − 9 + 5.",
+      "steps": [
+        {
+          "say": "But we only had x squared plus 6x, not plus 9, so we must subtract 9 to keep the value the same.",
+          "show": "Write: (x + 3)² − 9, and note that this equals x² + 6x."
+        },
+        {
+          "say": "Now bring back the plus 5 from the original expression, so we have (x + 3)² − 9 + 5.",
+          "show": "Append + 5: (x + 3)² − 9 + 5."
+        },
+        {
+          "say": "Simplify the constants: negative 9 plus 5 is negative 4, giving (x + 3)² − 4.",
+          "show": "Simplify to (x + 3)² − 4, with −9 + 5 = −4 shown."
+        }
+      ]
+    },
+    {
+      "title": "Find the turning point",
+      "picture": "The completed square form (x + 3)² − 4 is shown, with a graph of y = x² + 6x + 5 beginning to appear.",
+      "steps": [
+        {
+          "say": "So y equals x plus 3 squared minus 4, and the squared term is always zero or positive.",
+          "show": "Write y = (x + 3)² − 4, and note that (x + 3)² ≥ 0."
+        },
+        {
+          "say": "The smallest value of the squared term is zero, which happens when x equals negative 3, giving y equals negative 4.",
+          "show": "Highlight that (x + 3)² = 0 when x = −3, and write y = −4 at that point."
+        },
+        {
+          "say": "So the turning point is at x equals negative 3, y equals negative 4, the lowest point of the parabola.",
+          "show": "Plot the parabola y = x² + 6x + 5 with vertex at (−3, −4) marked."
+        },
+        {
+          "say": "Completing the square turns the quadratic into a form that directly shows the turning point coordinates.",
+          "show": "Final summary: y = (x + 3)² − 4 has turning point (−3, −4)."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Start with the quadratic",
+        "picture": "Equation y = x² + 6x + 5 written large at the top, with space below for working.",
+        "start": 0,
+        "end": 31.8,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We begin with the quadratic y equals x squared plus 6x plus 5, and we want to find its turning point.",
+            "show": "Equation y = x² + 6x + 5 appears at the top.",
+            "start": 0.6,
+            "end": 11.7
+          },
+          {
+            "n": 2,
+            "say": "Focus on the x squared and 6x terms, and halve the coefficient of x, which is 6, to get 3.",
+            "show": "Highlight x² + 6x, and below write: half of 6 is 3.",
+            "start": 11.7,
+            "end": 22.4
+          },
+          {
+            "n": 3,
+            "say": "This gives us x plus 3 all squared, which expands to x squared plus 6x plus 9.",
+            "show": "(x + 3)² is written, with a small expansion showing x² + 6x + 9.",
+            "start": 22.4,
+            "end": 31.8
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Complete the square",
+        "picture": "The expression x² + 6x is shown, with an arrow leading to (x + 3)² − 9 + 5.",
+        "start": 31.8,
+        "end": 63.8,
+        "steps": [
+          {
+            "n": 4,
+            "say": "But we only had x squared plus 6x, not plus 9, so we must subtract 9 to keep the value the same.",
+            "show": "Write: (x + 3)² − 9, and note that this equals x² + 6x.",
+            "start": 32.6,
+            "end": 44.2
+          },
+          {
+            "n": 5,
+            "say": "Now bring back the plus 5 from the original expression, so we have (x + 3)² − 9 + 5.",
+            "show": "Append + 5: (x + 3)² − 9 + 5.",
+            "start": 44.2,
+            "end": 54.9
+          },
+          {
+            "n": 6,
+            "say": "Simplify the constants: negative 9 plus 5 is negative 4, giving (x + 3)² − 4.",
+            "show": "Simplify to (x + 3)² − 4, with −9 + 5 = −4 shown.",
+            "start": 54.9,
+            "end": 63.8
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Find the turning point",
+        "picture": "The completed square form (x + 3)² − 4 is shown, with a graph of y = x² + 6x + 5 beginning to appear.",
+        "start": 63.8,
+        "end": 106.7,
+        "steps": [
+          {
+            "n": 7,
+            "say": "So y equals x plus 3 squared minus 4, and the squared term is always zero or positive.",
+            "show": "Write y = (x + 3)² − 4, and note that (x + 3)² ≥ 0.",
+            "start": 64.6,
+            "end": 74.5
+          },
+          {
+            "n": 8,
+            "say": "The smallest value of the squared term is zero, which happens when x equals negative 3, giving y equals negative 4.",
+            "show": "Highlight that (x + 3)² = 0 when x = −3, and write y = −4 at that point.",
+            "start": 74.5,
+            "end": 85.6
+          },
+          {
+            "n": 9,
+            "say": "So the turning point is at x equals negative 3, y equals negative 4, the lowest point of the parabola.",
+            "show": "Plot the parabola y = x² + 6x + 5 with vertex at (−3, −4) marked.",
+            "start": 85.6,
+            "end": 96.3
+          },
+          {
+            "n": 10,
+            "say": "Completing the square turns the quadratic into a form that directly shows the turning point coordinates.",
+            "show": "Final summary: y = (x + 3)² − 4 has turning point (−3, −4).",
+            "start": 96.3,
+            "end": 105.2
+          }
+        ]
+      }
+    ],
+    "total": 107
+  }
+}

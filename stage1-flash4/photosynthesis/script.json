@@ -1,0 +1,167 @@
+{
+  "title": "The Light-Dependent Reaction",
+  "idea": "Light excites electrons in photosystem II, which are replaced by electrons from water; the electrons flow through an electron transport chain to photosystem I, and the resulting proton gradient drives ATP synthesis while NADP is reduced.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Inside the Chloroplast",
+      "picture": "A simple outline of a chloroplast: a large oval with a double-line boundary, filled with stacks of green discs (thylakoids) and a surrounding fluid (stroma). One thylakoid stack is enlarged slightly.",
+      "steps": [
+        {
+          "say": "This is a chloroplast, the organelle where photosynthesis happens in plant cells.",
+          "show": "Chloroplast outline appears with label 'Chloroplast'."
+        },
+        {
+          "say": "Inside, there are stacks of flattened sacs called thylakoids, surrounded by a fluid called the stroma.",
+          "show": "Green disc stacks labelled 'Thylakoid' and fluid area labelled 'Stroma'."
+        },
+        {
+          "say": "The light-dependent reaction takes place on the thylakoid membrane, shown here as a single enlarged membrane.",
+          "show": "Zoom into one thylakoid membrane, drawn as a horizontal double line with 'Thylakoid membrane' label."
+        }
+      ]
+    },
+    {
+      "title": "Electron Transport Chain",
+      "picture": "The enlarged thylakoid membrane is now a horizontal line. On it, two protein complexes are drawn: photosystem II on the left and photosystem I on the right, with an electron transport chain between them. The space above the membrane is the stroma; below it is the thylakoid space (lumen).",
+      "steps": [
+        {
+          "say": "Light hits photosystem II, exciting electrons to a higher energy level.",
+          "show": "Sunlight arrow hits photosystem II; an electron (small circle) pops up from it, labelled 'Excited electron'."
+        },
+        {
+          "say": "The excited electron passes along the electron transport chain to photosystem I.",
+          "show": "Arrow path from photosystem II through chain to photosystem I, with electron moving along it."
+        },
+        {
+          "say": "To replace the lost electron, water is split by photolysis, releasing electrons, protons and oxygen.",
+          "show": "Water molecule splits at photosystem II; electron enters photosystem II, protons (H+) go into thylakoid space, oxygen (O2) leaves as a small bubble labelled 'O2'."
+        }
+      ]
+    },
+    {
+      "title": "ATP and NADP",
+      "picture": "Same thylakoid membrane layout, but now the thylakoid space contains many protons (H+) and the stroma side has few. The electron transport chain is still visible; photosystem I is on the right. ATP synthase is not yet drawn.",
+      "steps": [
+        {
+          "say": "As electrons move along the chain, energy pumps protons from the stroma into the thylakoid space, building a gradient.",
+          "show": "Protons (H+) moving from stroma side through the membrane into the thylakoid space; many H+ symbols inside, few outside; label 'Proton gradient'."
+        },
+        {
+          "say": "Protons flow back through ATP synthase, a channel protein in the membrane, driving ATP production.",
+          "show": "ATP synthase drawn as a channel; H+ flow through it from thylakoid space to stroma; ADP + Pi arrow to ATP labelled 'ATP'."
+        },
+        {
+          "say": "At the end, electrons and protons are transferred to NADP, reducing it to NADPH.",
+          "show": "Electron and H+ from photosystem I combine with NADP+ on stroma side; arrow to NADPH labelled 'NADPH'."
+        },
+        {
+          "say": "So light energy is converted into chemical energy as ATP and NADPH, which are used in the light-independent reaction.",
+          "show": "Summary labels: ATP and NADPH highlighted with arrows pointing to 'Light-independent reaction'."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Inside the Chloroplast",
+        "picture": "A simple outline of a chloroplast: a large oval with a double-line boundary, filled with stacks of green discs (thylakoids) and a surrounding fluid (stroma). One thylakoid stack is enlarged slightly.",
+        "start": 0,
+        "end": 25.7,
+        "steps": [
+          {
+            "n": 1,
+            "say": "This is a chloroplast, the organelle where photosynthesis happens in plant cells.",
+            "show": "Chloroplast outline appears with label 'Chloroplast'.",
+            "start": 0.6,
+            "end": 7.8
+          },
+          {
+            "n": 2,
+            "say": "Inside, there are stacks of flattened sacs called thylakoids, surrounded by a fluid called the stroma.",
+            "show": "Green disc stacks labelled 'Thylakoid' and fluid area labelled 'Stroma'.",
+            "start": 7.8,
+            "end": 16.8
+          },
+          {
+            "n": 3,
+            "say": "The light-dependent reaction takes place on the thylakoid membrane, shown here as a single enlarged membrane.",
+            "show": "Zoom into one thylakoid membrane, drawn as a horizontal double line with 'Thylakoid membrane' label.",
+            "start": 16.8,
+            "end": 25.7
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Electron Transport Chain",
+        "picture": "The enlarged thylakoid membrane is now a horizontal line. On it, two protein complexes are drawn: photosystem II on the left and photosystem I on the right, with an electron transport chain between them. The space above the membrane is the stroma; below it is the thylakoid space (lumen).",
+        "start": 25.7,
+        "end": 49.1,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Light hits photosystem II, exciting electrons to a higher energy level.",
+            "show": "Sunlight arrow hits photosystem II; an electron (small circle) pops up from it, labelled 'Excited electron'.",
+            "start": 26.5,
+            "end": 33.3
+          },
+          {
+            "n": 5,
+            "say": "The excited electron passes along the electron transport chain to photosystem I.",
+            "show": "Arrow path from photosystem II through chain to photosystem I, with electron moving along it.",
+            "start": 33.3,
+            "end": 40.5
+          },
+          {
+            "n": 6,
+            "say": "To replace the lost electron, water is split by photolysis, releasing electrons, protons and oxygen.",
+            "show": "Water molecule splits at photosystem II; electron enters photosystem II, protons (H+) go into thylakoid space, oxygen (O2) leaves as a small bubble labelled 'O2'.",
+            "start": 40.5,
+            "end": 49.1
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "ATP and NADP",
+        "picture": "Same thylakoid membrane layout, but now the thylakoid space contains many protons (H+) and the stroma side has few. The electron transport chain is still visible; photosystem I is on the right. ATP synthase is not yet drawn.",
+        "start": 49.1,
+        "end": 88.5,
+        "steps": [
+          {
+            "n": 7,
+            "say": "As electrons move along the chain, energy pumps protons from the stroma into the thylakoid space, building a gradient.",
+            "show": "Protons (H+) moving from stroma side through the membrane into the thylakoid space; many H+ symbols inside, few outside; label 'Proton gradient'.",
+            "start": 49.9,
+            "end": 60.1
+          },
+          {
+            "n": 8,
+            "say": "Protons flow back through ATP synthase, a channel protein in the membrane, driving ATP production.",
+            "show": "ATP synthase drawn as a channel; H+ flow through it from thylakoid space to stroma; ADP + Pi arrow to ATP labelled 'ATP'.",
+            "start": 60.1,
+            "end": 68.6
+          },
+          {
+            "n": 9,
+            "say": "At the end, electrons and protons are transferred to NADP, reducing it to NADPH.",
+            "show": "Electron and H+ from photosystem I combine with NADP+ on stroma side; arrow to NADPH labelled 'NADPH'.",
+            "start": 68.6,
+            "end": 76.7
+          },
+          {
+            "n": 10,
+            "say": "So light energy is converted into chemical energy as ATP and NADPH, which are used in the light-independent reaction.",
+            "show": "Summary labels: ATP and NADPH highlighted with arrows pointing to 'Light-independent reaction'.",
+            "start": 76.7,
+            "end": 87
+          }
+        ]
+      }
+    ],
+    "total": 89
+  }
+}

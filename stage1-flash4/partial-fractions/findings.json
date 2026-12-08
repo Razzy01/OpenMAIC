@@ -1,0 +1,98 @@
+[
+  {
+    "severity": "info",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mathnormal",
+    "time": 62.561,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "x",
+    "box": {
+      "x": 628.13,
+      "y": 647.03,
+      "width": 38.77,
+      "height": 64
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"info\",\"time\":62.561,\"selector\":\"span.mord.mathnormal\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":628.13,\"top\":647.03,\"right\":666.89,\"bottom\":711.03,\"width\":38.77,\"height\":64},\"containerSelector\":\"span.mbin\",\"text\":\"x\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":628.13,\"y\":647.03,\"width\":38.77,\"height\":64},\"firstSeen\":62.561,\"lastSeen\":62.561,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mbin",
+    "time": 62.561,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "−",
+    "box": {
+      "x": 681.94,
+      "y": 636.03,
+      "width": 52.72,
+      "height": 79
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"info\",\"time\":62.561,\"selector\":\"span.mbin\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":681.94,\"top\":636.03,\"right\":734.66,\"bottom\":715.03,\"width\":52.72,\"height\":79},\"containerSelector\":\"span.mord\",\"text\":\"−\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":681.94,\"y\":636.03,\"width\":52.72,\"height\":79},\"firstSeen\":62.561,\"lastSeen\":62.561,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mbin",
+    "time": 62.561,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "−",
+    "box": {
+      "x": 681.94,
+      "y": 636.03,
+      "width": 52.72,
+      "height": 79
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"info\",\"time\":62.561,\"selector\":\"span.mbin\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":681.94,\"top\":636.03,\"right\":734.66,\"bottom\":715.03,\"width\":52.72,\"height\":79},\"containerSelector\":\"span.mclose\",\"text\":\"−\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":681.94,\"y\":636.03,\"width\":52.72,\"height\":79},\"firstSeen\":62.561,\"lastSeen\":62.561,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mbin",
+    "time": 62.561,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "+",
+    "box": {
+      "x": 806.75,
+      "y": 589.55,
+      "width": 52.72,
+      "height": 79
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"info\",\"time\":62.561,\"selector\":\"span.mbin\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":806.75,\"top\":589.55,\"right\":859.47,\"bottom\":668.55,\"width\":52.72,\"height\":79},\"containerSelector\":\"span.mrel\",\"text\":\"+\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":806.75,\"y\":589.55,\"width\":52.72,\"height\":79},\"firstSeen\":62.561,\"lastSeen\":62.561,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mbin",
+    "time": 62.561,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "+",
+    "box": {
+      "x": 936.45,
+      "y": 636.03,
+      "width": 52.72,
+      "height": 79
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"info\",\"time\":62.561,\"selector\":\"span.mbin\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":936.45,\"top\":636.03,\"right\":989.17,\"bottom\":715.03,\"width\":52.72,\"height\":79},\"containerSelector\":\"span.mbin\",\"text\":\"+\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":936.45,\"y\":636.03,\"width\":52.72,\"height\":79},\"firstSeen\":62.561,\"lastSeen\":62.561,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mbin",
+    "time": 62.561,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "+",
+    "box": {
+      "x": 936.45,
+      "y": 636.03,
+      "width": 52.72,
+      "height": 79
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"info\",\"time\":62.561,\"selector\":\"span.mbin\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":936.45,\"top\":636.03,\"right\":989.17,\"bottom\":715.03,\"width\":52.72,\"height\":79},\"containerSelector\":\"span.mord\",\"text\":\"+\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":936.45,\"y\":636.03,\"width\":52.72,\"height\":79},\"firstSeen\":62.561,\"lastSeen\":62.561,\"occurrences\":1}"
+  }
+]

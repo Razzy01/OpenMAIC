@@ -1,0 +1,187 @@
+{
+  "ok": false,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 667 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/tmp/visualise-eKHcqu/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 89,
+    "samples": [
+      7.4,
+      16.4,
+      25.3,
+      32.9,
+      40.1,
+      48.7,
+      59.7,
+      68.2,
+      76.3,
+      86.6
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 4,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.27:1; WCAG AA requires 3:1.",
+        "text": "H⁺",
+        "fg": "rgb(10,116,102)",
+        "bg": "rgb(18,184,161)",
+        "ratio": 2.27,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(8,95,84)",
+        "large": true,
+        "selector": "div > div > section:nth-of-type(3) > section > svg:nth-of-type(1) > g:nth-of-type(5) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 319.6015625,
+          "y": 669,
+          "width": 40.796875,
+          "height": 39
+        },
+        "time": 59.7
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.27:1; WCAG AA requires 3:1.",
+        "text": "H⁺",
+        "fg": "rgb(10,116,102)",
+        "bg": "rgb(18,184,161)",
+        "ratio": 2.27,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(8,95,84)",
+        "large": true,
+        "selector": "div > div > section:nth-of-type(3) > section > svg:nth-of-type(1) > g:nth-of-type(5) > text:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 859.6015625,
+          "y": 624,
+          "width": 40.796875,
+          "height": 39
+        },
+        "time": 59.7
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.27:1; WCAG AA requires 3:1.",
+        "text": "H⁺",
+        "fg": "rgb(10,116,102)",
+        "bg": "rgb(18,184,161)",
+        "ratio": 2.27,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(8,95,84)",
+        "large": true,
+        "selector": "div > div > section:nth-of-type(3) > section > svg:nth-of-type(1) > g:nth-of-type(5) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 319.6015625,
+          "y": 669,
+          "width": 40.796875,
+          "height": 39
+        },
+        "time": 86.6
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.27:1; WCAG AA requires 3:1.",
+        "text": "H⁺",
+        "fg": "rgb(10,116,102)",
+        "bg": "rgb(18,184,161)",
+        "ratio": 2.27,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(8,95,84)",
+        "large": true,
+        "selector": "div > div > section:nth-of-type(3) > section > svg:nth-of-type(1) > g:nth-of-type(5) > text:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 859.6015625,
+          "y": 624,
+          "width": 40.796875,
+          "height": 39
+        },
+        "time": 86.6
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      7.4,
+      25.3,
+      40.1,
+      59.7,
+      86.6
+    ],
+    "checked": 66,
+    "passed": 62
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}

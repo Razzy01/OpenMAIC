@@ -1,0 +1,34 @@
+[
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "#s3-h-lumen > text:nth-of-type(6)",
+    "time": 77.262,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "H⁺",
+    "box": {
+      "x": 739.6,
+      "y": 829,
+      "width": 40.8,
+      "height": 39
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":77.262,\"selector\":\"#s3-h-lumen > text:nth-of-type(6)\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":739.6,\"top\":829,\"right\":780.4,\"bottom\":868,\"width\":40.8,\"height\":39},\"containerSelector\":\"#s3-sum-lir\",\"text\":\"H⁺\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":739.6,\"y\":829,\"width\":40.8,\"height\":39},\"firstSeen\":77.262,\"lastSeen\":88.851,\"occurrences\":80}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "#s3-h-lumen > text:nth-of-type(8)",
+    "time": 77.262,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "H⁺",
+    "box": {
+      "x": 959.6,
+      "y": 829,
+      "width": 40.8,
+      "height": 39
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":77.262,\"selector\":\"#s3-h-lumen > text:nth-of-type(8)\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":959.6,\"top\":829,\"right\":1000.4,\"bottom\":868,\"width\":40.8,\"height\":39},\"containerSelector\":\"#s3-sum-lir\",\"text\":\"H⁺\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":959.6,\"y\":829,\"width\":40.8,\"height\":39},\"firstSeen\":77.262,\"lastSeen\":88.851,\"occurrences\":80}"
+  }
+]

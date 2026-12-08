@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 397 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/tmp/visualise-d1VPCf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 62.561,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 628.13,
+          "top": 647.03,
+          "right": 666.89,
+          "bottom": 711.03,
+          "width": 38.77,
+          "height": 64
+        },
+        "containerSelector": "span.mbin",
+        "text": "x",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 628.13,
+          "y": 647.03,
+          "width": 38.77,
+          "height": 64
+        },
+        "firstSeen": 62.561,
+        "lastSeen": 62.561,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 62.561,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 681.94,
+          "top": 636.03,
+          "right": 734.66,
+          "bottom": 715.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "span.mord",
+        "text": "−",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 681.94,
+          "y": 636.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 62.561,
+        "lastSeen": 62.561,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 62.561,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 681.94,
+          "top": 636.03,
+          "right": 734.66,
+          "bottom": 715.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "span.mclose",
+        "text": "−",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 681.94,
+          "y": 636.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 62.561,
+        "lastSeen": 62.561,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 62.561,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 806.75,
+          "top": 589.55,
+          "right": 859.47,
+          "bottom": 668.55,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "span.mrel",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 806.75,
+          "y": 589.55,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 62.561,
+        "lastSeen": 62.561,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 62.561,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 936.45,
+          "top": 636.03,
+          "right": 989.17,
+          "bottom": 715.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "span.mbin",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 936.45,
+          "y": 636.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 62.561,
+        "lastSeen": 62.561,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 62.561,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 936.45,
+          "top": 636.03,
+          "right": 989.17,
+          "bottom": 715.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "span.mord",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 936.45,
+          "y": 636.03,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 62.561,
+        "lastSeen": 62.561,
+        "occurrences": 1
+      }
+    ],
+    "duration": 82,
+    "samples": [
+      10.5,
+      18.1,
+      28.8,
+      37.7,
+      41.9,
+      49.1,
+      53.3,
+      61.7,
+      69.8,
+      80.1
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      10.5,
+      28.8,
+      41.9,
+      53.3,
+      80.1
+    ],
+    "checked": 241,
+    "passed": 241
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}
