@@ -1,0 +1,19 @@
+## scene 1
+- [warning] composition_file_too_large: This HTML composition file has 500 lines. Smaller sub-compositions are easier to read, iterate on, and diff. At 0s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 4.889s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. Elements: s1-lbl-membrane ("double membrane") and s1-lbl-zoom ("thylakoid membrane (enlarged)"). At 18.07s.
+
+## scene 2
+- [warning] contrast_aa_failure: Contrast is 2.92:1; WCAG AA requires 3:1. Elements: s2-lbl-protons ("H⁺ build-up"). At 24.444s.
+
+## scene 3
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 59.058s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. Elements: s3-atp. At 59.646s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. Elements: s3-lab-light ("Light"). At 66.698s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 69.342s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 78.451s.
+- [warning] container_overflow: Element extends outside a clipping layout container. At 63.556s.
+- [warning] canvas_overflow: Text extends outside the composition canvas. At 73.333s.
+- [warning] container_overflow: Element extends outside a clipping layout container. At 73.333s.
+- [error] contrast_aa_failure: Contrast is 2.07:1; WCAG AA requires 3:1. Elements: s3-lab-synthase ("ATP synthase"). At 63.556s.
+- [error] contrast_aa_failure: Contrast is 2.49:1; WCAG AA requires 3:1. Elements: s3-lab-synthase ("ATP synthase"). At 83.111s.

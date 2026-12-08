@@ -1,0 +1,15 @@
+## scene 1
+- [warning] console_warning: GSAP target s3-panelL,s3-panelR,s3-div not found. https://gsap.com At 0s.
+- [warning] console_warning: GSAP target s3-labL,s3-labR,s3-eqL1,s3-eqL2,s3-eqR1,s3-eqR2 not found. https://gsap.com At 0s.
+- [warning] console_warning: GSAP target s3-eqL3,s3-eqR3,s3-ulA,s3-ulB not found. https://gsap.com At 0s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 0.139s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 4.611s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 11.362s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 11.917s.
+
+## scene 2
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 27.02s.
+
+## scene 3
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 40.738s.
+- [error] content_overlap: Two text blocks overlap and may render unreadable. At 41.985s.

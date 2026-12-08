@@ -1,0 +1,8 @@
+script attempt 1: there must be 2 or 3 scenes
+script attempt 2: scene 3 must have 2 to 4 steps
+script: 3 scenes, 8 steps, 83s, kind maths
+round 1: 80 errors, 3 warnings (by scene: 7/1/2)
+round 2: 80 errors, 3 warnings (by scene: 7/1/2)
+round 3: 80 errors, 3 warnings (by scene: 7/1/2)
+snapshots at 10.5,23.8,32.2,39.9,52.2,65.1,71.5,80.4
+time 276s

@@ -1,0 +1,145 @@
+{
+  "title": "Splitting into Partial Fractions",
+  "idea": "A rational expression with distinct linear factors in the denominator can be split into simpler fractions by writing it as a sum of unknown constants over each factor, then solving for the constants.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Setting up the identity",
+      "picture": "The fraction (5x + 1) / ((x - 1)(x + 2)) is written on the left. An equals sign and a blank space are on the right.",
+      "steps": [
+        {
+          "say": "We want to split this fraction into two simpler fractions with denominators x minus one and x plus two.",
+          "show": "The fraction (5x + 1)/((x - 1)(x + 2)) is shown. An arrow points to the right with a question mark."
+        },
+        {
+          "say": "So we write it as A over x minus one plus B over x plus two, where A and B are numbers we need to find.",
+          "show": "The identity (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) appears."
+        }
+      ]
+    },
+    {
+      "title": "Multiplying out",
+      "picture": "The identity from the previous scene is shown at the top. Below it, the process of multiplying both sides by (x - 1)(x + 2) is illustrated.",
+      "steps": [
+        {
+          "say": "Multiply both sides by the product of the denominators to clear the fractions.",
+          "show": "An arrow from the identity to a new line: (5x + 1) = A(x + 2) + B(x - 1)."
+        },
+        {
+          "say": "This gives an equation that must be true for all values of x.",
+          "show": "The equation (5x + 1) = A(x + 2) + B(x - 1) is highlighted with the note 'true for all x'."
+        }
+      ]
+    },
+    {
+      "title": "Finding A and B",
+      "picture": "The equation (5x + 1) = A(x + 2) + B(x - 1) is shown at the top. Below, two substitutions are made side by side.",
+      "steps": [
+        {
+          "say": "To find A, choose x equals one, which makes the B term zero, giving six equals three A, so A is two.",
+          "show": "Substitute x = 1: (5(1) + 1) = A(1 + 2) + B(1 - 1) simplifies to 6 = 3A, then A = 2."
+        },
+        {
+          "say": "To find B, choose x equals minus two, which makes the A term zero, giving minus nine equals minus three B, so B is three.",
+          "show": "Substitute x = -2: (5(-2) + 1) = A(-2 + 2) + B(-2 - 1) simplifies to -9 = -3B, then B = 3."
+        },
+        {
+          "say": "Now substitute A and B back into the original identity.",
+          "show": "The identity is rewritten as (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2)."
+        },
+        {
+          "say": "So the fraction splits into two over x minus one plus three over x plus two.",
+          "show": "The final answer is highlighted: 2/(x - 1) + 3/(x + 2)."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Setting up the identity",
+        "picture": "The fraction (5x + 1) / ((x - 1)(x + 2)) is written on the left. An equals sign and a blank space are on the right.",
+        "steps": [
+          {
+            "n": 1,
+            "say": "We want to split this fraction into two simpler fractions with denominators x minus one and x plus two.",
+            "show": "The fraction (5x + 1)/((x - 1)(x + 2)) is shown. An arrow points to the right with a question mark.",
+            "start": 0.6,
+            "end": 10.9
+          },
+          {
+            "n": 2,
+            "say": "So we write it as A over x minus one plus B over x plus two, where A and B are numbers we need to find.",
+            "show": "The identity (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) appears.",
+            "start": 10.9,
+            "end": 24.2
+          }
+        ],
+        "start": 0,
+        "end": 24.2
+      },
+      {
+        "n": 2,
+        "title": "Multiplying out",
+        "picture": "The identity from the previous scene is shown at the top. Below it, the process of multiplying both sides by (x - 1)(x + 2) is illustrated.",
+        "steps": [
+          {
+            "n": 3,
+            "say": "Multiply both sides by the product of the denominators to clear the fractions.",
+            "show": "An arrow from the identity to a new line: (5x + 1) = A(x + 2) + B(x - 1).",
+            "start": 25,
+            "end": 32.6
+          },
+          {
+            "n": 4,
+            "say": "This gives an equation that must be true for all values of x.",
+            "show": "The equation (5x + 1) = A(x + 2) + B(x - 1) is highlighted with the note 'true for all x'.",
+            "start": 32.6,
+            "end": 40.3
+          }
+        ],
+        "start": 24.2,
+        "end": 40.3
+      },
+      {
+        "n": 3,
+        "title": "Finding A and B",
+        "picture": "The equation (5x + 1) = A(x + 2) + B(x - 1) is shown at the top. Below, two substitutions are made side by side.",
+        "steps": [
+          {
+            "n": 5,
+            "say": "To find A, choose x equals one, which makes the B term zero, giving six equals three A, so A is two.",
+            "show": "Substitute x = 1: (5(1) + 1) = A(1 + 2) + B(1 - 1) simplifies to 6 = 3A, then A = 2.",
+            "start": 41.1,
+            "end": 52.6
+          },
+          {
+            "n": 6,
+            "say": "To find B, choose x equals minus two, which makes the A term zero, giving minus nine equals minus three B, so B is three.",
+            "show": "Substitute x = -2: (5(-2) + 1) = A(-2 + 2) + B(-2 - 1) simplifies to -9 = -3B, then B = 3.",
+            "start": 52.6,
+            "end": 65.5
+          },
+          {
+            "n": 7,
+            "say": "Now substitute A and B back into the original identity.",
+            "show": "The identity is rewritten as (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2).",
+            "start": 65.5,
+            "end": 71.9
+          },
+          {
+            "n": 8,
+            "say": "So the fraction splits into two over x minus one plus three over x plus two.",
+            "show": "The final answer is highlighted: 2/(x - 1) + 3/(x + 2).",
+            "start": 71.9,
+            "end": 80.8
+          }
+        ],
+        "start": 40.3,
+        "end": 82.3
+      }
+    ],
+    "total": 83
+  }
+}

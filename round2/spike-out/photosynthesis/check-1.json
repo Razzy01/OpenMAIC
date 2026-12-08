@@ -1,0 +1,1079 @@
+{
+  "ok": false,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 500 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/workspaces/OpenMAIC/spike-out/photosynthesis/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 26,
+    "warningCount": 3,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 4.889,
+        "selector": "#title-1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 100,
+          "top": 92,
+          "right": 654.94,
+          "bottom": 155,
+          "width": 554.94,
+          "height": 63
+        },
+        "containerSelector": "#title-2",
+        "text": "Inside the Chloroplast",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 100,
+          "y": 92,
+          "width": 554.94,
+          "height": 63
+        },
+        "firstSeen": 4.889,
+        "lastSeen": 24.444,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 18.07,
+        "selector": "#s1-lbl-membrane",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1130,
+          "top": 488,
+          "right": 1404.59,
+          "bottom": 527,
+          "width": 274.59,
+          "height": 39
+        },
+        "containerSelector": "#s1-lbl-zoom",
+        "text": "double membrane",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1130,
+          "y": 488,
+          "width": 274.59,
+          "height": 39
+        },
+        "firstSeen": 18.07,
+        "lastSeen": 24.975,
+        "occurrences": 49
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.058,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 760,
+          "top": 230,
+          "right": 909.36,
+          "bottom": 314,
+          "width": 149.36,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "ADP",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 760,
+          "y": 230,
+          "width": 149.36,
+          "height": 84
+        },
+        "firstSeen": 59.058,
+        "lastSeen": 87.853,
+        "occurrences": 200
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.058,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mo:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 925.58,
+          "top": 230,
+          "right": 986.41,
+          "bottom": 314,
+          "width": 60.83,
+          "height": 84
+        },
+        "containerSelector": "span.mbin",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 925.58,
+          "y": 230,
+          "width": 60.83,
+          "height": 84
+        },
+        "firstSeen": 59.058,
+        "lastSeen": 87.853,
+        "occurrences": 200
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.058,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msub:nth-of-type(1) > mtext:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1002.63,
+          "top": 230,
+          "right": 1046.41,
+          "bottom": 314,
+          "width": 43.78,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "P",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1002.63,
+          "y": 230,
+          "width": 43.78,
+          "height": 84
+        },
+        "firstSeen": 59.058,
+        "lastSeen": 87.853,
+        "occurrences": 200
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.058,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msub:nth-of-type(1) > mi:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1046.41,
+          "top": 247.3,
+          "right": 1064.98,
+          "bottom": 315.3,
+          "width": 18.58,
+          "height": 68
+        },
+        "containerSelector": "span.mord",
+        "text": "i",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1046.41,
+          "y": 247.3,
+          "width": 18.58,
+          "height": 68
+        },
+        "firstSeen": 59.058,
+        "lastSeen": 87.853,
+        "occurrences": 200
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.058,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msub:nth-of-type(1) > mi:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1046.41,
+          "top": 247.3,
+          "right": 1064.98,
+          "bottom": 315.3,
+          "width": 18.58,
+          "height": 68
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "i",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1046.41,
+          "y": 247.3,
+          "width": 18.58,
+          "height": 68
+        },
+        "firstSeen": 59.058,
+        "lastSeen": 87.853,
+        "occurrences": 200
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.058,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mo:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1088.25,
+          "top": 257,
+          "right": 1149.08,
+          "bottom": 341,
+          "width": 60.83,
+          "height": 84
+        },
+        "containerSelector": "span.mrel",
+        "text": "→",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1088.25,
+          "y": 257,
+          "width": 60.83,
+          "height": 84
+        },
+        "firstSeen": 59.058,
+        "lastSeen": 87.853,
+        "occurrences": 200
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.058,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1169.33,
+          "top": 230,
+          "right": 1301.48,
+          "bottom": 314,
+          "width": 132.16,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "ATP",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1169.33,
+          "y": 230,
+          "width": 132.16,
+          "height": 84
+        },
+        "firstSeen": 59.058,
+        "lastSeen": 87.853,
+        "occurrences": 200
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.646,
+        "selector": "#s3-atp > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 735.4,
+          "top": 264.5,
+          "right": 794.6,
+          "bottom": 300.5,
+          "width": 59.2,
+          "height": 36
+        },
+        "containerSelector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(1)",
+        "text": "ATP",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 735.4,
+          "y": 264.5,
+          "width": 59.2,
+          "height": 36
+        },
+        "firstSeen": 59.646,
+        "lastSeen": 78.157,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 59.646,
+        "selector": "#s3-atp > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 735.4,
+          "top": 264.5,
+          "right": 794.6,
+          "bottom": 300.5,
+          "width": 59.2,
+          "height": 36
+        },
+        "containerSelector": "span.mord",
+        "text": "ATP",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 735.4,
+          "y": 264.5,
+          "width": 59.2,
+          "height": 36
+        },
+        "firstSeen": 59.646,
+        "lastSeen": 78.157,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 66.698,
+        "selector": "#s3-lab-light",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1180,
+          "top": 250,
+          "right": 1258.63,
+          "bottom": 289,
+          "width": 78.63,
+          "height": 39
+        },
+        "containerSelector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(2)",
+        "text": "Light",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1180,
+          "y": 250,
+          "width": 78.63,
+          "height": 39
+        },
+        "firstSeen": 66.698,
+        "lastSeen": 87.853,
+        "occurrences": 147
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 66.698,
+        "selector": "#s3-lab-light",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1180,
+          "top": 250,
+          "right": 1258.63,
+          "bottom": 289,
+          "width": 78.63,
+          "height": 39
+        },
+        "containerSelector": "span.mord",
+        "text": "Light",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1180,
+          "y": 250,
+          "width": 78.63,
+          "height": 39
+        },
+        "firstSeen": 66.698,
+        "lastSeen": 87.853,
+        "occurrences": 147
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1180,
+          "top": 844,
+          "right": 1383.67,
+          "bottom": 928,
+          "width": 203.67,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "NADP",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1180,
+          "y": 844,
+          "width": 203.67,
+          "height": 84
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mn:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1476.94,
+          "top": 844,
+          "right": 1523.13,
+          "bottom": 928,
+          "width": 46.19,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "2",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1476.94,
+          "y": 844,
+          "width": 46.19,
+          "height": 84
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msup:nth-of-type(1) > mi:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1523.13,
+          "top": 844,
+          "right": 1566.09,
+          "bottom": 928,
+          "width": 42.97,
+          "height": 84
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "e",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1523.13,
+          "y": 844,
+          "width": 42.97,
+          "height": 84
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msup:nth-of-type(1) > mo:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1566.09,
+          "top": 815,
+          "right": 1614.77,
+          "bottom": 883,
+          "width": 48.67,
+          "height": 68
+        },
+        "containerSelector": "span.mbin.mtight",
+        "text": "−",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1566.09,
+          "y": 815,
+          "width": 48.67,
+          "height": 68
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mo:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1633.98,
+          "top": 844,
+          "right": 1694.81,
+          "bottom": 928,
+          "width": 60.83,
+          "height": 84
+        },
+        "containerSelector": "span.mbin",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1633.98,
+          "y": 844,
+          "width": 60.83,
+          "height": 84
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msup:nth-of-type(2) > mtext:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1711.03,
+          "top": 844,
+          "right": 1765.63,
+          "bottom": 928,
+          "width": 54.59,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "H",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1711.03,
+          "y": 844,
+          "width": 54.59,
+          "height": 84
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msup:nth-of-type(2) > mtext:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1711.03,
+          "top": 844,
+          "right": 1765.63,
+          "bottom": 928,
+          "width": 54.59,
+          "height": 84
+        },
+        "containerSelector": "span.mbin.mtight",
+        "text": "H",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1711.03,
+          "y": 844,
+          "width": 54.59,
+          "height": 84
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > msup:nth-of-type(2) > mo:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1765.63,
+          "top": 803,
+          "right": 1814.3,
+          "bottom": 871,
+          "width": 48.67,
+          "height": 68
+        },
+        "containerSelector": "span.mbin.mtight",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1765.63,
+          "y": 803,
+          "width": 48.67,
+          "height": 68
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 69.342,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mo:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1837.56,
+          "top": 871,
+          "right": 1898.39,
+          "bottom": 955,
+          "width": 60.83,
+          "height": 84
+        },
+        "containerSelector": "span.mrel",
+        "text": "→",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1837.56,
+          "y": 871,
+          "width": 60.83,
+          "height": 84
+        },
+        "firstSeen": 69.342,
+        "lastSeen": 87.853,
+        "occurrences": 129
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 78.451,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1180,
+          "top": 912.11,
+          "right": 1448.23,
+          "bottom": 998.11,
+          "width": 268.23,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "NADPH",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1180,
+          "y": 912.11,
+          "width": 268.23,
+          "height": 86
+        },
+        "firstSeen": 78.451,
+        "lastSeen": 87.853,
+        "occurrences": 66
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 78.451,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 776.22,
+          "top": 900,
+          "right": 908.38,
+          "bottom": 984,
+          "width": 132.16,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "ATP",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 776.22,
+          "y": 900,
+          "width": 132.16,
+          "height": 84
+        },
+        "firstSeen": 78.451,
+        "lastSeen": 87.853,
+        "occurrences": 66
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 78.451,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 969.2,
+          "top": 900,
+          "right": 1227.47,
+          "bottom": 984,
+          "width": 258.27,
+          "height": 84
+        },
+        "containerSelector": "span.mbin",
+        "text": "NADPH",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 969.2,
+          "y": 900,
+          "width": 258.27,
+          "height": 84
+        },
+        "firstSeen": 78.451,
+        "lastSeen": 87.853,
+        "occurrences": 66
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 78.451,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 969.2,
+          "top": 900,
+          "right": 1227.47,
+          "bottom": 984,
+          "width": 258.27,
+          "height": 84
+        },
+        "containerSelector": "span.mord",
+        "text": "NADPH",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 969.2,
+          "y": 900,
+          "width": 258.27,
+          "height": 84
+        },
+        "firstSeen": 78.451,
+        "lastSeen": 87.853,
+        "occurrences": 66
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 63.556,
+        "selector": "span.katex-mathml > math:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 760,
+          "top": 243,
+          "right": 1301.48,
+          "bottom": 301.3,
+          "width": 541.48,
+          "height": 58.3
+        },
+        "containerSelector": "span.katex-mathml",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 760,
+          "top": 230,
+          "right": 761,
+          "bottom": 231,
+          "width": 1,
+          "height": 1
+        },
+        "overflow": {
+          "right": 540.48,
+          "bottom": 70.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 760,
+          "y": 243,
+          "width": 541.48,
+          "height": 58.3
+        },
+        "firstSeen": 63.556,
+        "lastSeen": 83.111,
+        "occurrences": 3
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "warning",
+        "time": 73.333,
+        "selector": "span.katex-mathml > math:nth-of-type(1) > semantics:nth-of-type(1) > mrow:nth-of-type(1) > mtext:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1918.64,
+          "top": 844,
+          "right": 2176.91,
+          "bottom": 928,
+          "width": 258.27,
+          "height": 84
+        },
+        "containerSelector": "#root",
+        "text": "NADPH",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 256.91
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1918.64,
+          "y": 844,
+          "width": 258.27,
+          "height": 84
+        },
+        "firstSeen": 73.333,
+        "lastSeen": 83.111,
+        "occurrences": 2
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 73.333,
+        "selector": "span.katex-mathml > math:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1180,
+          "top": 820,
+          "right": 2176.91,
+          "bottom": 912,
+          "width": 996.91,
+          "height": 92
+        },
+        "containerSelector": "span.katex-mathml",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1180,
+          "top": 820,
+          "right": 1181,
+          "bottom": 821,
+          "width": 1,
+          "height": 1
+        },
+        "overflow": {
+          "right": 995.91,
+          "bottom": 91
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1180,
+          "y": 820,
+          "width": 996.91,
+          "height": 92
+        },
+        "firstSeen": 73.333,
+        "lastSeen": 83.111,
+        "occurrences": 2
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 83.111,
+        "selector": "span.katex-mathml > math:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 760,
+          "top": 913,
+          "right": 1243.69,
+          "bottom": 966,
+          "width": 483.69,
+          "height": 53
+        },
+        "containerSelector": "span.katex-mathml",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 760,
+          "top": 900,
+          "right": 761,
+          "bottom": 901,
+          "width": 1,
+          "height": 1
+        },
+        "overflow": {
+          "right": 482.69,
+          "bottom": 65
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 760,
+          "y": 913,
+          "width": 483.69,
+          "height": 53
+        },
+        "firstSeen": 83.111,
+        "lastSeen": 83.111,
+        "occurrences": 1
+      }
+    ],
+    "duration": 88,
+    "samples": [
+      4.889,
+      14.667,
+      24.444,
+      34.222,
+      44,
+      53.778,
+      63.556,
+      73.333,
+      83.111
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 30,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.92:1; WCAG AA requires 3:1.",
+        "text": "H⁺ build-up",
+        "fg": "rgb(10,116,102)",
+        "bg": "rgb(99,203,189)",
+        "ratio": 2.92,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(10,113,100)",
+        "large": true,
+        "selector": "#s2-lbl-protons",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1080,
+          "y": 760,
+          "width": 165.484375,
+          "height": 36
+        },
+        "time": 24.444
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.07:1; WCAG AA requires 3:1.",
+        "text": "ATP synthase",
+        "fg": "rgb(217,58,23)",
+        "bg": "rgb(53,194,173)",
+        "ratio": 2.07,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(172,46,18)",
+        "large": true,
+        "selector": "#s3-lab-synthase",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 400,
+          "y": 600,
+          "width": 215.109375,
+          "height": 39
+        },
+        "time": 63.556
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 2.49:1; WCAG AA requires 3:1.",
+        "text": "ATP synthase",
+        "fg": "rgb(91,107,117)",
+        "bg": "rgb(53,194,173)",
+        "ratio": 2.49,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(80,94,103)",
+        "large": true,
+        "selector": "#s3-lab-synthase",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 400,
+          "y": 600,
+          "width": 215.109375,
+          "height": 39
+        },
+        "time": 83.111
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      4.889,
+      24.444,
+      44,
+      63.556,
+      83.111
+    ],
+    "checked": 106,
+    "passed": 103
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}

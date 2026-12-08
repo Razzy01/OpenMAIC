@@ -1,0 +1,167 @@
+{
+  "title": "The Light-Dependent Reaction",
+  "idea": "Light excites electrons in photosystem II; their passage along the electron transport chain pumps protons into the thylakoid space, and the resulting proton flow through ATP synthase makes ATP, while water replaces the lost electrons and NADP is reduced at photosystem I.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Inside the Chloroplast",
+      "picture": "A large oval chloroplast with a double membrane; inside, stacks of green discs (thylakoids) are shown, with one disc enlarged and a cut-away showing its membrane.",
+      "steps": [
+        {
+          "say": "This is a chloroplast, the organelle where photosynthesis happens in plant cells.",
+          "show": "A large oval chloroplast appears with a double membrane and green stacks of thylakoids inside."
+        },
+        {
+          "say": "The stacks of green discs are thylakoids, and their membranes hold the machinery for the light-dependent reaction.",
+          "show": "Label 'thylakoid' points to one disc; the membrane is highlighted."
+        },
+        {
+          "say": "Let's zoom into one thylakoid membrane to see the proteins embedded in it.",
+          "show": "A magnified view of the thylakoid membrane appears, showing embedded protein complexes."
+        }
+      ]
+    },
+    {
+      "title": "Electrons Flow Down the Chain",
+      "picture": "A cross-section of the thylakoid membrane with photosystem II on the left, a chain of electron carriers in the middle, and photosystem I on the right; the thylakoid space is below the membrane and the stroma above.",
+      "steps": [
+        {
+          "say": "Light strikes photosystem II, exciting an electron to a higher energy level.",
+          "show": "A light ray hits photosystem II; an electron (small circle) jumps up and out of photosystem II."
+        },
+        {
+          "say": "The excited electron passes along the electron transport chain, releasing energy as it goes.",
+          "show": "The electron moves along a chain of carriers (arrows) from photosystem II to photosystem I; energy release is shown by a downward arrow."
+        },
+        {
+          "say": "The energy released pumps protons from the stroma into the thylakoid space.",
+          "show": "Protons (H+) are shown being pumped across the membrane into the thylakoid space, building up a high concentration there."
+        },
+        {
+          "say": "Water is split by photolysis to replace the electron lost from photosystem II, releasing oxygen and protons.",
+          "show": "Water molecules split at photosystem II: electrons go to photosystem II, protons go into the thylakoid space, and oxygen gas is released."
+        }
+      ]
+    },
+    {
+      "title": "ATP and NADP Reduction",
+      "picture": "The same thylakoid membrane, now showing ATP synthase and photosystem I; protons are abundant in the thylakoid space and flow through ATP synthase; NADP is reduced at photosystem I.",
+      "steps": [
+        {
+          "say": "Protons flow back through ATP synthase, and this flow drives the synthesis of ATP.",
+          "show": "Protons move through ATP synthase from the thylakoid space to the stroma; ADP + Pi → ATP is shown."
+        },
+        {
+          "say": "At photosystem I, light excites another electron, which is passed to NADP along with protons to form reduced NADP.",
+          "show": "Light hits photosystem I; an electron is excited and transferred to NADP, together with protons, forming reduced NADP (NADPH)."
+        },
+        {
+          "say": "So the light-dependent reaction makes ATP and reduced NADP, which will be used in the light-independent reaction.",
+          "show": "ATP and reduced NADP are shown moving away into the stroma; the overall equation is summarised."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Inside the Chloroplast",
+        "picture": "A large oval chloroplast with a double membrane; inside, stacks of green discs (thylakoids) are shown, with one disc enlarged and a cut-away showing its membrane.",
+        "steps": [
+          {
+            "n": 1,
+            "say": "This is a chloroplast, the organelle where photosynthesis happens in plant cells.",
+            "show": "A large oval chloroplast appears with a double membrane and green stacks of thylakoids inside.",
+            "start": 0.6,
+            "end": 7.8
+          },
+          {
+            "n": 2,
+            "say": "The stacks of green discs are thylakoids, and their membranes hold the machinery for the light-dependent reaction.",
+            "show": "Label 'thylakoid' points to one disc; the membrane is highlighted.",
+            "start": 7.8,
+            "end": 17.2
+          },
+          {
+            "n": 3,
+            "say": "Let's zoom into one thylakoid membrane to see the proteins embedded in it.",
+            "show": "A magnified view of the thylakoid membrane appears, showing embedded protein complexes.",
+            "start": 17.2,
+            "end": 24.9
+          }
+        ],
+        "start": 0,
+        "end": 24.9
+      },
+      {
+        "n": 2,
+        "title": "Electrons Flow Down the Chain",
+        "picture": "A cross-section of the thylakoid membrane with photosystem II on the left, a chain of electron carriers in the middle, and photosystem I on the right; the thylakoid space is below the membrane and the stroma above.",
+        "steps": [
+          {
+            "n": 4,
+            "say": "Light strikes photosystem II, exciting an electron to a higher energy level.",
+            "show": "A light ray hits photosystem II; an electron (small circle) jumps up and out of photosystem II.",
+            "start": 25.7,
+            "end": 32.9
+          },
+          {
+            "n": 5,
+            "say": "The excited electron passes along the electron transport chain, releasing energy as it goes.",
+            "show": "The electron moves along a chain of carriers (arrows) from photosystem II to photosystem I; energy release is shown by a downward arrow.",
+            "start": 32.9,
+            "end": 41
+          },
+          {
+            "n": 6,
+            "say": "The energy released pumps protons from the stroma into the thylakoid space.",
+            "show": "Protons (H+) are shown being pumped across the membrane into the thylakoid space, building up a high concentration there.",
+            "start": 41,
+            "end": 48.2
+          },
+          {
+            "n": 7,
+            "say": "Water is split by photolysis to replace the electron lost from photosystem II, releasing oxygen and protons.",
+            "show": "Water molecules split at photosystem II: electrons go to photosystem II, protons go into the thylakoid space, and oxygen gas is released.",
+            "start": 48.2,
+            "end": 57.6
+          }
+        ],
+        "start": 24.9,
+        "end": 57.6
+      },
+      {
+        "n": 3,
+        "title": "ATP and NADP Reduction",
+        "picture": "The same thylakoid membrane, now showing ATP synthase and photosystem I; protons are abundant in the thylakoid space and flow through ATP synthase; NADP is reduced at photosystem I.",
+        "steps": [
+          {
+            "n": 8,
+            "say": "Protons flow back through ATP synthase, and this flow drives the synthesis of ATP.",
+            "show": "Protons move through ATP synthase from the thylakoid space to the stroma; ADP + Pi → ATP is shown.",
+            "start": 58.4,
+            "end": 66.5
+          },
+          {
+            "n": 9,
+            "say": "At photosystem I, light excites another electron, which is passed to NADP along with protons to form reduced NADP.",
+            "show": "Light hits photosystem I; an electron is excited and transferred to NADP, together with protons, forming reduced NADP (NADPH).",
+            "start": 66.5,
+            "end": 76.7
+          },
+          {
+            "n": 10,
+            "say": "So the light-dependent reaction makes ATP and reduced NADP, which will be used in the light-independent reaction.",
+            "show": "ATP and reduced NADP are shown moving away into the stroma; the overall equation is summarised.",
+            "start": 76.7,
+            "end": 86.1
+          }
+        ],
+        "start": 57.6,
+        "end": 87.6
+      }
+    ],
+    "total": 88
+  }
+}

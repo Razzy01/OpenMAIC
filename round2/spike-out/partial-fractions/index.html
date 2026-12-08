@@ -1,0 +1,299 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; }
+  .topic { position: absolute; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; }
+#s1-scene { font-family: "Inter", sans-serif; }
+#s1-scene .s1-lbl { position: absolute; font-size: 32px; font-weight: 400; color: #022B42; white-space: nowrap; }
+#s1-scene .s1-lbl b { font-weight: 700; }
+#s1-scene .s1-eq { position: absolute; }
+#s1-scene .s1-eq .katex { font-size: 60px; color: #022B42; }
+#s1-scene .s1-eq.s1-small .katex { font-size: 56px; }
+
+#s2-scene { font-family: Inter, sans-serif; }
+#s2-scene .s2-lbl { position: absolute; font-size: 32px; font-weight: 400; color: #022B42; white-space: nowrap; }
+#s2-scene .s2-lbl b { font-weight: 700; }
+#s2-scene .s2-eq { position: absolute; }
+#s2-scene .s2-note { position: absolute; font-size: 32px; font-weight: 700; color: #D93A17; white-space: nowrap; }
+#s2-scene .s2-tag { position: absolute; font-size: 30px; font-weight: 400; color: #5B6B75; white-space: nowrap; }
+
+#s3-scene { font-family: Inter, sans-serif; color: #022B42; }
+#s3-scene .s3-lbl { position: absolute; font-size: 32px; font-weight: 400; color: #022B42; white-space: nowrap; }
+#s3-scene .s3-lbl b { font-weight: 700; }
+#s3-scene .s3-eq { position: absolute; }
+#s3-scene .s3-eq .katex { font-size: 60px; }
+#s3-scene .s3-eq.s3-small .katex { font-size: 56px; }
+#s3-scene .s3-eq.s3-big .katex { font-size: 64px; }
+#s3-scene .s3-focus { color: #D93A17; }
+#s3-scene .s3-dim { color: #5B6B75; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="83" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Partial fractions</p>
+<h1 class="scene-title" id="title-1">Setting up the identity</h1>
+<h1 class="scene-title" id="title-2">Multiplying out</h1>
+<h1 class="scene-title" id="title-3">Finding A and B</h1>
+<section class="scene" id="scene-1">
+<section id="s1-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- soft region behind the original fraction -->
+    <rect id="s1-region" x="150" y="330" width="560" height="420" rx="28" fill="#E3EEF2" opacity="0"/>
+    <!-- underline under the original fraction -->
+    <line id="s1-under" x1="200" y1="560" x2="660" y2="560" stroke="#022B42" stroke-width="4" stroke-linecap="round"
+          stroke-dasharray="460" stroke-dashoffset="460"/>
+    <!-- arrow to the right -->
+    <g id="s1-arrow">
+      <line id="s1-arrowline" x1="760" y1="540" x2="1010" y2="540" stroke="#D93A17" stroke-width="4" stroke-linecap="round"
+            stroke-dasharray="250" stroke-dashoffset="250"/>
+      <path id="s1-arrowhead" d="M 1010 540 L 972 518 L 972 562 Z" fill="#EE4623" opacity="0"/>
+    </g>
+    <!-- equals sign -->
+    <g id="s1-equals" opacity="0">
+      <line x1="1090" y1="512" x2="1150" y2="512" stroke="#022B42" stroke-width="4" stroke-linecap="round"/>
+      <line x1="1090" y1="568" x2="1150" y2="568" stroke="#022B42" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- plus sign between the two new fractions -->
+    <g id="s1-plus" opacity="0">
+      <line x1="1500" y1="540" x2="1560" y2="540" stroke="#022B42" stroke-width="4" stroke-linecap="round"/>
+      <line x1="1530" y1="510" x2="1530" y2="570" stroke="#022B42" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- leader lines -->
+    <line id="s1-leadA" x1="1230" y1="400" x2="1230" y2="330" stroke="#5B6B75" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="70" stroke-dashoffset="70"/>
+    <line id="s1-leadB" x1="1700" y1="400" x2="1700" y2="330" stroke="#5B6B75" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="70" stroke-dashoffset="70"/>
+  </svg>
+
+  <!-- original fraction -->
+  <div id="s1-frac1" class="s1-eq" data-tex="\frac{5x+1}{(x-1)(x+2)}" style="left:200px;top:400px"></div>
+
+  <!-- question mark near arrow -->
+  <div id="s1-q" class="s1-lbl" style="left:860px;top:430px;font-size:56px;font-weight:700;color:#D93A17">?</div>
+
+  <!-- right-hand side fractions -->
+  <div id="s1-fracA" class="s1-eq" data-tex="\frac{A}{x-1}" style="left:1200px;top:400px"></div>
+  <div id="s1-fracB" class="s1-eq" data-tex="\frac{B}{x+2}" style="left:1620px;top:400px"></div>
+
+  <!-- labels -->
+  <div id="s1-lblA" class="s1-lbl" style="left:1170px;top:250px">unknown <b>A</b></div>
+  <div id="s1-lblB" class="s1-lbl" style="left:1640px;top:250px">unknown <b>B</b></div>
+  <div id="s1-lblOrig" class="s1-lbl" style="left:200px;top:800px;color:#5B6B75">the fraction to split</div>
+</section>
+
+</section>
+<section class="scene" id="scene-2">
+<section id="s2-scene">
+  <svg id="s2-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- soft region behind the identity (top) -->
+    <rect id="s2-regionTop" x="140" y="250" width="1640" height="200" rx="18" fill="#E3EEF2" opacity="0"/>
+    <!-- soft region behind the result equation -->
+    <rect id="s2-regionBot" x="140" y="620" width="1640" height="220" rx="18" fill="#E3EEF2" opacity="0"/>
+    <!-- focus underline for step 4 -->
+    <rect id="s2-focusBar" x="150" y="812" width="1620" height="6" rx="3" fill="#EE4623" opacity="0"/>
+
+    <!-- multiply arrow (step 3) -->
+    <path id="s2-arrow" d="M 960 470 L 960 600" fill="none" stroke="#D93A17" stroke-width="4"
+          stroke-linecap="round" stroke-dasharray="200" stroke-dashoffset="200" opacity="0"/>
+    <path id="s2-arrowHead" d="M 942 578 L 960 604 L 978 578" fill="none" stroke="#D93A17"
+          stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+
+    <!-- leader line to the "true for all x" note (note sits to the right, clear of the equation) -->
+    <path id="s2-leader" d="M 1180 730 L 1330 730 L 1330 690" fill="none" stroke="#D93A17"
+          stroke-width="3" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="300" opacity="0"/>
+  </svg>
+
+  <div id="s2-eqTop" class="s2-eq" data-tex="\frac{5x+1}{(x-1)(x+2)} = \frac{A}{x-1} + \frac{B}{x+2}"
+       style="left:200px;top:290px;font-size:60px;color:#022B42"></div>
+
+  <div id="s2-eqBot" class="s2-eq" data-tex="5x+1 = A(x+2) + B(x-1)"
+       style="left:200px;top:680px;font-size:62px;color:#022B42"></div>
+
+  <div id="s2-note" class="s2-note" style="left:1380px;top:640px">true for all x</div>
+</section>
+
+</section>
+<section class="scene" id="scene-3">
+<section id="s3-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- top equation band -->
+    <rect id="s3-band" x="360" y="230" width="1200" height="130" rx="14" fill="#E3EEF2" opacity="0"/>
+    <!-- left column panel -->
+    <rect id="s3-panelL" x="140" y="430" width="780" height="470" rx="16" fill="#E3EEF2" opacity="0"/>
+    <!-- right column panel -->
+    <rect id="s3-panelR" x="1000" y="430" width="780" height="470" rx="16" fill="#E3EEF2" opacity="0"/>
+    <!-- divider -->
+    <line id="s3-div" x1="960" y1="450" x2="960" y2="880" stroke="#022B42" stroke-width="3" stroke-dasharray="10 12" opacity="0"/>
+    <!-- underline under A=2 -->
+    <line id="s3-ulA" x1="470" y1="800" x2="640" y2="800" stroke="#D93A17" stroke-width="4" opacity="0"/>
+    <!-- underline under B=3 -->
+    <line id="s3-ulB" x1="1330" y1="800" x2="1500" y2="800" stroke="#D93A17" stroke-width="4" opacity="0"/>
+    <!-- final answer box -->
+    <rect id="s3-finalbox" x="470" y="600" width="980" height="150" rx="16" fill="none" stroke="#EE4623" stroke-width="4" opacity="0"/>
+  </svg>
+
+  <div id="s3-eqtop" class="s3-eq s3-big" data-tex="(5x+1)=A(x+2)+B(x-1)" style="left:400px;top:255px;"></div>
+
+  <div id="s3-labL" class="s3-lbl" style="left:170px;top:445px;">Substitute <b>x = 1</b></div>
+  <div id="s3-labR" class="s3-lbl" style="left:1030px;top:445px;">Substitute <b>x = -2</b></div>
+
+  <div id="s3-eqL1" class="s3-eq s3-small" data-tex="5(1)+1=A(1+2)+B(1-1)" style="left:170px;top:510px;"></div>
+  <div id="s3-eqL2" class="s3-eq s3-small" data-tex="6=3A" style="left:170px;top:610px;"></div>
+  <div id="s3-eqL3" class="s3-eq s3-small" data-tex="A=2" style="left:470px;top:710px;"></div>
+
+  <div id="s3-eqR1" class="s3-eq s3-small" data-tex="5(-2)+1=A(-2+2)+B(-2-1)" style="left:1030px;top:510px;"></div>
+  <div id="s3-eqR2" class="s3-eq s3-small" data-tex="-9=-3B" style="left:1030px;top:610px;"></div>
+  <div id="s3-eqR3" class="s3-eq s3-small" data-tex="B=3" style="left:1330px;top:710px;"></div>
+
+  <div id="s3-eqfinal" class="s3-eq s3-big" data-tex="\frac{5x+1}{(x-1)(x+2)}=\frac{2}{x-1}+\frac{3}{x+2}" style="left:520px;top:625px;"></div>
+</section>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false });
+  });
+  const tl = gsap.timeline({ paused: true });
+  gsap.set('#scene-2, #title-2', { opacity: 0 });
+  gsap.set('#scene-3, #title-3', { opacity: 0 });
+  tl.fromTo('#scene-1, #title-1', { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+  tl.fromTo('#scene-1, #title-1', { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power3.in' }, 23.9);
+  tl.fromTo('#scene-2, #title-2', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.inOut' }, 24.4);
+  tl.fromTo('#scene-2, #title-2', { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power3.in' }, 40);
+  tl.fromTo('#scene-3, #title-3', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.inOut' }, 40.5);
+
+  // scene 1
+  (function (tl, S, T0, T1) {
+// Scene 1 — Setting up the identity
+const s1 = (id) => document.getElementById(id);
+
+// opening picture: original fraction visible at T0
+tl.fromTo(s1('s1-region'), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'expo.out' }, T0 + 0.1);
+tl.fromTo(s1('s1-frac1'), { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' },
+  { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, T0 + 0.1);
+tl.fromTo(s1('s1-under'), { strokeDashoffset: 460 }, { strokeDashoffset: 0, duration: 0.8, ease: 'expo.out' }, T0 + 0.4);
+tl.fromTo(s1('s1-lblOrig'), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'expo.out' }, T0 + 0.6);
+
+// Step 1: arrow with question mark
+tl.fromTo(s1('s1-arrowline'), { strokeDashoffset: 250 }, { strokeDashoffset: 0, duration: 0.9, ease: 'expo.out' }, S[0] + 0.1);
+tl.fromTo(s1('s1-arrowhead'), { opacity: 0, scale: 0.85, transformOrigin: '100% 50%' },
+  { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, S[0] + 0.8);
+tl.fromTo(s1('s1-q'), { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' },
+  { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' }, S[0] + 1.0);
+
+// Step 2: identity appears on the right
+tl.fromTo(s1('s1-equals'), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'expo.out' }, S[1] + 0.1);
+tl.fromTo(s1('s1-fracA'), { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' },
+  { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, S[1] + 0.3);
+tl.fromTo(s1('s1-plus'), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'expo.out' }, S[1] + 0.7);
+tl.fromTo(s1('s1-fracB'), { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' },
+  { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out' }, S[1] + 0.9);
+
+// labels for A and B with leader lines
+tl.fromTo(s1('s1-leadA'), { strokeDashoffset: 70 }, { strokeDashoffset: 0, duration: 0.6, ease: 'expo.out' }, S[1] + 1.1);
+tl.fromTo(s1('s1-lblA'), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'expo.out' }, S[1] + 1.2);
+tl.fromTo(s1('s1-leadB'), { strokeDashoffset: 70 }, { strokeDashoffset: 0, duration: 0.6, ease: 'expo.out' }, S[1] + 1.3);
+tl.fromTo(s1('s1-lblB'), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'expo.out' }, S[1] + 1.4);
+
+// dim the arrow/question once the identity is set
+tl.to(s1('s1-arrow'), { opacity: 0.45, duration: 0.6, ease: 'power1.inOut' }, S[1] + 1.6);
+tl.to(s1('s1-q'), { opacity: 0.45, duration: 0.6, ease: 'power1.inOut' }, S[1] + 1.6);
+
+  })(tl, [0.6,10.9], 0, 24.2);
+  // scene 2
+  (function (tl, S, T0, T1) {
+// Scene 2 — "Multiplying out"
+const s2 = (sel) => document.querySelector('#s2-scene ' + sel);
+
+// Step 3: multiply both sides by (x-1)(x+2)
+tl.fromTo(s2('#s2-regionTop'),
+  { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'expo.out' }, S[0] + 0.0);
+tl.fromTo(s2('#s2-eqTop'),
+  { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, S[0] + 0.1);
+
+tl.fromTo(s2('#s2-arrow'),
+  { opacity: 0, strokeDashoffset: 200 }, { opacity: 1, strokeDashoffset: 0, duration: 0.8, ease: 'power1.inOut' }, S[0] + 0.9);
+tl.fromTo(s2('#s2-arrowHead'),
+  { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'expo.out' }, S[0] + 1.6);
+
+tl.fromTo(s2('#s2-regionBot'),
+  { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'expo.out' }, S[0] + 1.8);
+tl.fromTo(s2('#s2-eqBot'),
+  { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, S[0] + 1.9);
+
+// Step 4: highlight — equation true for all x
+tl.fromTo(s2('#s2-focusBar'),
+  { opacity: 0, scaleX: 0.6, transformOrigin: '50% 50%' }, { opacity: 1, scaleX: 1, duration: 0.6, ease: 'expo.out' }, S[1] + 0.0);
+tl.fromTo(s2('#s2-eqBot'),
+  { color: '#022B42' }, { color: '#D93A17', duration: 0.5, ease: 'power1.inOut' }, S[1] + 0.1);
+
+tl.fromTo(s2('#s2-leader'),
+  { opacity: 0, strokeDashoffset: 300 }, { opacity: 1, strokeDashoffset: 0, duration: 0.7, ease: 'power1.inOut' }, S[1] + 0.5);
+tl.fromTo(s2('#s2-note'),
+  { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, S[1] + 0.9);
+
+// dim the top identity once focus moves down
+tl.fromTo(s2('#s2-eqTop'),
+  { opacity: 1 }, { opacity: 0.45, duration: 0.5, ease: 'power1.inOut' }, S[1] + 0.2);
+
+  })(tl, [25,32.6], 24.2, 40.3);
+  // scene 3
+  (function (tl, S, T0, T1) {
+const s3 = (el) => document.getElementById(el);
+
+// opening picture
+tl.fromTo(s3("s3-band"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, T0 + 0.1);
+tl.fromTo(s3("s3-eqtop"), { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, T0 + 0.2);
+
+// Step 5 — find A (left column)
+tl.fromTo(s3("s3-panelL"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, S[0] + 0.1);
+tl.fromTo(s3("s3-div"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, S[0] + 0.2);
+tl.fromTo(s3("s3-labL"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, S[0] + 0.3);
+tl.fromTo(s3("s3-eqL1"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[0] + 0.8);
+tl.fromTo(s3("s3-eqL2"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[0] + 2.0);
+tl.fromTo(s3("s3-eqL3"), { opacity: 0, scale: 0.85, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[0] + 3.4);
+tl.fromTo(s3("s3-ulA"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[0] + 3.9);
+
+// Step 6 — find B (right column)
+tl.fromTo(s3("s3-panelR"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, S[1] + 0.1);
+tl.fromTo(s3("s3-labR"), { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, S[1] + 0.3);
+tl.fromTo(s3("s3-eqR1"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[1] + 0.8);
+tl.fromTo(s3("s3-eqR2"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[1] + 2.0);
+tl.fromTo(s3("s3-eqR3"), { opacity: 0, scale: 0.85, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[1] + 3.4);
+tl.fromTo(s3("s3-ulB"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[1] + 3.9);
+
+// dim earlier working when step 7 arrives
+tl.to(["s3-panelL", "s3-panelR", "s3-div"], { opacity: 0.35, duration: 0.5, ease: "power1.inOut" }, S[2] + 0.1);
+tl.to(["s3-labL", "s3-labR", "s3-eqL1", "s3-eqL2", "s3-eqR1", "s3-eqR2"], { opacity: 0.4, duration: 0.5, ease: "power1.inOut" }, S[2] + 0.1);
+tl.to(["s3-eqL3", "s3-eqR3", "s3-ulA", "s3-ulB"], { opacity: 0.45, duration: 0.5, ease: "power1.inOut" }, S[2] + 0.1);
+
+// Step 7 — substitute back
+tl.fromTo(s3("s3-finalbox"), { opacity: 0, scale: 0.9, transformOrigin: "center center" }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, S[2] + 0.4);
+tl.fromTo(s3("s3-eqfinal"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, S[2] + 0.6);
+
+// Step 8 — final answer highlighted
+tl.to(s3("s3-eqtop"), { opacity: 0.4, duration: 0.5, ease: "power1.inOut" }, S[3] + 0.1);
+tl.fromTo(s3("s3-finalbox"), { stroke: "#EE4623", strokeWidth: 4 }, { stroke: "#D93A17", strokeWidth: 6, duration: 0.6, ease: "expo.out" }, S[3] + 0.3);
+tl.fromTo(s3("s3-eqfinal"), { scale: 1, transformOrigin: "center center" }, { scale: 1.06, duration: 0.7, ease: "expo.out" }, S[3] + 0.3);
+
+  })(tl, [41.1,52.6,65.5,71.9], 40.3, 82.3);
+  tl.set({}, {}, 83);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

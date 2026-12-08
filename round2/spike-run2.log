@@ -1,0 +1,21 @@
+
+== photosynthesis
+script attempt 1: there are 11 steps; use 6 to 10
+script: 3 scenes, 10 steps, 88s, kind diagram
+round 1: 28 errors, 5 warnings (by scene: 3/1/10)
+round 2: 27 errors, 4 warnings (by scene: 2/0/10)
+round 3: 27 errors, 4 warnings (by scene: 2/0/10)
+snapshots at 7.4,16.8,24.5,32.5,40.6,47.8,57.2,66.1,76.3,85.7
+time 160s
+
+== partial-fractions
+script attempt 1: there must be 2 or 3 scenes
+script attempt 2: scene 3 must have 2 to 4 steps
+script: 3 scenes, 8 steps, 83s, kind maths
+round 1: 80 errors, 3 warnings (by scene: 7/1/2)
+round 2: 80 errors, 3 warnings (by scene: 7/1/2)
+round 3: 80 errors, 3 warnings (by scene: 7/1/2)
+snapshots at 10.5,23.8,32.2,39.9,52.2,65.1,71.5,80.4
+time 276s
+
+model deepseek-chat: 22 calls, 63308 input tokens, 51286 output tokens
