@@ -84,7 +84,7 @@ function mathsProblems(parts: SceneParts): string[] {
       katex.renderToString(prepTex(line.tex), {
         throwOnError: true,
         output: 'html',
-        trust: (ctx) => ctx.command === '\htmlClass',
+        trust: (ctx) => ctx.command === '\\htmlClass',
       });
     } catch (error) {
       problems.push(`${label}: the LaTeX does not read: ${error instanceof Error ? error.message.slice(0, 160) : String(error)}`);
