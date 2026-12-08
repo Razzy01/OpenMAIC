@@ -1,0 +1,315 @@
+{
+  "title": "Partial Fractions with Two Linear Factors",
+  "idea": "Any rational function with distinct linear factors in the denominator can be split into a sum of simpler fractions, which makes integration and graph sketching easier.",
+  "kind": "maths",
+  "colors": {
+    "teal": "the factor (x - 1) and the term A/(x - 1)",
+    "yellow": "the factor (x + 2) and the term B/(x + 2)"
+  },
+  "scenes": [
+    {
+      "title": "Setting Up Partial Fractions",
+      "picture": "The fraction (5x + 1)/((x - 1)(x + 2)) is written at the top. Below it, the identity A/(x - 1) + B/(x + 2) is written, with A in teal and B in yellow.",
+      "steps": [
+        {
+          "say": "We start with the fraction (5x + 1) over (x - 1)(x + 2). We want to split it into two simpler fractions.",
+          "show": "Write the fraction (5x + 1)/((x - 1)(x + 2)) at the top."
+        },
+        {
+          "say": "We write it as A over (x - 1) plus B over (x + 2). A and B are constants we need to find.",
+          "show": "Below, write the identity: A/(x - 1) + B/(x + 2), with A in teal and B in yellow."
+        },
+        {
+          "say": "Multiply both sides by (x - 1)(x + 2) to clear the denominators. This gives a polynomial identity.",
+          "show": "Write the multiplied-out identity: 5x + 1 = A(x + 2) + B(x - 1)."
+        }
+      ]
+    },
+    {
+      "title": "Finding A by Substitution",
+      "picture": "The identity 5x + 1 = A(x + 2) + B(x - 1) is displayed. We substitute x = 1 to make the B term vanish. The B term is highlighted in yellow and becomes 0.",
+      "steps": [
+        {
+          "say": "We can choose any value for x. If we pick x = 1, the B term becomes zero because (1 - 1) is zero.",
+          "show": "Write: Let x = 1. Then the B term is B(1 - 1) = 0. The B term is shown becoming 0."
+        },
+        {
+          "say": "Substituting x = 1 into the identity gives 5 times 1 plus 1 equals A times 3.",
+          "show": "Write: 5(1) + 1 = A(1 + 2) + 0. Simplify to 6 = 3A."
+        },
+        {
+          "say": "So 3A equals 6, which means A equals 2.",
+          "show": "Write: 3A = 6, then A = 2. Highlight A = 2 in teal."
+        }
+      ]
+    },
+    {
+      "title": "Finding B by Substitution",
+      "picture": "The identity is shown again. Now substitute x = -2 to eliminate the A term. The A term is highlighted in teal and becomes 0.",
+      "steps": [
+        {
+          "say": "Now choose x = -2. This makes the A term zero because (-2 + 2) is zero.",
+          "show": "Write: Let x = -2. Then the A term is A(-2 + 2) = 0. The A term becomes 0."
+        },
+        {
+          "say": "Substituting x = -2 gives 5 times -2 plus 1 equals B times -3.",
+          "show": "Write: 5(-2) + 1 = 0 + B(-2 - 1). Simplify to -9 = -3B."
+        },
+        {
+          "say": "So -3B equals -9, giving B equals 3.",
+          "show": "Write: -3B = -9, then B = 3. Highlight B = 3 in yellow."
+        }
+      ]
+    },
+    {
+      "title": "Writing the Final Answer",
+      "picture": "The values A = 2 and B = 3 are placed back into the partial fraction form. The final expression 2/(x - 1) + 3/(x + 2) is written clearly.",
+      "steps": [
+        {
+          "say": "We have A = 2 and B = 3. Put them back into the partial fractions.",
+          "show": "Write: 2/(x - 1) + 3/(x + 2), with the first term in teal and the second in yellow."
+        },
+        {
+          "say": "So the original fraction equals 2 over (x - 1) plus 3 over (x + 2).",
+          "show": "The final answer is highlighted: (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2)."
+        }
+      ]
+    },
+    {
+      "title": "Graphing: Asymptotes and Intercepts",
+      "picture": "A coordinate grid with the curve y = (5x + 1)/((x - 1)(x + 2)) to be drawn step by step. First, the vertical asymptotes are drawn.",
+      "steps": [
+        {
+          "say": "Now we sketch the graph of y equals (5x + 1) over (x - 1)(x + 2). First, draw the axes.",
+          "show": "Draw x-axis and y-axis with labels."
+        },
+        {
+          "say": "The denominator is zero when x = 1 or x = -2, so there are vertical asymptotes there.",
+          "show": "Draw dashed vertical lines at x = 1 (teal) and x = -2 (yellow), labeled 'x = 1' and 'x = -2'."
+        },
+        {
+          "say": "When x is zero, y is (1)/( ( -1)(2) ) = -1/2. So the y-intercept is at (0, -1/2).",
+          "show": "Plot a point at (0, -1/2) on the y-axis, labeled 'y = -1/2'."
+        },
+        {
+          "say": "When y is zero, the numerator is zero: 5x + 1 = 0, so x = -1/5.",
+          "show": "Plot a point at (-1/5, 0) on the x-axis, labeled 'x = -1/5'."
+        }
+      ]
+    },
+    {
+      "title": "Tracing the Curve",
+      "picture": "The axes, asymptotes, and intercepts are in place. The curve is traced through the points, approaching the asymptotes.",
+      "steps": [
+        {
+          "say": "The curve has three branches. On the left of x = -2, it comes from below the x-axis and goes down to negative infinity.",
+          "show": "Draw the left branch: from left, below x-axis, approaching x = -2 from the left, going down."
+        },
+        {
+          "say": "Between x = -2 and x = 1, the branch passes through the intercepts at x = -1/5 and y = -1/2.",
+          "show": "Draw the middle branch: from top left near x = -2, passing through (-1/5, 0) and (0, -1/2), going down to negative infinity near x = 1."
+        },
+        {
+          "say": "On the right of x = 1, the curve comes from positive infinity and approaches the horizontal asymptote y = 0.",
+          "show": "Draw the right branch: from top near x = 1, going down towards y = 0 as x increases. Label horizontal asymptote y = 0 (dashed)."
+        },
+        {
+          "say": "The graph shows the behaviour of the function, with asymptotes at x = 1 and x = -2, and intercepts at x = -1/5 and y = -1/2.",
+          "show": "Final graph with all features labeled: asymptotes, intercepts, and the three branches."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Setting Up Partial Fractions",
+        "picture": "The fraction (5x + 1)/((x - 1)(x + 2)) is written at the top. Below it, the identity A/(x - 1) + B/(x + 2) is written, with A in teal and B in yellow.",
+        "start": 0,
+        "end": 34.9,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We start with the fraction (5x + 1) over (x - 1)(x + 2). We want to split it into two simpler fractions.",
+            "show": "Write the fraction (5x + 1)/((x - 1)(x + 2)) at the top.",
+            "start": 0.6,
+            "end": 12.6
+          },
+          {
+            "n": 2,
+            "say": "We write it as A over (x - 1) plus B over (x + 2). A and B are constants we need to find.",
+            "show": "Below, write the identity: A/(x - 1) + B/(x + 2), with A in teal and B in yellow.",
+            "start": 12.6,
+            "end": 25
+          },
+          {
+            "n": 3,
+            "say": "Multiply both sides by (x - 1)(x + 2) to clear the denominators. This gives a polynomial identity.",
+            "show": "Write the multiplied-out identity: 5x + 1 = A(x + 2) + B(x - 1).",
+            "start": 25,
+            "end": 34.9
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Finding A by Substitution",
+        "picture": "The identity 5x + 1 = A(x + 2) + B(x - 1) is displayed. We substitute x = 1 to make the B term vanish. The B term is highlighted in yellow and becomes 0.",
+        "start": 34.9,
+        "end": 63.4,
+        "steps": [
+          {
+            "n": 4,
+            "say": "We can choose any value for x. If we pick x = 1, the B term becomes zero because (1 - 1) is zero.",
+            "show": "Write: Let x = 1. Then the B term is B(1 - 1) = 0. The B term is shown becoming 0.",
+            "start": 35.7,
+            "end": 48.1
+          },
+          {
+            "n": 5,
+            "say": "Substituting x = 1 into the identity gives 5 times 1 plus 1 equals A times 3.",
+            "show": "Write: 5(1) + 1 = A(1 + 2) + 0. Simplify to 6 = 3A.",
+            "start": 48.1,
+            "end": 57.5
+          },
+          {
+            "n": 6,
+            "say": "So 3A equals 6, which means A equals 2.",
+            "show": "Write: 3A = 6, then A = 2. Highlight A = 2 in teal.",
+            "start": 57.5,
+            "end": 63.4
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Finding B by Substitution",
+        "picture": "The identity is shown again. Now substitute x = -2 to eliminate the A term. The A term is highlighted in teal and becomes 0.",
+        "start": 63.4,
+        "end": 87.2,
+        "steps": [
+          {
+            "n": 7,
+            "say": "Now choose x = -2. This makes the A term zero because (-2 + 2) is zero.",
+            "show": "Write: Let x = -2. Then the A term is A(-2 + 2) = 0. The A term becomes 0.",
+            "start": 64.2,
+            "end": 73.6
+          },
+          {
+            "n": 8,
+            "say": "Substituting x = -2 gives 5 times -2 plus 1 equals B times -3.",
+            "show": "Write: 5(-2) + 1 = 0 + B(-2 - 1). Simplify to -9 = -3B.",
+            "start": 73.6,
+            "end": 81.7
+          },
+          {
+            "n": 9,
+            "say": "So -3B equals -9, giving B equals 3.",
+            "show": "Write: -3B = -9, then B = 3. Highlight B = 3 in yellow.",
+            "start": 81.7,
+            "end": 87.2
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Writing the Final Answer",
+        "picture": "The values A = 2 and B = 3 are placed back into the partial fraction form. The final expression 2/(x - 1) + 3/(x + 2) is written clearly.",
+        "start": 87.2,
+        "end": 105.9,
+        "steps": [
+          {
+            "n": 10,
+            "say": "We have A = 2 and B = 3. Put them back into the partial fractions.",
+            "show": "Write: 2/(x - 1) + 3/(x + 2), with the first term in teal and the second in yellow.",
+            "start": 88,
+            "end": 96.9
+          },
+          {
+            "n": 11,
+            "say": "So the original fraction equals 2 over (x - 1) plus 3 over (x + 2).",
+            "show": "The final answer is highlighted: (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2).",
+            "start": 96.9,
+            "end": 105.9
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Graphing: Asymptotes and Intercepts",
+        "picture": "A coordinate grid with the curve y = (5x + 1)/((x - 1)(x + 2)) to be drawn step by step. First, the vertical asymptotes are drawn.",
+        "start": 105.9,
+        "end": 147.3,
+        "steps": [
+          {
+            "n": 12,
+            "say": "Now we sketch the graph of y equals (5x + 1) over (x - 1)(x + 2). First, draw the axes.",
+            "show": "Draw x-axis and y-axis with labels.",
+            "start": 106.7,
+            "end": 117.8
+          },
+          {
+            "n": 13,
+            "say": "The denominator is zero when x = 1 or x = -2, so there are vertical asymptotes there.",
+            "show": "Draw dashed vertical lines at x = 1 (teal) and x = -2 (yellow), labeled 'x = 1' and 'x = -2'.",
+            "start": 117.8,
+            "end": 127.6
+          },
+          {
+            "n": 14,
+            "say": "When x is zero, y is (1)/( ( -1)(2) ) = -1/2. So the y-intercept is at (0, -1/2).",
+            "show": "Plot a point at (0, -1/2) on the y-axis, labeled 'y = -1/2'.",
+            "start": 127.6,
+            "end": 137.9
+          },
+          {
+            "n": 15,
+            "say": "When y is zero, the numerator is zero: 5x + 1 = 0, so x = -1/5.",
+            "show": "Plot a point at (-1/5, 0) on the x-axis, labeled 'x = -1/5'.",
+            "start": 137.9,
+            "end": 147.3
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "title": "Tracing the Curve",
+        "picture": "The axes, asymptotes, and intercepts are in place. The curve is traced through the points, approaching the asymptotes.",
+        "start": 147.3,
+        "end": 198.9,
+        "steps": [
+          {
+            "n": 16,
+            "say": "The curve has three branches. On the left of x = -2, it comes from below the x-axis and goes down to negative infinity.",
+            "show": "Draw the left branch: from left, below x-axis, approaching x = -2 from the left, going down.",
+            "start": 148.1,
+            "end": 160.5
+          },
+          {
+            "n": 17,
+            "say": "Between x = -2 and x = 1, the branch passes through the intercepts at x = -1/5 and y = -1/2.",
+            "show": "Draw the middle branch: from top left near x = -2, passing through (-1/5, 0) and (0, -1/2), going down to negative infinity near x = 1.",
+            "start": 160.5,
+            "end": 172.1
+          },
+          {
+            "n": 18,
+            "say": "On the right of x = 1, the curve comes from positive infinity and approaches the horizontal asymptote y = 0.",
+            "show": "Draw the right branch: from top near x = 1, going down towards y = 0 as x increases. Label horizontal asymptote y = 0 (dashed).",
+            "start": 172.1,
+            "end": 183.2
+          },
+          {
+            "n": 19,
+            "say": "The graph shows the behaviour of the function, with asymptotes at x = 1 and x = -2, and intercepts at x = -1/5 and y = -1/2.",
+            "show": "Final graph with all features labeled: asymptotes, intercepts, and the three branches.",
+            "start": 183.2,
+            "end": 197.4
+          }
+        ]
+      }
+    ],
+    "total": 199
+  }
+}

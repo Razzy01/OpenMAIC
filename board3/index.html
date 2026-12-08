@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+
+  .work { position: absolute; overflow: hidden; }
+  .work-roll { display: flex; flex-direction: column; gap: 30px; padding: 8px 12px; }
+  .work .line { font-size: 54px; white-space: nowrap; align-self: flex-start; padding: 2px 10px; border-radius: 8px; }
+  [class*="wk-"] { display: inline-block; border-radius: 6px; }
+  .why { margin-left: 44px; font: 600 32px "Inter", sans-serif; color: #D93A17; white-space: nowrap; }
+
+
+  #root.board { background: radial-gradient(1300px 850px at 50% 42%, #063a57, #022B42 72%); }
+  #root.board #stage { font-family: "KaTeX_Main", "Times New Roman", serif; color: #F3F6F8; }
+  #root.board .scene-title { left: 110px; top: 64px; font: 400 30px "KaTeX_Main", serif; letter-spacing: 0.14em; text-transform: uppercase; color: #12B8A1; }
+  .bd-pin { position: absolute; left: 100px; right: 100px; top: 140px; text-align: center; font-size: 50px; white-space: nowrap; }
+  .bd-pin-left { left: 110px; right: auto; top: 130px; text-align: left; font-size: 46px; }
+  .bd-rows { position: absolute; left: 100px; right: 100px; top: 270px; height: 610px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 36px; }
+  .bd-rows-full { top: 170px; height: 710px; }
+  .bd-row { font-size: 60px; white-space: nowrap; padding: 4px 18px; border-radius: 12px; }
+  .bd-graph { position: absolute; left: 560px; top: 150px; width: 1260px; height: 760px; }
+  .cap { position: absolute; left: 160px; right: 160px; top: 926px; margin: 0; text-align: center; font-size: 44px; line-height: 1.25; color: #DFE8EE; }
+  .cap b { font-weight: 400; color: #F5D65B; }
+  .cap .ctex { font-size: 44px; }
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+<div id="root" class="board" data-composition-id="main" data-start="0" data-duration="199" data-width="1920" data-height="1080">
+  <div id="stage">
+
+<h1 class="scene-title" id="title-1">1 · Setting Up Partial Fractions</h1>
+<h1 class="scene-title" id="title-2">2 · Finding A by Substitution</h1>
+<h1 class="scene-title" id="title-3">3 · Finding B by Substitution</h1>
+<h1 class="scene-title" id="title-4">4 · Writing the Final Answer</h1>
+<h1 class="scene-title" id="title-5">5 · Graphing: Asymptotes and Intercepts</h1>
+<h1 class="scene-title" id="title-6">6 · Tracing the Curve</h1>
+<section class="scene" id="scene-1">
+<div class="bd-pin" id="s1-pin" data-tex="\frac{5x+1}{(x-1)(x+2)}"></div>
+<div class="bd-rows" id="s1-rows">
+  <div class="bd-row" id="s1-r1" data-tex="\frac{5x+1}{(x-1)(x+2)} = \frac{[[aA:\teal{A}]]}{[[pT:\teal{x-1}]]} + \frac{[[bB:\yellow{B}]]}{[[qT:\yellow{x+2}]]}"></div>
+  <div class="bd-row" id="s1-r2" data-from="s1-r1" data-tex="\frac{5x+1}{[[pT:\teal{(x-1)}]][[qT:\yellow{(x+2)}]]} = \frac{[[aA:\teal{A}]]}{[[pT:\teal{(x-1)}]]} + \frac{[[bB:\yellow{B}]]}{[[qT:\yellow{(x+2)}]]}"></div>
+  <div class="bd-row" id="s1-r3" data-from="s1-r2" data-tex="5x+1 = [[aA:\teal{A}]](x+2) + [[bB:\yellow{B}]](x-1)"></div>
+</div>
+<p class="cap" id="s1-c1">We start with the fraction <span class="ctex" data-tex="(5x+1)"></span> over <span class="ctex" data-tex="\teal{(x-1)}\yellow{(x+2)}"></span>. We want to split it into two simpler fractions.</p>
+<p class="cap" id="s1-c2">Write it as <span class="ctex" data-tex="\teal{A}"></span> over <span class="ctex" data-tex="\teal{(x-1)}"></span> plus <span class="ctex" data-tex="\yellow{B}"></span> over <span class="ctex" data-tex="\yellow{(x+2)}"></span>. <span class="ctex" data-tex="\teal{A}"></span> and <span class="ctex" data-tex="\yellow{B}"></span> are constants to find.</p>
+<p class="cap" id="s1-c3">Multiply both sides by <span class="ctex" data-tex="\teal{(x-1)}\yellow{(x+2)}"></span> to clear the denominators; this gives a polynomial identity.</p>
+</section>
+<section class="scene" id="scene-2">
+<div class="bd-pin" id="s2-pin" data-tex="5x + 1 = A[[y:(x+2)]] + B[[t:(x-1)]]"></div>
+<div class="bd-rows" id="s2-rows">
+  <div class="bd-row" id="s2-r1" data-from="s2-pin" data-tex="\text{At } x = 1: \quad [[b:B]][[c:(1-1)]] = 0"></div>
+  <div class="bd-row" id="s2-r2" data-from="s2-r1" data-tex="[[five:5(1)+1]] = [[a:A]][[y:(1+2)]] + [[z:0]]"></div>
+  <div class="bd-row" id="s2-r3" data-from="s2-r2" data-tex="[[six:6]] = [[aq:3A]]"></div>
+  <div class="bd-row" id="s2-r4" data-from="s2-r3" data-tex="[[res:A = 2]]"></div>
+</div>
+<p class="cap" id="s2-c1">Choose <span class="ctex" data-tex="x = 1"></span>: then <span class="ctex" data-tex="\teal{(1-1)}"></span> is zero, so the <span class="ctex" data-tex="\yellow{B}"></span> term vanishes.</p>
+<p class="cap" id="s2-c2">Substitute into the identity: <span class="ctex" data-tex="5(1)+1 = A(1+2) + 0"></span>.</p>
+<p class="cap" id="s2-c3">So <span class="ctex" data-tex="6 = 3A"></span>, giving <span class="ctex" data-tex="\teal{A = 2}"></span>.</p>
+</section>
+<section class="scene" id="scene-3">
+<div class="bd-pin" id="s3-pin" data-tex="5x + 1 = [[at:\teal{A(x+2)}]] + [[bt:\yellow{B(x-1)}]]"></div>
+<div class="bd-rows" id="s3-rows">
+  <div class="bd-row" id="s3-r1" data-tex="\text{Let } x = -2:\quad [[zero:\teal{A(-2+2)} = A \times 0 = 0]]"></div>
+  <div class="bd-row" id="s3-r2" data-from="s3-r1" data-tex="[[lhs:5(-2) + 1]] = [[z:0]] + [[bt2:\yellow{B(-2-1)}]]"></div>
+  <div class="bd-row" id="s3-r3" data-from="s3-r2" data-tex="[[lhs2:-9]] = [[bt3:\yellow{-3B}]]"></div>
+  <div class="bd-row" id="s3-r4" data-from="s3-r3" data-tex="[[b:\yellow{B = 3}]]"></div>
+</div>
+<p class="cap" id="s3-c1">Choose <span class="ctex" data-tex="x = -2"></span>; then <span class="ctex" data-tex="\teal{(-2+2)}"></span> is zero, so the <span class="ctex" data-tex="\teal{A}"></span> term vanishes.</p>
+<p class="cap" id="s3-c2">Substitute <span class="ctex" data-tex="x = -2"></span>: <span class="ctex" data-tex="5(-2)+1 = 0 + \yellow{B(-2-1)}"></span>, giving <span class="ctex" data-tex="-9 = \yellow{-3B}"></span>.</p>
+<p class="cap" id="s3-c3">So dividing by <span class="ctex" data-tex="-3"></span> gives <span class="ctex" data-tex="\yellow{B = 3}"></span>.</p>
+</section>
+<section class="scene" id="scene-4">
+<div class="bd-pin" id="s4-pin" data-tex="\frac{5x+1}{(x-1)(x+2)} = \frac{A}{x-1} + \frac{B}{x+2}"></div>
+<div class="bd-rows" id="s4-rows">
+  <div class="bd-row" id="s4-r1" data-tex="[[a:A = 2]], \quad [[b:B = 3]]"></div>
+  <div class="bd-row" id="s4-r2" data-from="s4-r1" data-tex="[[tA:\teal{\frac{[[a2:2]]}{x-1}}]] + [[tB:\yellow{\frac{[[b2:3]]}{x+2}}]]"></div>
+  <div class="bd-row" id="s4-r3" data-from="s4-r2" data-tex="\frac{5x+1}{(x-1)(x+2)} = [[tA3:\teal{\frac{2}{x-1}}]] + [[tB3:\yellow{\frac{3}{x+2}}]]"></div>
+</div>
+<p class="cap" id="s4-c1">We have <span class="ctex" data-tex="A = 2"></span> and <span class="ctex" data-tex="B = 3"></span>. Put them back into the partial fractions.</p>
+<p class="cap" id="s4-c2">So the original fraction equals <span class="ctex" data-tex="\teal{\frac{2}{x-1}} + \yellow{\frac{3}{x+2}}"></span>.</p>
+</section>
+<section class="scene" id="scene-5">
+<div class="bd-pin bd-pin-left" id="s5-pin" data-tex="y = \frac{5x+1}{\teal{(x-1)}\yellow{(x+2)}}"></div>
+<div class="bd-graph" id="s5-graph"></div>
+<p class="cap" id="s5-c1">Now sketch <span class="ctex" data-tex="y = \frac{5x+1}{(x-1)(x+2)}"></span>; first the <b>axes</b>.</p>
+<p class="cap" id="s5-c2">The denominator is zero at <span class="ctex" data-tex="x = 1"></span> and <span class="ctex" data-tex="x = -2"></span>: <b>vertical asymptotes</b> there.</p>
+<p class="cap" id="s5-c3">At <span class="ctex" data-tex="x = 0"></span>, <span class="ctex" data-tex="y = \frac{1}{(-1)(2)} = -\frac{1}{2}"></span>, the <b>y-intercept</b>.</p>
+<p class="cap" id="s5-c4">At <span class="ctex" data-tex="y = 0"></span> the numerator vanishes: <span class="ctex" data-tex="5x + 1 = 0"></span>, so <span class="ctex" data-tex="x = -\frac{1}{5}"></span>.</p>
+</section>
+<section class="scene" id="scene-6">
+<div class="bd-pin bd-pin-left" id="s6-pin" data-tex="y = \frac{5x+1}{(\teal{x-1})(\yellow{x+2})}"></div>
+<div class="bd-graph" id="s6-graph"></div>
+<p class="cap" id="s6-c1">Left of <b>x = −2</b>, the curve comes from below the axis and drops to negative infinity.</p>
+<p class="cap" id="s6-c2">Between <b>−2</b> and <b>1</b>, the branch passes through <span class="ctex" data-tex="(−\tfrac{1}{5},\,0)"></span> and <span class="ctex" data-tex="(0,\,−\tfrac{1}{2})"></span>.</p>
+<p class="cap" id="s6-c3">Right of <b>x = 1</b>, the curve comes from positive infinity and approaches <span class="ctex" data-tex="y = 0"></span>.</p>
+<p class="cap" id="s6-c4">Asymptotes at <span class="ctex" data-tex="x = 1"></span> and <span class="ctex" data-tex="x = −2"></span>; intercepts at <span class="ctex" data-tex="x = −\tfrac{1}{5}"></span> and <span class="ctex" data-tex="y = −\tfrac{1}{2}"></span>.</p>
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const COLORS = {"ground":"#022B42","ink":"#F3F6F8","teal":"#12B8A1","tealText":"#12B8A1","coral":"#EE4623","coralFill":"#EE4623","yellow":"#F5D65B","soft":"rgba(255,255,255,0.06)","dim":"#9FB6C6","glow":"rgba(238,70,35,0.55)"};
+  // Worked maths: tags, notes, work boxes and the moves that write lines.
+
+function prepTex(src) {
+  return String(src).replace(/\[\[([A-Za-z][\w]*):([\s\S]*?)\]\]/g, function (m, name, body) {
+    return '\\htmlClass{wk-' + name + '}{' + body + '}';
+  });
+}
+function texOptions() {
+  // \htmlClass is an HTML extension: allowed for our tags, without KaTeX's strict-mode warning.
+  // \teal{..}, \yellow{..}, \coral{..}: a colour that means the same thing all video.
+  return { throwOnError: false, displayMode: false, output: 'html',
+    macros: { '\\teal': '\\textcolor{#' + COLORS.tealText + '}{#1}', '\\yellow': '\\textcolor{#' + COLORS.yellow + '}{#1}',
+      '\\coral': '\\textcolor{#' + COLORS.coral + '}{#1}' },
+    trust: function (ctx) { return ctx.command === '\\htmlClass'; },
+    strict: function (code) { return code === 'htmlExtension' ? 'ignore' : 'warn'; } };
+}
+function texLeaves(root, skipTagged) {
+  var out = [];
+  root.querySelectorAll('.katex-html span, .katex-html svg').forEach(function (el) {
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
+    if (el.tagName.toLowerCase() !== 'svg' && el.children.length) return;
+    if (skipTagged && el.closest('[class*="wk-"]')) return;
+    if (el.classList.contains('strut') || el.classList.contains('vlist-s')) return;
+    out.push(el);
+  });
+  return out.sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
+}
+function tagOf(el) {
+  for (var i = 0; i < el.classList.length; i++) if (el.classList[i].indexOf('wk-') === 0) return el.classList[i];
+  return '';
+}
+// Lines are laid out once, before any tween; a work box rolls up so the line
+// being written is inside it, and lines that leave the top fade out.
+function rollTo(line, t) {
+  var box = line.closest('.work');
+  var roll = box && box.querySelector('.work-roll');
+  if (!roll) return;
+  var need = line.offsetTop + line.offsetHeight - box.clientHeight + 12;
+  var had = box.__rolled || 0;
+  if (need <= had) return;
+  box.__rolled = need;
+  tl.to(roll, { y: -need, duration: 0.7, ease: 'power2.inOut' }, Math.max(0, t - 0.7));
+  Array.prototype.forEach.call(roll.children, function (other) {
+    if (other.offsetTop < need && other.offsetTop >= had) tl.to(other, { opacity: 0, duration: 0.4 }, Math.max(0, t - 0.7));
+  });
+}
+function writeIn(el, t, leaves, span) {
+  var n = leaves.length;
+  leaves.forEach(function (leaf, i) {
+    tl.fromTo(leaf, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out' }, t + (n > 1 ? span * i / (n - 1) : 0));
+  });
+  var why = el.querySelector('.why');
+  if (why) tl.fromTo(why, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, t + span + 0.3);
+}
+function write(sel, t) {
+  document.querySelectorAll(sel).forEach(function (el) {
+    rollTo(el, t);
+    var leaves = texLeaves(el, false);
+    writeIn(el, t, leaves, Math.min(1.6, 0.35 + leaves.length * 0.04));
+  });
+}
+function transform(sel, t) {
+  document.querySelectorAll(sel).forEach(function (el) {
+    var from = document.getElementById(el.getAttribute('data-from') || '');
+    if (!from) { console.error('transform(' + sel + '): data-from must name an earlier line'); write('#' + el.id, t); return; }
+    rollTo(el, t);
+    var ink = getComputedStyle(el).color;
+    var flown = 0;
+    el.querySelectorAll('[class*="wk-"]').forEach(function (piece) {
+      if (piece.hasAttribute('data-reveal')) return;
+      var tag = tagOf(piece);
+      var old = from.querySelector('.' + tag);
+      if (!old) { tl.fromTo(piece, { opacity: 0 }, { opacity: 1, duration: 0.5 }, t + 1.2); return; }
+      var a = old.getBoundingClientRect(), b = piece.getBoundingClientRect();
+      var at = t + flown * 0.15;
+      flown++;
+      tl.fromTo(piece, { opacity: 0 }, { opacity: 1, duration: 0.05 }, at);
+      tl.fromTo(piece, { x: a.left - b.left, y: a.top - b.top, color: COLORS.coral },
+        { x: 0, y: 0, duration: 1.0, ease: 'power2.inOut', immediateRender: false }, at);
+      tl.to(piece, { color: ink, duration: 0.6 }, at + 1.8);
+      tl.to(old, { color: COLORS.coral, duration: 0.2 }, at);
+      tl.to(old, { color: ink, duration: 0.5 }, at + 1.0);
+    });
+    var rest = texLeaves(el, true);
+    var after = t + (flown ? 1.0 + flown * 0.15 : 0);
+    writeIn(el, after, rest, Math.min(1.2, 0.3 + rest.length * 0.03));
+    tl.to(from, { opacity: 0.45, duration: 0.6 }, after + 0.4);
+  });
+}
+// A piece held back while its line is written, and shown later by reveal().
+function holdBack(sel) {
+  document.querySelectorAll(sel).forEach(function (el) { el.setAttribute('data-reveal', ''); });
+  tl.set(sel, { opacity: 0 }, 0);
+}
+function reveal(sel, t) { tl.to(sel, { opacity: 1, duration: 0.5, ease: 'power2.out' }, t); }
+function pulse(sel, t, k) {
+  tl.fromTo(sel, { scale: 1 }, { scale: k || 1.15, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut',
+    transformOrigin: '50% 50%', immediateRender: false }, t);
+}
+function strike(sel, t) {
+  tl.fromTo(sel, { backgroundImage: 'linear-gradient(' + COLORS.coral + ',' + COLORS.coral + ')', backgroundRepeat: 'no-repeat',
+    backgroundPosition: '0% 55%', backgroundSize: '0% 5px' },
+    { backgroundSize: '100% 5px', duration: 0.6, ease: 'power2.out' }, t);
+}
+function mark(sel, t) {
+  tl.fromTo(sel, { boxShadow: '0 0 0 0px rgba(217,58,23,0)' },
+    { boxShadow: '0 0 0 5px ' + COLORS.coral + (COLORS.glow ? ', 0 0 34px ' + COLORS.glow : ''), duration: 0.6, ease: 'expo.out' }, t);
+}
+function trace(sel, t, dur) {
+  dur = dur || 3;
+  document.querySelectorAll(sel).forEach(function (path) {
+    if (typeof path.getTotalLength !== 'function') { console.error('trace(' + sel + '): not a graph curve'); return; }
+    var len = Math.ceil(path.getTotalLength()) + 2;
+    tl.fromTo(path, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+      { strokeDashoffset: 0, duration: dur, ease: 'none' }, t);
+    var pen = document.getElementById(path.id + '-pen');
+    if (!pen) return;
+    var frames = [], k, N = 60;
+    for (k = 0; k <= N; k++) {
+      var p = path.getPointAtLength(len * k / N);
+      frames.push({ attr: { cx: Math.round(p.x * 10) / 10, cy: Math.round(p.y * 10) / 10 }, duration: dur / N });
+    }
+    var first = path.getPointAtLength(0);
+    tl.fromTo(pen, { opacity: 0, attr: { cx: first.x, cy: first.y } }, { opacity: 1, duration: 0.2 }, t);
+    tl.to(pen, { keyframes: frames, ease: 'none' }, t);
+    tl.to(pen, { opacity: 0, duration: 0.4 }, t + dur + 0.3);
+  });
+}
+
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    var tex = prepTex(el.getAttribute('data-tex'));
+    var why = el.getAttribute('data-why');
+    if (why) {
+      el.style.display = 'flex'; el.style.flexWrap = 'wrap'; el.style.alignItems = 'baseline'; el.style.rowGap = '2px';
+      var holder = document.createElement('span');
+      var note = document.createElement('span');
+      note.className = 'why'; note.textContent = why;
+      el.appendChild(holder); el.appendChild(note);
+      katex.render(tex, holder, texOptions());
+    } else katex.render(tex, el, texOptions());
+  });
+  // Pieces fly across the line above on purpose: the layout audit is told so.
+  document.querySelectorAll('.work').forEach(function (box) {
+    var roll = document.createElement('div');
+    roll.className = 'work-roll';
+    while (box.firstChild) roll.appendChild(box.firstChild);
+    box.appendChild(roll);
+    box.querySelectorAll('.line, .line *').forEach(function (el) { el.setAttribute('data-layout-allow-overlap', ''); });
+    box.setAttribute('data-layout-allow-overlap', '');
+    roll.setAttribute('data-layout-allow-overlap', '');
+  });
+  document.querySelectorAll('.bd-rows, .bd-rows *').forEach(function (el) { el.setAttribute('data-layout-allow-overlap', ''); });
+
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  // Graphs: the model describes them, this code plots every point.
+
+function compileExpr(src) {
+  var s = String(src).replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/[·×]/g, '*').replace(/−/g, '-').replace(/π/g, 'pi');
+  var i = 0;
+  var FN = {
+    asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+    sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, abs: Math.abs, exp: Math.exp,
+    ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; }
+  };
+  var NAMES = ['asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'exp', 'ln', 'log'];
+  function fail(m) { throw new Error('cannot read the formula "' + src + '": ' + m); }
+  function bin(op, a, b) {
+    if (op === '+') return function (x) { return a(x) + b(x); };
+    if (op === '-') return function (x) { return a(x) - b(x); };
+    if (op === '*') return function (x) { return a(x) * b(x); };
+    if (op === '/') return function (x) { return a(x) / b(x); };
+    return function (x) { return Math.pow(a(x), b(x)); };
+  }
+  function startsFactor(c) { return c !== undefined && /[0-9.a-zA-Z(]/.test(c); }
+  function expr() {
+    var f = term();
+    while (s[i] === '+' || s[i] === '-') { var op = s[i++]; f = bin(op, f, term()); }
+    return f;
+  }
+  function term() {
+    var f = unary();
+    for (;;) {
+      var c = s[i];
+      if (c === '*' || c === '/') { i++; f = bin(c, f, unary()); }
+      else if (startsFactor(c)) f = bin('*', f, power());
+      else return f;
+    }
+  }
+  function unary() {
+    if (s[i] === '-') { i++; var f = unary(); return function (x) { return -f(x); }; }
+    if (s[i] === '+') { i++; return unary(); }
+    return power();
+  }
+  function power() {
+    var b = atom();
+    if (s[i] === '^') { i++; return bin('^', b, unary()); }
+    return b;
+  }
+  function atom() {
+    var c = s[i];
+    if (c === undefined) fail('it ends too early');
+    if (c === '(') {
+      i++;
+      var inner = expr();
+      if (s[i] !== ')') fail('a bracket is not closed');
+      i++;
+      return inner;
+    }
+    var num = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if (num) { i += num[0].length; var n = parseFloat(num[0]); return function () { return n; }; }
+    var word = /^[a-zA-Z]+/.exec(s.slice(i));
+    if (!word) fail('unexpected "' + c + '"');
+    var w = word[0];
+    for (var k = 0; k < NAMES.length; k++) {
+      if (w.indexOf(NAMES[k]) === 0) {
+        var g = FN[NAMES[k]];
+        i += NAMES[k].length;
+        var arg = s[i] === '(' ? atom() : power();
+        return function (x) { return g(arg(x)); };
+      }
+    }
+    if (w.indexOf('pi') === 0) { i += 2; return function () { return Math.PI; }; }
+    if (w[0] === 'x') { i++; return function (x) { return x; }; }
+    if (w[0] === 'e') { i++; return function () { return Math.E; }; }
+    fail('unknown name "' + w + '" (write the formula in x)');
+  }
+  var f = expr();
+  if (i < s.length) fail('unexpected "' + s[i] + '"');
+  return f;
+}
+
+
+function graph(sel, spec) {
+  try { drawGraph(sel, spec || {}); } catch (err) { console.error('graph(' + sel + '): ' + (err && err.message)); }
+}
+function drawGraph(sel, spec) {
+  var host = document.querySelector(sel);
+  if (!host) throw new Error('there is no element ' + sel + ' in the html');
+  var id = host.id;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  function range(r, name) {
+    if (!r || r.length !== 2 || !(Number(r[0]) < Number(r[1]))) throw new Error(name + ' must be [smallest, largest]');
+    return [Number(r[0]), Number(r[1])];
+  }
+  var xr = range(spec.x, 'x'), yr = range(spec.y, 'y');
+  var W = host.clientWidth || 900, H = host.clientHeight || 600;
+  var L = 76, R = 40, T = 30, B = 56;
+  function X(v) { return L + (v - xr[0]) / (xr[1] - xr[0]) * (W - L - R); }
+  function Y(v) { return H - B - (v - yr[0]) / (yr[1] - yr[0]) * (H - T - B); }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function nice(span) {
+    var raw = span / 8, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), unit = raw / mag;
+    return (unit < 1.5 ? 1 : unit < 3.5 ? 2 : unit < 7.5 ? 5 : 10) * mag;
+  }
+  function ticks(r, step) {
+    var out = [], first = Math.ceil(r[0] / step - 1e-9);
+    for (var k = first; k * step <= r[1] + 1e-9; k++) out.push(Math.round(k * step * 1e6) / 1e6);
+    return out;
+  }
+  function fmt(v) { var t = Math.round(v * 1000) / 1000; if (t === 0) t = 0; return String(t).replace('-', '−'); }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function color(name, fallback) { return COLORS[name] || fallback; }
+  var step = spec.step || [], xs = Number(step[0]) || nice(xr[1] - xr[0]), ys = Number(step[1]) || nice(yr[1] - yr[0]);
+  var ax = xr[0] <= 0 && xr[1] >= 0 ? X(0) : L, ay = yr[0] <= 0 && yr[1] >= 0 ? Y(0) : H - B;
+  var ink = COLORS.ink, dim = COLORS.dim, soft = COLORS.soft;
+  var svg = [];
+  svg.push('<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0;overflow:visible">');
+  svg.push('<defs><clipPath id="' + id + '-clip"><rect x="' + (L - 4) + '" y="' + (T - 4) + '" width="' + (W - L - R + 8) + '" height="' + (H - T - B + 8) + '"/></clipPath>');
+  svg.push('<marker id="' + id + '-tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + ink + '"/></marker></defs>');
+  svg.push('<g id="' + id + '-axes">');
+  ticks(xr, xs).forEach(function (v) {
+    svg.push('<line x1="' + r1(X(v)) + '" y1="' + T + '" x2="' + r1(X(v)) + '" y2="' + (H - B) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(X(v) - ax) > 1) svg.push('<text x="' + r1(X(v)) + '" y="' + r1(ay + 34) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  ticks(yr, ys).forEach(function (v) {
+    svg.push('<line x1="' + L + '" y1="' + r1(Y(v)) + '" x2="' + (W - R) + '" y2="' + r1(Y(v)) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(Y(v) - ay) > 1) svg.push('<text x="' + r1(ax - 12) + '" y="' + r1(Y(v) + 8) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  svg.push('<line x1="' + (L - 10) + '" y1="' + r1(ay) + '" x2="' + (W - R + 14) + '" y2="' + r1(ay) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<line x1="' + r1(ax) + '" y1="' + (H - B + 10) + '" x2="' + r1(ax) + '" y2="' + (T - 14) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<text x="' + (W - R + 18) + '" y="' + r1(ay + 10) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.xLabel || 'x') + '</text>');
+  svg.push('<text x="' + r1(ax + 14) + '" y="' + (T - 4) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.yLabel || 'y') + '</text>');
+  svg.push('</g>');
+
+  var span = yr[1] - yr[0];
+  var defaults = ['teal', 'coral', 'ink'];
+  (spec.curves || []).forEach(function (c, n) {
+    if (!c.id) throw new Error('every curve needs an id');
+    var d = '';
+    if (c.f) {
+      var f = compileExpr(c.f);
+      var from = c.from !== undefined ? Number(c.from) : xr[0], to = c.to !== undefined ? Number(c.to) : xr[1];
+      var steps = 480, pen = false, last = null;
+      for (var k = 0; k <= steps; k++) {
+        var x = from + (to - from) * k / steps, y = f(x);
+        var ok = isFinite(y) && y > yr[0] - 0.15 * span && y < yr[1] + 0.15 * span && !(last !== null && Math.abs(y - last) > span);
+        if (ok) { d += (pen ? 'L' : 'M') + r1(X(x)) + ',' + r1(Y(y)); pen = true; } else pen = false;
+        last = isFinite(y) ? y : null;
+      }
+    } else if (c.points && c.points.length > 1) {
+      var p = c.points.map(function (q) { return [X(Number(q[0])), Y(Number(q[1]))]; });
+      d = 'M' + r1(p[0][0]) + ',' + r1(p[0][1]);
+      for (var j = 0; j < p.length - 1; j++) {
+        if (c.smooth === false || p.length < 3) { d += 'L' + r1(p[j + 1][0]) + ',' + r1(p[j + 1][1]); continue; }
+        var p0 = p[j - 1] || p[j], p1 = p[j], p2 = p[j + 1], p3 = p[j + 2] || p2;
+        d += 'C' + r1(p1[0] + (p2[0] - p0[0]) / 6) + ',' + r1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
+          r1(p2[0] - (p3[0] - p1[0]) / 6) + ',' + r1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + r1(p2[0]) + ',' + r1(p2[1]);
+      }
+    } else throw new Error('curve ' + c.id + ' needs f (a formula in x) or points');
+    if (!d) throw new Error('curve ' + c.id + ' has no point inside the y range; widen y');
+    svg.push('<path id="' + esc(c.id) + '" d="' + d + '" fill="none" stroke="' + color(c.color, COLORS[defaults[n % 3]]) + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#' + id + '-clip)"/>');
+    // The pen trace() moves along the curve; invisible until then.
+    svg.push('<circle id="' + esc(c.id) + '-pen" cx="0" cy="0" r="13" fill="' + COLORS.coralFill + '" stroke="' + COLORS.ground + '" stroke-width="4" opacity="0" clip-path="url(#' + id + '-clip)"/>');
+  });
+  (spec.guides || []).forEach(function (g) {
+    if (!g.id) throw new Error('every guide needs an id');
+    var line;
+    // With to: from the axis to that value. Without: right across the plot (an asymptote).
+    if (g.x !== undefined) line = g.to !== undefined ? [X(g.x), ay, X(g.x), Y(g.to)] : [X(g.x), H - B, X(g.x), T];
+    else if (g.y !== undefined) line = g.to !== undefined ? [ax, Y(g.y), X(g.to), Y(g.y)] : [L, Y(g.y), W - R, Y(g.y)];
+    else throw new Error('guide ' + g.id + ' needs x or y');
+    svg.push('<line id="' + esc(g.id) + '" x1="' + r1(line[0]) + '" y1="' + r1(line[1]) + '" x2="' + r1(line[2]) + '" y2="' + r1(line[3]) + '" stroke="' + color(g.color, dim) + '" stroke-width="3" stroke-linecap="round"' + (g.dashed ? ' stroke-dasharray="14 12"' : '') + '/>');
+  });
+  (spec.dots || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every dot needs an id and at: [x, y]');
+    svg.push('<circle id="' + esc(o.id) + '" cx="' + r1(X(o.at[0])) + '" cy="' + r1(Y(o.at[1])) + '" r="11" fill="' + color(o.color, COLORS.coral) + '" stroke="' + COLORS.ground + '" stroke-width="3"/>');
+  });
+  svg.push('</svg>');
+  host.innerHTML = svg.join('');
+
+  // Notes are HTML so they can hold typeset maths; placed beside their point.
+  (spec.notes || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every note needs an id and at: [x, y]');
+    var el = document.createElement('div');
+    el.id = o.id;
+    el.style.cssText = 'position:absolute;white-space:nowrap;color:' + color(o.color, ink) + ';font:600 30px Inter, sans-serif;';
+    if (o.tex) { el.style.fontSize = '40px'; katex.render(String(o.tex), el, { throwOnError: false, output: 'html' }); }
+    else el.textContent = String(o.text || '');
+    host.appendChild(el);
+    var px = X(o.at[0]), py = Y(o.at[1]), w = el.offsetWidth, h = el.offsetHeight, gap = 18;
+    var place = o.place || 'above-right';
+    var left = place.indexOf('left') >= 0 ? px - w - gap : place.indexOf('right') >= 0 ? px + gap : px - w / 2;
+    var top = place.indexOf('above') >= 0 ? py - h - gap : place.indexOf('below') >= 0 ? py + gap : py - h / 2;
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+  });
+}
+
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      // Caption maths matches the caption's text size.
+      if (el.closest('.cap')) return;
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      // A line's note wraps under it when there is no room beside it.
+      const work = el.closest('.work');
+      const room = Number(el.getAttribute('data-maxw')) ||
+        (work ? work.clientWidth - 30 : 1820 - (box.left - root.left));
+      // .katex is inline: its scrollWidth is 0, so measure its box.
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.getBoundingClientRect().width;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+    // Board rows that don't fit their height together shrink together.
+    document.querySelectorAll('.bd-rows').forEach(function (box) {
+      var rows = Array.prototype.slice.call(box.children);
+      var gap = parseFloat(getComputedStyle(box).rowGap) || 0;
+      var need = rows.reduce(function (sum, row) { return sum + row.offsetHeight; }, 0) + gap * Math.max(0, rows.length - 1);
+      if (need <= box.clientHeight) return;
+      var k = (box.clientHeight - gap * Math.max(0, rows.length - 1)) / (need - gap * Math.max(0, rows.length - 1));
+      rows.forEach(function (row) {
+        row.style.fontSize = Math.max(34, Math.floor((parseFloat(getComputedStyle(row).fontSize) || 60) * k)) + 'px';
+      });
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 34.4);
+  tl.fromTo('#scene-1', { scale: 1 }, { scale: 1.025, duration: 34.9, ease: 'none', transformOrigin: '50% 45%', immediateRender: false }, 0);
+  appear('#scene-2, #title-2', 35.1, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 62.9);
+  tl.fromTo('#scene-2', { scale: 1 }, { scale: 1.025, duration: 28.5, ease: 'none', transformOrigin: '50% 45%', immediateRender: false }, 34.9);
+  appear('#scene-3, #title-3', 63.6, 'fade');
+  tl.to('#scene-3, #title-3', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 86.7);
+  tl.fromTo('#scene-3', { scale: 1 }, { scale: 1.025, duration: 23.8, ease: 'none', transformOrigin: '50% 45%', immediateRender: false }, 63.4);
+  appear('#scene-4, #title-4', 87.4, 'fade');
+  tl.to('#scene-4, #title-4', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 105.4);
+  tl.fromTo('#scene-4', { scale: 1 }, { scale: 1.025, duration: 18.7, ease: 'none', transformOrigin: '50% 45%', immediateRender: false }, 87.2);
+  appear('#scene-5, #title-5', 106.1, 'fade');
+  tl.to('#scene-5, #title-5', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 146.8);
+  tl.fromTo('#scene-5', { scale: 1 }, { scale: 1.025, duration: 41.4, ease: 'none', transformOrigin: '50% 45%', immediateRender: false }, 105.9);
+  appear('#scene-6, #title-6', 147.5, 'fade');
+  tl.fromTo('#scene-6', { scale: 1 }, { scale: 1.025, duration: 51.6, ease: 'none', transformOrigin: '50% 45%', immediateRender: false }, 147.3);
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse) {
+  {
+appear('#s1-c1', 0.6, 'rise');
+hide('#s1-c1', 12.2);
+write('#s1-r1', 1.1);
+appear('#s1-c2', 12.6, 'rise');
+hide('#s1-c2', 24.6);
+pulse('#s1-r1 .wk-aA', 13.1);
+pulse('#s1-r1 .wk-bB', 14.2);
+appear('#s1-c3', 25, 'rise');
+transform('#s1-r2', 25.5);
+transform('#s1-r3', 28);
+  }
+  })([0.6,12.6,25], 0, 34.9, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse) {
+  {
+appear('#s2-c1', 35.7, 'rise');
+hide('#s2-c1', 47.7);
+transform('#s2-r1', 36.2);
+appear('#s2-c2', 48.1, 'rise');
+hide('#s2-c2', 57.1);
+strike('#s2-r1 .wk-c', 48.6);
+transform('#s2-r2', 49.7);
+appear('#s2-c3', 57.5, 'rise');
+transform('#s2-r3', 58);
+transform('#s2-r4', 60);
+mark('#s2-r4', 62);
+  }
+  })([35.7,48.1,57.5], 34.9, 63.4, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse) {
+  {
+appear('#s3-c1', 64.2, 'rise');
+hide('#s3-c1', 73.2);
+write('#s3-r1', 64.7);
+strike('#s3-r1 .wk-zero', 66.4);
+appear('#s3-c2', 73.6, 'rise');
+hide('#s3-c2', 81.3);
+transform('#s3-r2', 74.1);
+transform('#s3-r3', 76.6);
+appear('#s3-c3', 81.7, 'rise');
+transform('#s3-r4', 82.2);
+mark('#s3-r4', 84.7);
+  }
+  })([64.2,73.6,81.7], 63.4, 87.2, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse);
+  // scene 4
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse) {
+  {
+appear('#s4-c1', 88, 'rise');
+hide('#s4-c1', 96.5);
+write('#s4-r1', 88.5);
+transform('#s4-r2', 90.2);
+appear('#s4-c2', 96.9, 'rise');
+transform('#s4-r3', 97.4);
+mark('#s4-r3', 99.9);
+  }
+  })([88,96.9], 87.2, 105.9, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse);
+  // scene 5
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse) {
+  {
+graph('#s5-graph', {"x":[-6,5],"y":[-6,6],"xLabel":"x","yLabel":"y","curves":[],"dots":[{"id":"s5-ycut","at":[0,-0.5]},{"id":"s5-xcut","at":[-0.2,0]}],"guides":[{"id":"s5-va1","x":1,"dashed":true,"color":"teal"},{"id":"s5-va2","x":-2,"dashed":true,"color":"yellow"}],"notes":[{"id":"s5-va1n","at":[1,0],"tex":"x = 1","place":"above-right"},{"id":"s5-va2n","at":[-2,0],"tex":"x = -2","place":"above-left"},{"id":"s5-ycutn","at":[0,-0.5],"tex":"y = -\\tfrac{1}{2}","place":"below-right"},{"id":"s5-xcutn","at":[-0.2,0],"tex":"x = -\\tfrac{1}{5}","place":"below-left"}]});
+appear('#s5-c1', 106.7, 'rise');
+hide('#s5-c1', 117.4);
+appear('#s5-graph-axes', 107.2, 'fade');
+appear('#s5-c2', 117.8, 'rise');
+hide('#s5-c2', 127.2);
+draw('#s5-va1', 118.3, 1);
+appear('#s5-va1n', 119.7, 'rise');
+draw('#s5-va2', 120.6, 1);
+appear('#s5-va2n', 122, 'rise');
+appear('#s5-c3', 127.6, 'rise');
+hide('#s5-c3', 137.5);
+appear('#s5-ycut', 128.1, 'pop');
+appear('#s5-ycutn', 129, 'rise');
+appear('#s5-c4', 137.9, 'rise');
+appear('#s5-xcut', 138.4, 'pop');
+appear('#s5-xcutn', 139.3, 'rise');
+  }
+  })([106.7,117.8,127.6,137.9], 105.9, 147.3, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse);
+  // scene 6
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse) {
+  {
+graph('#s6-graph', {"x":[-6,5],"y":[-6,6],"xLabel":"x","yLabel":"y","curves":[{"id":"s6-left","f":"(5x+1)/((x-1)(x+2))"},{"id":"s6-mid","f":"(5x+1)/((x-1)(x+2))"},{"id":"s6-right","f":"(5x+1)/((x-1)(x+2))"}],"dots":[{"id":"s6-xcut","at":[-0.2,0]},{"id":"s6-ycut","at":[0,-0.5]}],"guides":[{"id":"s6-va1","x":1,"dashed":true,"color":"teal"},{"id":"s6-va2","x":-2,"dashed":true,"color":"yellow"},{"id":"s6-ha","y":0,"dashed":true}],"notes":[{"id":"s6-va1n","at":[1,0],"tex":"x=1","place":"below-right"},{"id":"s6-va2n","at":[-2,0],"tex":"x=-2","place":"below-left"},{"id":"s6-xcutn","at":[-0.2,0],"tex":"(-\\tfrac{1}{5},\\,0)","place":"above-right"},{"id":"s6-ycutn","at":[0,-0.5],"tex":"(0,\\,-\\tfrac{1}{2})","place":"below-left"},{"id":"s6-han","at":[4,0],"tex":"y=0","place":"above"}]});
+appear('#s6-c1', 148.1, 'rise');
+hide('#s6-c1', 160.1);
+appear('#s6-graph-axes', 148.6, 'fade');
+draw('#s6-va1', 149.8, 1);
+draw('#s6-va2', 151.2, 1);
+draw('#s6-ha', 152.6, 1);
+trace('#s6-left', 154, 2.6);
+appear('#s6-c2', 160.5, 'rise');
+hide('#s6-c2', 171.7);
+appear('#s6-xcut', 161, 'pop');
+appear('#s6-xcutn', 161.9, 'rise');
+appear('#s6-ycut', 162.8, 'pop');
+appear('#s6-ycutn', 163.7, 'rise');
+trace('#s6-mid', 164.6, 2.6);
+appear('#s6-c3', 172.1, 'rise');
+hide('#s6-c3', 182.8);
+appear('#s6-va1n', 172.6, 'rise');
+trace('#s6-right', 173.5, 2.6);
+appear('#s6-c4', 183.2, 'rise');
+appear('#s6-han', 183.7, 'rise');
+appear('#s6-va2n', 184.6, 'rise');
+  }
+  })([148.1,160.5,172.1,183.2], 147.3, 198.9, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace, pulse);
+    tl.set({}, {}, 199);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

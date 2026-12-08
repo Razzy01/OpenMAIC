@@ -1,0 +1,111 @@
+[
+  {
+    "severity": "info",
+    "code": "system_font_will_alias",
+    "message": "Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.",
+    "selector": "[data-composition-id]",
+    "time": 0,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "raw": "{\"code\":\"system_font_will_alias\",\"severity\":\"info\",\"message\":\"Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{},\"sourceFile\":\"/tmp/visualise-MkVwXq/index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":0,\"height\":0},\"time\":0}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "#s5-graph-axes > text:nth-of-type(6)",
+    "time": 139.533,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "−1",
+    "box": {
+      "x": 1147.72,
+      "y": 529.04,
+      "width": 26.28,
+      "height": 29.72
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":139.533,\"selector\":\"#s5-graph-axes > text:nth-of-type(6)\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":1147.72,\"top\":529.04,\"right\":1174,\"bottom\":558.76,\"width\":26.28,\"height\":29.72},\"containerSelector\":\"span.mord\",\"text\":\"−1\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1147.72,\"y\":529.04,\"width\":26.28,\"height\":29.72},\"firstSeen\":139.533,\"lastSeen\":147.174,\"occurrences\":25}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "#s6-graph-axes > text:nth-of-type(4)",
+    "time": 184.715,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "−3",
+    "box": {
+      "x": 932.13,
+      "y": 529.01,
+      "width": 31.17,
+      "height": 29.7
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":184.715,\"selector\":\"#s6-graph-axes > text:nth-of-type(4)\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":932.13,\"top\":529.01,\"right\":963.3,\"bottom\":558.71,\"width\":31.17,\"height\":29.7},\"containerSelector\":\"span.mrel\",\"text\":\"−3\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":932.13,\"y\":529.01,\"width\":31.17,\"height\":29.7},\"firstSeen\":184.715,\"lastSeen\":198.668,\"occurrences\":44}"
+  },
+  {
+    "severity": "error",
+    "code": "canvas_overflow",
+    "message": "Text extends outside the composition canvas.",
+    "selector": "span.katex-error",
+    "time": 96.5,
+    "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+    "text": "\\htmlClass{wk-tA}{\\teal{\\frac{[[a2:2}}{x-1}}]] + \\htmlClass{wk-tB}{\\yellow{\\frac{[[b2:3}}{x+2}}]]",
+    "box": {
+      "x": -133.79,
+      "y": 541.86,
+      "width": 2187.58,
+      "height": 56.69
+    },
+    "raw": "{\"code\":\"canvas_overflow\",\"severity\":\"info\",\"time\":96.5,\"selector\":\"span.katex-error\",\"message\":\"Text extends outside the composition canvas.\",\"rect\":{\"left\":-133.79,\"top\":541.86,\"right\":2053.79,\"bottom\":598.55,\"width\":2187.58,\"height\":56.69},\"containerSelector\":\"#root\",\"text\":\"\\\\htmlClass{wk-tA}{\\\\teal{\\\\frac{[[a2:2}}{x-1}}]] + \\\\htmlClass{wk-tB}{\\\\yellow{\\\\frac{[[b2:3}}{x+2}}]]\",\"fixHint\":\"Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.\",\"containerRect\":{\"left\":0,\"top\":0,\"right\":1920,\"bottom\":1080,\"width\":1920,\"height\":1080},\"overflow\":{\"left\":133.79,\"right\":133.79},\"dataAttributes\":{\"data-layout-allow-overlap\":\"\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":-133.79,\"y\":541.86,\"width\":2187.58,\"height\":56.69},\"firstSeen\":96.5,\"lastSeen\":96.5,\"occurrences\":1}"
+  },
+  {
+    "severity": "error",
+    "code": "canvas_overflow",
+    "message": "Text extends outside the composition canvas.",
+    "selector": "span.katex-error",
+    "time": 105.5,
+    "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+    "text": "\\htmlClass{wk-tA}{\\teal{\\frac{[[a2:2}}{x-1}}]] + \\htmlClass{wk-tB}{\\yellow{\\frac{[[b2:3}}{x+2}}]]",
+    "box": {
+      "x": -146.86,
+      "y": 542.52,
+      "width": 2213.72,
+      "height": 57.37
+    },
+    "raw": "{\"code\":\"canvas_overflow\",\"severity\":\"info\",\"time\":105.5,\"selector\":\"span.katex-error\",\"message\":\"Text extends outside the composition canvas.\",\"rect\":{\"left\":-146.86,\"top\":542.52,\"right\":2066.86,\"bottom\":599.9,\"width\":2213.72,\"height\":57.37},\"containerSelector\":\"#root\",\"text\":\"\\\\htmlClass{wk-tA}{\\\\teal{\\\\frac{[[a2:2}}{x-1}}]] + \\\\htmlClass{wk-tB}{\\\\yellow{\\\\frac{[[b2:3}}{x+2}}]]\",\"fixHint\":\"Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.\",\"containerRect\":{\"left\":0,\"top\":0,\"right\":1920,\"bottom\":1080,\"width\":1920,\"height\":1080},\"overflow\":{\"left\":146.86,\"right\":146.86},\"dataAttributes\":{\"data-layout-allow-overlap\":\"\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":-146.86,\"y\":542.52,\"width\":2213.72,\"height\":57.37},\"firstSeen\":105.5,\"lastSeen\":105.5,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "#s6-graph-axes > text:nth-of-type(14)",
+    "time": 163.785,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "−2",
+    "box": {
+      "x": 1220.35,
+      "y": 615.33,
+      "width": 29.96,
+      "height": 29.23
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"info\",\"time\":163.785,\"selector\":\"#s6-graph-axes > text:nth-of-type(14)\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":1220.35,\"top\":615.33,\"right\":1250.3,\"bottom\":644.56,\"width\":29.96,\"height\":29.23},\"containerSelector\":\"span.mclose\",\"text\":\"−2\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1220.35,\"y\":615.33,\"width\":29.96,\"height\":29.23},\"firstSeen\":163.785,\"lastSeen\":163.785,\"occurrences\":1}"
+  },
+  {
+    "severity": "warning",
+    "code": "contrast_aa_failure",
+    "message": "Contrast is 2.28:1; WCAG AA requires 3:1.",
+    "selector": "div > div > section:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span",
+    "time": 96.5,
+    "text": "\\htmlClass{wk-tA}{\\teal{\\frac{[[a2:2}}{x-1}}]] + \\",
+    "box": {
+      "x": -133.7875213623047,
+      "y": 541.8560180664062,
+      "width": 2187.574951171875,
+      "height": 56.69439697265625
+    },
+    "raw": "{\"code\":\"contrast_aa_failure\",\"severity\":\"warning\",\"message\":\"Contrast is 2.28:1; WCAG AA requires 3:1.\",\"text\":\"\\\\htmlClass{wk-tA}{\\\\teal{\\\\frac{[[a2:2}}{x-1}}]] + \\\\\",\"fg\":\"rgb(204,0,0)\",\"bg\":\"rgb(4,50,75)\",\"ratio\":2.28,\"requiredRatio\":3,\"suggestedColor\":\"rgb(217,63,63)\",\"large\":true,\"selector\":\"div > div > section:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span\",\"dataAttributes\":{\"data-layout-allow-overlap\":\"\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":-133.7875213623047,\"y\":541.8560180664062,\"width\":2187.574951171875,\"height\":56.69439697265625},\"time\":96.5}"
+  }
+]
