@@ -45,6 +45,37 @@ function graphProblems(parts: SceneParts, prefix: string, htmlIds: string[]): st
   return problems;
 }
 
+/**
+ * Every id and class a move animates exists in the scene: the html, or a part
+ * graph() makes. A move aimed at nothing silently does nothing, so the part
+ * the narration talks about never shows.
+ */
+function missingTargets(parts: SceneParts, htmlIds: string[]): string[] {
+  const ids = new Set(htmlIds);
+  for (const m of parts.html.matchAll(/\bid='([^']+)'/g)) ids.add(m[1]);
+  for (const m of parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)) ids.add(m[2]);
+  for (const m of parts.js.matchAll(/\bgraph\s*\(\s*(['"`])#([\w-]+)\1/g)) ids.add(`${m[2]}-axes`);
+  const classes = new Set(
+    [...parts.html.matchAll(/\bclass=(["'])([^"']+)\1/g)].flatMap((m) => m[2].split(/\s+/).filter(Boolean)),
+  );
+  const missing = new Set<string>();
+  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
+    const selector = m[2];
+    if (selector.includes('${')) continue;
+    for (const [token] of selector.matchAll(/[#.][\w-]+/g)) {
+      const name = token.slice(1);
+      // The skeleton's own scene and title elements are not the model's to check.
+      if (/^(scene|title)-\d+$/.test(name)) continue;
+      if (token[0] === '#' ? !ids.has(name) : !classes.has(name)) missing.add(token);
+    }
+  }
+  return missing.size
+    ? [
+        `these are animated but nothing in the scene has them: ${[...missing].slice(0, 8).join(', ')}. Add each element to the html (or as a graph part), or fix the name in the js`,
+      ]
+    : [];
+}
+
 const FORBIDDEN =
   /repeat\s*:\s*-1|Math\.random|Date\.now|new\s+Date|setTimeout|setInterval|requestAnimationFrame|\bfetch\s*\(|XMLHttpRequest|import\s*\(/;
 
@@ -92,6 +123,7 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
     );
   }
   problems.push(...graphProblems(parts, prefix, ids));
+  problems.push(...missingTargets(parts, ids));
   if (/\b(gsap|tl)\s*\./.test(parts.js)) {
     problems.push('use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera); no gsap or tl calls');
   }

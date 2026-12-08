@@ -423,6 +423,34 @@ describe('frame and layout checks', () => {
     ).toEqual([]);
   });
 
+  it('names animated elements that are not in the scene', () => {
+    const problems = staticProblems(SCRIPT, timed.scenes[1], {
+      css: '',
+      html: "<div id=\"s2-eq\" data-tex=\"x\"></div><span id='s2-note' class=\"s2-lbl big\">note</span><div id=\"s2-graph\"></div>",
+      js: [
+        "graph('#s2-graph', { x: [0, 1], y: [0, 1], curves: [{ id: 's2-curve', f: 'x' }] });",
+        "appear('#s2-graph-axes', S[0]); draw('#s2-curve', S[0]);",
+        "appear('#s2-eq, #s2-note', S[0]); dim('.s2-lbl', S[1]);",
+        "appear('#s2-product-left', S[1]); hide('#s2-eq .s2-gone', S[1]);",
+        "for (const i of [1]) focus(`#s2-p${i}`, S[1]);",
+      ].join('\n'),
+    });
+    const line = problems.find((p) => p.startsWith('these are animated'));
+    expect(line).toContain('#s2-product-left, .s2-gone.');
+    expect(line).not.toMatch(/s2-curve|s2-graph-axes|s2-note|\.s2-lbl/);
+  });
+
+  it('treats a GSAP target that is not found as an error for its scene', () => {
+    const findings = parseFindings(
+      JSON.stringify({
+        runtime: { findings: [{ code: 'console_warning', severity: 'warning', message: 'GSAP target #s2-product-left not found.', time: 0 }] },
+      }),
+    );
+    expect(findings[0].severity).toBe('error');
+    expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(/s2-product-left/);
+    expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([]);
+  });
+
   it('builds a page with the graph helper inside', () => {
     const html = buildPage(timed, [scene(1), scene(2)], { topic: 'Graphs', assets: CLASSROOM_ASSETS });
     const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];

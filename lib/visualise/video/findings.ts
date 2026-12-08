@@ -62,8 +62,11 @@ export function parseFindings(raw: string): Finding[] {
       const time = Number(v.time ?? v.at);
       const hint = v.fixHint ?? v.fix;
       const code = String(v.code ?? v.rule ?? '');
+      // An animation aimed at an element that isn't there: the part never shows.
+      const missingTarget = /target .* not found/i.test(message);
       list.push({
-        severity: RAISED[code] ?? (severity === 'warning' || severity === 'info' ? severity : 'error'),
+        severity:
+          RAISED[code] ?? (missingTarget || !(severity === 'warning' || severity === 'info') ? 'error' : severity),
         code,
         message,
         selector: typeof v.selector === 'string' ? v.selector : undefined,
@@ -133,6 +136,7 @@ export function sceneFindings(findings: Finding[], scene: TimedScene, parts: Sce
 export const FIX_HINTS = `How to fix:
 - content_overlap: two blocks share the same spot at that moment (often an equation placed where an earlier one still shows). Move one to free space, or hide() the earlier one before the new one appears. For labels: move one of the two labels to free space (keep it next to its part, with a leader line), or dim/remove the label from an earlier step before the new one arrives. Never shrink text below 28px.
 - canvas_overflow / container_overflow: text runs off the canvas and is cut. Pull the element inside x 100..1820, y 200..1000, give a long equation data-maxw, or split it over two lines.
+- console_warning "GSAP target ... not found": a move names an element that doesn't exist (a typo, or a part never added to the html). Add the element or fix the name.
 - frame_mostly_empty: at that moment the scene shows far less than it did a step earlier, so something meant to be on screen is invisible. Look for a hide() with no later appear(), a group hidden while its children appear, or a part placed off the canvas.
 - contrast: use ink ${PALETTE.ink}, teal text ${PALETTE.tealText} or focus ${PALETTE.coral} for text; never teal ${PALETTE.teal} or yellow for text.
 - invalid_inline_script_syntax: your js does not parse; fix the line named.
