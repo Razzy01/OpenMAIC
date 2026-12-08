@@ -162,12 +162,17 @@ DRAWING: draw the subject with inline SVG (one <svg width="1920" height="1080" v
 LAYOUT: before writing, plan a grid. Give each label its own free spot; no two labels within 40px of each other; no label crossing a shape's outline or another line. A scene has at most 8 labels. When a step adds something where an old label sits, dim or remove the old label first.
 MATHS: every equation or expression is an element with data-tex="LaTeX" and NO text inside (for example <div id="s1-eq1" data-tex="\\frac{5x+1}{(x-1)(x+2)}"></div>); we typeset it with KaTeX before the timeline is built. Never write fractions or powers as plain text. Equations 56-64px, one per line, each new line under the previous one with at least 24px between lines; the key line in focus colour.
 
-MOTION (GSAP 3): you get \`tl\` (a paused timeline) and \`S\`, the absolute start times of this scene's steps (S[0] is its first step), and T0/T1, when the scene is on screen. Place every tween at an absolute time: tl.fromTo(el, {from}, {to, duration, ease}, S[i] + offset). Only fromTo. Everything that appears later starts hidden through its fromTo (opacity 0 / scale 0.85 / strokeDashoffset). The scene's opening picture may already be visible at T0.
-- Arrivals ease "expo.out" 0.5-0.8 s; lines draw in with strokeDashoffset over 0.6-1.0 s; a moving particle travels with ease "power1.inOut" over 1.5-3 s.
-- Each step's new part arrives in the first 1.5 s of its step, then holds still. One main move per step. No loops, no repeat, no yoyo.
-- Earlier focus dims (opacity 0.45 or colour ${PALETTE.dim}) instead of vanishing.
-- Never animate display or visibility; never set CSS transform on an element GSAP transforms; for SVG use GSAP x, y, scale, transformOrigin.
-- No Math.random, Date, timers, fetch, requestAnimationFrame, external images or fonts.
+MOTION: you animate ONLY with these ready-made moves (they are built correctly for frame-by-frame seeking). \`S\` holds the absolute start times of this scene's steps (S[0] is its first step); T0/T1 are when the scene is on screen. Every time you pass is absolute seconds, e.g. S[1] + 0.3.
+- appear(sel, t, how)        the element's FIRST appearance; it is hidden before t. how = "fade" | "rise" | "pop" (default "fade"). Call it at most once per element.
+- draw(sel, t, dur)          an SVG line/path/polyline/rect/circle outline draws itself in (dur 0.6-1.0). Counts as its first appearance; don't also appear() it.
+- travel(sel, points, t, dur) an SVG <circle> moves through [[cx, cy], ...] (absolute SVG coordinates), dur 1.5-3. The circle must have been made visible earlier (appear) or be visible from T0.
+- dim(sel, t)                 an element already shown fades back to half strength (its focus has passed).
+- focus(sel, t)               brings a dimmed element back to full strength.
+- hide(sel, t)                removes an element already shown (to make room).
+- camera(sel, t, {scale, x, y}) moves/zooms a wrapper <g> or <div> holding the drawing (1.2 s). Use it for "zoom into the part that matters".
+Elements not passed to appear()/draw() are visible for the whole scene: that is the opening picture.
+Rules: each step's new part arrives in the first 1.5 s of its step, then everything holds still. One main move per step. Do not write any other animation code: no gsap, no tl, no loops, no Math.random, Date, timers, fetch or requestAnimationFrame. Do not put CSS transforms on elements you camera(). No external images or fonts.
+FREE SPACE: before you place the final answer or any new block, make sure the space is empty at that time; if not, hide() what is there first or put the new block elsewhere. Equations that might be wide: give the element a data-maxw="pixels" (the width it may use); we shrink it to fit.
 
 Do not write the narration on screen.
 
@@ -225,6 +230,12 @@ function staticProblems(script, scene, parts) {
   if (/repeat\s*:\s*-1|Math\.random|Date\.now|setTimeout|setInterval|requestAnimationFrame/.test(parts.js)) {
     problems.push('the animation uses something forbidden (repeat:-1, Math.random, Date, timers or requestAnimationFrame)');
   }
+  if (/\b(gsap|tl)\s*\./.test(parts.js)) {
+    problems.push('use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera); no gsap or tl calls');
+  }
+  const firsts = [...parts.js.matchAll(/\b(?:appear|draw)\(\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
+  const twice = [...new Set(firsts.filter((s, i) => firsts.indexOf(s) !== i))];
+  if (twice.length) problems.push(`appear()/draw() is called more than once for: ${twice.join(', ')}; an element appears only once (use focus/dim after that)`);
   return problems;
 }
 
@@ -239,22 +250,19 @@ function page(timed, drawn, topicTitle) {
   const sceneJs = timed.scenes
     .map(
       (s, i) => `  // scene ${s.n}
-  (function (tl, S, T0, T1) {
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
 ${drawn[i].js}
-  })(tl, ${JSON.stringify(s.steps.map((st) => st.start))}, ${s.start}, ${s.end});`,
+  })(${JSON.stringify(s.steps.map((st) => st.start))}, ${s.start}, ${s.end}, appear, draw, travel, dim, focus, hide, camera);`,
     )
     .join('\n');
+  // Scene changes: the fade-in is the scene's first appearance; the fade-out is a
+  // plain to() so it can't overwrite the hidden start state (immediateRender trap).
   const sceneSwitches = timed.scenes
     .map((s, i) => {
-      const first = i === 0;
       const last = i === timed.scenes.length - 1;
       return [
-        first
-          ? `  tl.fromTo('#scene-1, #title-1', { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);`
-          : `  tl.fromTo('#scene-${s.n}, #title-${s.n}', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.inOut' }, ${s.start + 0.2});`,
-        last
-          ? ''
-          : `  tl.fromTo('#scene-${s.n}, #title-${s.n}', { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power3.in' }, ${s.end - 0.3});`,
+        i === 0 ? '' : `  appear('#scene-${s.n}, #title-${s.n}', ${r1(s.start + 0.2)}, 'fade');`,
+        last ? '' : `  tl.to('#scene-${s.n}, #title-${s.n}', { opacity: 0, duration: 0.5, ease: 'power3.in' }, ${r1(s.end - 0.5)});`,
       ].join('\n');
     })
     .join('\n');
@@ -273,7 +281,8 @@ ${drawn[i].js}
   .scene { position: absolute; inset: 0; }
   .topic { position: absolute; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: ${PALETTE.tealText}; }
   .scene-title { position: absolute; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: ${PALETTE.ink}; }
-  .katex { color: inherit; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; }
 ${css}
 </style>
 </head>
@@ -287,18 +296,58 @@ ${sections}
 </div>
 <script>
   window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
   document.querySelectorAll('[data-tex]').forEach(function (el) {
-    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false });
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
   });
   const tl = gsap.timeline({ paused: true });
-${timed.scenes
-  .slice(1)
-  .map((s) => `  gsap.set('#scene-${s.n}, #title-${s.n}', { opacity: 0 });`)
-  .join('\n')}
+
+  // ── Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Wide equations shrink to the width they were given (data-maxw) or to the
+    // right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(28, Math.floor(size * room / width)) + 'px';
+      }
+    });
 ${sceneSwitches}
 ${sceneJs}
-  tl.set({}, {}, ${total});
-  window.__timelines["main"] = tl;
+    tl.set({}, {}, ${total});
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
 </script>
 </body>
 </html>
@@ -365,7 +414,8 @@ function sceneFindings(findings, scene, parts) {
     const ids = [...new Set((JSON.stringify(f).match(/#s\d-[\w-]+/g) ?? []).map((s) => s.slice(1)))];
     const named = ids.map((id) => `${id}${elementText(parts.html, id) ? ` ("${elementText(parts.html, id)}")` : ''}`);
     const when = f.time ?? f.at;
-    const fix = typeof f.fix === 'string' ? ` Fix: ${f.fix}` : '';
+    const hint = f.fixHint ?? f.fix;
+    const fix = typeof hint === 'string' ? ` Fix: ${hint}` : '';
     return `- [${f.severity}] ${f.code}: ${f.message}${named.length ? ` Elements: ${named.join(' and ')}.` : ''}${when != null ? ` At ${when}s.` : ''}${fix}`;
   });
   return [...new Set(lines)];
@@ -533,16 +583,20 @@ async function makeTopic(slug) {
   console.log(`\n== ${slug}\n${log.join('\n')}`);
 }
 
-const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TOPICS);
-for (const slug of wanted) {
-  if (!TOPICS[slug]) {
-    console.error(`unknown topic ${slug}; known: ${Object.keys(TOPICS).join(', ')}`);
-    continue;
+export { page, timeScript, staticProblems };
+
+if (!process.env.SPIKE_NO_MAIN) {
+  const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TOPICS);
+  for (const slug of wanted) {
+    if (!TOPICS[slug]) {
+      console.error(`unknown topic ${slug}; known: ${Object.keys(TOPICS).join(', ')}`);
+      continue;
+    }
+    try {
+      await makeTopic(slug);
+    } catch (error) {
+      console.error(`\n== ${slug} failed: ${error.stack || error.message}`);
+    }
   }
-  try {
-    await makeTopic(slug);
-  } catch (error) {
-    console.error(`\n== ${slug} failed: ${error.stack || error.message}`);
-  }
+  console.log(`\nmodel ${MODEL}${VISION ? ' (vision review on)' : ''}: ${usage.calls} calls, ${usage.input} input tokens, ${usage.output} output tokens`);
 }
-console.log(`\nmodel ${MODEL}${VISION ? ' (vision review on)' : ''}: ${usage.calls} calls, ${usage.input} input tokens, ${usage.output} output tokens`);
