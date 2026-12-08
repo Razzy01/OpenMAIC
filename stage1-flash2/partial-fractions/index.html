@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-wrap { position: absolute; inset: 0; }
+.s1-eq { position: absolute; color: #022B42; }
+#s1-eq1 { transform-origin: 50% 50%; }
+#s1-mult-box { position: absolute; left: 960px; top: 512px; transform: translate(-50%,-50%); border: 3px solid #D93A17; border-radius: 12px; padding: 10px 22px; background: #FBF8F1; }
+#s1-mult-box .s1-eq { position: static; transform: none; }
+#s1-arrow-line { stroke: #D93A17; stroke-width: 4; stroke-linecap: round; }
+#s1-arrow-head { fill: #D93A17; }
+#s1-grid line { stroke: #E3EEF2; stroke-width: 3; }
+
+#s2-scene { font-family: Inter, sans-serif; }
+.s2-label { position: absolute; font-size: 32px; font-weight: 700; color: #022B42; white-space: nowrap; }
+.s2-note { position: absolute; font-size: 30px; font-weight: 400; color: #5B6B75; white-space: nowrap; }
+.s2-eq { position: absolute; }
+
+.s3-root { position: absolute; inset: 0; font-family: "Inter", system-ui, sans-serif; }
+.s3-label { position: absolute; font-size: 32px; font-weight: 700; color: #022B42; letter-spacing: 0.01em; }
+.s3-small { position: absolute; font-size: 30px; font-weight: 400; color: #5B6B75; }
+.s3-eq { position: absolute; color: #022B42; }
+.s3-eq .katex { font-size: 62px; }
+.s3-eq-big { position: absolute; color: #022B42; }
+.s3-eq-big .katex { font-size: 62px; }
+.s3-focus { color: #D93A17; }
+.s3-box { position: absolute; border: 4px solid #D93A17; border-radius: 10px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="61" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Partial Fractions with Two Linear Factors</p>
+<h1 class="scene-title" id="title-1">Setting Up the Identity</h1>
+<h1 class="scene-title" id="title-2">Finding A and B</h1>
+<h1 class="scene-title" id="title-3">The Final Answer</h1>
+<section class="scene" id="scene-1">
+<div id="s1-wrap">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s1-grid">
+      <line id="s1-gl1" x1="100" y1="620" x2="1820" y2="620" />
+    </g>
+    <line id="s1-arrow-line" x1="960" y1="585" x2="960" y2="645" />
+    <polygon id="s1-arrow-head" points="960,662 948,642 972,642" />
+  </svg>
+
+  <div id="s1-eq1" class="s1-eq" style="left:960px;top:340px;transform:translate(-50%,-50%)"
+       data-tex="\frac{5x+1}{(x-1)(x+2)} \;=\; \frac{A}{x-1} + \frac{B}{x+2}" data-maxw="1500"></div>
+
+  <div id="s1-mult-box">
+    <div id="s1-mult2" class="s1-eq" data-tex="(x-1)(x+2)" data-maxw="420"></div>
+  </div>
+
+  <div id="s1-eq2" class="s1-eq" style="left:960px;top:800px;transform:translate(-50%,-50%)"
+       data-tex="5x+1 \;=\; A(x+2) + B(x-1)" data-maxw="1300"></div>
+</div>
+
+</section>
+<section class="scene" id="scene-2">
+<div id="s2-scene" style="position:absolute;inset:0">
+
+  <svg id="s2-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- underline under first substitution -->
+    <line id="s2-rule1" x1="1120" y1="470" x2="1790" y2="470" stroke="#022B42" stroke-width="3" stroke-linecap="round"/>
+    <!-- underline under second substitution -->
+    <line id="s2-rule2" x1="1120" y1="860" x2="1790" y2="860" stroke="#022B42" stroke-width="3" stroke-linecap="round"/>
+    <!-- arrow for A -->
+    <line id="s2-arrow1" x1="1230" y1="500" x2="1230" y2="586" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+    <polyline id="s2-arrow1h" points="1212,562 1230,590 1248,562" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- arrow for B -->
+    <line id="s2-arrow2" x1="1560" y1="500" x2="1560" y2="586" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+    <polyline id="s2-arrow2h" points="1542,562 1560,590 1578,562" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- box around A = 2 -->
+    <rect id="s2-boxA" x="1160" y="600" width="140" height="86" rx="6" fill="none" stroke="#D93A17" stroke-width="4"/>
+    <!-- box around B = 3 -->
+    <rect id="s2-boxB" x="1490" y="600" width="140" height="86" rx="6" fill="none" stroke="#D93A17" stroke-width="4"/>
+  </svg>
+
+  <!-- main cleaned identity -->
+  <div id="s2-main" class="s2-eq" data-tex="5x+1=A(x+2)+B(x-1)" data-maxw="1000"
+       style="left:140px;top:250px;font-size:64px"></div>
+
+  <!-- column heading -->
+  <div id="s2-colhead" class="s2-label" style="left:1120px;top:230px">Substitute a root</div>
+
+  <!-- Step 3 substitution -->
+  <div id="s2-sub1" class="s2-eq" data-tex="x=1:\quad 5(1)+1=A(1+2)+B(1-1)" data-maxw="660"
+       style="left:1120px;top:355px;font-size:42px"></div>
+  <div id="s2-res1" class="s2-eq" data-tex="6=3A" data-maxw="260"
+       style="left:1120px;top:470px;font-size:56px"></div>
+  <div id="s2-solA" class="s2-eq" data-tex="A=2" data-maxw="180"
+       style="left:1180px;top:608px;font-size:56px"></div>
+
+  <!-- Step 4 substitution -->
+  <div id="s2-sub2" class="s2-eq" data-tex="x=-2:\quad 5(-2)+1=A(-2+2)+B(-2-1)" data-maxw="660"
+       style="left:1120px;top:745px;font-size:40px"></div>
+  <div id="s2-res2" class="s2-eq" data-tex="-9=-3B" data-maxw="300"
+       style="left:1120px;top:860px;font-size:52px"></div>
+  <div id="s2-solB" class="s2-eq" data-tex="B=3" data-maxw="180"
+       style="left:1510px;top:608px;font-size:56px"></div>
+
+  <!-- final decomposition -->
+  <div id="s2-final" class="s2-eq" data-tex="\frac{5x+1}{(x-1)(x+2)}=\frac{2}{x-1}+\frac{3}{x+2}" data-maxw="1000"
+       style="left:460px;top:540px;font-size:60px"></div>
+
+</div>
+
+</section>
+<section class="scene" id="scene-3">
+<div class="s3-root">
+  <svg id="s3-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s3-arrowA">
+      <path id="s3-arrowA-line" d="M 560 470 C 720 470, 840 480, 960 480" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round" />
+      <path id="s3-arrowA-head" d="M 960 480 L 915 462 M 960 480 L 915 498" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g id="s3-arrowB">
+      <path id="s3-arrowB-line" d="M 560 640 C 720 640, 840 620, 960 590" fill="none" stroke="#0A7466" stroke-width="4" stroke-linecap="round" />
+      <path id="s3-arrowB-head" d="M 960 590 L 915 590 M 960 590 L 918 570" fill="none" stroke="#0A7466" stroke-width="4" stroke-linecap="round" />
+    </g>
+  </svg>
+
+  <div id="s3-headA" class="s3-label" style="left:420px; top:420px;">A = 2</div>
+  <div id="s3-headB" class="s3-label" style="left:420px; top:600px;">B = 3</div>
+
+  <div id="s3-orig" class="s3-eq" data-tex="\frac{5x+1}{(x-1)(x+2)}" data-maxw="380" style="left:210px; top:470px;"></div>
+
+  <div id="s3-eqn" class="s3-eq" data-tex="\dfrac{2}{x-1} + \dfrac{3}{x+2}" data-maxw="520" style="left:1100px; top:480px;"></div>
+
+  <div id="s3-big" class="s3-eq-big" data-tex="\dfrac{2}{x-1} + \dfrac{3}{x+2}" data-maxw="900" style="left:960px; top:760px;"></div>
+</div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 15.8);
+  appear('#scene-2, #title-2', 16.5, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 41.3);
+  appear('#scene-3, #title-3', 42, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+/* Opening: the identity (step 1) */
+appear("#s1-eq1", S[0], "rise");
+
+/* Step 2: clear the denominators */
+appear("#s1-arrow-line", S[1] + 0.1, "fade");
+appear("#s1-arrow-head", S[1] + 0.3, "fade");
+appear("#s1-mult-box", S[1] + 0.2, "pop");
+dim("#s1-eq1", S[1] + 0.8);
+appear("#s1-eq2", S[1] + 1.1, "rise");
+
+  }
+  })([0.6,9.6], 0, 16.3, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Step 3: choose x = 1
+appear("#s2-main", S[0] + 0.1, "fade");
+appear("#s2-colhead", S[0] + 0.2, "fade");
+draw("#s2-rule1", S[0] + 0.4, 0.8);
+
+appear("#s2-sub1", S[0] + 0.6, "rise");
+appear("#s2-res1", S[0] + 1.1, "fade");
+draw("#s2-arrow1", S[0] + 1.4, 0.6);
+draw("#s2-arrow1h", S[0] + 1.9, 0.5);
+appear("#s2-solA", S[0] + 2.1, "pop");
+draw("#s2-boxA", S[0] + 2.5, 0.7);
+
+// Step 4: choose x = -2
+dim("#s2-sub1", S[1] + 0.2);
+dim("#s2-res1", S[1] + 0.2);
+dim("#s2-solA", S[1] + 0.2);
+dim("#s2-boxA", S[1] + 0.2);
+dim("#s2-arrow1", S[1] + 0.2);
+dim("#s2-arrow1h", S[1] + 0.2);
+
+appear("#s2-sub2", S[1] + 0.5, "rise");
+appear("#s2-res2", S[1] + 1.0, "fade");
+draw("#s2-rule2", S[1] + 1.2, 0.7);
+draw("#s2-arrow2", S[1] + 1.3, 0.6);
+draw("#s2-arrow2h", S[1] + 1.8, 0.5);
+appear("#s2-solB", S[1] + 2.0, "pop");
+draw("#s2-boxB", S[1] + 2.4, 0.7);
+
+// Step 5: assemble the final decomposition (make room first)
+hide("#s2-colhead", S[2] + 0.1);
+hide("#s2-sub1", S[2] + 0.1);
+hide("#s2-res1", S[2] + 0.1);
+hide("#s2-arrow1", S[2] + 0.1);
+hide("#s2-arrow1h", S[2] + 0.1);
+hide("#s2-boxA", S[2] + 0.1);
+hide("#s2-arrow2", S[2] + 0.1);
+hide("#s2-arrow2h", S[2] + 0.1);
+hide("#s2-boxB", S[2] + 0.1);
+hide("#s2-res2", S[2] + 0.1);
+hide("#s2-sub2", S[2] + 0.1);
+hide("#s2-rule1", S[2] + 0.1);
+hide("#s2-rule2", S[2] + 0.1);
+hide("#s2-solA", S[2] + 0.1);
+hide("#s2-solB", S[2] + 0.1);
+dim("#s2-main", S[2] + 0.2);
+appear("#s2-final", S[2] + 0.6, "rise");
+
+  }
+  })([17.1,25.2,33.7], 16.3, 41.8, appear, draw, travel, dim, focus, hide, camera);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// S[0] = 42.6  (step 6)
+// S[1] = 49.9  (step 7)
+
+// Opening picture: original fraction on the left, split on the right
+appear("#s3-orig", T0, "fade");
+appear("#s3-eqn", T0, "fade");
+
+// Step 6: highlight the decomposition, draw arrows from A and B values
+appear("#s3-headA", S[0] + 0.15, "pop");
+appear("#s3-headB", S[0] + 0.3, "pop");
+draw("#s3-arrowA-line", S[0] + 0.5, 0.7);
+draw("#s3-arrowA-head", S[0] + 1.0, 0.6);
+draw("#s3-arrowB-line", S[0] + 0.7, 0.7);
+draw("#s3-arrowB-head", S[0] + 1.2, 0.6);
+focus("#s3-eqn", S[0] + 0.3);
+
+// Step 7: dim the working, bring in the big final answer
+dim("#s3-headA", S[1] + 0.1);
+dim("#s3-headB", S[1] + 0.1);
+dim("#s3-arrowA", S[1] + 0.1);
+dim("#s3-arrowB", S[1] + 0.1);
+dim("#s3-orig", S[1] + 0.1);
+dim("#s3-eqn", S[1] + 0.1);
+appear("#s3-big", S[1] + 0.3, "rise");
+
+  }
+  })([42.6,49.9], 41.8, 60.7, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 61);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

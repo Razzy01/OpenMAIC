@@ -1,0 +1,167 @@
+{
+  "title": "How a DC Motor Turns",
+  "idea": "A current-carrying coil in a magnetic field experiences opposite forces on its sides, and a split-ring commutator reverses the current every half turn so the coil keeps spinning the same way.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Coil in a Magnetic Field",
+      "picture": "A simple rectangular coil shown as a wire loop, placed between a north pole (left, labelled N) and a south pole (right, labelled S) of a magnet. The magnetic field lines run from N to S, shown as horizontal arrows pointing left to right. The coil is viewed from above, so it appears as a rectangle with two long sides (AB and CD) perpendicular to the field, and two short sides parallel to the field.",
+      "steps": [
+        {
+          "say": "Here is a rectangular coil of wire sitting between the north and south poles of a magnet. The magnetic field goes from north to south.",
+          "show": "Draw the magnet poles N and S with horizontal field lines from left to right. Draw the rectangular coil between them, with sides AB and CD vertical (perpendicular to the field). Label the coil and the field lines."
+        },
+        {
+          "say": "Now a current flows through the coil. On side AB the current goes into the page; on side CD it comes out of the page.",
+          "show": "Add arrows on the coil showing current direction: on the left side (AB) an arrow pointing into the page (cross), on the right side (CD) an arrow pointing out of the page (dot). Label 'current in' and 'current out'."
+        },
+        {
+          "say": "Each side of the coil feels a force due to the magnetic field. Using Fleming's left-hand rule, side AB is pushed up, and side CD is pushed down.",
+          "show": "Draw force arrows: on side AB an upward arrow labelled F, on side CD a downward arrow labelled F. Add a small left-hand icon or reminder text: 'Fleming's left-hand rule'."
+        },
+        {
+          "say": "These opposite forces make the coil rotate about its axis. The coil starts to turn.",
+          "show": "Add a curved arrow around the coil showing rotation (clockwise when viewed from above), and label 'coil turns'."
+        }
+      ]
+    },
+    {
+      "title": "The Commutator Reverses Current",
+      "picture": "Zoom in on the end of the coil where the wires connect to a split-ring commutator: two half-rings (brushes) pressing against the rotating coil, connected to a battery. The coil is shown at the moment it has turned 90 degrees, so its plane is vertical (parallel to the field). The commutator gap is aligned with the brushes.",
+      "steps": [
+        {
+          "say": "The coil would stop after half a turn because the forces would then oppose the motion. To keep it turning, we use a split-ring commutator.",
+          "show": "Show the coil after half a turn, with sides AB and CD swapped. Draw the commutator as two half-rings with a gap, and brushes touching them. Label 'split-ring commutator'."
+        },
+        {
+          "say": "When the coil passes the vertical position, the gap in the commutator crosses the brushes. This swaps the connections to the battery.",
+          "show": "Show the commutator rotating so the gap is at the brushes. Add arrows showing the swap: the brush that was touching one half-ring now touches the other. Label 'gap crosses brushes'."
+        },
+        {
+          "say": "So the current in the coil reverses direction every half turn. Side AB now carries current out of the page, and side CD carries current into the page.",
+          "show": "Show the current arrows reversed: on side AB a dot (out of page), on side CD a cross (into page). Label 'current reversed'."
+        },
+        {
+          "say": "The forces on the sides also reverse, so the coil is pushed in the same direction of rotation and keeps spinning.",
+          "show": "Redraw force arrows: on side AB now downward, on side CD upward. Add a curved arrow showing the same clockwise rotation. Label 'keeps turning same way'."
+        }
+      ]
+    },
+    {
+      "title": "Continuous Rotation",
+      "picture": "A simplified animation of the motor: the coil rotating continuously between the magnet poles, with the commutator and brushes shown at the end. Arrows indicate current direction and forces at each quarter turn.",
+      "steps": [
+        {
+          "say": "Every half turn, the commutator reverses the current, so the forces always push the coil in the same rotational direction.",
+          "show": "Show the coil at four positions (0, 90, 180, 270 degrees) with force arrows always consistent with clockwise rotation. Highlight the commutator swapping current at 90 and 270 degrees."
+        },
+        {
+          "say": "This is how a simple DC motor converts electrical energy into continuous rotational motion.",
+          "show": "Show the complete motor with rotating coil, commutator, brushes, battery, and a label 'electrical energy to kinetic energy'. Add a final summary text: 'Commutator reverses current every half turn to keep the coil turning.'"
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Coil in a Magnetic Field",
+        "picture": "A simple rectangular coil shown as a wire loop, placed between a north pole (left, labelled N) and a south pole (right, labelled S) of a magnet. The magnetic field lines run from N to S, shown as horizontal arrows pointing left to right. The coil is viewed from above, so it appears as a rectangle with two long sides (AB and CD) perpendicular to the field, and two short sides parallel to the field.",
+        "start": 0,
+        "end": 49,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is a rectangular coil of wire sitting between the north and south poles of a magnet. The magnetic field goes from north to south.",
+            "show": "Draw the magnet poles N and S with horizontal field lines from left to right. Draw the rectangular coil between them, with sides AB and CD vertical (perpendicular to the field). Label the coil and the field lines.",
+            "start": 0.6,
+            "end": 13.5
+          },
+          {
+            "n": 2,
+            "say": "Now a current flows through the coil. On side AB the current goes into the page; on side CD it comes out of the page.",
+            "show": "Add arrows on the coil showing current direction: on the left side (AB) an arrow pointing into the page (cross), on the right side (CD) an arrow pointing out of the page (dot). Label 'current in' and 'current out'.",
+            "start": 13.5,
+            "end": 26.3
+          },
+          {
+            "n": 3,
+            "say": "Each side of the coil feels a force due to the magnetic field. Using Fleming's left-hand rule, side AB is pushed up, and side CD is pushed down.",
+            "show": "Draw force arrows: on side AB an upward arrow labelled F, on side CD a downward arrow labelled F. Add a small left-hand icon or reminder text: 'Fleming's left-hand rule'.",
+            "start": 26.3,
+            "end": 40.5
+          },
+          {
+            "n": 4,
+            "say": "These opposite forces make the coil rotate about its axis. The coil starts to turn.",
+            "show": "Add a curved arrow around the coil showing rotation (clockwise when viewed from above), and label 'coil turns'.",
+            "start": 40.5,
+            "end": 49
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "The Commutator Reverses Current",
+        "picture": "Zoom in on the end of the coil where the wires connect to a split-ring commutator: two half-rings (brushes) pressing against the rotating coil, connected to a battery. The coil is shown at the moment it has turned 90 degrees, so its plane is vertical (parallel to the field). The commutator gap is aligned with the brushes.",
+        "start": 49,
+        "end": 99.6,
+        "steps": [
+          {
+            "n": 5,
+            "say": "The coil would stop after half a turn because the forces would then oppose the motion. To keep it turning, we use a split-ring commutator.",
+            "show": "Show the coil after half a turn, with sides AB and CD swapped. Draw the commutator as two half-rings with a gap, and brushes touching them. Label 'split-ring commutator'.",
+            "start": 49.8,
+            "end": 62.7
+          },
+          {
+            "n": 6,
+            "say": "When the coil passes the vertical position, the gap in the commutator crosses the brushes. This swaps the connections to the battery.",
+            "show": "Show the commutator rotating so the gap is at the brushes. Add arrows showing the swap: the brush that was touching one half-ring now touches the other. Label 'gap crosses brushes'.",
+            "start": 62.7,
+            "end": 74.3
+          },
+          {
+            "n": 7,
+            "say": "So the current in the coil reverses direction every half turn. Side AB now carries current out of the page, and side CD carries current into the page.",
+            "show": "Show the current arrows reversed: on side AB a dot (out of page), on side CD a cross (into page). Label 'current reversed'.",
+            "start": 74.3,
+            "end": 88.4
+          },
+          {
+            "n": 8,
+            "say": "The forces on the sides also reverse, so the coil is pushed in the same direction of rotation and keeps spinning.",
+            "show": "Redraw force arrows: on side AB now downward, on side CD upward. Add a curved arrow showing the same clockwise rotation. Label 'keeps turning same way'.",
+            "start": 88.4,
+            "end": 99.6
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Continuous Rotation",
+        "picture": "A simplified animation of the motor: the coil rotating continuously between the magnet poles, with the commutator and brushes shown at the end. Arrows indicate current direction and forces at each quarter turn.",
+        "start": 99.6,
+        "end": 120.7,
+        "steps": [
+          {
+            "n": 9,
+            "say": "Every half turn, the commutator reverses the current, so the forces always push the coil in the same rotational direction.",
+            "show": "Show the coil at four positions (0, 90, 180, 270 degrees) with force arrows always consistent with clockwise rotation. Highlight the commutator swapping current at 90 and 270 degrees.",
+            "start": 100.4,
+            "end": 111.1
+          },
+          {
+            "n": 10,
+            "say": "This is how a simple DC motor converts electrical energy into continuous rotational motion.",
+            "show": "Show the complete motor with rotating coil, commutator, brushes, battery, and a label 'electrical energy to kinetic energy'. Add a final summary text: 'Commutator reverses current every half turn to keep the coil turning.'",
+            "start": 111.1,
+            "end": 119.2
+          }
+        ]
+      }
+    ],
+    "total": 121
+  }
+}

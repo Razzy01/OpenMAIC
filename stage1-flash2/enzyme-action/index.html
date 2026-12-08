@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { position:absolute; inset:0; }
+.s1-label {
+  position:absolute;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: 0.2px;
+  color: #022B42;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.s1-label.dim { color:#5B6B75; }
+.s1-eq {
+  position:absolute;
+  font-family:"Inter",sans-serif;
+}
+
+#s2-scene { font-family: Inter, sans-serif; }
+#s2-scene .s2-lbl {
+  position: absolute;
+  font-size: 32px;
+  font-weight: 700;
+  color: #022B42;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+#s2-scene .s2-lbl-focus { color: #D93A17; }
+#s2-scene .s2-axis-lbl {
+  position: absolute;
+  font-size: 32px;
+  font-weight: 400;
+  color: #022B42;
+  white-space: nowrap;
+}
+
+#s3-scene { font-family: "Inter", system-ui, sans-serif; }
+#s3-scene .s3-label {
+  position: absolute;
+  font-size: 32px;
+  font-weight: 700;
+  color: #022B42;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+#s3-scene .s3-eq {
+  position: absolute;
+  color: #022B42;
+}
+#s3-scene .s3-saytext {
+  position: absolute;
+  color: #022B42;
+  font-size: 36px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="87" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Induced Fit: How Enzymes Speed Up Reactions</p>
+<h1 class="scene-title" id="title-1">Enzyme and Substrate Meet</h1>
+<h1 class="scene-title" id="title-2">Lowering Activation Energy</h1>
+<h1 class="scene-title" id="title-3">Products Leave, Enzyme Reused</h1>
+<section class="scene" id="scene-1">
+<section id="s1-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- Cell-like background frame (soft region) -->
+    <rect id="s1-frame" x="140" y="240" width="1640" height="700" rx="60"
+          fill="#E3EEF2" opacity="0.55"/>
+
+    <!-- Enzyme blob (blue/teal) -->
+    <path id="s1-enzyme" d="M 520 420
+      C 620 380, 760 390, 800 470
+      C 850 470, 900 540, 880 610
+      C 920 690, 860 780, 770 790
+      C 700 850, 560 840, 500 780
+      C 400 760, 380 650, 410 580
+      C 360 500, 420 440, 520 420 Z"
+      fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+
+    <!-- Notch (active site) cut into the right side of the enzyme -->
+    <path id="s1-notch" d="M 795 470
+      C 830 500, 830 570, 795 610
+      C 765 578, 765 502, 795 470 Z"
+      fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+
+    <!-- Substrate hexagon (red), located just outside the notch -->
+    <g id="s1-substrate-g">
+      <path id="s1-substrate" d="M 1210 500
+        L 1280 540 L 1280 620 L 1210 660 L 1140 620 L 1140 540 Z"
+        fill="#EE4623" stroke="#022B42" stroke-width="4"/>
+    </g>
+
+    <!-- Dashed motion arrow (step 2) -->
+    <path id="s1-arrow" d="M 1120 580 L 900 580"
+      fill="none" stroke="#D93A17" stroke-width="4"
+      stroke-dasharray="14 12" stroke-linecap="round"/>
+    <path id="s1-arrowhead" d="M 915 560 L 885 580 L 915 600"
+      fill="none" stroke="#D93A17" stroke-width="4"
+      stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Induced fit small curved arrow (step 3) -->
+    <path id="s1-curve" d="M 880 450 C 950 460, 970 500, 940 520"
+      fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+    <path id="s1-curvehead" d="M 952 505 L 938 524 L 925 508"
+      fill="none" stroke="#D93A17" stroke-width="4"
+      stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Leader lines -->
+    <line id="s1-lead-enzyme" x1="420" y1="720" x2="330" y2="880"
+      stroke="#022B42" stroke-width="3" stroke-linecap="round"/>
+    <line id="s1-lead-site" x1="810" y1="470" x2="1000" y2="330"
+      stroke="#022B42" stroke-width="3" stroke-linecap="round"/>
+    <line id="s1-lead-substrate" x1="1220" y1="500" x2="1360" y2="360"
+      stroke="#022B42" stroke-width="3" stroke-linecap="round"/>
+    <line id="s1-lead-fit" x1="960" y1="500" x2="1080" y2="660"
+      stroke="#D93A17" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <div class="s1-label" id="s1-lbl-enzyme" style="left:250px; top:905px;">Enzyme</div>
+  <div class="s1-label" id="s1-lbl-site" style="left:1035px; top:305px;">Active site</div>
+  <div class="s1-label" id="s1-lbl-substrate" style="left:1395px; top:335px;">Substrate</div>
+  <div class="s1-label" id="s1-lbl-fit" style="left:1110px; top:695px; color:#D93A17;">Induced fit</div>
+</section>
+
+</section>
+<section class="scene" id="scene-2">
+<section id="s2-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- Axes -->
+    <line id="s2-axis-y" x1="300" y1="950" x2="300" y2="300"
+          stroke="#022B42" stroke-width="4" stroke-linecap="round"/>
+    <line id="s2-axis-x" x1="300" y1="950" x2="1760" y2="950"
+          stroke="#022B42" stroke-width="4" stroke-linecap="round"/>
+    <!-- Arrowhead for y axis -->
+    <polygon id="s2-arrow-y" points="300,282 288,312 312,312" fill="#022B42"/>
+    <!-- Arrowhead for x axis -->
+    <polygon id="s2-arrow-x" points="1778,950 1748,938 1748,962" fill="#022B42"/>
+
+    <!-- Reactants level (left) -->
+    <line id="s2-react-line" x1="340" y1="820" x2="660" y2="820"
+          stroke="#0A7466" stroke-width="6" stroke-linecap="round"/>
+    <!-- Products level (right) -->
+    <line id="s2-prod-line" x1="1400" y1="870" x2="1720" y2="870"
+          stroke="#0A7466" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- HIGH hump (no enzyme) : from 660,820 up to 960,380 down to 1400,870 -->
+    <path id="s2-hump-high"
+          d="M 660 820 C 760 820 810 380 960 380 C 1110 380 1300 870 1400 870"
+          fill="none" stroke="#EE4623" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- LOW hump (with enzyme) : lower peak 560 -->
+    <path id="s2-hump-low"
+          d="M 660 820 C 760 820 820 560 960 560 C 1110 560 1300 870 1400 870"
+          fill="none" stroke="#12B8A1" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Activation-energy bracket (high hump) at x ~ 1150 -->
+    <g id="s2-ae-bracket">
+      <line x1="1180" y1="820" x2="1180" y2="380" stroke="#D93A17" stroke-width="4"/>
+      <line x1="1160" y1="820" x2="1200" y2="820" stroke="#D93A17" stroke-width="4"/>
+      <line x1="1160" y1="380" x2="1200" y2="380" stroke="#D93A17" stroke-width="4"/>
+    </g>
+
+    <!-- Reduced-height arrow (high peak -> low peak) -->
+    <g id="s2-reduce-arrow">
+      <line x1="960" y1="400" x2="960" y2="540" stroke="#D93A17" stroke-width="4"/>
+      <polygon points="948,556 972,556 960,576" fill="#D93A17"/>
+    </g>
+
+    <!-- Enzyme-substrate complex mini drawing above diagram -->
+    <g id="s2-complex">
+      <path d="M 1180 250
+               a 70 70 0 1 0 0.1 0
+               M 1200 250 l 30 20"
+            fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+      <polygon points="1180,300 1210,318 1210,354 1180,372 1150,354 1150,318"
+               fill="#EE4623" stroke="#022B42" stroke-width="3"/>
+    </g>
+
+    <!-- dashed connector from complex down to low hump peak -->
+    <line id="s2-dashed-link" x1="1200" y1="335" x2="960" y2="560"
+          stroke="#D93A17" stroke-width="4" stroke-dasharray="10 10"/>
+  </svg>
+
+  <div class="s2-axis-lbl" id="s2-y-lbl" style="left:180px; top:600px; transform:rotate(-90deg); transform-origin:left top;">Energy</div>
+  <div class="s2-axis-lbl" id="s2-x-lbl" style="left:930px; top:975px;">Reaction progress</div>
+
+  <div class="s2-lbl" id="s2-lbl-ae" style="left:1220px; top:560px;">Activation energy</div>
+  <div class="s2-lbl" id="s2-lbl-lower" style="left:1030px; top:700px;">Lower activation energy with enzyme</div>
+</section>
+
+</section>
+<section class="scene" id="scene-3">
+<section id="s3-scene" style="position:absolute;inset:0;background:#FBF8F1;overflow:hidden;">
+
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- faint cell-like frame lines -->
+    <circle cx="960" cy="600" r="430" fill="none" stroke="#E3EEF2" stroke-width="4"/>
+
+    <!-- ============ ENZYME BLOB (bigger, centred left) ============ -->
+    <g id="s3-enzyme-g">
+      <path id="s3-enzyme-body"
+        d="M 560 440
+           C 430 440 360 540 360 660
+           C 360 790 450 880 585 880
+           C 720 880 810 790 810 660
+           C 810 595 782 540 732 508
+           L 664 508
+           L 647 575
+           L 618 620
+           L 664 642
+           L 698 700
+           L 686 756
+           L 636 756
+           L 608 700
+           L 585 642
+           L 550 620
+           C 505 620 505 545 560 440 Z"
+        fill="#12B8A1" stroke="#022B42" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- substrate: red hexagon sitting in the notch -->
+      <g id="s3-substrate-g">
+        <polygon id="s3-substrate"
+          points="560,640 632,664 644,736 584,784 512,760 506,688"
+          fill="#EE4623" stroke="#022B42" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+
+      <!-- product circles (only after step 7) -->
+      <circle id="s3-prod1" cx="582" cy="690" r="30" fill="#EE4623" stroke="#022B42" stroke-width="4" style="opacity:0"/>
+      <circle id="s3-prod2" cx="630" cy="724" r="30" fill="#EE4623" stroke="#022B42" stroke-width="4" style="opacity:0"/>
+
+      <!-- nearby products shown to the right in opening picture -->
+      <g id="s3-nearby-g">
+        <circle cx="1270" cy="600" r="34" fill="#EE4623" stroke="#022B42" stroke-width="4"/>
+        <circle cx="1382" cy="712" r="34" fill="#EE4623" stroke="#022B42" stroke-width="4"/>
+      </g>
+    </g>
+
+    <!-- ============ THERMOMETER (step 9) ============ -->
+    <g id="s3-thermo-g" style="opacity:0">
+      <rect x="1560" y="360" width="58" height="270" rx="29" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+      <circle cx="1589" cy="660" r="56" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+      <rect id="s3-mercury" x="1579" y="480" width="20" height="160" rx="10" fill="#D93A17"/>
+      <circle cx="1589" cy="660" r="33" fill="#D93A17"/>
+    </g>
+
+    <!-- ============ STEP 10 summary return: fresh intact enzyme+substrate ============ -->
+    <g id="s3-return-g" style="opacity:0">
+      <path
+        d="M 610 500
+           C 520 500 470 570 470 660
+           C 470 755 535 825 625 825
+           C 715 825 780 755 780 660
+           C 780 610 760 570 724 545
+           L 677 545
+           L 666 592
+           L 647 622
+           L 677 638
+           L 700 675
+           L 692 712
+           L 658 712
+           L 638 675
+           L 622 638
+           L 600 622
+           C 570 622 570 570 610 500 Z"
+        fill="#12B8A1" stroke="#022B42" stroke-width="4" stroke-linejoin="round"/>
+      <polygon
+        points="612,620 660,637 668,684 630,716 582,700 578,653"
+        fill="#EE4623" stroke="#022B42" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+
+    <!-- leader lines for labels -->
+    <line id="s3-leader-prod" x1="800" y1="680" x2="900" y2="654" stroke="#5B6B75" stroke-width="3" style="opacity:0"/>
+    <line id="s3-leader-unchanged" x1="230" y1="800" x2="360" y2="760" stroke="#5B6B75" stroke-width="3" style="opacity:0"/>
+    <line id="s3-leader-denat" x1="360" y1="960" x2="480" y2="905" stroke="#5B6B75" stroke-width="3" style="opacity:0"/>
+    <line id="s3-leader-temp" x1="1510" y1="400" x2="1560" y2="400" stroke="#5B6B75" stroke-width="3" style="opacity:0"/>
+
+    <!-- step 10 arrow chain -->
+    <g id="s3-chain-g" style="opacity:0">
+      <line id="s3-chain1" x1="900" y1="600" x2="1030" y2="600" stroke="#022B42" stroke-width="4"/>
+      <polyline id="s3-chain1h" points="1005,582 1030,600 1005,618" fill="none" stroke="#022B42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <line id="s3-chain2" x1="900" y1="720" x2="1030" y2="720" stroke="#022B42" stroke-width="4"/>
+      <polyline id="s3-chain2h" points="1005,702 1030,720 1005,738" fill="none" stroke="#022B42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>
+
+  <!-- ============ HTML LABELS ============ -->
+  <div id="s3-lbl-enzyme" class="s3-label" style="left:340px;top:300px;">Enzyme</div>
+  <div id="s3-lbl-substrate" class="s3-label" style="left:230px;top:640px;">Substrate</div>
+
+  <div id="s3-lbl-products" class="s3-label" style="left:930px;top:630px;">Products</div>
+
+  <div id="s3-lbl-unchanged" class="s3-label" style="left:150px;top:790px;">Enzyme unchanged</div>
+
+  <div id="s3-lbl-denatured" class="s3-label" style="left:280px;top:950px;">Denatured</div>
+  <div id="s3-lbl-temp" class="s3-label" style="left:1240px;top:375px;">High temperature</div>
+
+  <div id="s3-sum1" class="s3-eq" style="left:1090px;top:540px;" data-tex="\text{Induced fit}" data-maxw="700"></div>
+  <div id="s3-sum2" class="s3-eq" style="left:1090px;top:660px;" data-tex="\text{lowers activation energy}" data-maxw="700"></div>
+  <div id="s3-sum3" class="s3-eq" style="left:1090px;top:780px;" data-tex="\text{enzyme reused}" data-maxw="640"></div>
+
+</section>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 24.4);
+  appear('#scene-2, #title-2', 25.1, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 49.9);
+  appear('#scene-3, #title-3', 50.6, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// === Scene 1: Enzyme and Substrate Meet ===
+
+// --- Step 0 (S[0]) : Enzyme + active site labels ---
+appear("#s1-lbl-enzyme", S[0] + 0.15, "fade");
+appear("#s1-lead-enzyme", S[0] + 0.15, "fade");
+appear("#s1-lbl-site", S[0] + 0.7, "fade");
+appear("#s1-lead-site", S[0] + 0.7, "fade");
+
+// --- Step 1 (S[1]) : Substrate label + dashed arrow ---
+appear("#s1-lbl-substrate", S[1] + 0.15, "fade");
+appear("#s1-lead-substrate", S[1] + 0.15, "fade");
+draw("#s1-arrow", S[1] + 0.4, 0.7);
+draw("#s1-arrowhead", S[1] + 1.0, 0.4);
+
+// Dim enzyme / active site labels as substrate becomes focus
+dim("#s1-lbl-enzyme", S[1] + 0.3);
+dim("#s1-lead-enzyme", S[1] + 0.3);
+dim("#s1-lbl-site", S[1] + 0.3);
+dim("#s1-lead-site", S[1] + 0.3);
+
+// --- Step 2 (S[2]) : Substrate into notch, induced fit ---
+hide("#s1-arrow", S[2] + 0.1);
+hide("#s1-arrowhead", S[2] + 0.1);
+
+// Bring the substrate in to the notch, then reveal induced-fit cue
+appear("#s1-substrate-g", 0, "fade");
+dim("#s1-lbl-substrate", S[2] + 0.3);
+dim("#s1-lead-substrate", S[2] + 0.3);
+
+draw("#s1-curve", S[2] + 1.0, 0.6);
+draw("#s1-curvehead", S[2] + 1.5, 0.3);
+appear("#s1-lbl-fit", S[2] + 1.0, "fade");
+appear("#s1-lead-fit", S[2] + 1.0, "fade");
+
+  }
+  })([0.6,8.7,15], 0, 24.9, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+appear("#s2-hump-high", S[0] + 0.0, "fade");
+appear("#s2-ae-bracket", S[0] + 0.9, "fade");
+appear("#s2-lbl-ae", S[0] + 1.1, "fade");
+
+focus("#s2-hump-high", S[0] + 0.8);
+focus("#s2-lbl-ae", S[0] + 1.1);
+
+dim("#s2-react-line", S[1] + 0.0);
+dim("#s2-prod-line", S[1] + 0.0);
+
+appear("#s2-complex", S[1] + 0.1, "rise");
+appear("#s2-dashed-link", S[1] + 0.6, "fade");
+appear("#s2-hump-low", S[1] + 0.9, "fade");
+
+dim("#s2-hump-high", S[1] + 1.2);
+dim("#s2-ae-bracket", S[1] + 1.2);
+dim("#s2-lbl-ae", S[1] + 1.2);
+focus("#s2-complex", S[1] + 1.2);
+focus("#s2-hump-low", S[1] + 1.2);
+dim("#s2-dashed-link", S[1] + 2.2);
+
+appear("#s2-reduce-arrow", S[2] + 0.0, "fade");
+appear("#s2-lbl-lower", S[2] + 0.4, "fade");
+focus("#s2-lbl-lower", S[2] + 0.6);
+focus("#s2-reduce-arrow", S[2] + 0.6);
+dim("#s2-complex", S[2] + 0.0);
+dim("#s2-hump-low", S[2] + 0.0);
+
+  }
+  })([25.7,33.7,42.3], 24.9, 50.4, appear, draw, travel, dim, focus, hide, camera);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// ---- scene 3: Products Leave, Enzyme Reused ----
+
+// Step 7 — substrate splits into two products inside the active site
+appear("#s3-lbl-products", S[0] + 0.1, "fade");
+draw("#s3-leader-prod", S[0] + 0.2, 0.6);
+draw("#s3-prod1", S[0] + 0.4, 0.6);
+draw("#s3-prod2", S[0] + 0.7, 0.6);
+hide("#s3-substrate", S[0] + 0.5);
+hide("#s3-nearby-g", S[0] + 0.3);
+dim("#s3-lbl-enzyme", S[0] + 0.6);
+dim("#s3-lbl-substrate", S[0] + 0.6);
+dim("#s3-enzyme-body", S[0] + 0.6);
+
+// Step 8 — products leave, enzyme returns unchanged
+appear("#s3-lbl-unchanged", S[1] + 0.1, "fade");
+draw("#s3-leader-unchanged", S[1] + 0.2, 0.6);
+hide("#s3-prod1", S[1] + 0.4);
+hide("#s3-prod2", S[1] + 0.5);
+hide("#s3-lbl-products", S[1] + 0.6);
+hide("#s3-leader-prod", S[1] + 0.6);
+focus("#s3-enzyme-body", S[1] + 1.0);
+focus("#s3-lbl-unchanged", S[1] + 1.2);
+
+// Step 9 — high temperature denatures the active site
+hide("#s3-lbl-unchanged", S[2] + 0.1);
+hide("#s3-leader-unchanged", S[2] + 0.1);
+appear("#s3-thermo-g", S[2] + 0.1, "rise");
+appear("#s3-lbl-temp", S[2] + 0.2, "fade");
+draw("#s3-leader-temp", S[2] + 0.3, 0.6);
+appear("#s3-lbl-denatured", S[2] + 0.5, "fade");
+draw("#s3-leader-denat", S[2] + 0.6, 0.6);
+dim("#s3-lbl-enzyme", S[2] + 0.7);
+
+// Step 10 — summary: drawn enzyme returns intact, chain of the idea
+hide("#s3-thermo-g", S[3] + 0.1);
+hide("#s3-lbl-temp", S[3] + 0.1);
+hide("#s3-leader-temp", S[3] + 0.1);
+hide("#s3-lbl-denatured", S[3] + 0.1);
+hide("#s3-leader-denat", S[3] + 0.1);
+hide("#s3-enzyme-g", S[3] + 0.1);
+appear("#s3-return-g", S[3] + 0.2, "fade");
+appear("#s3-chain-g", S[3] + 0.4, "fade");
+draw("#s3-chain1", S[3] + 0.5, 0.6);
+draw("#s3-chain1h", S[3] + 0.9, 0.5);
+draw("#s3-chain2", S[3] + 1.0, 0.6);
+draw("#s3-chain2h", S[3] + 1.4, 0.5);
+appear("#s3-sum1", S[3] + 0.3, "fade");
+appear("#s3-sum2", S[3] + 0.7, "fade");
+appear("#s3-sum3", S[3] + 1.1, "fade");
+
+  }
+  })([51.2,57.9,66.9,75.9], 50.4, 86.7, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 87);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

@@ -1,0 +1,961 @@
+{
+  "ok": true,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 22,
+    "findings": [
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1928.56,
+          "top": 362,
+          "right": 1962.44,
+          "bottom": 441,
+          "width": 33.88,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "2",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 42.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1928.56,
+          "y": 362,
+          "width": 33.88,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mclose",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1962.44,
+          "top": 362,
+          "right": 1988.8,
+          "bottom": 441,
+          "width": 26.36,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": ")",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 68.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1962.44,
+          "y": 362,
+          "width": 26.36,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mbin",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2003.84,
+          "top": 362,
+          "right": 2056.56,
+          "bottom": 441,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "+",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 136.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2003.84,
+          "y": 362,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mord.mathnormal",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2071.61,
+          "top": 373,
+          "right": 2123.05,
+          "bottom": 437,
+          "width": 51.44,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "B",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 203.05
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2071.61,
+          "y": 373,
+          "width": 51.44,
+          "height": 64
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mopen",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2126.44,
+          "top": 362,
+          "right": 2152.8,
+          "bottom": 441,
+          "width": 26.36,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "(",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 232.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2126.44,
+          "y": 362,
+          "width": 26.36,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2152.8,
+          "top": 362,
+          "right": 2186.67,
+          "bottom": 441,
+          "width": 33.88,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "1",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 266.67
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2152.8,
+          "y": 362,
+          "width": 33.88,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mbin",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2201.72,
+          "top": 362,
+          "right": 2254.44,
+          "bottom": 441,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "−",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 334.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2201.72,
+          "y": 362,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2269.48,
+          "top": 362,
+          "right": 2303.36,
+          "bottom": 441,
+          "width": 33.88,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "1",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 383.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2269.48,
+          "y": 362,
+          "width": 33.88,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.722,
+        "selector": "span.mclose",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2303.36,
+          "top": 362,
+          "right": 2329.72,
+          "bottom": 441,
+          "width": 26.36,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": ")",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 409.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2303.36,
+          "y": 362,
+          "width": 26.36,
+          "height": 79
+        },
+        "firstSeen": 23.722,
+        "lastSeen": 30.5,
+        "occurrences": 2
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1917.31,
+          "top": 822,
+          "right": 1970.03,
+          "bottom": 901,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "−",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 50.03
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1917.31,
+          "y": 822,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1970.03,
+          "top": 822,
+          "right": 2003.91,
+          "bottom": 901,
+          "width": 33.88,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "2",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 83.91
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1970.03,
+          "y": 822,
+          "width": 33.88,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mbin",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2018.95,
+          "top": 822,
+          "right": 2071.67,
+          "bottom": 901,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "+",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 151.67
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2018.95,
+          "y": 822,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2086.72,
+          "top": 822,
+          "right": 2120.59,
+          "bottom": 901,
+          "width": 33.88,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "2",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 200.59
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2086.72,
+          "y": 822,
+          "width": 33.88,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mclose",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2120.59,
+          "top": 822,
+          "right": 2146.95,
+          "bottom": 901,
+          "width": 26.36,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": ")",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 226.95
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2120.59,
+          "y": 822,
+          "width": 26.36,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mbin",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2162,
+          "top": 822,
+          "right": 2214.72,
+          "bottom": 901,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "+",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 294.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2162,
+          "y": 822,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mord.mathnormal",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2229.77,
+          "top": 833,
+          "right": 2281.2,
+          "bottom": 897,
+          "width": 51.44,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "B",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 361.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2229.77,
+          "y": 833,
+          "width": 51.44,
+          "height": 64
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mopen",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2284.59,
+          "top": 822,
+          "right": 2310.95,
+          "bottom": 901,
+          "width": 26.36,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "(",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 390.95
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2284.59,
+          "y": 822,
+          "width": 26.36,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2310.95,
+          "top": 822,
+          "right": 2363.67,
+          "bottom": 901,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "−",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 443.67
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2310.95,
+          "y": 822,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2363.67,
+          "top": 822,
+          "right": 2397.55,
+          "bottom": 901,
+          "width": 33.88,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "2",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 477.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2363.67,
+          "y": 822,
+          "width": 33.88,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mbin",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2412.59,
+          "top": 822,
+          "right": 2465.31,
+          "bottom": 901,
+          "width": 52.72,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "−",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 545.31
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2412.59,
+          "y": 822,
+          "width": 52.72,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mord",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2480.36,
+          "top": 822,
+          "right": 2514.23,
+          "bottom": 901,
+          "width": 33.88,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": "1",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 594.23
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2480.36,
+          "y": 822,
+          "width": 33.88,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "span.mclose",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 2514.23,
+          "top": 822,
+          "right": 2540.59,
+          "bottom": 901,
+          "width": 26.36,
+          "height": 79
+        },
+        "containerSelector": "#root",
+        "text": ")",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 620.59
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 2514.23,
+          "y": 822,
+          "width": 26.36,
+          "height": 79
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1
+      }
+    ],
+    "duration": 61,
+    "samples": [
+      3.389,
+      10.167,
+      16.944,
+      23.722,
+      30.5,
+      37.278,
+      44.056,
+      50.833,
+      57.611
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 22,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.389,
+      16.944,
+      30.5,
+      44.056,
+      57.611
+    ],
+    "checked": 158,
+    "passed": 158
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}

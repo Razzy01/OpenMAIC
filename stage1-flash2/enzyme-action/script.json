@@ -1,0 +1,167 @@
+{
+  "title": "Induced Fit: How Enzymes Speed Up Reactions",
+  "idea": "An enzyme speeds up a reaction by changing its active site shape slightly to grip the substrate, lowering the activation energy, and is unchanged and reused.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Enzyme and Substrate Meet",
+      "picture": "A simple enzyme shape (a blue rounded blob with a notch) on the left, and a substrate molecule (a red hexagon) on the right, both floating in a cell-like space.",
+      "steps": [
+        {
+          "say": "Here is an enzyme, a protein with a special notch called the active site.",
+          "show": "Label 'Enzyme' points to the blue blob. Label 'Active site' points to the notch. Substrate (red hexagon) is to the right."
+        },
+        {
+          "say": "The substrate is the molecule the enzyme will act on.",
+          "show": "Label 'Substrate' points to the red hexagon. A dashed arrow shows the substrate moving toward the enzyme."
+        },
+        {
+          "say": "The substrate fits into the active site, and the active site changes shape slightly to grip it tightly.",
+          "show": "The red hexagon moves into the notch. The edges of the notch curve inward, hugging the red hexagon. Label 'Induced fit' appears with a small curved arrow."
+        }
+      ]
+    },
+    {
+      "title": "Lowering Activation Energy",
+      "picture": "A simple energy diagram: a horizontal line for reactants on the left, a hump in the middle (activation energy), and a lower horizontal line for products on the right. Labels 'Energy' on the y-axis and 'Reaction progress' on the x-axis.",
+      "steps": [
+        {
+          "say": "Without an enzyme, the reaction needs a large amount of energy to get started.",
+          "show": "A high hump (peak) is drawn between reactants and products. Label 'Activation energy' points to the height of the hump."
+        },
+        {
+          "say": "When the enzyme grips the substrate, it strains the bonds and makes the reaction easier.",
+          "show": "The enzyme–substrate complex is shown above the diagram. A dashed line connects it to a lower hump. The hump is now drawn lower."
+        },
+        {
+          "say": "This lowers the activation energy, so the reaction happens faster at normal body temperature.",
+          "show": "The lower hump is labeled 'Lower activation energy with enzyme'. An arrow shows the reduced height difference."
+        }
+      ]
+    },
+    {
+      "title": "Products Leave, Enzyme Reused",
+      "picture": "The enzyme (blue blob with notch) with the substrate (red hexagon) still in the active site. To the right, two product molecules (two small red circles) are shown nearby.",
+      "steps": [
+        {
+          "say": "The reaction takes place, and the substrate is converted into products.",
+          "show": "The red hexagon splits into two smaller red circles inside the active site. Label 'Products' appears."
+        },
+        {
+          "say": "The products leave the active site, and the enzyme is unchanged and can be used again.",
+          "show": "The two red circles move out of the notch. The enzyme returns to its original shape. Label 'Enzyme unchanged' appears."
+        },
+        {
+          "say": "But high temperature changes the shape of the active site, so the substrate no longer fits.",
+          "show": "A thermometer icon with 'High temperature' appears. The enzyme's notch becomes distorted and the substrate cannot enter. Label 'Denatured' appears."
+        },
+        {
+          "say": "So the enzyme speeds up reactions by induced fit, lowering activation energy, and is reused unless denatured.",
+          "show": "Summary text: 'Induced fit → lowers activation energy → enzyme reused'. The original enzyme and substrate are shown again with the active site intact."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Enzyme and Substrate Meet",
+        "picture": "A simple enzyme shape (a blue rounded blob with a notch) on the left, and a substrate molecule (a red hexagon) on the right, both floating in a cell-like space.",
+        "start": 0,
+        "end": 24.9,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is an enzyme, a protein with a special notch called the active site.",
+            "show": "Label 'Enzyme' points to the blue blob. Label 'Active site' points to the notch. Substrate (red hexagon) is to the right.",
+            "start": 0.6,
+            "end": 8.7
+          },
+          {
+            "n": 2,
+            "say": "The substrate is the molecule the enzyme will act on.",
+            "show": "Label 'Substrate' points to the red hexagon. A dashed arrow shows the substrate moving toward the enzyme.",
+            "start": 8.7,
+            "end": 15
+          },
+          {
+            "n": 3,
+            "say": "The substrate fits into the active site, and the active site changes shape slightly to grip it tightly.",
+            "show": "The red hexagon moves into the notch. The edges of the notch curve inward, hugging the red hexagon. Label 'Induced fit' appears with a small curved arrow.",
+            "start": 15,
+            "end": 24.9
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Lowering Activation Energy",
+        "picture": "A simple energy diagram: a horizontal line for reactants on the left, a hump in the middle (activation energy), and a lower horizontal line for products on the right. Labels 'Energy' on the y-axis and 'Reaction progress' on the x-axis.",
+        "start": 24.9,
+        "end": 50.4,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Without an enzyme, the reaction needs a large amount of energy to get started.",
+            "show": "A high hump (peak) is drawn between reactants and products. Label 'Activation energy' points to the height of the hump.",
+            "start": 25.7,
+            "end": 33.7
+          },
+          {
+            "n": 5,
+            "say": "When the enzyme grips the substrate, it strains the bonds and makes the reaction easier.",
+            "show": "The enzyme–substrate complex is shown above the diagram. A dashed line connects it to a lower hump. The hump is now drawn lower.",
+            "start": 33.7,
+            "end": 42.3
+          },
+          {
+            "n": 6,
+            "say": "This lowers the activation energy, so the reaction happens faster at normal body temperature.",
+            "show": "The lower hump is labeled 'Lower activation energy with enzyme'. An arrow shows the reduced height difference.",
+            "start": 42.3,
+            "end": 50.4
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Products Leave, Enzyme Reused",
+        "picture": "The enzyme (blue blob with notch) with the substrate (red hexagon) still in the active site. To the right, two product molecules (two small red circles) are shown nearby.",
+        "start": 50.4,
+        "end": 86.7,
+        "steps": [
+          {
+            "n": 7,
+            "say": "The reaction takes place, and the substrate is converted into products.",
+            "show": "The red hexagon splits into two smaller red circles inside the active site. Label 'Products' appears.",
+            "start": 51.2,
+            "end": 57.9
+          },
+          {
+            "n": 8,
+            "say": "The products leave the active site, and the enzyme is unchanged and can be used again.",
+            "show": "The two red circles move out of the notch. The enzyme returns to its original shape. Label 'Enzyme unchanged' appears.",
+            "start": 57.9,
+            "end": 66.9
+          },
+          {
+            "n": 9,
+            "say": "But high temperature changes the shape of the active site, so the substrate no longer fits.",
+            "show": "A thermometer icon with 'High temperature' appears. The enzyme's notch becomes distorted and the substrate cannot enter. Label 'Denatured' appears.",
+            "start": 66.9,
+            "end": 75.9
+          },
+          {
+            "n": 10,
+            "say": "So the enzyme speeds up reactions by induced fit, lowering activation energy, and is reused unless denatured.",
+            "show": "Summary text: 'Induced fit → lowers activation energy → enzyme reused'. The original enzyme and substrate are shown again with the active site intact.",
+            "start": 75.9,
+            "end": 85.2
+          }
+        ]
+      }
+    ],
+    "total": 87
+  }
+}

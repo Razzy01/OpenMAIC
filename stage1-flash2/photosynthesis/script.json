@@ -1,0 +1,167 @@
+{
+  "title": "The Light-Dependent Reaction",
+  "idea": "Light energy drives electrons along the thylakoid membrane, producing ATP and reduced NADP while water is split to replace electrons.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Inside the Chloroplast",
+      "picture": "A simple chloroplast outline: a green oval with a grey inner space labelled 'stroma', and stacks of green discs labelled 'thylakoid membranes'.",
+      "steps": [
+        {
+          "say": "Photosynthesis begins in the chloroplast. The light-dependent reaction happens on the thylakoid membranes.",
+          "show": "Chloroplast outline appears, with stroma and thylakoid stacks labelled."
+        },
+        {
+          "say": "Zoom in to one thylakoid disc. Its membrane holds the protein machinery we need.",
+          "show": "Zoom into a single thylakoid disc; membrane shown as a lipid bilayer with space inside labelled 'thylakoid space'."
+        },
+        {
+          "say": "Three key structures sit in the membrane: photosystem two, the electron transport chain, and ATP synthase.",
+          "show": "Labelled shapes appear in the membrane: PSII on the left, a chain of carriers, ATP synthase on the right."
+        }
+      ]
+    },
+    {
+      "title": "Electron Flow and Photolysis",
+      "picture": "Close-up of the thylakoid membrane with PSII, electron transport chain, ATP synthase, and thylakoid space below; stroma above.",
+      "steps": [
+        {
+          "say": "Light strikes photosystem two, exciting an electron that escapes and travels along the electron transport chain.",
+          "show": "Sunlight arrow hits PSII; a labelled electron moves from PSII along the chain of carriers."
+        },
+        {
+          "say": "To replace that electron, water is split by photolysis, releasing electrons, protons, and oxygen.",
+          "show": "A water molecule splits at PSII; an electron enters PSII, protons (H+) enter the thylakoid space, and O2 diffuses away."
+        },
+        {
+          "say": "The electron reaches photosystem one, which also absorbs light and re-energises it with more energy.",
+          "show": "Electron arrives at PSI on the right; a second light arrow hits PSI, boosting the electron to a higher energy level."
+        }
+      ]
+    },
+    {
+      "title": "ATP and Reduced NADP",
+      "picture": "Same membrane close-up; protons accumulating in the thylakoid space; ATP synthase as a channel; stroma above.",
+      "steps": [
+        {
+          "say": "As electrons move along the chain, protons are pumped into the thylakoid space, building a proton gradient.",
+          "show": "H+ ions shown accumulating in the thylakoid space; gradient indicated by more H+ symbols inside."
+        },
+        {
+          "say": "Protons flow back through ATP synthase, and this drives the production of ATP from ADP and phosphate.",
+          "show": "H+ ions pass through ATP synthase; an arrow shows ADP + Pi becoming ATP on the stroma side."
+        },
+        {
+          "say": "At the end, the electron and a proton join NADP to form reduced NADP. ATP and reduced NADP go to the next stage.",
+          "show": "NADP+ near the chain receives an electron and H+ to become reduced NADP; arrows show ATP and reduced NADP leaving to the stroma."
+        },
+        {
+          "say": "So light drives electron flow, water splitting, proton pumping, and the making of ATP and reduced NADP.",
+          "show": "Summary labels on the whole picture: light, PSII, PSI, photolysis, H+ gradient, ATP synthase, ATP, reduced NADP."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Inside the Chloroplast",
+        "picture": "A simple chloroplast outline: a green oval with a grey inner space labelled 'stroma', and stacks of green discs labelled 'thylakoid membranes'.",
+        "start": 0,
+        "end": 25.3,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Photosynthesis begins in the chloroplast. The light-dependent reaction happens on the thylakoid membranes.",
+            "show": "Chloroplast outline appears, with stroma and thylakoid stacks labelled.",
+            "start": 0.6,
+            "end": 8.3
+          },
+          {
+            "n": 2,
+            "say": "Zoom in to one thylakoid disc. Its membrane holds the protein machinery we need.",
+            "show": "Zoom into a single thylakoid disc; membrane shown as a lipid bilayer with space inside labelled 'thylakoid space'.",
+            "start": 8.3,
+            "end": 16.3
+          },
+          {
+            "n": 3,
+            "say": "Three key structures sit in the membrane: photosystem two, the electron transport chain, and ATP synthase.",
+            "show": "Labelled shapes appear in the membrane: PSII on the left, a chain of carriers, ATP synthase on the right.",
+            "start": 16.3,
+            "end": 25.3
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Electron Flow and Photolysis",
+        "picture": "Close-up of the thylakoid membrane with PSII, electron transport chain, ATP synthase, and thylakoid space below; stroma above.",
+        "start": 25.3,
+        "end": 51.7,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Light strikes photosystem two, exciting an electron that escapes and travels along the electron transport chain.",
+            "show": "Sunlight arrow hits PSII; a labelled electron moves from PSII along the chain of carriers.",
+            "start": 26.1,
+            "end": 35.1
+          },
+          {
+            "n": 5,
+            "say": "To replace that electron, water is split by photolysis, releasing electrons, protons, and oxygen.",
+            "show": "A water molecule splits at PSII; an electron enters PSII, protons (H+) enter the thylakoid space, and O2 diffuses away.",
+            "start": 35.1,
+            "end": 43.1
+          },
+          {
+            "n": 6,
+            "say": "The electron reaches photosystem one, which also absorbs light and re-energises it with more energy.",
+            "show": "Electron arrives at PSI on the right; a second light arrow hits PSI, boosting the electron to a higher energy level.",
+            "start": 43.1,
+            "end": 51.7
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "ATP and Reduced NADP",
+        "picture": "Same membrane close-up; protons accumulating in the thylakoid space; ATP synthase as a channel; stroma above.",
+        "start": 51.7,
+        "end": 94.1,
+        "steps": [
+          {
+            "n": 7,
+            "say": "As electrons move along the chain, protons are pumped into the thylakoid space, building a proton gradient.",
+            "show": "H+ ions shown accumulating in the thylakoid space; gradient indicated by more H+ symbols inside.",
+            "start": 52.5,
+            "end": 61.9
+          },
+          {
+            "n": 8,
+            "say": "Protons flow back through ATP synthase, and this drives the production of ATP from ADP and phosphate.",
+            "show": "H+ ions pass through ATP synthase; an arrow shows ADP + Pi becoming ATP on the stroma side.",
+            "start": 61.9,
+            "end": 71.2
+          },
+          {
+            "n": 9,
+            "say": "At the end, the electron and a proton join NADP to form reduced NADP. ATP and reduced NADP go to the next stage.",
+            "show": "NADP+ near the chain receives an electron and H+ to become reduced NADP; arrows show ATP and reduced NADP leaving to the stroma.",
+            "start": 71.2,
+            "end": 83.2
+          },
+          {
+            "n": 10,
+            "say": "So light drives electron flow, water splitting, proton pumping, and the making of ATP and reduced NADP.",
+            "show": "Summary labels on the whole picture: light, PSII, PSI, photolysis, H+ gradient, ATP synthase, ATP, reduced NADP.",
+            "start": 83.2,
+            "end": 92.6
+          }
+        ]
+      }
+    ],
+    "total": 95
+  }
+}

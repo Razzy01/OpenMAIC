@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-stage { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #022B42; }
+#s1-eq1, #s1-eq2, #s1-eq3, #s1-eq4 { position: absolute; }
+#s1-halflab { position: absolute; font-size: 34px; font-weight: 700; color: #D93A17; white-space: nowrap; }
+#s1-minenine { position: absolute; font-size: 34px; font-weight: 700; color: #0A7466; white-space: nowrap; }
+
+#s2-scene { font-family: "Inter", system-ui, sans-serif; color: #022B42; }
+#s2-scene .s2-lbl { position: absolute; font-size: 32px; font-weight: 700; color: #022B42; letter-spacing: -0.2px; white-space: nowrap; }
+#s2-scene .s2-lbl-sub { position: absolute; font-size: 30px; font-weight: 400; color: #022B42; white-space: nowrap; }
+#s2-scene .s2-eqwrap { position: absolute; }
+#s2-scene .s2-tex { font-size: 62px; }
+#s2-scene .s2-tex-y { font-size: 62px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="55" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Completing the Square: Finding the Turning Point</p>
+<h1 class="scene-title" id="title-1">Completing the Square</h1>
+<h1 class="scene-title" id="title-2">Reading Off the Turning Point</h1>
+<section class="scene" id="scene-1">
+<div id="s1-stage">
+  <svg id="s1-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <line id="s1-arrow" x1="1030" y1="600" x2="770" y2="650" stroke="#D93A17" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <polygon id="s1-arrowhead" points="770,650 800,642 790,624" fill="#D93A17"/>
+  </svg>
+  <div id="s1-eq1" data-tex="x^{2}+6x+5" data-maxw="900" style="left:960px;top:430px"></div>
+  <div id="s1-eq2" data-tex="(x+3)^{2}" data-maxw="700" style="left:960px;top:430px"></div>
+  <div id="s1-eq3" data-tex="(x+3)^{2}-9+5" data-maxw="1100" style="left:960px;top:430px"></div>
+  <div id="s1-eq4" data-tex="(x+3)^{2}-4" data-maxw="900" style="left:960px;top:430px"></div>
+  <div id="s1-halflab" style="left:600px;top:700px">half of 6 = 3</div>
+  <div id="s1-minenine" style="left:960px;top:680px;transform:translateX(-50%)">extra 9, so subtract 9</div>
+</div>
+
+</section>
+<section class="scene" id="scene-2">
+<section id="s2-scene">
+  <svg id="s2-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;overflow:visible">
+    <!-- axes -->
+    <g id="s2-axes" stroke="#022B42" stroke-width="3.5" fill="none" stroke-linecap="round">
+      <line id="s2-xaxis" x1="300" y1="800" x2="1780" y2="800"/>
+      <line id="s2-yaxis" x1="1060" y1="240" x2="1060" y2="1000"/>
+      <path id="s2-xarrow" d="M1760 788 L1784 800 L1760 812" stroke-linejoin="round"/>
+      <path id="s2-yarrow" d="M1048 262 L1060 238 L1072 262" stroke-linejoin="round"/>
+    </g>
+    <!-- parabola: vertex at (-3,-4) -->
+    <path id="s2-parabola" d="M 460 360 C 700 360 960 860 1060 860 C 1180 860 1440 360 1640 360"
+          fill="none" stroke="#12B8A1" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- guide lines (dashed) -->
+    <g id="s2-guides" stroke="#5B6B75" stroke-width="3" fill="none" stroke-dasharray="10 10">
+      <line id="s2-vguide" x1="1000" y1="860" x2="1000" y2="940"/>
+      <line id="s2-hguide" x1="1060" y1="940" x2="1000" y2="940"/>
+    </g>
+    <!-- vertex dot -->
+    <circle id="s2-vertex-dot" cx="1060" cy="860" r="12" fill="#EE4623" stroke="#022B42" stroke-width="3"/>
+    <!-- x intercept dot -->
+    <circle id="s2-xdot" cx="1000" cy="800" r="12" fill="#EE4623" stroke="#022B42" stroke-width="3"/>
+    <!-- circle around squared term -->
+    <ellipse id="s2-circle" cx="700" cy="470" rx="160" ry="72" fill="none" stroke="#D93A17" stroke-width="4"/>
+  </svg>
+
+  <!-- Completed square form -->
+  <div id="s2-eq-completed" class="s2-eqwrap" style="left:520px;top:380px;">
+    <div class="s2-tex" data-tex="(x+3)^2-4" data-maxw="520"></div>
+  </div>
+  <div id="s2-eq-completed-lbl" class="s2-lbl-sub" style="left:520px;top:300px;color:#0A7466;">y =</div>
+
+  <!-- x = -3 equation -->
+  <div id="s2-eq-x" class="s2-eqwrap" style="left:1330px;top:560px;">
+    <div class="s2-tex" data-tex="x=-3" data-maxw="340"></div>
+  </div>
+
+  <!-- y = -4 equation -->
+  <div id="s2-eq-y" class="s2-eqwrap" style="left:1330px;top:860px;">
+    <div class="s2-tex" data-tex="y=-4" data-maxw="340"></div>
+  </div>
+
+  <!-- Labels -->
+  <div id="s2-lbl-min" class="s2-lbl" style="left:130px;top:520px;color:#D93A17;">minimum 0</div>
+  <div id="s2-lbl-x" class="s2-lbl" style="left:880px;top:960px;">x = −3</div>
+  <div id="s2-lbl-tp" class="s2-lbl" style="left:640px;top:960px;">turning point</div>
+  <div id="s2-lbl-parabola" class="s2-lbl-sub" style="left:1640px;top:300px;color:#0A7466;">y = (x+3)² − 4</div>
+
+  <!-- leader lines -->
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;overflow:visible">
+    <line id="s2-leader-min" x1="380" y1="540" x2="560" y2="500" stroke="#D93A17" stroke-width="3"/>
+    <line id="s2-leader-tp" x1="900" y1="975" x2="1040" y2="878" stroke="#022B42" stroke-width="3"/>
+    <line id="s2-leader-x" x1="1000" y1="958" x2="1000" y2="820" stroke="#022B42" stroke-width="3"/>
+  </svg>
+</section>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 28.1);
+  appear('#scene-2, #title-2', 28.8, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Centre the equation variants on their anchor point (no tweens here).
+document.querySelectorAll("#s1-eq1, #s1-eq2, #s1-eq3, #s1-eq4").forEach(function (el) {
+  el.style.transform = "translateX(-50%)";
+});
+
+// Step 1: the expression arrives.
+appear("#s1-eq1", S[0] + 0.2, "rise");
+
+// Step 2: arrow from the 6 down to the label "half of 6 = 3"; expression becomes (x+3)^2.
+hide("#s1-eq1", S[1] + 0.0);
+appear("#s1-eq2", S[1] + 0.4, "pop");
+draw("#s1-arrow", S[1] + 0.5, 0.8);
+appear("#s1-arrowhead", S[1] + 1.2, "fade");
+appear("#s1-halflab", S[1] + 1.3, "fade");
+dim("#s1-halflab", S[1] + 2.8);
+dim("#s1-arrow", S[1] + 2.8);
+dim("#s1-arrowhead", S[1] + 2.8);
+
+// Step 3: becomes (x+3)^2 - 9 + 5; the -9 explained by a label placed clear of the arrow.
+hide("#s1-eq2", S[2] + 0.0);
+appear("#s1-minenine", S[2] + 0.3, "fade");
+appear("#s1-eq3", S[2] + 0.4, "pop");
+dim("#s1-minenine", S[2] + 2.8);
+
+// Step 4: simplify the constants to (x+3)^2 - 4.
+hide("#s1-minenine", S[3] + 0.0);
+hide("#s1-eq3", S[3] + 0.05);
+appear("#s1-eq4", S[3] + 0.4, "pop");
+
+  }
+  })([0.6,6.9,14.6,22.3], 0, 28.6, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Step 5 — circle the squared term, label "minimum 0"
+draw("#s2-circle", S[0] + 0.1, 0.7);
+appear("#s2-lbl-min", S[0] + 0.5, "fade");
+draw("#s2-leader-min", S[0] + 0.7, 0.5);
+
+// Step 6 — x = -3, dot on x-axis
+appear("#s2-xdot", S[1] + 0.2, "pop");
+draw("#s2-leader-x", S[1] + 0.35, 0.5);
+appear("#s2-eq-x", S[1] + 0.3, "rise");
+appear("#s2-lbl-x", S[1] + 0.6, "fade");
+
+// dim the step-5 focus as we move on
+dim("#s2-circle", S[1] + 0.15);
+dim("#s2-lbl-min", S[1] + 0.15);
+dim("#s2-leader-min", S[1] + 0.15);
+
+// Step 7 — turning point
+draw("#s2-vguide", S[2] + 0.2, 0.5);
+draw("#s2-hguide", S[2] + 0.4, 0.5);
+appear("#s2-vertex-dot", S[2] + 0.3, "pop");
+draw("#s2-leader-tp", S[2] + 0.55, 0.5);
+appear("#s2-lbl-tp", S[2] + 0.6, "fade");
+appear("#s2-eq-y", S[2] + 0.3, "rise");
+
+// gentle focus move: previous equations go softer
+dim("#s2-eq-x", S[2] + 0.2);
+dim("#s2-lbl-x", S[2] + 0.2);
+
+  }
+  })([29.4,37.5,45.1], 28.6, 54.7, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 55);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

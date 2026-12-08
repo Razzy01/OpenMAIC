@@ -1,0 +1,4 @@
+script: 3 scenes, 7 steps, 61s, kind maths
+check 1: 0 errors, 4 warnings (by scene: 2/2/0)
+check 2: 0 errors, 0 warnings (by scene: 0/0/0)
+after look 1: 0 errors, 0 warnings

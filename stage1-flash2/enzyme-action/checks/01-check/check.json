@@ -1,0 +1,156 @@
+{
+  "ok": false,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 495 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/tmp/visualise-3z3mpT/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 76.688,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 820,
+          "top": 692,
+          "right": 1138.16,
+          "bottom": 771,
+          "width": 318.16,
+          "height": 79
+        },
+        "containerSelector": "span.mord",
+        "text": "Induced fit",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 820,
+          "y": 692,
+          "width": 318.16,
+          "height": 79
+        },
+        "firstSeen": 76.688,
+        "lastSeen": 86.855,
+        "occurrences": 72
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 77.124,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1010,
+          "top": 692,
+          "right": 1718.41,
+          "bottom": 771,
+          "width": 708.41,
+          "height": 79
+        },
+        "containerSelector": "span.mord",
+        "text": "lowers activation energy",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1010,
+          "y": 692,
+          "width": 708.41,
+          "height": 79
+        },
+        "firstSeen": 77.124,
+        "lastSeen": 86.855,
+        "occurrences": 69
+      }
+    ],
+    "duration": 87,
+    "samples": [
+      4.833,
+      14.5,
+      24.167,
+      33.833,
+      43.5,
+      53.167,
+      62.833,
+      72.5,
+      82.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.833,
+      24.167,
+      43.5,
+      62.833,
+      82.167
+    ],
+    "checked": 29,
+    "passed": 29
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}

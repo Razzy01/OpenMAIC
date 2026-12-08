@@ -1,0 +1,119 @@
+{
+  "title": "Completing the Square: Finding the Turning Point",
+  "idea": "Completing the square rewrites a quadratic as (x + p)² + q, which directly gives the turning point at (−p, q).",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Completing the Square",
+      "picture": "The expression x² + 6x + 5 is written at the top of the screen, with the numbers 1, 6 and 5 clearly visible.",
+      "steps": [
+        {
+          "say": "We start with x squared plus six x plus five.",
+          "show": "The expression x² + 6x + 5 appears at the top."
+        },
+        {
+          "say": "Halve the six to get three, and write x plus three all squared.",
+          "show": "An arrow from the 6 to a label 'half of 6 = 3'; the expression becomes (x + 3)²."
+        },
+        {
+          "say": "Squaring x plus three gives an extra nine, so subtract nine to balance.",
+          "show": "The expression becomes (x + 3)² − 9 + 5, with −9 shown in a different colour."
+        },
+        {
+          "say": "Simplify the constants: minus nine plus five is minus four.",
+          "show": "The expression simplifies to (x + 3)² − 4."
+        }
+      ]
+    },
+    {
+      "title": "Reading Off the Turning Point",
+      "picture": "The completed square form (x + 3)² − 4 is shown above axes with the parabola y = (x + 3)² − 4 drawn.",
+      "steps": [
+        {
+          "say": "The squared term is always zero or positive, so its smallest value is zero.",
+          "show": "(x + 3)² is circled and labelled 'minimum 0'."
+        },
+        {
+          "say": "That happens when x plus three is zero, so x equals minus three.",
+          "show": "The equation (x + 3)² = 0 gives x = −3, marked with a dot on the x-axis."
+        },
+        {
+          "say": "Then y equals minus four, so the turning point is minus three, minus four.",
+          "show": "The point (−3, −4) is marked on the parabola and labelled 'turning point'."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Completing the Square",
+        "picture": "The expression x² + 6x + 5 is written at the top of the screen, with the numbers 1, 6 and 5 clearly visible.",
+        "start": 0,
+        "end": 28.6,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We start with x squared plus six x plus five.",
+            "show": "The expression x² + 6x + 5 appears at the top.",
+            "start": 0.6,
+            "end": 6.9
+          },
+          {
+            "n": 2,
+            "say": "Halve the six to get three, and write x plus three all squared.",
+            "show": "An arrow from the 6 to a label 'half of 6 = 3'; the expression becomes (x + 3)².",
+            "start": 6.9,
+            "end": 14.6
+          },
+          {
+            "n": 3,
+            "say": "Squaring x plus three gives an extra nine, so subtract nine to balance.",
+            "show": "The expression becomes (x + 3)² − 9 + 5, with −9 shown in a different colour.",
+            "start": 14.6,
+            "end": 22.3
+          },
+          {
+            "n": 4,
+            "say": "Simplify the constants: minus nine plus five is minus four.",
+            "show": "The expression simplifies to (x + 3)² − 4.",
+            "start": 22.3,
+            "end": 28.6
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Reading Off the Turning Point",
+        "picture": "The completed square form (x + 3)² − 4 is shown above axes with the parabola y = (x + 3)² − 4 drawn.",
+        "start": 28.6,
+        "end": 54.7,
+        "steps": [
+          {
+            "n": 5,
+            "say": "The squared term is always zero or positive, so its smallest value is zero.",
+            "show": "(x + 3)² is circled and labelled 'minimum 0'.",
+            "start": 29.4,
+            "end": 37.5
+          },
+          {
+            "n": 6,
+            "say": "That happens when x plus three is zero, so x equals minus three.",
+            "show": "The equation (x + 3)² = 0 gives x = −3, marked with a dot on the x-axis.",
+            "start": 37.5,
+            "end": 45.1
+          },
+          {
+            "n": 7,
+            "say": "Then y equals minus four, so the turning point is minus three, minus four.",
+            "show": "The point (−3, −4) is marked on the parabola and labelled 'turning point'.",
+            "start": 45.1,
+            "end": 53.2
+          }
+        ]
+      }
+    ],
+    "total": 55
+  }
+}
