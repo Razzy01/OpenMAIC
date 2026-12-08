@@ -61,6 +61,13 @@ export interface TimedScript {
 }
 
 const SYMBOLS = /[\\^_{}$]/;
+
+/**
+ * How many lines of working a step's "show" writes: the parts separated by
+ * ";" or "then" that hold an equation. "Let x = 1" names a choice, not a line.
+ */
+export const newLines = (show: string) =>
+  show.split(/;|\bthen\b/i).filter((part) => /=/.test(part) && !/\blet\b/i.test(part)).length;
 export const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 export type ScriptValidation = { ok: true; script: VideoScript } | { ok: false; problems: string[] };
@@ -97,6 +104,11 @@ export function validateScript(raw: unknown): ScriptValidation {
     const words = countWords(step.say);
     // The prompt asks for 12-24 words; only a clearly long line is sent back.
     if (words > 34) problems.push(`step ${i + 1} "say" has ${words} words; at most 24`);
+    if (script.kind === 'maths' && newLines(step.show) > 1) {
+      problems.push(
+        `step ${i + 1} shows more than one new line of working ("${step.show.slice(0, 80)}"); give each line its own step`,
+      );
+    }
   });
   return problems.length ? { ok: false, problems } : { ok: true, script };
 }

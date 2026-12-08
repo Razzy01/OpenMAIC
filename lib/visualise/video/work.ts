@@ -31,8 +31,10 @@ function prepTex(src) {
   });
 }
 function texOptions() {
+  // \htmlClass is an HTML extension: allowed for our tags, without KaTeX's strict-mode warning.
   return { throwOnError: false, displayMode: false, output: 'html',
-    trust: function (ctx) { return ctx.command === '\\htmlClass'; } };
+    trust: function (ctx) { return ctx.command === '\\htmlClass'; },
+    strict: function (code) { return code === 'htmlExtension' ? 'ignore' : 'warn'; } };
 }
 function texLeaves(root, skipTagged) {
   var out = [];
@@ -151,11 +153,15 @@ export const WORK_SETUP_JS = String.raw`
       katex.render(tex, holder, texOptions());
     } else katex.render(tex, el, texOptions());
   });
+  // Pieces fly across the line above on purpose: the layout audit is told so.
   document.querySelectorAll('.work').forEach(function (box) {
     var roll = document.createElement('div');
     roll.className = 'work-roll';
     while (box.firstChild) roll.appendChild(box.firstChild);
     box.appendChild(roll);
+    box.querySelectorAll('.line, .line *').forEach(function (el) { el.setAttribute('data-layout-allow-overlap', ''); });
+    box.setAttribute('data-layout-allow-overlap', '');
+    roll.setAttribute('data-layout-allow-overlap', '');
   });
 `;
 

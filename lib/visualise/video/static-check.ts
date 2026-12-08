@@ -85,6 +85,7 @@ function mathsProblems(parts: SceneParts): string[] {
         throwOnError: true,
         output: 'html',
         trust: (ctx) => ctx.command === '\\htmlClass',
+        strict: (code: string) => (code === 'htmlExtension' ? 'ignore' : 'warn'),
       });
     } catch (error) {
       problems.push(`${label}: the LaTeX does not read: ${error instanceof Error ? error.message.slice(0, 160) : String(error)}`);
@@ -171,6 +172,13 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
   const foreign = ids.filter((id) => !id.startsWith(prefix));
   if (foreign.length) problems.push(`ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
 
+  // Working written as loose equations loses the motion between lines.
+  const texCount = (parts.html.match(/\sdata-tex=/g) ?? []).length;
+  if (script.kind === 'maths' && texCount >= 2 && !/class=(["'])[^"']*\bwork\b/.test(parts.html) && !/\bgraph\s*\(/.test(parts.js)) {
+    problems.push(
+      'this scene works maths line by line: put the lines in a <div class="work"> box (one <div class="line"> each, data-from and [[tags]]) and reveal them with write()/transform()',
+    );
+  }
   if (script.kind === 'maths' && !/data-tex=/.test(parts.html)) {
     problems.push('this is a maths scene: write every equation as an element with data-tex="LaTeX" and no text inside');
   }

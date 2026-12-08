@@ -8,7 +8,7 @@ import { emptyFrameFindings, inkShare, stepEnds } from '@/lib/visualise/video/fr
 import { generateVideo, type VideoChecker, type VideoLimits } from '@/lib/visualise/video/generate';
 import { compileExpression, EXPR_JS, GRAPH_JS } from '@/lib/visualise/video/graph';
 import { buildPage, CLASSROOM_ASSETS, PALETTE, type SceneParts } from '@/lib/visualise/video/page';
-import { timeScript, validateScript, type VideoScript } from '@/lib/visualise/video/script';
+import { newLines, timeScript, validateScript, type VideoScript } from '@/lib/visualise/video/script';
 import { parseVisualiseSkill } from '@/lib/visualise/video/skill';
 import { staticProblems, syntaxProblem } from '@/lib/visualise/video/static-check';
 import { prepTex, texTags } from '@/lib/visualise/video/work';
@@ -519,5 +519,20 @@ describe('worked maths', () => {
     const checked = validateScript({ ...long, kind: 'diagram' });
     expect(checked.ok).toBe(false);
     if (!checked.ok) expect(checked.problems.join('\n')).toMatch(/4 scenes; a diagram video has 2 to 3/);
+  });
+
+  it('sends back a maths step that writes several lines, and loose working outside a work box', () => {
+    expect(newLines('The line becomes 6 = 3A + 0; then 6 = 3A; then A = 2.')).toBe(3);
+    expect(newLines("Write 'Let x = 1:' below; then substitute: 5(1) + 1 = A(1 + 2) + B(0).")).toBe(1);
+    const crammed = structuredClone(SCRIPT);
+    crammed.scenes[1].steps[1].show = '6 = 3A; then A = 2';
+    const checked = validateScript(crammed);
+    expect(!checked.ok && checked.problems.join('\n')).toMatch(/step 5 shows more than one new line/);
+    const loose = staticProblems(SCRIPT, timed.scenes[1], {
+      css: '',
+      html: '<div id="s2-a" data-tex="x+1"></div><div id="s2-b" data-tex="x=2"></div>',
+      js: "appear('#s2-a', S[0]); appear('#s2-b', S[1]);",
+    });
+    expect(loose.join('\n')).toMatch(/put the lines in a <div class="work"> box/);
   });
 });
