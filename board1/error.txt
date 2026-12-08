@@ -1,0 +1,4 @@
+The model could not write a valid video script in 3 attempts
+there are 21 steps; a maths video has 6 to 20 in all
+step 7 shows more than one new line of working ("Write: 6 = 3A. Then write A = 2 on a new line. Highlight A = 2 in teal."); give each line its own step
+step 10 shows more than one new line of working ("Write: -9 = -3B. Then write B = 3 on a new line. Highlight B = 3 in yellow."); give each line its own step
