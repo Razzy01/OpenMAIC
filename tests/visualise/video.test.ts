@@ -373,7 +373,7 @@ describe('frame and layout checks', () => {
 
   it('treats text cut off at the canvas edge as an error', () => {
     const [finding] = parseFindings(
-      JSON.stringify({ layout: { findings: [{ code: 'canvas_overflow', severity: 'info', message: 'Text extends outside', time: 24 }] } }),
+      JSON.stringify({ layout: { findings: [{ code: 'canvas_overflow', severity: 'info', message: 'Text extends outside', time: timed.scenes[1].start + 1 }] } }),
     );
     expect(finding.severity).toBe('error');
     expect(sceneFindings([finding], timed.scenes[1], scene(2))[0]).toMatch(/canvas_overflow/);
