@@ -1,0 +1,1553 @@
+{
+  "ok": false,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 567 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/tmp/visualise-4ODcE8/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 21,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "116",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:42745/",
+        "line": 133
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 15,
+    "warningCount": 12,
+    "infoCount": 5,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.436,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 172,
+          "top": 330,
+          "right": 208.3,
+          "bottom": 416,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "5",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 172,
+          "y": 330,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 29.436,
+        "lastSeen": 52.287,
+        "occurrences": 7
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.436,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 208.3,
+          "top": 344,
+          "right": 249.83,
+          "bottom": 412,
+          "width": 41.53,
+          "height": 68
+        },
+        "containerSelector": "span.mopen",
+        "text": "x",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 208.3,
+          "y": 344,
+          "width": 41.53,
+          "height": 68
+        },
+        "firstSeen": 29.436,
+        "lastSeen": 30.017,
+        "occurrences": 4
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.436,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 208.3,
+          "top": 344,
+          "right": 249.83,
+          "bottom": 412,
+          "width": 41.53,
+          "height": 68
+        },
+        "containerSelector": "span.mord",
+        "text": "x",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 208.3,
+          "y": 344,
+          "width": 41.53,
+          "height": 68
+        },
+        "firstSeen": 29.436,
+        "lastSeen": 30.017,
+        "occurrences": 4
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.436,
+        "selector": "span.mrel",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 395.02,
+          "top": 330,
+          "right": 451.5,
+          "bottom": 416,
+          "width": 56.48,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "=",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 395.02,
+          "y": 330,
+          "width": 56.48,
+          "height": 86
+        },
+        "firstSeen": 29.436,
+        "lastSeen": 52.481,
+        "occurrences": 5
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.629,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 471.66,
+          "top": 344,
+          "right": 526.11,
+          "bottom": 412,
+          "width": 54.45,
+          "height": 68
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "A",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 471.66,
+          "y": 344,
+          "width": 54.45,
+          "height": 68
+        },
+        "firstSeen": 29.629,
+        "lastSeen": 39.312,
+        "occurrences": 8
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.629,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 684.63,
+          "top": 330,
+          "right": 720.92,
+          "bottom": 416,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "2",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 684.63,
+          "y": 330,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 29.629,
+        "lastSeen": 52.674,
+        "occurrences": 4
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.823,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 837.91,
+          "top": 344,
+          "right": 893.02,
+          "bottom": 412,
+          "width": 55.11,
+          "height": 68
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "B",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 837.91,
+          "y": 344,
+          "width": 55.11,
+          "height": 68
+        },
+        "firstSeen": 29.823,
+        "lastSeen": 53.836,
+        "occurrences": 4
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 30.017,
+        "selector": "span.mopen",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 526.11,
+          "top": 330,
+          "right": 554.36,
+          "bottom": 416,
+          "width": 28.25,
+          "height": 86
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "(",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 526.11,
+          "y": 330,
+          "width": 28.25,
+          "height": 86
+        },
+        "firstSeen": 30.017,
+        "lastSeen": 52.481,
+        "occurrences": 4
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 30.017,
+        "selector": "span.mclose",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 720.92,
+          "top": 330,
+          "right": 749.17,
+          "bottom": 416,
+          "width": 28.25,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": ")",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 720.92,
+          "y": 330,
+          "width": 28.25,
+          "height": 86
+        },
+        "firstSeen": 30.017,
+        "lastSeen": 37.763,
+        "occurrences": 2
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 37.182,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 522.92,
+          "top": 470.11,
+          "right": 577.38,
+          "bottom": 538.11,
+          "width": 54.45,
+          "height": 68
+        },
+        "containerSelector": "span.mord",
+        "text": "A",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 522.92,
+          "y": 470.11,
+          "width": 54.45,
+          "height": 68
+        },
+        "firstSeen": 37.182,
+        "lastSeen": 52.287,
+        "occurrences": 4
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 37.376,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 883.94,
+          "top": 470.11,
+          "right": 939.05,
+          "bottom": 538.11,
+          "width": 55.11,
+          "height": 68
+        },
+        "containerSelector": "span.mord",
+        "text": "B",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 883.94,
+          "y": 470.11,
+          "width": 55.11,
+          "height": 68
+        },
+        "firstSeen": 37.376,
+        "lastSeen": 52.481,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 37.569,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 811.33,
+          "top": 456.11,
+          "right": 867.81,
+          "bottom": 542.11,
+          "width": 56.48,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 811.33,
+          "y": 456.11,
+          "width": 56.48,
+          "height": 86
+        },
+        "firstSeen": 37.569,
+        "lastSeen": 52.674,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 39.119,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 305.09,
+          "top": 582.22,
+          "right": 341.39,
+          "bottom": 668.22,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "3",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 305.09,
+          "y": 582.22,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 39.119,
+        "lastSeen": 53.643,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 52.093,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 236.55,
+          "top": 330,
+          "right": 293.03,
+          "bottom": 416,
+          "width": 56.48,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "−",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 236.55,
+          "y": 330,
+          "width": 56.48,
+          "height": 86
+        },
+        "firstSeen": 52.093,
+        "lastSeen": 53.836,
+        "occurrences": 5
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 90.631,
+        "selector": "#s3-graph-axes > text:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 712.44,
+          "top": 598,
+          "right": 742.16,
+          "bottom": 627,
+          "width": 29.72,
+          "height": 29
+        },
+        "containerSelector": "span.mord.mtight",
+        "text": "−2",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 712.44,
+          "y": 598,
+          "width": 29.72,
+          "height": 29
+        },
+        "firstSeen": 90.631,
+        "lastSeen": 115.806,
+        "occurrences": 133
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 29.436,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 265.95,
+          "top": 330,
+          "right": 322.44,
+          "bottom": 416,
+          "width": 56.48,
+          "height": 86
+        },
+        "containerSelector": "span.mclose",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 265.95,
+          "y": 330,
+          "width": 56.48,
+          "height": 86
+        },
+        "firstSeen": 29.436,
+        "lastSeen": 29.823,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 29.436,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 338.56,
+          "top": 330,
+          "right": 374.86,
+          "bottom": 416,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mbin",
+        "text": "1",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 338.56,
+          "y": 330,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 29.436,
+        "lastSeen": 29.823,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 29.629,
+        "selector": "span.mopen",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 526.11,
+          "top": 330,
+          "right": 554.36,
+          "bottom": 416,
+          "width": 28.25,
+          "height": 86
+        },
+        "containerSelector": "span.mopen",
+        "text": "(",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 526.11,
+          "y": 330,
+          "width": 28.25,
+          "height": 86
+        },
+        "firstSeen": 29.629,
+        "lastSeen": 30.017,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 29.629,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 612.02,
+          "top": 330,
+          "right": 668.5,
+          "bottom": 416,
+          "width": 56.48,
+          "height": 86
+        },
+        "containerSelector": "span.mbin",
+        "text": "+",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 612.02,
+          "y": 330,
+          "width": 56.48,
+          "height": 86
+        },
+        "firstSeen": 29.629,
+        "lastSeen": 30.017,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 29.629,
+        "selector": "span.mclose",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 720.92,
+          "top": 330,
+          "right": 749.17,
+          "bottom": 416,
+          "width": 28.25,
+          "height": 86
+        },
+        "containerSelector": "span.mclose",
+        "text": ")",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 720.92,
+          "y": 330,
+          "width": 28.25,
+          "height": 86
+        },
+        "firstSeen": 29.629,
+        "lastSeen": 30.017,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 29.823,
+        "selector": "span.mbin",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 982.56,
+          "top": 330,
+          "right": 1039.05,
+          "bottom": 416,
+          "width": 56.48,
+          "height": 86
+        },
+        "containerSelector": "span.mbin",
+        "text": "−",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 982.56,
+          "y": 330,
+          "width": 56.48,
+          "height": 86
+        },
+        "firstSeen": 29.823,
+        "lastSeen": 30.017,
+        "occurrences": 2
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 29.823,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1055.17,
+          "top": 330,
+          "right": 1091.47,
+          "bottom": 416,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "1",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1055.17,
+          "y": 330,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 29.823,
+        "lastSeen": 30.017,
+        "occurrences": 2
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 38.925,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 172,
+          "top": 582.22,
+          "right": 208.3,
+          "bottom": 668.22,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "6",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 172,
+          "y": 582.22,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 38.925,
+        "lastSeen": 39.312,
+        "occurrences": 3
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 52.093,
+        "selector": "span.mopen",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 208.3,
+          "top": 330,
+          "right": 236.55,
+          "bottom": 416,
+          "width": 28.25,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "(",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 208.3,
+          "y": 330,
+          "width": 28.25,
+          "height": 86
+        },
+        "firstSeen": 52.093,
+        "lastSeen": 52.287,
+        "occurrences": 2
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 52.287,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1083.91,
+          "top": 330,
+          "right": 1140.39,
+          "bottom": 416,
+          "width": 56.48,
+          "height": 86
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "−",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1083.91,
+          "y": 330,
+          "width": 56.48,
+          "height": 86
+        },
+        "firstSeen": 52.287,
+        "lastSeen": 52.481,
+        "occurrences": 2
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 53.449,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 228.48,
+          "top": 456.11,
+          "right": 264.78,
+          "bottom": 542.11,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mord",
+        "text": "9",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 228.48,
+          "y": 456.11,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 53.449,
+        "lastSeen": 53.643,
+        "occurrences": 2
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 57.6,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 150,
+          "top": 246,
+          "right": 1650,
+          "bottom": 736.44,
+          "width": 1500,
+          "height": 490.44
+        },
+        "containerSelector": "#s2-work2",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 150,
+          "top": 320,
+          "right": 1650,
+          "bottom": 740,
+          "width": 1500,
+          "height": 420
+        },
+        "overflow": {
+          "top": 74
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 150,
+          "y": 246,
+          "width": 1500,
+          "height": 490.44
+        },
+        "firstSeen": 57.6,
+        "lastSeen": 66.6,
+        "occurrences": 2
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 36.4,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 150,
+          "top": 320,
+          "right": 1650,
+          "bottom": 936.55,
+          "width": 1500,
+          "height": 616.55
+        },
+        "containerSelector": "#s2-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 150,
+          "top": 320,
+          "right": 1650,
+          "bottom": 880,
+          "width": 1500,
+          "height": 560
+        },
+        "overflow": {
+          "bottom": 56.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 150,
+          "y": 320,
+          "width": 1500,
+          "height": 616.55
+        },
+        "firstSeen": 36.4,
+        "lastSeen": 36.4,
+        "occurrences": 1
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 41.9,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 150,
+          "top": 260,
+          "right": 1650,
+          "bottom": 876.55,
+          "width": 1500,
+          "height": 616.55
+        },
+        "containerSelector": "#s2-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 150,
+          "top": 320,
+          "right": 1650,
+          "bottom": 880,
+          "width": 1500,
+          "height": 560
+        },
+        "overflow": {
+          "top": 60
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 150,
+          "y": 260,
+          "width": 1500,
+          "height": 616.55
+        },
+        "firstSeen": 41.9,
+        "lastSeen": 41.9,
+        "occurrences": 1
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 51.3,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 150,
+          "top": 320,
+          "right": 1650,
+          "bottom": 810.44,
+          "width": 1500,
+          "height": 490.44
+        },
+        "containerSelector": "#s2-work2",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 150,
+          "top": 320,
+          "right": 1650,
+          "bottom": 740,
+          "width": 1500,
+          "height": 420
+        },
+        "overflow": {
+          "bottom": 70.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 150,
+          "y": 320,
+          "width": 1500,
+          "height": 490.44
+        },
+        "firstSeen": 51.3,
+        "lastSeen": 51.3,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 52.674,
+        "selector": "span.mclose",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 879.92,
+          "top": 330,
+          "right": 908.17,
+          "bottom": 416,
+          "width": 28.25,
+          "height": 86
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": ")",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 879.92,
+          "y": 330,
+          "width": 28.25,
+          "height": 86
+        },
+        "firstSeen": 52.674,
+        "lastSeen": 52.674,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 53.836,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 543.09,
+          "top": 456.08,
+          "right": 579.39,
+          "bottom": 542.08,
+          "width": 36.3,
+          "height": 86
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "3",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 543.09,
+          "y": 456.08,
+          "width": 36.3,
+          "height": 86
+        },
+        "firstSeen": 53.836,
+        "lastSeen": 53.836,
+        "occurrences": 1
+      }
+    ],
+    "duration": 116,
+    "samples": [
+      9.2,
+      16.8,
+      26.2,
+      36.4,
+      41.9,
+      51.3,
+      57.6,
+      66.6,
+      77.2,
+      89.6,
+      101.2,
+      113.6
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 32,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      9.2,
+      26.2,
+      51.3,
+      77.2,
+      113.6
+    ],
+    "checked": 154,
+    "passed": 154
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}
