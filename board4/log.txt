@@ -1,0 +1,9 @@
+script: 6 scenes, 22 steps, 219s, kind maths
+draw scene 1 attempt 1: row r2 comes from r1 but no tagged piece carries over: tag what moves down with the same [[name:...]] in both rows
+draw scene 3 attempt 1: row r4 comes from r3 but no tagged piece carries over: tag what moves down with the same [[name:...]] in both rows
+check 1: 21 errors, 5 warnings (by scene: 0/0/0/0/6/4)
+check 2: 2 errors, 4 warnings (by scene: 0/0/0/0/3/0)
+check 3: 1 errors, 0 warnings (by scene: 0/0/0/0/1/0)
+look scene 2: steps.1.do: Too big: expected array to have <=6 items
+look scene 5: The video job ran out of its time or model-call budget
+after look 1: 1 errors, 0 warnings

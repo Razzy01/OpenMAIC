@@ -1,0 +1,575 @@
+{
+  "ok": false,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 650 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/tmp/visualise-EeKiM9/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "system_font_will_alias",
+        "severity": "info",
+        "message": "Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/tmp/visualise-EeKiM9/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 10,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 147.341,
+        "selector": "#s5-graph-axes > text:nth-of-type(6)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1146.81,
+          "top": 528.83,
+          "right": 1172.95,
+          "bottom": 558.41,
+          "width": 26.15,
+          "height": 29.57
+        },
+        "containerSelector": "span.mpunct",
+        "text": "−1",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1146.81,
+          "y": 528.83,
+          "width": 26.15,
+          "height": 29.57
+        },
+        "firstSeen": 147.341,
+        "lastSeen": 164.159,
+        "occurrences": 49
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 105.5,
+        "selector": "span.mbin.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1025.45,
+          "top": 693.17,
+          "right": 1061.05,
+          "bottom": 747.21,
+          "width": 35.61,
+          "height": 54.04
+        },
+        "containerSelector": "span.enclosing.wk-f1",
+        "text": "−",
+        "fixHint": "Text is 36px x 54px inside 115px x 84px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 991.43,
+          "top": 653.28,
+          "right": 1106.28,
+          "bottom": 737.76,
+          "width": 114.85,
+          "height": 84.48
+        },
+        "overflow": {
+          "bottom": 9.45
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1025.45,
+          "y": 693.17,
+          "width": 35.61,
+          "height": 54.04
+        },
+        "firstSeen": 105.5,
+        "lastSeen": 105.5,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 105.5,
+        "selector": "span.mord.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1061.05,
+          "top": 693.17,
+          "right": 1083.93,
+          "bottom": 747.21,
+          "width": 22.88,
+          "height": 54.04
+        },
+        "containerSelector": "span.enclosing.wk-f1",
+        "text": "1",
+        "fixHint": "Text is 23px x 54px inside 115px x 84px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 991.43,
+          "top": 653.28,
+          "right": 1106.28,
+          "bottom": 737.76,
+          "width": 114.85,
+          "height": 84.48
+        },
+        "overflow": {
+          "bottom": 9.45
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1061.05,
+          "y": 693.17,
+          "width": 22.88,
+          "height": 54.04
+        },
+        "firstSeen": 105.5,
+        "lastSeen": 105.5,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 105.5,
+        "selector": "span.mbin.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1205.68,
+          "top": 693.17,
+          "right": 1241.28,
+          "bottom": 747.21,
+          "width": 35.61,
+          "height": 54.04
+        },
+        "containerSelector": "span.enclosing.wk-f2",
+        "text": "+",
+        "fixHint": "Text is 36px x 54px inside 100px x 84px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 1171.66,
+          "top": 653.28,
+          "right": 1272,
+          "bottom": 737.76,
+          "width": 100.33,
+          "height": 84.48
+        },
+        "overflow": {
+          "bottom": 9.45
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1205.68,
+          "y": 693.17,
+          "width": 35.61,
+          "height": 54.04
+        },
+        "firstSeen": 105.5,
+        "lastSeen": 105.5,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 105.5,
+        "selector": "span.mord.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1241.28,
+          "top": 693.17,
+          "right": 1264.16,
+          "bottom": 747.21,
+          "width": 22.88,
+          "height": 54.04
+        },
+        "containerSelector": "span.enclosing.wk-f2",
+        "text": "2",
+        "fixHint": "Text is 23px x 54px inside 100px x 84px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 1171.66,
+          "top": 653.28,
+          "right": 1272,
+          "bottom": 737.76,
+          "width": 100.33,
+          "height": 84.48
+        },
+        "overflow": {
+          "bottom": 9.45
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1241.28,
+          "y": 693.17,
+          "width": 22.88,
+          "height": 54.04
+        },
+        "firstSeen": 105.5,
+        "lastSeen": 105.5,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 115.3,
+        "selector": "span.mbin.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1025.78,
+          "top": 694.23,
+          "right": 1061.57,
+          "bottom": 748.54,
+          "width": 35.79,
+          "height": 54.31
+        },
+        "containerSelector": "span.enclosing.wk-f1",
+        "text": "−",
+        "fixHint": "Text is 36px x 54px inside 115px x 85px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 991.59,
+          "top": 654.13,
+          "right": 1107.03,
+          "bottom": 739.05,
+          "width": 115.43,
+          "height": 84.91
+        },
+        "overflow": {
+          "bottom": 9.49
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1025.78,
+          "y": 694.23,
+          "width": 35.79,
+          "height": 54.31
+        },
+        "firstSeen": 115.3,
+        "lastSeen": 115.3,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 115.3,
+        "selector": "span.mord.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1061.57,
+          "top": 694.23,
+          "right": 1084.56,
+          "bottom": 748.54,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "containerSelector": "span.enclosing.wk-f1",
+        "text": "1",
+        "fixHint": "Text is 23px x 54px inside 115px x 85px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 991.59,
+          "top": 654.13,
+          "right": 1107.03,
+          "bottom": 739.05,
+          "width": 115.43,
+          "height": 84.91
+        },
+        "overflow": {
+          "bottom": 9.49
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1061.57,
+          "y": 694.23,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "firstSeen": 115.3,
+        "lastSeen": 115.3,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 115.3,
+        "selector": "span.mbin.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1206.93,
+          "top": 694.23,
+          "right": 1242.72,
+          "bottom": 748.54,
+          "width": 35.79,
+          "height": 54.31
+        },
+        "containerSelector": "span.enclosing.wk-f2",
+        "text": "+",
+        "fixHint": "Text is 36px x 54px inside 101px x 85px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 1172.74,
+          "top": 654.13,
+          "right": 1273.59,
+          "bottom": 739.05,
+          "width": 100.85,
+          "height": 84.91
+        },
+        "overflow": {
+          "bottom": 9.49
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1206.93,
+          "y": 694.23,
+          "width": 35.79,
+          "height": 54.31
+        },
+        "firstSeen": 115.3,
+        "lastSeen": 115.3,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 115.3,
+        "selector": "span.mord.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1242.72,
+          "top": 694.23,
+          "right": 1265.71,
+          "bottom": 748.54,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "containerSelector": "span.enclosing.wk-f2",
+        "text": "2",
+        "fixHint": "Text is 23px x 54px inside 101px x 85px and overflows by up to 9px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 1172.74,
+          "top": 654.13,
+          "right": 1273.59,
+          "bottom": 739.05,
+          "width": 100.85,
+          "height": 84.91
+        },
+        "overflow": {
+          "bottom": 9.49
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1242.72,
+          "y": 694.23,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "firstSeen": 115.3,
+        "lastSeen": 115.3,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 115.3,
+        "selector": "span.mord.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 974.92,
+          "top": 832.93,
+          "right": 997.92,
+          "bottom": 887.24,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "containerSelector": "span.enclosing.wk-lv",
+        "text": "2",
+        "fixHint": "Text is 23px x 54px inside 90px x 81px and overflows by up to 13px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 915.92,
+          "top": 792.83,
+          "right": 1005.8,
+          "bottom": 873.9,
+          "width": 89.88,
+          "height": 81.07
+        },
+        "overflow": {
+          "bottom": 13.34
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 974.92,
+          "y": 832.93,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "firstSeen": 115.3,
+        "lastSeen": 115.3,
+        "occurrences": 1
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 115.3,
+        "selector": "span.mord.mtight",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 1583.38,
+          "top": 832.93,
+          "right": 1606.38,
+          "bottom": 887.24,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "containerSelector": "span.enclosing.wk-rv",
+        "text": "2",
+        "fixHint": "Text is 23px x 54px inside 90px x 81px and overflows by up to 13px; increase the container height to at least ~94px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 1524.38,
+          "top": 792.83,
+          "right": 1614.25,
+          "bottom": 873.9,
+          "width": 89.88,
+          "height": 81.07
+        },
+        "overflow": {
+          "bottom": 13.34
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1583.38,
+          "y": 832.93,
+          "width": 22.99,
+          "height": 54.31
+        },
+        "firstSeen": 115.3,
+        "lastSeen": 115.3,
+        "occurrences": 1
+      }
+    ],
+    "duration": 219,
+    "samples": [
+      9.6,
+      19.9,
+      29.6,
+      40.7,
+      50.5,
+      60.3,
+      68,
+      77.7,
+      87.1,
+      96.1,
+      105.5,
+      115.3,
+      123.3,
+      133.1,
+      144.3,
+      154.1,
+      163.9,
+      175.4,
+      186.1,
+      196.4,
+      204.9,
+      216.9
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 11,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      9.6,
+      60.3,
+      105.5,
+      154.1,
+      216.9
+    ],
+    "checked": 296,
+    "passed": 296
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}

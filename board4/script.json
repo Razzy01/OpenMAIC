@@ -1,0 +1,348 @@
+{
+  "title": "Partial fractions and graph",
+  "idea": "A fraction with two distinct linear factors can be split into two simpler fractions whose numerators A and B are found by substitution, and the same equation describes its graph.",
+  "kind": "maths",
+  "colors": {
+    "teal": "the factor (x−1), numerator A, and asymptote x=1",
+    "yellow": "the factor (x+2), numerator B, and asymptote x=−2"
+  },
+  "scenes": [
+    {
+      "title": "Set up the identity",
+      "picture": "A large equation frame across the screen: left side (5x + 1)/((x − 1)(x + 2)), right side empty space for two fractions; teal marks the (x − 1) factor, yellow marks the (x + 2) factor.",
+      "steps": [
+        {
+          "say": "We want to split this single fraction into two simpler fractions with unknown numerators A and B.",
+          "show": "Left side appears: (5x + 1)/((x − 1)(x + 2)). Equals sign appears, then two fraction templates: A/(x − 1) + B/(x + 2); A and (x − 1) are teal, B and (x + 2) are yellow."
+        },
+        {
+          "say": "Because the denominators are different linear factors, this identity must hold for every x except one and minus two.",
+          "show": "A small label appears under the equation: 'for all x ≠ 1, −2'. The two excluded values 1 and −2 are marked teal and yellow."
+        }
+      ]
+    },
+    {
+      "title": "Clear the denominators",
+      "picture": "The identity from the first scene sits at the top; below it is an empty working line where the denominators will be cleared.",
+      "steps": [
+        {
+          "say": "Multiply both sides by x minus one times x plus two; the left denominator cancels completely.",
+          "show": "An arrow labelled '× (x − 1)(x + 2)' points from the identity to a new line. The left denominator is crossed out and 5x + 1 appears alone."
+        },
+        {
+          "say": "This leaves a polynomial identity: five x plus one equals A times x plus two plus B times x minus one.",
+          "show": "New line: 5x + 1 = A(x + 2) + B(x − 1). The A(x + 2) term is teal; the B(x − 1) term is yellow."
+        }
+      ]
+    },
+    {
+      "title": "Choose x equals one",
+      "picture": "The polynomial identity 5x + 1 = A(x + 2) + B(x − 1) is centred, with room underneath for substitution working.",
+      "steps": [
+        {
+          "say": "Choose x equals one because that makes the B term zero, leaving only the A term.",
+          "show": "An arrow labelled 'x = 1' points down from the identity. The yellow B(x − 1) term is highlighted and becomes B(0) = 0."
+        },
+        {
+          "say": "Substituting x equals one gives five times one plus one equals A times one plus two, plus zero.",
+          "show": "Working line: 5(1) + 1 = A(1 + 2) + B(1 − 1). Then B(0) is shown as 0, so the yellow term disappears."
+        },
+        {
+          "say": "So six equals three A, and dividing by three gives A equals two.",
+          "show": "Line: 6 = 3A, then directly below: A = 2. The result A = 2 is written in teal."
+        }
+      ]
+    },
+    {
+      "title": "Find B and check",
+      "picture": "The polynomial identity remains at the top, with A = 2 noted in teal at the side; a fresh working area is below for finding B and checking.",
+      "steps": [
+        {
+          "say": "Now choose x equals minus two, because that makes the A term zero and leaves B.",
+          "show": "An arrow labelled 'x = −2' points down from the identity. The teal A(x + 2) term is highlighted and becomes A(0) = 0."
+        },
+        {
+          "say": "Substituting x equals minus two gives minus ten plus one equals zero plus B times minus three.",
+          "show": "Working line: 5(−2) + 1 = A(−2 + 2) + B(−2 − 1). Then A(0) is shown as 0, so the teal term disappears."
+        },
+        {
+          "say": "So minus nine equals minus three B, and dividing by minus three gives B equals three.",
+          "show": "Line: −9 = −3B, then directly below: B = 3. The result B = 3 is written in yellow."
+        },
+        {
+          "say": "Putting A and B back gives two over x minus one plus three over x plus two.",
+          "show": "The completed split appears: (5x + 1)/((x − 1)(x + 2)) = 2/(x − 1) + 3/(x + 2). The first fraction is teal, the second yellow."
+        },
+        {
+          "say": "A quick check at x equals zero gives minus one half both ways, so the split is correct.",
+          "show": "Check line: at x = 0, left side = 1/((−1)(2)) = −1/2; right side = 2/(−1) + 3/2 = −1/2. A tick marks the check."
+        }
+      ]
+    },
+    {
+      "title": "Asymptotes and intercepts",
+      "picture": "A blank coordinate grid fills the screen, with the x-axis horizontal and the y-axis vertical, ready for the graph of the original fraction.",
+      "steps": [
+        {
+          "say": "To graph the original fraction, start with axes: x horizontal, y vertical.",
+          "show": "Axes are drawn and labelled x and y. The origin is marked 0."
+        },
+        {
+          "say": "The denominator is zero at x equals one, so draw the vertical asymptote x equals one in teal.",
+          "show": "A dashed vertical line appears at x = 1, labelled x = 1 in teal."
+        },
+        {
+          "say": "The denominator is also zero at x equals minus two, so draw the vertical asymptote x equals minus two in yellow.",
+          "show": "A dashed vertical line appears at x = −2, labelled x = −2 in yellow."
+        },
+        {
+          "say": "The x-intercept comes from the numerator: five x plus one equals zero, so x equals minus one fifth.",
+          "show": "Working appears at the side: 5x + 1 = 0 → x = −1/5. A point is plotted at (−1/5, 0)."
+        },
+        {
+          "say": "The y-intercept is at x equals zero: one over minus one times two, which is minus one half.",
+          "show": "Working appears: f(0) = 1/((−1)(2)) = −1/2. A point is plotted at (0, −1/2)."
+        }
+      ]
+    },
+    {
+      "title": "Trace the three branches",
+      "picture": "The coordinate grid now has both vertical asymptotes and the two intercepts marked; empty space remains for the curve.",
+      "steps": [
+        {
+          "say": "On the far left the curve approaches the x-axis from below and falls to the asymptote x equals minus two.",
+          "show": "The left branch is traced from near the x-axis on the far left, curving downward towards the yellow asymptote x = −2."
+        },
+        {
+          "say": "Between the asymptotes it enters from above at x equals minus two, crosses the x-axis, and falls through the y-intercept.",
+          "show": "The middle branch is traced from the top near x = −2, through (−1/5, 0), then through (0, −1/2), down towards the teal asymptote x = 1."
+        },
+        {
+          "say": "To the right of x equals one it comes down from plus infinity and levels off toward the x-axis.",
+          "show": "The right branch is traced from the top near x = 1, falling and flattening as it moves to the right."
+        },
+        {
+          "say": "The finished picture has three separate branches, matching the two vertical asymptotes and the crossings.",
+          "show": "All three branches remain visible, with the asymptotes x = 1 in teal and x = −2 in yellow and the intercepts marked."
+        },
+        {
+          "say": "So the single fraction equals two over x minus one plus three over x plus two, the same function we have just drawn.",
+          "show": "The equation 2/(x − 1) + 3/(x + 2) appears beside the finished graph, with the teal and yellow parts matching their curves and asymptotes."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Set up the identity",
+        "picture": "A large equation frame across the screen: left side (5x + 1)/((x − 1)(x + 2)), right side empty space for two fractions; teal marks the (x − 1) factor, yellow marks the (x + 2) factor.",
+        "start": 0,
+        "end": 20.3,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We want to split this single fraction into two simpler fractions with unknown numerators A and B.",
+            "show": "Left side appears: (5x + 1)/((x − 1)(x + 2)). Equals sign appears, then two fraction templates: A/(x − 1) + B/(x + 2); A and (x − 1) are teal, B and (x + 2) are yellow.",
+            "start": 0.6,
+            "end": 10
+          },
+          {
+            "n": 2,
+            "say": "Because the denominators are different linear factors, this identity must hold for every x except one and minus two.",
+            "show": "A small label appears under the equation: 'for all x ≠ 1, −2'. The two excluded values 1 and −2 are marked teal and yellow.",
+            "start": 10,
+            "end": 20.3
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Clear the denominators",
+        "picture": "The identity from the first scene sits at the top; below it is an empty working line where the denominators will be cleared.",
+        "start": 20.3,
+        "end": 41.1,
+        "steps": [
+          {
+            "n": 3,
+            "say": "Multiply both sides by x minus one times x plus two; the left denominator cancels completely.",
+            "show": "An arrow labelled '× (x − 1)(x + 2)' points from the identity to a new line. The left denominator is crossed out and 5x + 1 appears alone.",
+            "start": 21.1,
+            "end": 30
+          },
+          {
+            "n": 4,
+            "say": "This leaves a polynomial identity: five x plus one equals A times x plus two plus B times x minus one.",
+            "show": "New line: 5x + 1 = A(x + 2) + B(x − 1). The A(x + 2) term is teal; the B(x − 1) term is yellow.",
+            "start": 30,
+            "end": 41.1
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Choose x equals one",
+        "picture": "The polynomial identity 5x + 1 = A(x + 2) + B(x − 1) is centred, with room underneath for substitution working.",
+        "start": 41.1,
+        "end": 68.4,
+        "steps": [
+          {
+            "n": 5,
+            "say": "Choose x equals one because that makes the B term zero, leaving only the A term.",
+            "show": "An arrow labelled 'x = 1' points down from the identity. The yellow B(x − 1) term is highlighted and becomes B(0) = 0.",
+            "start": 41.9,
+            "end": 50.9
+          },
+          {
+            "n": 6,
+            "say": "Substituting x equals one gives five times one plus one equals A times one plus two, plus zero.",
+            "show": "Working line: 5(1) + 1 = A(1 + 2) + B(1 − 1). Then B(0) is shown as 0, so the yellow term disappears.",
+            "start": 50.9,
+            "end": 60.7
+          },
+          {
+            "n": 7,
+            "say": "So six equals three A, and dividing by three gives A equals two.",
+            "show": "Line: 6 = 3A, then directly below: A = 2. The result A = 2 is written in teal.",
+            "start": 60.7,
+            "end": 68.4
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Find B and check",
+        "picture": "The polynomial identity remains at the top, with A = 2 noted in teal at the side; a fresh working area is below for finding B and checking.",
+        "start": 68.4,
+        "end": 115.7,
+        "steps": [
+          {
+            "n": 8,
+            "say": "Now choose x equals minus two, because that makes the A term zero and leaves B.",
+            "show": "An arrow labelled 'x = −2' points down from the identity. The teal A(x + 2) term is highlighted and becomes A(0) = 0.",
+            "start": 69.2,
+            "end": 78.1
+          },
+          {
+            "n": 9,
+            "say": "Substituting x equals minus two gives minus ten plus one equals zero plus B times minus three.",
+            "show": "Working line: 5(−2) + 1 = A(−2 + 2) + B(−2 − 1). Then A(0) is shown as 0, so the teal term disappears.",
+            "start": 78.1,
+            "end": 87.5
+          },
+          {
+            "n": 10,
+            "say": "So minus nine equals minus three B, and dividing by minus three gives B equals three.",
+            "show": "Line: −9 = −3B, then directly below: B = 3. The result B = 3 is written in yellow.",
+            "start": 87.5,
+            "end": 96.5
+          },
+          {
+            "n": 11,
+            "say": "Putting A and B back gives two over x minus one plus three over x plus two.",
+            "show": "The completed split appears: (5x + 1)/((x − 1)(x + 2)) = 2/(x − 1) + 3/(x + 2). The first fraction is teal, the second yellow.",
+            "start": 96.5,
+            "end": 105.9
+          },
+          {
+            "n": 12,
+            "say": "A quick check at x equals zero gives minus one half both ways, so the split is correct.",
+            "show": "Check line: at x = 0, left side = 1/((−1)(2)) = −1/2; right side = 2/(−1) + 3/2 = −1/2. A tick marks the check.",
+            "start": 105.9,
+            "end": 115.7
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Asymptotes and intercepts",
+        "picture": "A blank coordinate grid fills the screen, with the x-axis horizontal and the y-axis vertical, ready for the graph of the original fraction.",
+        "start": 115.7,
+        "end": 164.3,
+        "steps": [
+          {
+            "n": 13,
+            "say": "To graph the original fraction, start with axes: x horizontal, y vertical.",
+            "show": "Axes are drawn and labelled x and y. The origin is marked 0.",
+            "start": 116.5,
+            "end": 123.7
+          },
+          {
+            "n": 14,
+            "say": "The denominator is zero at x equals one, so draw the vertical asymptote x equals one in teal.",
+            "show": "A dashed vertical line appears at x = 1, labelled x = 1 in teal.",
+            "start": 123.7,
+            "end": 133.5
+          },
+          {
+            "n": 15,
+            "say": "The denominator is also zero at x equals minus two, so draw the vertical asymptote x equals minus two in yellow.",
+            "show": "A dashed vertical line appears at x = −2, labelled x = −2 in yellow.",
+            "start": 133.5,
+            "end": 144.7
+          },
+          {
+            "n": 16,
+            "say": "The x-intercept comes from the numerator: five x plus one equals zero, so x equals minus one fifth.",
+            "show": "Working appears at the side: 5x + 1 = 0 → x = −1/5. A point is plotted at (−1/5, 0).",
+            "start": 144.7,
+            "end": 154.5
+          },
+          {
+            "n": 17,
+            "say": "The y-intercept is at x equals zero: one over minus one times two, which is minus one half.",
+            "show": "Working appears: f(0) = 1/((−1)(2)) = −1/2. A point is plotted at (0, −1/2).",
+            "start": 154.5,
+            "end": 164.3
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "title": "Trace the three branches",
+        "picture": "The coordinate grid now has both vertical asymptotes and the two intercepts marked; empty space remains for the curve.",
+        "start": 164.3,
+        "end": 218.8,
+        "steps": [
+          {
+            "n": 18,
+            "say": "On the far left the curve approaches the x-axis from below and falls to the asymptote x equals minus two.",
+            "show": "The left branch is traced from near the x-axis on the far left, curving downward towards the yellow asymptote x = −2.",
+            "start": 165.1,
+            "end": 175.8
+          },
+          {
+            "n": 19,
+            "say": "Between the asymptotes it enters from above at x equals minus two, crosses the x-axis, and falls through the y-intercept.",
+            "show": "The middle branch is traced from the top near x = −2, through (−1/5, 0), then through (0, −1/2), down towards the teal asymptote x = 1.",
+            "start": 175.8,
+            "end": 186.5
+          },
+          {
+            "n": 20,
+            "say": "To the right of x equals one it comes down from plus infinity and levels off toward the x-axis.",
+            "show": "The right branch is traced from the top near x = 1, falling and flattening as it moves to the right.",
+            "start": 186.5,
+            "end": 196.8
+          },
+          {
+            "n": 21,
+            "say": "The finished picture has three separate branches, matching the two vertical asymptotes and the crossings.",
+            "show": "All three branches remain visible, with the asymptotes x = 1 in teal and x = −2 in yellow and the intercepts marked.",
+            "start": 196.8,
+            "end": 205.3
+          },
+          {
+            "n": 22,
+            "say": "So the single fraction equals two over x minus one plus three over x plus two, the same function we have just drawn.",
+            "show": "The equation 2/(x − 1) + 3/(x + 2) appears beside the finished graph, with the teal and yellow parts matching their curves and asymptotes.",
+            "start": 205.3,
+            "end": 217.3
+          }
+        ]
+      }
+    ],
+    "total": 219
+  }
+}
