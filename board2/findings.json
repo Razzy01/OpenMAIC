@@ -1,0 +1,176 @@
+[
+  {
+    "severity": "info",
+    "code": "system_font_will_alias",
+    "message": "Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.",
+    "selector": "[data-composition-id]",
+    "time": 0,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "raw": "{\"code\":\"system_font_will_alias\",\"severity\":\"info\",\"message\":\"Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{},\"sourceFile\":\"/tmp/visualise-supcHL/index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":0,\"height\":0},\"time\":0}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "#s5-graph-axes > text:nth-of-type(3)",
+    "time": 176.464,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "text": "−4",
+    "box": {
+      "x": 825.05,
+      "y": 529.04,
+      "width": 32.17,
+      "height": 29.72
+    },
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":176.464,\"selector\":\"#s5-graph-axes > text:nth-of-type(3)\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":825.05,\"top\":529.04,\"right\":857.22,\"bottom\":558.75,\"width\":32.17,\"height\":29.72},\"containerSelector\":\"span.mrel\",\"text\":\"−4\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":825.05,\"y\":529.04,\"width\":32.17,\"height\":29.72},\"firstSeen\":176.464,\"lastSeen\":182.795,\"occurrences\":18}"
+  },
+  {
+    "severity": "info",
+    "code": "text_occluded",
+    "message": "Text is hidden beneath an opaque element.",
+    "selector": "span.delimsizing.size1",
+    "time": 29.7,
+    "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+    "text": "(",
+    "box": {
+      "x": 961.64,
+      "y": 609.85,
+      "width": 33.3,
+      "height": 87.57
+    },
+    "raw": "{\"code\":\"text_occluded\",\"severity\":\"info\",\"time\":29.7,\"selector\":\"span.delimsizing.size1\",\"message\":\"Text is hidden beneath an opaque element.\",\"rect\":{\"left\":961.64,\"top\":609.85,\"right\":994.94,\"bottom\":697.42,\"width\":33.3,\"height\":87.57},\"containerSelector\":\"span.enclosing.wk-a\",\"text\":\"(\",\"fixHint\":\"Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.\",\"coveredFraction\":0.11,\"dataAttributes\":{\"data-layout-allow-overlap\":\"\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":961.64,\"y\":609.85,\"width\":33.3,\"height\":87.57},\"firstSeen\":29.7,\"lastSeen\":29.7,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mbin.mtight",
+    "time": 29.7,
+    "fixHint": "Text is 40px x 60px inside 128px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "−",
+    "box": {
+      "x": 1032.77,
+      "y": 651.22,
+      "width": 39.6,
+      "height": 60.07
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":29.7,\"selector\":\"span.mbin.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1032.77,\"top\":651.22,\"right\":1072.37,\"bottom\":711.29,\"width\":39.6,\"height\":60.07},\"containerSelector\":\"span.enclosing.wk-a\",\"text\":\"−\",\"fixHint\":\"Text is 40px x 60px inside 128px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":994.94,\"top\":606.8,\"right\":1122.67,\"bottom\":701.27,\"width\":127.74,\"height\":94.47},\"overflow\":{\"bottom\":10.02},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1032.77,\"y\":651.22,\"width\":39.6,\"height\":60.07},\"firstSeen\":29.7,\"lastSeen\":29.7,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mord.mtight",
+    "time": 29.7,
+    "fixHint": "Text is 25px x 60px inside 128px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "1",
+    "box": {
+      "x": 1072.37,
+      "y": 651.22,
+      "width": 25.44,
+      "height": 60.07
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":29.7,\"selector\":\"span.mord.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1072.37,\"top\":651.22,\"right\":1097.81,\"bottom\":711.29,\"width\":25.44,\"height\":60.07},\"containerSelector\":\"span.enclosing.wk-a\",\"text\":\"1\",\"fixHint\":\"Text is 25px x 60px inside 128px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":994.94,\"top\":606.8,\"right\":1122.67,\"bottom\":701.27,\"width\":127.74,\"height\":94.47},\"overflow\":{\"bottom\":10.02},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1072.37,\"y\":651.22,\"width\":25.44,\"height\":60.07},\"firstSeen\":29.7,\"lastSeen\":29.7,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mbin.mtight",
+    "time": 29.7,
+    "fixHint": "Text is 40px x 60px inside 112px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "+",
+    "box": {
+      "x": 1233.2,
+      "y": 651.22,
+      "width": 39.6,
+      "height": 60.07
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":29.7,\"selector\":\"span.mbin.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1233.2,\"top\":651.22,\"right\":1272.79,\"bottom\":711.29,\"width\":39.6,\"height\":60.07},\"containerSelector\":\"span.enclosing.wk-b\",\"text\":\"+\",\"fixHint\":\"Text is 40px x 60px inside 112px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":1195.36,\"top\":606.8,\"right\":1306.95,\"bottom\":701.27,\"width\":111.59,\"height\":94.47},\"overflow\":{\"bottom\":10.02},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1233.2,\"y\":651.22,\"width\":39.6,\"height\":60.07},\"firstSeen\":29.7,\"lastSeen\":29.7,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mord.mtight",
+    "time": 29.7,
+    "fixHint": "Text is 25px x 60px inside 112px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "2",
+    "box": {
+      "x": 1272.79,
+      "y": 651.22,
+      "width": 25.44,
+      "height": 60.07
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":29.7,\"selector\":\"span.mord.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1272.79,\"top\":651.22,\"right\":1298.23,\"bottom\":711.29,\"width\":25.44,\"height\":60.07},\"containerSelector\":\"span.enclosing.wk-b\",\"text\":\"2\",\"fixHint\":\"Text is 25px x 60px inside 112px x 94px and overflows by up to 10px; increase the container height to at least ~104px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":1195.36,\"top\":606.8,\"right\":1306.95,\"bottom\":701.27,\"width\":111.59,\"height\":94.47},\"overflow\":{\"bottom\":10.02},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1272.79,\"y\":651.22,\"width\":25.44,\"height\":60.07},\"firstSeen\":29.7,\"lastSeen\":29.7,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mbin.mtight",
+    "time": 40.4,
+    "fixHint": "Text is 40px x 60px inside 129px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "−",
+    "box": {
+      "x": 1033.24,
+      "y": 652.29,
+      "width": 39.85,
+      "height": 60.46
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":40.4,\"selector\":\"span.mbin.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1033.24,\"top\":652.29,\"right\":1073.1,\"bottom\":712.75,\"width\":39.85,\"height\":60.46},\"containerSelector\":\"span.enclosing.wk-a\",\"text\":\"−\",\"fixHint\":\"Text is 40px x 60px inside 129px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":995.16,\"top\":607.58,\"right\":1123.73,\"bottom\":702.67,\"width\":128.56,\"height\":95.08},\"overflow\":{\"bottom\":10.08},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1033.24,\"y\":652.29,\"width\":39.85,\"height\":60.46},\"firstSeen\":40.4,\"lastSeen\":40.4,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mord.mtight",
+    "time": 40.4,
+    "fixHint": "Text is 26px x 60px inside 129px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "1",
+    "box": {
+      "x": 1073.1,
+      "y": 652.29,
+      "width": 25.6,
+      "height": 60.46
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":40.4,\"selector\":\"span.mord.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1073.1,\"top\":652.29,\"right\":1098.7,\"bottom\":712.75,\"width\":25.6,\"height\":60.46},\"containerSelector\":\"span.enclosing.wk-a\",\"text\":\"1\",\"fixHint\":\"Text is 26px x 60px inside 129px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":995.16,\"top\":607.58,\"right\":1123.73,\"bottom\":702.67,\"width\":128.56,\"height\":95.08},\"overflow\":{\"bottom\":10.08},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1073.1,\"y\":652.29,\"width\":25.6,\"height\":60.46},\"firstSeen\":40.4,\"lastSeen\":40.4,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mbin.mtight",
+    "time": 40.4,
+    "fixHint": "Text is 40px x 60px inside 112px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "+",
+    "box": {
+      "x": 1234.97,
+      "y": 652.29,
+      "width": 39.86,
+      "height": 60.46
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":40.4,\"selector\":\"span.mbin.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1234.97,\"top\":652.29,\"right\":1274.82,\"bottom\":712.75,\"width\":39.86,\"height\":60.46},\"containerSelector\":\"span.enclosing.wk-b\",\"text\":\"+\",\"fixHint\":\"Text is 40px x 60px inside 112px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":1196.89,\"top\":607.58,\"right\":1309.2,\"bottom\":702.67,\"width\":112.31,\"height\":95.08},\"overflow\":{\"bottom\":10.08},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1234.97,\"y\":652.29,\"width\":39.86,\"height\":60.46},\"firstSeen\":40.4,\"lastSeen\":40.4,\"occurrences\":1}"
+  },
+  {
+    "severity": "info",
+    "code": "text_box_overflow",
+    "message": "Text extends outside its nearest visual/container box.",
+    "selector": "span.mord.mtight",
+    "time": 40.4,
+    "fixHint": "Text is 26px x 60px inside 112px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.",
+    "text": "2",
+    "box": {
+      "x": 1274.82,
+      "y": 652.29,
+      "width": 25.6,
+      "height": 60.46
+    },
+    "raw": "{\"code\":\"text_box_overflow\",\"severity\":\"info\",\"time\":40.4,\"selector\":\"span.mord.mtight\",\"message\":\"Text extends outside its nearest visual/container box.\",\"rect\":{\"left\":1274.82,\"top\":652.29,\"right\":1300.43,\"bottom\":712.75,\"width\":25.6,\"height\":60.46},\"containerSelector\":\"span.enclosing.wk-b\",\"text\":\"2\",\"fixHint\":\"Text is 26px x 60px inside 112px x 95px and overflows by up to 10px; increase the container height to at least ~105px, or allow wrapping with max-width/fitTextFontSize.\",\"containerRect\":{\"left\":1196.89,\"top\":607.58,\"right\":1309.2,\"bottom\":702.67,\"width\":112.31,\"height\":95.08},\"overflow\":{\"bottom\":10.08},\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1274.82,\"y\":652.29,\"width\":25.6,\"height\":60.46},\"firstSeen\":40.4,\"lastSeen\":40.4,\"occurrences\":1}"
+  }
+]
