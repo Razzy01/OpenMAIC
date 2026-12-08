@@ -107,7 +107,9 @@ export function validateScript(raw: unknown): ScriptValidation {
     }
     const words = countWords(step.say);
     // The prompt asks for 12-24 words; only a clearly long line is sent back.
-    if (words > 34) problems.push(`step ${i + 1} "say" has ${words} words; at most 24`);
+    // Maths read aloud is wordy ("x squared minus five x"), so it gets more room.
+    const most = script.kind === 'maths' ? 40 : 34;
+    if (words > most) problems.push(`step ${i + 1} "say" has ${words} words; keep it to about 24 (split it over two steps if needed)`);
     if (script.kind === 'maths' && newLines(step.show) > 2) {
       problems.push(
         `step ${i + 1} shows more than two new lines of working ("${step.show.slice(0, 80)}"); split it over more steps`,
