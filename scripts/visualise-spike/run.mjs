@@ -1,19 +1,22 @@
 #!/usr/bin/env node
 /**
- * Visualise spike: can a configured (non-Claude) model write a HyperFrames
+ * Visualise spike, round 2: can a configured model write a HyperFrames
  * explainer that HyperFrames' own `check` accepts and that looks good?
  *
  *   node --env-file=.env.local scripts/visualise-spike/run.mjs [topic-slug ...]
  *
- * Pass 1: the model writes the tutor script (what is said, what appears).
- * We time each step from its words: the voice is the clock.
- * Pass 2: the model writes the diagram (CSS, HTML, GSAP) into our HyperFrames
- * skeleton. Then `hyperframes check --json`; problems go back to the model
- * (up to 3 rounds). Finally a snapshot at the end of every step.
+ * 1. Script: the model plans 2-3 scenes of 2-4 steps (what is said, what appears).
+ *    We time each step from its words: the voice is the clock.
+ * 2. Draw: one model call per scene, written into our HyperFrames skeleton. The
+ *    skeleton owns the canvas, header, scene changes and maths typesetting.
+ * 3. Check: `hyperframes check --json`; each scene gets back only its own
+ *    problems, with the text of the elements involved (up to 3 rounds).
+ * 4. Look (SPIKE_VISION=1, image models only): snapshots of each scene go back
+ *    to the model for one review round.
+ * 5. Snapshots at the end of every step.
  *
- * Any OpenAI-compatible endpoint works: SPIKE_BASE_URL, SPIKE_MODEL,
- * SPIKE_API_KEY (defaults: DeepSeek, deepseek-chat, DEEPSEEK_API_KEY).
- * The key is read from the environment and never printed.
+ * Any OpenAI-compatible endpoint: SPIKE_BASE_URL, SPIKE_MODEL, SPIKE_API_KEY
+ * (defaults: DeepSeek, deepseek-chat, DEEPSEEK_API_KEY). The key is never printed.
  */
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -25,6 +28,7 @@ const run = promisify(execFile);
 const BASE = process.env.SPIKE_BASE_URL ?? 'https://api.deepseek.com';
 const MODEL = process.env.SPIKE_MODEL ?? 'deepseek-chat';
 const KEY = process.env.SPIKE_API_KEY ?? process.env.DEEPSEEK_API_KEY;
+const VISION = process.env.SPIKE_VISION === '1';
 const OUT = path.resolve(process.env.SPIKE_OUT ?? 'spike-out');
 const MAX_ROUNDS = 3;
 
@@ -66,18 +70,24 @@ async function chat(system, user, maxTokens = 8000) {
   return data.choices[0].message.content ?? '';
 }
 
-// ── Pass 1: the script ──────────────────────────────────────────────────────
+// ── 1. The script ───────────────────────────────────────────────────────────
 
-const SCRIPT_SYSTEM = `You are a patient tutor planning a short animated explainer for one student. The picture is ONE diagram that grows: it starts from the simplest true picture and every step adds or changes one part, which appears when you name it. Never a list of bullet points.
+const SCRIPT_SYSTEM = `You are a patient tutor planning a short animated explainer (at most 90 seconds) that helps one student understand ONE concept from their lecture.
+
+The film has 2 or 3 SCENES. Each scene is one picture that grows: it starts from the simplest true picture and every step adds or changes one part, which appears when you name it. A new scene starts a fresh picture: usually a zoom into the part that matters next, or the next stage of the process. Never a list of bullet points.
 
 Reply with ONE JSON object, no prose, no code fence:
 { "title": string,
-  "idea": string,            // the one thing the student must understand, one sentence
-  "steps": [                 // 6 to 9 steps
-    { "say": string,         // spoken aloud: plain words, no symbols or LaTeX, 12 to 30 words
-      "show": string }       // what appears or changes on the diagram at this step, concretely (shapes, labels, arrows, equations)
-  ] }
-Every fact must be correct for the syllabus level. The last step states the idea in one sentence.`;
+  "idea": string,                 // the one thing the student must understand, one sentence
+  "kind": "diagram" | "maths",    // maths = the picture is equations written line by line (plus a graph if useful)
+  "scenes": [                     // 2 or 3 scenes
+    { "title": string,            // 2-6 words, shown as the heading while the scene plays
+      "picture": string,          // the picture this scene starts from and how it is laid out, concretely
+      "steps": [                  // 2 to 4 steps per scene, 6 to 10 steps in the whole film
+        { "say": string,          // spoken aloud: plain words, no symbols or LaTeX, 12 to 24 words
+          "show": string } ] } ]  // what appears or changes at this step: shapes, labels, arrows, equations
+}
+Every fact must be correct for the syllabus level. The very last step states the idea in one sentence.`;
 
 function extractJson(text) {
   const start = text.indexOf('{');
@@ -86,63 +96,107 @@ function extractJson(text) {
   return JSON.parse(text.slice(start, end + 1));
 }
 
-const speakingSeconds = (text) => text.trim().split(/\s+/).length / 2.3 + 0.8;
+const words = (text) => text.trim().split(/\s+/).length;
+const speakingSeconds = (text) => words(text) / 2.3 + 0.8;
+const r1 = (n) => Math.round(n * 10) / 10;
 
-function timeSteps(steps) {
-  let t = 0.6; // the first frame is never empty: the opening picture is already there
-  return steps.map((step, i) => {
-    const duration = Math.round((speakingSeconds(step.say) + 1.2) * 10) / 10;
-    const timed = { n: i + 1, ...step, start: Math.round(t * 10) / 10, end: Math.round((t + duration) * 10) / 10 };
-    t += duration;
-    return timed;
+function scriptProblems(script) {
+  const problems = [];
+  const scenes = script.scenes ?? [];
+  if (scenes.length < 2 || scenes.length > 3) problems.push('there must be 2 or 3 scenes');
+  const steps = scenes.flatMap((s) => s.steps ?? []);
+  if (steps.length < 6 || steps.length > 10) problems.push(`there are ${steps.length} steps; use 6 to 10`);
+  scenes.forEach((s, i) => {
+    if (!s.steps || s.steps.length < 2 || s.steps.length > 4) problems.push(`scene ${i + 1} must have 2 to 4 steps`);
   });
+  steps.forEach((st, i) => {
+    if (/[\\^_{}$]/.test(st.say)) problems.push(`step ${i + 1} "say" has symbols; write them as words`);
+    if (words(st.say) > 28) problems.push(`step ${i + 1} "say" is ${words(st.say)} words; at most 24`);
+  });
+  if (!['diagram', 'maths'].includes(script.kind)) problems.push('"kind" must be "diagram" or "maths"');
+  return problems;
 }
 
-// ── Pass 2: the composition ─────────────────────────────────────────────────
+/** Absolute timings: scenes and steps, with a short breath at each scene change. */
+function timeScript(script) {
+  let t = 0.6;
+  let n = 0;
+  const scenes = script.scenes.map((scene, si) => {
+    if (si > 0) t += 0.8;
+    const start = r1(si === 0 ? 0 : t - 0.8);
+    const steps = scene.steps.map((step) => {
+      const duration = speakingSeconds(step.say) + 1.2;
+      const timed = { n: ++n, ...step, start: r1(t), end: r1(t + duration) };
+      t += duration;
+      return timed;
+    });
+    return { n: si + 1, ...scene, start, steps };
+  });
+  scenes.forEach((s, i) => (s.end = i + 1 < scenes.length ? scenes[i + 1].start : r1(t + 1.5)));
+  return { scenes, total: Math.ceil(t + 1.5) };
+}
+
+// ── 2. Drawing a scene ──────────────────────────────────────────────────────
 
 const PALETTE = {
   ground: '#FBF8F1',
   ink: '#022B42',
-  teal: '#12B8A1',
-  coral: '#EE4623',
+  teal: '#12B8A1', // shapes only: too light for text on the ground
+  tealText: '#0A7466',
+  coral: '#D93A17', // text-safe coral for the focus
+  coralFill: '#EE4623',
   yellow: '#F5D65B',
   soft: '#E3EEF2',
+  dim: '#5B6B75',
 };
 
-const COMPOSE_SYSTEM = `You draw animated explainer diagrams for HyperFrames, which renders an HTML page to video by seeking a paused GSAP timeline frame by frame. You write three parts that we drop into our page skeleton.
+const DRAW_SYSTEM = `You draw ONE scene of an animated explainer for HyperFrames, which renders an HTML page to video by seeking a paused GSAP timeline frame by frame. You write three parts that we drop into our page skeleton.
 
-THE CANVAS: 1920 x 1080. The element #stage is the canvas (position: relative, 1920x1080, already styled with the ground colour). Put everything inside it. Keep content inside x 96..1824, y 54..1026.
+THE SCENE BOX: your scene is a <section> we already made, 1920 x 1080, absolutely positioned. Our skeleton draws the heading in the top-left (y 40..170) and fades scenes in and out; you draw nothing above y 190. Keep all your content inside x 100..1820, y 200..1000. Use the space: the main drawing should fill at least half of the box, not sit small in a corner.
 
-THE LOOK (Studyzi): ground ${PALETTE.ground}; ink ${PALETTE.ink} for all text and outlines; teal ${PALETTE.teal} the main colour of the subject; coral ${PALETTE.coral} for the ONE thing in focus at each step (an arrow, a moving particle, the key term); yellow ${PALETTE.yellow} for light or highlights; soft ${PALETTE.soft} for fills and regions. Font: "Inter" (400, 700). Headline 56px 700; labels 30px; small labels at least 28px. Lines 3-4px.
+IDS: every id and class you create starts with the scene prefix we give you (for example s2-membrane), so scenes never clash.
 
-DRAWING: draw the subject itself with inline SVG (one <svg width="1920" height="1080" viewBox="0 0 1920 1080"> covering #stage, plus HTML for text if you like). Shapes must read as what they are: a membrane is a thick band, a protein is a rounded blob sitting in it, a molecule is a small circle with its name. Every part gets a label ON or next to it (with a short leader line if needed) that appears with it. No legend, no bullet lists, no cards in a row, no glow, no gradients, no shadows, no emoji.
-Maths: write each equation as an element with data-tex="LaTeX" and no content; it is typeset before the timeline is built. Style its font-size (52-64px). Keep the working on the board: new lines appear under earlier ones, the key line highlighted in coral.
+THE LOOK (Studyzi): ground ${PALETTE.ground}; ink ${PALETTE.ink} for text and outlines; teal ${PALETTE.teal} as the subject's main fill (never for text; teal text uses ${PALETTE.tealText}); focus colour ${PALETTE.coral} for the ONE thing in focus at each step (text or arrow; ${PALETTE.coralFill} for filled shapes); yellow ${PALETTE.yellow} for light or highlights; soft ${PALETTE.soft} for regions. Text that has passed out of focus turns ${PALETTE.dim}. Font "Inter" 400/700. Labels 30-34px; nothing under 28px. Lines 3-4px. No glow, gradients, shadows, emoji, legends, bullet lists or cards in a row.
 
-MOTION (GSAP 3): our skeleton gives you \`tl\` (a paused timeline) and \`S\` (an array of step start times in seconds, S[0] is step 1). Place every tween at an absolute time: tl.fromTo(el, {from}, {to, duration, ease}, S[i] + offset). Use fromTo only, never from or set-in-CSS start states. Everything that appears later must start hidden through its fromTo (opacity 0 / scale 0.8 / strokeDashoffset). The opening picture (step 1's first part) may be visible from time 0.
-- Arrivals: ease "expo.out", 0.5-0.8 s. Lines and arrows draw in with stroke-dasharray/strokeDashoffset over 0.6-1.0 s. A moving particle (electron, proton) travels along its path with ease "power1.inOut" over 1.5-3 s.
-- Each step's new part arrives within the first 1.5 s of its step, then holds still while it is read. One main move per step; everything else stays still. Nothing moves while text is being read. No looping, no repeat: -1, no yoyo forever.
-- When a step changes focus, dim the previous focus (opacity 0.45) instead of removing it, so the diagram keeps growing. You may zoom or pan the whole drawing (transform on one wrapper <g> or div, ease "power2.inOut", 1.2 s) when the story moves to a detail.
-- Never animate display or visibility. Never use CSS transform on an element GSAP also transforms; for SVG use GSAP's x, y, scale, transformOrigin.
-- No Math.random, Date, timers, fetch, requestAnimationFrame. No external images or fonts.
+DRAWING: draw the subject with inline SVG (one <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">) plus absolutely positioned HTML text if you prefer. Shapes must read as what they are. Every part gets its label right next to it, with a short leader line if needed, and the label appears with its part.
+LAYOUT: before writing, plan a grid. Give each label its own free spot; no two labels within 40px of each other; no label crossing a shape's outline or another line. A scene has at most 8 labels. When a step adds something where an old label sits, dim or remove the old label first.
+MATHS: every equation or expression is an element with data-tex="LaTeX" and NO text inside (for example <div id="s1-eq1" data-tex="\\frac{5x+1}{(x-1)(x+2)}"></div>); we typeset it with KaTeX before the timeline is built. Never write fractions or powers as plain text. Equations 56-64px, one per line, each new line under the previous one with at least 24px between lines; the key line in focus colour.
 
-TEXT ON SCREEN: a small header line at the top-left with the topic (24px, teal, 700) and the current step's title under it (44px) is allowed and changes per step. Do not write the narration on screen.
+MOTION (GSAP 3): you get \`tl\` (a paused timeline) and \`S\`, the absolute start times of this scene's steps (S[0] is its first step), and T0/T1, when the scene is on screen. Place every tween at an absolute time: tl.fromTo(el, {from}, {to, duration, ease}, S[i] + offset). Only fromTo. Everything that appears later starts hidden through its fromTo (opacity 0 / scale 0.85 / strokeDashoffset). The scene's opening picture may already be visible at T0.
+- Arrivals ease "expo.out" 0.5-0.8 s; lines draw in with strokeDashoffset over 0.6-1.0 s; a moving particle travels with ease "power1.inOut" over 1.5-3 s.
+- Each step's new part arrives in the first 1.5 s of its step, then holds still. One main move per step. No loops, no repeat, no yoyo.
+- Earlier focus dims (opacity 0.45 or colour ${PALETTE.dim}) instead of vanishing.
+- Never animate display or visibility; never set CSS transform on an element GSAP transforms; for SVG use GSAP x, y, scale, transformOrigin.
+- No Math.random, Date, timers, fetch, requestAnimationFrame, external images or fonts.
+
+Do not write the narration on screen.
 
 Reply with exactly three fenced blocks in this order and nothing else:
 \`\`\`css
-(styles; prefix ids/classes meaningfully)
 \`\`\`
 \`\`\`html
-(the content of #stage)
 \`\`\`
 \`\`\`js
-(tweens only, using tl and S; do not create or register the timeline)
 \`\`\``;
 
-function composeUser(topic, script, timed, total) {
-  const rows = timed
-    .map((s) => `Step ${s.n}  S[${s.n - 1}] = ${s.start}s, ends ${s.end}s\n  says: ${s.say}\n  shows: ${s.show}`)
+function sceneBrief(script, timed, scene) {
+  const others = timed.scenes
+    .filter((s) => s.n !== scene.n)
+    .map((s) => `  Scene ${s.n} "${s.title}": ${s.picture}`)
     .join('\n');
-  return `Topic: ${script.title}\nThe one idea: ${script.idea}\nVideo length: ${total}s.\n\nSteps (the voice is the clock; each step's part appears when it is said):\n${rows}\n\nWrite the three blocks.`;
+  const steps = scene.steps
+    .map((s, i) => `Step ${s.n}  S[${i}] = ${s.start}s (until ${s.end}s)\n  says: ${s.say}\n  shows: ${s.show}`)
+    .join('\n');
+  return `Film: ${script.title}. The one idea: ${script.idea}. Kind: ${script.kind}.
+The other scenes, for context only (do not draw them):
+${others}
+
+DRAW SCENE ${scene.n}: "${scene.title}". Id prefix: s${scene.n}-
+On screen from T0 = ${scene.start}s to T1 = ${scene.end}s.
+Picture: ${scene.picture}
+${steps}
+
+Write the three blocks.`;
 }
 
 function blocks(reply) {
@@ -154,8 +208,57 @@ function blocks(reply) {
   return { css: get('css'), html: get('html'), js: get('js') };
 }
 
-function page({ css, html, js }, timed, total) {
-  const starts = JSON.stringify(timed.map((s) => s.start));
+/** Problems we can see without a browser. */
+function staticProblems(script, scene, parts) {
+  const problems = [];
+  const prefix = `s${scene.n}-`;
+  const ids = [...parts.html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  const foreign = ids.filter((id) => !id.startsWith(prefix));
+  if (foreign.length) problems.push(`ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
+  if (script.kind === 'maths' && !/data-tex=/.test(parts.html)) {
+    problems.push('this is a maths scene: write every equation as an element with data-tex="LaTeX" and no text inside');
+  }
+  const plainFraction = parts.html.match(/>[^<]*\b\d*[a-z]?\s*\)?\s*\/\s*\(?[a-z0-9]/i);
+  if (script.kind === 'maths' && plainFraction) {
+    problems.push(`a fraction is written as plain text ("${plainFraction[0].slice(1, 40)}"); use data-tex`);
+  }
+  if (/repeat\s*:\s*-1|Math\.random|Date\.now|setTimeout|setInterval|requestAnimationFrame/.test(parts.js)) {
+    problems.push('the animation uses something forbidden (repeat:-1, Math.random, Date, timers or requestAnimationFrame)');
+  }
+  return problems;
+}
+
+function page(timed, drawn, topicTitle) {
+  const css = drawn.map((d) => d.css).join('\n');
+  const sections = timed.scenes
+    .map((s, i) => `<section class="scene" id="scene-${s.n}">\n${drawn[i].html}\n</section>`)
+    .join('\n');
+  const headings = timed.scenes
+    .map((s) => `<h1 class="scene-title" id="title-${s.n}">${s.title.replace(/</g, '&lt;')}</h1>`)
+    .join('\n');
+  const sceneJs = timed.scenes
+    .map(
+      (s, i) => `  // scene ${s.n}
+  (function (tl, S, T0, T1) {
+${drawn[i].js}
+  })(tl, ${JSON.stringify(s.steps.map((st) => st.start))}, ${s.start}, ${s.end});`,
+    )
+    .join('\n');
+  const sceneSwitches = timed.scenes
+    .map((s, i) => {
+      const first = i === 0;
+      const last = i === timed.scenes.length - 1;
+      return [
+        first
+          ? `  tl.fromTo('#scene-1, #title-1', { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);`
+          : `  tl.fromTo('#scene-${s.n}, #title-${s.n}', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.inOut' }, ${s.start + 0.2});`,
+        last
+          ? ''
+          : `  tl.fromTo('#scene-${s.n}, #title-${s.n}', { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power3.in' }, ${s.end - 0.3});`,
+      ].join('\n');
+    })
+    .join('\n');
+  const total = timed.total;
   return `<!doctype html>
 <html>
 <head>
@@ -167,13 +270,19 @@ function page({ css, html, js }, timed, total) {
   html, body { margin: 0; background: ${PALETTE.ground}; }
   #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: ${PALETTE.ground}; }
   #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: ${PALETTE.ink}; }
+  .scene { position: absolute; inset: 0; }
+  .topic { position: absolute; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: ${PALETTE.tealText}; }
+  .scene-title { position: absolute; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: ${PALETTE.ink}; }
+  .katex { color: inherit; }
 ${css}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="1920" data-height="1080">
   <div id="stage">
-${html}
+<p class="topic" id="topic">${topicTitle.replace(/</g, '&lt;')}</p>
+${headings}
+${sections}
   </div>
 </div>
 <script>
@@ -182,11 +291,12 @@ ${html}
     katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false });
   });
   const tl = gsap.timeline({ paused: true });
-  const S = ${starts};
-  S.forEach(function (t, i) { tl.addLabel('step-' + (i + 1), t); });
-  // ── model-written tweens ──
-${js}
-  // ── end ──
+${timed.scenes
+  .slice(1)
+  .map((s) => `  gsap.set('#scene-${s.n}, #title-${s.n}', { opacity: 0 });`)
+  .join('\n')}
+${sceneSwitches}
+${sceneJs}
   tl.set({}, {}, ${total});
   window.__timelines["main"] = tl;
 </script>
@@ -195,94 +305,226 @@ ${js}
 `;
 }
 
-/** Pull the findings out of `check --json`, whatever its exact shape. */
-function findings(raw) {
+// ── 3. Check ────────────────────────────────────────────────────────────────
+
+function parseFindings(raw) {
   let data;
   try {
     data = JSON.parse(raw);
   } catch {
-    return { ok: false, list: [raw.slice(0, 3000)] };
+    return [{ severity: 'error', code: 'unparsed', message: raw.slice(0, 1500) }];
   }
   const list = [];
   const walk = (v) => {
     if (Array.isArray(v)) return v.forEach(walk);
     if (v && typeof v === 'object') {
-      const msg = v.message ?? v.msg;
-      const code = v.code ?? v.rule ?? v.id;
-      const sev = v.severity ?? v.level;
-      if (typeof msg === 'string' && (code || sev)) {
-        const fix = v.fix ?? v.Fix ?? v.suggestion;
-        list.push(`[${sev ?? '?'}] ${code ?? ''} ${msg}${v.selector ? ` (${v.selector})` : ''}${v.time != null ? ` at ${v.time}s` : ''}${fix ? ` Fix: ${typeof fix === 'string' ? fix : JSON.stringify(fix)}` : ''}`);
+      const message = v.message ?? v.msg;
+      if (typeof message === 'string' && (v.code || v.rule || v.severity || v.level)) {
+        list.push({ ...v, severity: String(v.severity ?? v.level ?? 'error').toLowerCase(), code: v.code ?? v.rule ?? '', message });
         return;
       }
       Object.values(v).forEach(walk);
     }
   };
   walk(data);
-  const ok = data.ok ?? !list.some((f) => /^\[(error|fatal)/i.test(f));
-  return { ok, list: [...new Set(list)] };
+  return list;
 }
 
-async function check(dir) {
+async function check(dir, round) {
+  let raw;
   try {
-    const { stdout } = await run('npx', ['--yes', 'hyperframes', 'check', '--json'], {
+    ({ stdout: raw } = await run('npx', ['--yes', 'hyperframes', 'check', '--json'], {
       cwd: dir,
       maxBuffer: 32 * 1024 * 1024,
-      timeout: 240_000,
-    });
-    return findings(stdout);
+      timeout: 300_000,
+    }));
   } catch (error) {
-    return findings(String(error.stdout || error.message));
+    raw = String(error.stdout || error.message);
   }
+  await fs.writeFile(path.join(dir, `check-${round}.json`), raw);
+  return parseFindings(raw);
 }
+
+function elementText(html, id) {
+  const m = html.match(new RegExp(`id="${id}"[^>]*>([^<]{0,60})`));
+  const tex = html.match(new RegExp(`id="${id}"[^>]*data-tex="([^"]{0,60})`));
+  return (m?.[1] || tex?.[1] || '').trim();
+}
+
+/** The findings that belong to one scene, written so the model can act on them. */
+function sceneFindings(findings, scene, parts) {
+  const prefix = `#s${scene.n}-`;
+  const mine = findings.filter((f) => {
+    if (f.severity === 'info') return false;
+    const text = JSON.stringify(f);
+    if (text.includes(prefix)) return true;
+    const t = Number(f.time ?? f.at);
+    return !text.match(/#s\d-/) && Number.isFinite(t) && t >= scene.start && t < scene.end;
+  });
+  const lines = mine.map((f) => {
+    const ids = [...new Set((JSON.stringify(f).match(/#s\d-[\w-]+/g) ?? []).map((s) => s.slice(1)))];
+    const named = ids.map((id) => `${id}${elementText(parts.html, id) ? ` ("${elementText(parts.html, id)}")` : ''}`);
+    const when = f.time ?? f.at;
+    const fix = typeof f.fix === 'string' ? ` Fix: ${f.fix}` : '';
+    return `- [${f.severity}] ${f.code}: ${f.message}${named.length ? ` Elements: ${named.join(' and ')}.` : ''}${when != null ? ` At ${when}s.` : ''}${fix}`;
+  });
+  return [...new Set(lines)];
+}
+
+const FIX_HINTS = `How to fix:
+- content_overlap: move one of the two labels to free space (keep it next to its part, with a leader line), or dim/remove the label from an earlier step before the new one arrives. Never shrink text below 28px.
+- canvas_overflow / container_overflow: pull the element inside x 100..1820, y 200..1000.
+- contrast: use ink ${PALETTE.ink}, teal text ${PALETTE.tealText} or focus ${PALETTE.coral} for text; never teal ${PALETTE.teal} or yellow for text.
+- line_unread / dead_stretch: give text more time on screen, or add one small move in the long still stretch.`;
+
+// ── 4. Look (image models) ──────────────────────────────────────────────────
+
+async function snapshot(dir, times, out) {
+  await run('npx', ['--yes', 'hyperframes', 'snapshot', '--at', times.join(','), '--no-end', '--describe', 'false', '-o', out], {
+    cwd: dir,
+    maxBuffer: 32 * 1024 * 1024,
+    timeout: 300_000,
+  });
+  return (await fs.readdir(path.join(dir, out))).filter((f) => f.endsWith('.png')).sort();
+}
+
+async function lookAndFix(dir, script, timed, scene, parts) {
+  const times = scene.steps.map((s) => Math.max(s.start + 0.2, s.end - 0.4).toFixed(1));
+  const files = await snapshot(dir, times, `look-${scene.n}`);
+  const images = await Promise.all(
+    files.map(async (f) => ({
+      type: 'image_url',
+      image_url: { url: `data:image/png;base64,${(await fs.readFile(path.join(dir, `look-${scene.n}`, f))).toString('base64')}` },
+    })),
+  );
+  if (!KEY) return parts;
+  const res = await fetch(`${BASE.replace(/\/$/, '')}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY}` },
+    body: JSON.stringify({
+      model: MODEL,
+      temperature: 0.3,
+      max_tokens: 8000,
+      messages: [
+        { role: 'system', content: DRAW_SYSTEM },
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'text',
+              text: `${sceneBrief(script, timed, scene)}\n\nYour current blocks:\n\`\`\`css\n${parts.css}\`\`\`\n\`\`\`html\n${parts.html}\`\`\`\n\`\`\`js\n${parts.js}\`\`\`\n\nThe images are this scene at the end of each step, in order. Look at them as a strict art director: overlapping or crowded labels, text over lines, things off the edge, a drawing too small, something that does not read as what it is. Fix every problem you see and reply with the three corrected blocks.`,
+            },
+            ...images,
+          ],
+        },
+      ],
+    }),
+  });
+  if (!res.ok) throw new Error(`Vision HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const data = await res.json();
+  usage.calls++;
+  usage.input += data.usage?.prompt_tokens ?? 0;
+  usage.output += data.usage?.completion_tokens ?? 0;
+  return blocks(data.choices[0].message.content ?? '');
+}
+
+// ── The run ─────────────────────────────────────────────────────────────────
 
 async function makeTopic(slug) {
   const topic = TOPICS[slug];
   const dir = path.join(OUT, slug);
+  await fs.rm(dir, { recursive: true, force: true });
   await fs.mkdir(dir, { recursive: true });
   const log = [];
   const t0 = Date.now();
 
-  const script = extractJson(await chat(SCRIPT_SYSTEM, `Topic: ${topic.title}\n${topic.request}\nReply with the JSON only.`, 3000));
-  const timed = timeSteps(script.steps);
-  const total = Math.ceil(timed.at(-1).end + 1.5);
-  await fs.writeFile(path.join(dir, 'script.json'), JSON.stringify({ ...script, steps: timed, total }, null, 2));
-  log.push(`script: ${timed.length} steps, ${total}s`);
-
-  let user = composeUser(topic, script, timed, total);
-  let reply = '';
-  let result = { ok: false, list: [] };
-  for (let round = 1; round <= MAX_ROUNDS; round++) {
-    reply = await chat(COMPOSE_SYSTEM, user);
-    let parts;
+  // 1. Script, with its own small repair loop.
+  let script;
+  let prompt = `Topic: ${topic.title}\n${topic.request}\nReply with the JSON only.`;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const reply = await chat(SCRIPT_SYSTEM, prompt, 3000);
     try {
-      parts = blocks(reply);
+      script = extractJson(reply);
+      const problems = scriptProblems(script);
+      if (!problems.length) break;
+      log.push(`script attempt ${attempt}: ${problems.join('; ')}`);
+      prompt = `Topic: ${topic.title}\n${topic.request}\n\nYour previous plan:\n${reply}\n\nProblems:\n${problems.map((p) => `- ${p}`).join('\n')}\nReply with the corrected JSON only.`;
     } catch (error) {
-      log.push(`round ${round}: ${error.message}`);
-      user = `${composeUser(topic, script, timed, total)}\n\nYour previous reply could not be used: ${error.message}. Reply with exactly the three fenced blocks.`;
-      continue;
+      log.push(`script attempt ${attempt}: ${error.message}`);
     }
-    await fs.writeFile(path.join(dir, 'index.html'), page(parts, timed, total));
-    result = await check(dir);
-    log.push(`round ${round}: check ${result.ok ? 'passed' : 'failed'}, ${result.list.length} findings`);
-    await fs.writeFile(path.join(dir, `check-${round}.txt`), result.list.join('\n'));
-    const serious = result.list.filter((f) => !/^\[info/i.test(f));
-    if (result.ok && serious.length === 0) break;
-    if (round === MAX_ROUNDS) break;
-    user = `${composeUser(topic, script, timed, total)}\n\nYour previous three blocks:\n${reply}\n\nHyperFrames check reported:\n${serious
-      .slice(0, 25)
-      .map((f) => `- ${f}`)
-      .join('\n')}\n\nFix every error and every warning you can (keep the same drawing and timing). Reply with the three corrected fenced blocks.`;
+  }
+  const timed = timeScript(script);
+  await fs.writeFile(path.join(dir, 'script.json'), JSON.stringify({ ...script, timed }, null, 2));
+  log.push(`script: ${timed.scenes.length} scenes, ${timed.scenes.reduce((n, s) => n + s.steps.length, 0)} steps, ${timed.total}s, kind ${script.kind}`);
+
+  // 2. Draw every scene (in parallel), with static checks.
+  async function draw(scene, extra = '') {
+    let user = sceneBrief(script, timed, scene) + extra;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const reply = await chat(DRAW_SYSTEM, user);
+      try {
+        const parts = blocks(reply);
+        const problems = staticProblems(script, scene, parts);
+        if (!problems.length || attempt === 3) return parts;
+        user = `${sceneBrief(script, timed, scene)}\n\nYour previous blocks:\n${reply}\n\nProblems:\n${problems.map((p) => `- ${p}`).join('\n')}\nReply with the three corrected blocks.`;
+      } catch (error) {
+        user = `${sceneBrief(script, timed, scene)}\n\nYour previous reply could not be used: ${error.message}. Reply with exactly the three fenced blocks.`;
+      }
+    }
+    throw new Error(`scene ${scene.n} could not be drawn`);
+  }
+  const drawn = await Promise.all(timed.scenes.map((s) => draw(s)));
+
+  // 3. Check, and send each scene only its own problems.
+  for (let round = 1; round <= MAX_ROUNDS; round++) {
+    await fs.writeFile(path.join(dir, 'index.html'), page(timed, drawn, topic.title));
+    const findings = await check(dir, round);
+    const errors = findings.filter((f) => f.severity === 'error').length;
+    const warnings = findings.filter((f) => f.severity === 'warning').length;
+    const perScene = timed.scenes.map((s, i) => sceneFindings(findings, s, drawn[i]));
+    await fs.writeFile(
+      path.join(dir, `check-${round}.txt`),
+      perScene.map((lines, i) => `## scene ${i + 1}\n${lines.join('\n')}`).join('\n\n'),
+    );
+    log.push(`round ${round}: ${errors} errors, ${warnings} warnings (by scene: ${perScene.map((l) => l.length).join('/')})`);
+    if (perScene.every((l) => l.length === 0) || round === MAX_ROUNDS) break;
+    await Promise.all(
+      timed.scenes.map(async (scene, i) => {
+        if (!perScene[i].length) return;
+        const reply = await chat(
+          DRAW_SYSTEM,
+          `${sceneBrief(script, timed, scene)}\n\nYour current blocks:\n\`\`\`css\n${drawn[i].css}\`\`\`\n\`\`\`html\n${drawn[i].html}\`\`\`\n\`\`\`js\n${drawn[i].js}\`\`\`\n\nHyperFrames check found these problems in this scene:\n${perScene[i]
+            .slice(0, 20)
+            .join('\n')}\n\n${FIX_HINTS}\n\nKeep the same drawing and timing; fix every problem. Reply with the three corrected blocks.`,
+        );
+        try {
+          drawn[i] = blocks(reply);
+        } catch {
+          // keep the previous version
+        }
+      }),
+    );
   }
 
-  const at = timed.map((s) => Math.max(s.start + 0.2, s.end - 0.4).toFixed(1)).join(',');
+  // 4. Look (image models only).
+  if (VISION) {
+    for (const [i, scene] of timed.scenes.entries()) {
+      try {
+        drawn[i] = await lookAndFix(dir, script, timed, scene, drawn[i]);
+      } catch (error) {
+        log.push(`look scene ${scene.n} failed: ${error.message}`);
+      }
+    }
+    await fs.writeFile(path.join(dir, 'index.html'), page(timed, drawn, topic.title));
+    const findings = await check(dir, 'after-look');
+    log.push(`after look: ${findings.filter((f) => f.severity === 'error').length} errors`);
+  }
+
+  // 5. Snapshots at the end of every step.
+  const at = timed.scenes.flatMap((s) => s.steps.map((st) => Math.max(st.start + 0.2, st.end - 0.4).toFixed(1)));
   try {
-    await run('npx', ['--yes', 'hyperframes', 'snapshot', '--at', at, '--no-end', '--describe', 'false', '-o', 'shots'], {
-      cwd: dir,
-      maxBuffer: 32 * 1024 * 1024,
-      timeout: 300_000,
-    });
-    log.push(`snapshots at ${at}`);
+    await snapshot(dir, at, 'shots');
+    log.push(`snapshots at ${at.join(',')}`);
   } catch (error) {
     log.push(`snapshot failed: ${String(error.stderr || error.message).slice(0, 400)}`);
   }
@@ -300,7 +542,7 @@ for (const slug of wanted) {
   try {
     await makeTopic(slug);
   } catch (error) {
-    console.error(`\n== ${slug} failed: ${error.message}`);
+    console.error(`\n== ${slug} failed: ${error.stack || error.message}`);
   }
 }
-console.log(`\nmodel ${MODEL}: ${usage.calls} calls, ${usage.input} input tokens, ${usage.output} output tokens`);
+console.log(`\nmodel ${MODEL}${VISION ? ' (vision review on)' : ''}: ${usage.calls} calls, ${usage.input} input tokens, ${usage.output} output tokens`);
