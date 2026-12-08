@@ -18,7 +18,7 @@ export const TOPICS: { slug: string; request: VideoRequest }[] = [
       topic: 'Partial fractions with two linear factors',
       level: 'A-level maths',
       context:
-        'Split (5x + 1) / ((x - 1)(x + 2)) into partial fractions. Show the identity A/(x - 1) + B/(x + 2), multiply out, use x = 1 to find A = 2 and x = -2 to find B = 3, and end on the answer 2/(x - 1) + 3/(x + 2).',
+        'Split (5x + 1) / ((x - 1)(x + 2)) into partial fractions. Show the identity A/(x - 1) + B/(x + 2), multiply out, use x = 1 to find A = 2 and x = -2 to find B = 3, end on the answer 2/(x - 1) + 3/(x + 2), then build the graph of y = (5x + 1)/((x - 1)(x + 2)) step by step: the asymptotes x = 1 and x = -2, where it crosses the axes (x = -1/5 and y = -1/2), then trace the curve.',
       language: 'English',
     },
   },
