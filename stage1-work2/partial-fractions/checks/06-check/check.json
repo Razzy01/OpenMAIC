@@ -1,0 +1,571 @@
+{
+  "ok": false,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 642 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/tmp/visualise-c0qE3m/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 7,
+    "warningCount": 3,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "text_box_overflow",
+        "severity": "error",
+        "time": 97.7,
+        "selector": "span.mbin",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 496.19,
+          "top": 560.05,
+          "right": 550.78,
+          "bottom": 642.05,
+          "width": 54.59,
+          "height": 82
+        },
+        "containerSelector": "#s3-l3",
+        "text": "+",
+        "fixHint": "Text is 55px x 82px inside 974px x 162px and overflows by up to 15px; increase the container height to at least ~177px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 192,
+          "top": 574.83,
+          "right": 1166.42,
+          "bottom": 737.25,
+          "width": 974.42,
+          "height": 162.42
+        },
+        "overflow": {
+          "top": 14.78
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 496.19,
+          "y": 560.05,
+          "width": 54.59,
+          "height": 82
+        },
+        "firstSeen": 97.7,
+        "lastSeen": 104.1,
+        "occurrences": 2
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 136.426,
+        "selector": "span.mopen",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 592,
+          "top": 499,
+          "right": 610.83,
+          "bottom": 556,
+          "width": 18.83,
+          "height": 57
+        },
+        "containerSelector": "span.mord.mathnormal",
+        "text": "(",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 592,
+          "y": 499,
+          "width": 18.83,
+          "height": 57
+        },
+        "firstSeen": 136.426,
+        "lastSeen": 186.688,
+        "occurrences": 167
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 136.426,
+        "selector": "span.mord",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 610.83,
+          "top": 499,
+          "right": 648.48,
+          "bottom": 556,
+          "width": 37.66,
+          "height": 57
+        },
+        "containerSelector": "span.mrel",
+        "text": "−",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 610.83,
+          "y": 499,
+          "width": 37.66,
+          "height": 57
+        },
+        "firstSeen": 136.426,
+        "lastSeen": 186.688,
+        "occurrences": 167
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 136.426,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 648.48,
+          "top": 507,
+          "right": 672.2,
+          "bottom": 553,
+          "width": 23.72,
+          "height": 46
+        },
+        "containerSelector": "span.mord",
+        "text": "f",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 648.48,
+          "y": 507,
+          "width": 23.72,
+          "height": 46
+        },
+        "firstSeen": 136.426,
+        "lastSeen": 186.688,
+        "occurrences": 167
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 136.426,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 677.41,
+          "top": 507,
+          "right": 699.23,
+          "bottom": 553,
+          "width": 21.83,
+          "height": 46
+        },
+        "containerSelector": "span.mord",
+        "text": "r",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 677.41,
+          "y": 507,
+          "width": 21.83,
+          "height": 46
+        },
+        "firstSeen": 136.426,
+        "lastSeen": 186.688,
+        "occurrences": 167
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 136.426,
+        "selector": "span.mord.mathnormal",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 700.58,
+          "top": 507,
+          "right": 726.19,
+          "bottom": 553,
+          "width": 25.61,
+          "height": 46
+        },
+        "containerSelector": "span.mord",
+        "text": "a",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 700.58,
+          "y": 507,
+          "width": 25.61,
+          "height": 46
+        },
+        "firstSeen": 136.426,
+        "lastSeen": 186.688,
+        "occurrences": 167
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 147.04,
+        "selector": "#s4-graph-axes > text:nth-of-type(6)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1391.65,
+          "top": 588,
+          "right": 1406.55,
+          "bottom": 617,
+          "width": 14.89,
+          "height": 29
+        },
+        "containerSelector": "span.mord",
+        "text": "6",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1391.65,
+          "y": 588,
+          "width": 14.89,
+          "height": 29
+        },
+        "firstSeen": 147.04,
+        "lastSeen": 186.688,
+        "occurrences": 132
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 40.3,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 160,
+          "top": 430,
+          "right": 1560,
+          "bottom": 1437.25,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "containerSelector": "#s2-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 160,
+          "top": 430,
+          "right": 1560,
+          "bottom": 970,
+          "width": 1400,
+          "height": 540
+        },
+        "overflow": {
+          "bottom": 467.25
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160,
+          "y": 430,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "firstSeen": 40.3,
+        "lastSeen": 48.4,
+        "occurrences": 2
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 82,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 180,
+          "top": 470,
+          "right": 1740,
+          "bottom": 1029.73,
+          "width": 1560,
+          "height": 559.73
+        },
+        "containerSelector": "#s3-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 180,
+          "top": 470,
+          "right": 1740,
+          "bottom": 930,
+          "width": 1560,
+          "height": 460
+        },
+        "overflow": {
+          "bottom": 99.73
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 180,
+          "y": 470,
+          "width": 1560,
+          "height": 559.73
+        },
+        "firstSeen": 82,
+        "lastSeen": 88.3,
+        "occurrences": 2
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 97.7,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 180,
+          "top": 367,
+          "right": 1740,
+          "bottom": 926.73,
+          "width": 1560,
+          "height": 559.73
+        },
+        "containerSelector": "#s3-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 180,
+          "top": 470,
+          "right": 1740,
+          "bottom": 930,
+          "width": 1560,
+          "height": 460
+        },
+        "overflow": {
+          "top": 103
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 180,
+          "y": 367,
+          "width": 1560,
+          "height": 559.73
+        },
+        "firstSeen": 97.7,
+        "lastSeen": 104.1,
+        "occurrences": 2
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 57.3,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 160,
+          "top": 352,
+          "right": 1560,
+          "bottom": 1359.25,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "containerSelector": "#s2-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 160,
+          "top": 430,
+          "right": 1560,
+          "bottom": 970,
+          "width": 1400,
+          "height": 540
+        },
+        "overflow": {
+          "top": 78,
+          "bottom": 389.25
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160,
+          "y": 352,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "firstSeen": 57.3,
+        "lastSeen": 57.3,
+        "occurrences": 1
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 66.3,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 160,
+          "top": 39.85,
+          "right": 1560,
+          "bottom": 1047.1,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "containerSelector": "#s2-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 160,
+          "top": 430,
+          "right": 1560,
+          "bottom": 970,
+          "width": 1400,
+          "height": 540
+        },
+        "overflow": {
+          "top": 390.15,
+          "bottom": 77.1
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160,
+          "y": 39.85,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "firstSeen": 66.3,
+        "lastSeen": 66.3,
+        "occurrences": 1
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 72.2,
+        "selector": "div.work-roll",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 160,
+          "top": -41,
+          "right": 1560,
+          "bottom": 966.25,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "containerSelector": "#s2-work",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 160,
+          "top": 430,
+          "right": 1560,
+          "bottom": 970,
+          "width": 1400,
+          "height": 540
+        },
+        "overflow": {
+          "top": 471
+        },
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160,
+          "y": -41,
+          "width": 1400,
+          "height": 1007.25
+        },
+        "firstSeen": 72.2,
+        "lastSeen": 72.2,
+        "occurrences": 1
+      }
+    ],
+    "duration": 187,
+    "samples": [
+      10.9,
+      22.9,
+      31.4,
+      40.3,
+      48.4,
+      57.3,
+      66.3,
+      72.2,
+      82,
+      88.3,
+      97.7,
+      104.1,
+      114.3,
+      124.1,
+      135.2,
+      145.9,
+      154.9,
+      166.4,
+      175.4,
+      184.3
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 13,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      10.9,
+      48.4,
+      88.3,
+      135.2,
+      184.3
+    ],
+    "checked": 291,
+    "passed": 291
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.107",
+    "latestVersion": "0.10.23",
+    "updateAvailable": true
+  }
+}

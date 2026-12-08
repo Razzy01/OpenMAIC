@@ -1,0 +1,292 @@
+{
+  "title": "Partial Fractions with Two Linear Factors",
+  "idea": "A rational expression with two distinct linear factors can be split into partial fractions by solving for the constants, and this split reveals the graph's asymptotes and intercepts.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Setting Up the Identity",
+      "picture": "The equation (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) is written on a whiteboard, with the left-hand side on the left and the right-hand side on the right. Below, space is left for multiplying out.",
+      "steps": [
+        {
+          "say": "We want to split five x plus one over x minus one times x plus two into two simpler fractions.",
+          "show": "The expression (5x + 1)/((x - 1)(x + 2)) is written on the left."
+        },
+        {
+          "say": "We write it as A over x minus one plus B over x plus two, where A and B are constants to find.",
+          "show": "The identity (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) is written."
+        },
+        {
+          "say": "Multiply both sides by x minus one times x plus two to clear the denominators.",
+          "show": "The equation becomes (5x + 1) = A(x + 2) + B(x - 1)."
+        }
+      ]
+    },
+    {
+      "title": "Finding A and B",
+      "picture": "The equation (5x + 1) = A(x + 2) + B(x - 1) is shown prominently. There are two highlighted boxes for A and B, and space to substitute values.",
+      "steps": [
+        {
+          "say": "To find A, choose x equals one, because that makes the B term zero.",
+          "show": "The equation (5x + 1) = A(x + 2) + B(x - 1) is shown, with x = 1 noted."
+        },
+        {
+          "say": "Substitute x equals one: the left side becomes six, and the B term vanishes.",
+          "show": "Substituting x = 1 gives 5(1) + 1 = A(1 + 2) + B(0), so 6 = 3A."
+        },
+        {
+          "say": "So A equals two. Now choose x equals minus two to make the A term zero.",
+          "show": "A = 2 is written. The equation is shown again with x = -2 noted."
+        },
+        {
+          "say": "Substitute x equals minus two: the left side becomes minus nine, and the A term vanishes.",
+          "show": "Substituting x = -2 gives 5(-2) + 1 = A(0) + B(-2 - 1), so -9 = -3B."
+        },
+        {
+          "say": "So B equals three. We have found both constants.",
+          "show": "B = 3 is written."
+        }
+      ]
+    },
+    {
+      "title": "The Answer and a Check",
+      "picture": "The partial fraction decomposition is written: (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2). Below, space for a quick check by combining.",
+      "steps": [
+        {
+          "say": "So the partial fractions are two over x minus one plus three over x plus two.",
+          "show": "The final answer is written: (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2)."
+        },
+        {
+          "say": "To check, combine the right side over a common denominator.",
+          "show": "The right side is written as [2(x + 2) + 3(x - 1)] / [(x - 1)(x + 2)]."
+        },
+        {
+          "say": "Simplify the numerator: two x plus four plus three x minus three gives five x plus one.",
+          "show": "The numerator simplifies to 5x + 1, giving (5x + 1)/((x - 1)(x + 2))."
+        },
+        {
+          "say": "This matches the original, so our partial fractions are correct.",
+          "show": "A tick mark and the conclusion: the decomposition is correct."
+        }
+      ]
+    },
+    {
+      "title": "Graphing the Function",
+      "picture": "A coordinate grid with axes. The curve y = (5x + 1)/((x - 1)(x + 2)) will be built. The partial fractions 2/(x - 1) + 3/(x + 2) are noted in the corner.",
+      "steps": [
+        {
+          "say": "Now let's graph y equals five x plus one over x minus one times x plus two.",
+          "show": "The axes are drawn, and the equation y = (5x + 1)/((x - 1)(x + 2)) is written."
+        },
+        {
+          "say": "The denominator is zero at x equals one and x equals minus two, so these are vertical asymptotes.",
+          "show": "Dashed vertical lines are drawn at x = 1 and x = -2."
+        },
+        {
+          "say": "To find the y-intercept, set x equals zero: y equals one over minus one times two, which is minus one half.",
+          "show": "The point (0, -1/2) is plotted and labeled."
+        },
+        {
+          "say": "To find the x-intercept, set y equals zero: five x plus one equals zero, so x equals minus one fifth.",
+          "show": "The point (-1/5, 0) is plotted and labeled."
+        },
+        {
+          "say": "As x goes to infinity, y goes to zero, so the x-axis is a horizontal asymptote.",
+          "show": "The x-axis is indicated as a horizontal asymptote, with arrows showing the curve approaching it."
+        },
+        {
+          "say": "Now we trace the curve: for x less than minus two, it comes from below the x-axis, goes up through the x-intercept.",
+          "show": "A curve is drawn for x < -2, passing through (-1/5, 0) and approaching the asymptotes."
+        },
+        {
+          "say": "Between x equals minus two and x equals one, the curve goes down through the y-intercept.",
+          "show": "The curve is drawn between x = -2 and x = 1, passing through (0, -1/2)."
+        },
+        {
+          "say": "For x greater than one, the curve comes from above and approaches the x-axis from above.",
+          "show": "The curve is drawn for x > 1, approaching the horizontal asymptote from above."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Setting Up the Identity",
+        "picture": "The equation (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) is written on a whiteboard, with the left-hand side on the left and the right-hand side on the right. Below, space is left for multiplying out.",
+        "start": 0,
+        "end": 31.8,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We want to split five x plus one over x minus one times x plus two into two simpler fractions.",
+            "show": "The expression (5x + 1)/((x - 1)(x + 2)) is written on the left.",
+            "start": 0.6,
+            "end": 11.3
+          },
+          {
+            "n": 2,
+            "say": "We write it as A over x minus one plus B over x plus two, where A and B are constants to find.",
+            "show": "The identity (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) is written.",
+            "start": 11.3,
+            "end": 23.3
+          },
+          {
+            "n": 3,
+            "say": "Multiply both sides by x minus one times x plus two to clear the denominators.",
+            "show": "The equation becomes (5x + 1) = A(x + 2) + B(x - 1).",
+            "start": 23.3,
+            "end": 31.8
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Finding A and B",
+        "picture": "The equation (5x + 1) = A(x + 2) + B(x - 1) is shown prominently. There are two highlighted boxes for A and B, and space to substitute values.",
+        "start": 31.8,
+        "end": 72.6,
+        "steps": [
+          {
+            "n": 4,
+            "say": "To find A, choose x equals one, because that makes the B term zero.",
+            "show": "The equation (5x + 1) = A(x + 2) + B(x - 1) is shown, with x = 1 noted.",
+            "start": 32.6,
+            "end": 40.7
+          },
+          {
+            "n": 5,
+            "say": "Substitute x equals one: the left side becomes six, and the B term vanishes.",
+            "show": "Substituting x = 1 gives 5(1) + 1 = A(1 + 2) + B(0), so 6 = 3A.",
+            "start": 40.7,
+            "end": 48.8
+          },
+          {
+            "n": 6,
+            "say": "So A equals two. Now choose x equals minus two to make the A term zero.",
+            "show": "A = 2 is written. The equation is shown again with x = -2 noted.",
+            "start": 48.8,
+            "end": 57.7
+          },
+          {
+            "n": 7,
+            "say": "Substitute x equals minus two: the left side becomes minus nine, and the A term vanishes.",
+            "show": "Substituting x = -2 gives 5(-2) + 1 = A(0) + B(-2 - 1), so -9 = -3B.",
+            "start": 57.7,
+            "end": 66.7
+          },
+          {
+            "n": 8,
+            "say": "So B equals three. We have found both constants.",
+            "show": "B = 3 is written.",
+            "start": 66.7,
+            "end": 72.6
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "The Answer and a Check",
+        "picture": "The partial fraction decomposition is written: (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2). Below, space for a quick check by combining.",
+        "start": 72.6,
+        "end": 104.5,
+        "steps": [
+          {
+            "n": 9,
+            "say": "So the partial fractions are two over x minus one plus three over x plus two.",
+            "show": "The final answer is written: (5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2).",
+            "start": 73.4,
+            "end": 82.4
+          },
+          {
+            "n": 10,
+            "say": "To check, combine the right side over a common denominator.",
+            "show": "The right side is written as [2(x + 2) + 3(x - 1)] / [(x - 1)(x + 2)].",
+            "start": 82.4,
+            "end": 88.7
+          },
+          {
+            "n": 11,
+            "say": "Simplify the numerator: two x plus four plus three x minus three gives five x plus one.",
+            "show": "The numerator simplifies to 5x + 1, giving (5x + 1)/((x - 1)(x + 2)).",
+            "start": 88.7,
+            "end": 98.1
+          },
+          {
+            "n": 12,
+            "say": "This matches the original, so our partial fractions are correct.",
+            "show": "A tick mark and the conclusion: the decomposition is correct.",
+            "start": 98.1,
+            "end": 104.5
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Graphing the Function",
+        "picture": "A coordinate grid with axes. The curve y = (5x + 1)/((x - 1)(x + 2)) will be built. The partial fractions 2/(x - 1) + 3/(x + 2) are noted in the corner.",
+        "start": 104.5,
+        "end": 186.2,
+        "steps": [
+          {
+            "n": 13,
+            "say": "Now let's graph y equals five x plus one over x minus one times x plus two.",
+            "show": "The axes are drawn, and the equation y = (5x + 1)/((x - 1)(x + 2)) is written.",
+            "start": 105.3,
+            "end": 114.7
+          },
+          {
+            "n": 14,
+            "say": "The denominator is zero at x equals one and x equals minus two, so these are vertical asymptotes.",
+            "show": "Dashed vertical lines are drawn at x = 1 and x = -2.",
+            "start": 114.7,
+            "end": 124.5
+          },
+          {
+            "n": 15,
+            "say": "To find the y-intercept, set x equals zero: y equals one over minus one times two, which is minus one half.",
+            "show": "The point (0, -1/2) is plotted and labeled.",
+            "start": 124.5,
+            "end": 135.6
+          },
+          {
+            "n": 16,
+            "say": "To find the x-intercept, set y equals zero: five x plus one equals zero, so x equals minus one fifth.",
+            "show": "The point (-1/5, 0) is plotted and labeled.",
+            "start": 135.6,
+            "end": 146.3
+          },
+          {
+            "n": 17,
+            "say": "As x goes to infinity, y goes to zero, so the x-axis is a horizontal asymptote.",
+            "show": "The x-axis is indicated as a horizontal asymptote, with arrows showing the curve approaching it.",
+            "start": 146.3,
+            "end": 155.3
+          },
+          {
+            "n": 18,
+            "say": "Now we trace the curve: for x less than minus two, it comes from below the x-axis, goes up through the x-intercept.",
+            "show": "A curve is drawn for x < -2, passing through (-1/5, 0) and approaching the asymptotes.",
+            "start": 155.3,
+            "end": 166.8
+          },
+          {
+            "n": 19,
+            "say": "Between x equals minus two and x equals one, the curve goes down through the y-intercept.",
+            "show": "The curve is drawn between x = -2 and x = 1, passing through (0, -1/2).",
+            "start": 166.8,
+            "end": 175.8
+          },
+          {
+            "n": 20,
+            "say": "For x greater than one, the curve comes from above and approaches the x-axis from above.",
+            "show": "The curve is drawn for x > 1, approaching the horizontal asymptote from above.",
+            "start": 175.8,
+            "end": 184.7
+          }
+        ]
+      }
+    ],
+    "total": 187
+  }
+}

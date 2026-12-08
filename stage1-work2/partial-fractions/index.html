@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+
+  .work { position: absolute; overflow: hidden; }
+  .work-roll { display: flex; flex-direction: column; gap: 30px; padding: 8px 12px; }
+  .work .line { font-size: 54px; white-space: nowrap; align-self: flex-start; padding: 2px 10px; border-radius: 8px; }
+  [class*="wk-"] { display: inline-block; border-radius: 6px; }
+  .why { margin-left: 44px; font: 600 32px "Inter", sans-serif; color: #D93A17; white-space: nowrap; }
+
+#s1-board { position:absolute; left:100px; top:200px; width:1720px; height:800px; }
+.s1-lbl { font-family: Inter, sans-serif; font-weight: 700; }
+
+#s2-scene { font-family: Inter, sans-serif; }
+#s2-eq-main { position: absolute; left: 200px; top: 250px; width: 1520px; height: 120px; text-align: center; }
+.s2-ansbox { position: absolute; border: 4px solid #022B42; border-radius: 14px; background: #E3EEF2; display: flex; align-items: center; justify-content: center; }
+.s2-ansbox .lab { font-size: 30px; font-weight: 700; color: #0A7466; }
+.s2-anscap { position: absolute; font-size: 30px; font-weight: 700; color: #0A7466; }
+#s2-note-x1 { position: absolute; left: 1180px; top: 400px; font-size: 32px; font-weight: 700; color: #D93A17; }
+#s2-note-xm2 { position: absolute; left: 1180px; top: 470px; font-size: 32px; font-weight: 700; color: #D93A17; }
+#s2-work { left: 160px; width: 1400px; top: 430px; height: 540px; }
+
+#s3-answer-wrap {
+  position: absolute;
+  left: 160px;
+  top: 250px;
+  width: 1600px;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#s3-answer {
+  font-size: 60px;
+  color: #0A7466;
+}
+#s3-tick {
+  position: absolute;
+  left: 1500px;
+  top: 620px;
+  width: 120px;
+  height: 120px;
+}
+#s3-conclude {
+  position: absolute;
+  left: 980px;
+  top: 600px;
+  width: 500px;
+  font-family: "Inter", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #D93A17;
+  text-align: left;
+}
+#s3-check-label {
+  position: absolute;
+  left: 160px;
+  top: 400px;
+  width: 640px;
+  font-family: "Inter", sans-serif;
+  font-size: 32px;
+  color: #5B6B75;
+}
+#s3-work {
+  font-family: "Inter", sans-serif;
+  color: #022B42;
+  left: 180px;
+  top: 470px;
+  width: 1560px;
+  height: 460px;
+}
+#s3-l2 {
+  font-size: 58px;
+}
+#s3-l3 {
+  font-size: 58px;
+}
+
+#s4-note { position:absolute; left:1450px; top:250px; width:360px; font-family:Inter, sans-serif; font-size:30px; line-height:1.5; color:#5B6B75; }
+#s4-title { position:absolute; left:130px; top:210px; font-family:Inter, sans-serif; font-weight:700; font-size:34px; color:#022B42; }
+#s4-eqbox { position:absolute; left:130px; top:262px; width:600px; }
+#s4-graph { position:absolute; left:300px; top:210px; width:1180px; height:760px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="187" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Partial Fractions with Two Linear Factors</p>
+<h1 class="scene-title" id="title-1">Setting Up the Identity</h1>
+<h1 class="scene-title" id="title-2">Finding A and B</h1>
+<h1 class="scene-title" id="title-3">The Answer and a Check</h1>
+<h1 class="scene-title" id="title-4">Graphing the Function</h1>
+<section class="scene" id="scene-1">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+  <rect id="s1-board" x="120" y="220" width="1680" height="740" rx="14" fill="#FBF8F1" stroke="#022B42" stroke-width="4"/>
+  <line id="s1-rule" x1="180" y1="660" x2="1740" y2="660" stroke="#E3EEF2" stroke-width="3"/>
+</svg>
+
+<div id="s1-lhs" data-tex="\dfrac{5x+1}{(x-1)(x+2)}" data-maxw="620" style="position:absolute; left:200px; top:400px; width:620px; font-size:68px"></div>
+
+<div id="s1-eq" data-tex="=" style="position:absolute; left:860px; top:430px; width:60px; font-size:68px"></div>
+
+<div id="s1-rhs" data-tex="\dfrac{A}{x-1}+\dfrac{B}{x+2}" data-maxw="620" style="position:absolute; left:950px; top:400px; width:620px; font-size:68px"></div>
+
+<div class="work" id="s1-work" style="left:200px; top:700px; width:1500px; height:240px">
+  <div class="line" id="s1-l1" data-tex="5x+1 = A(x+2) + B(x-1)"></div>
+</div>
+
+<div id="s1-note1" class="s1-lbl" style="position:absolute; left:200px; top:290px; width:700px; font-size:32px; color:#0A7466">Split into simpler fractions</div>
+
+<div id="s1-note2" class="s1-lbl" style="position:absolute; left:950px; top:290px; width:700px; font-size:32px; color:#0A7466">A and B are constants to find</div>
+
+<div id="s1-note3" class="s1-lbl" style="position:absolute; left:1050px; top:730px; width:650px; font-size:32px; color:#5B6B75">denominators cleared</div>
+
+</section>
+<section class="scene" id="scene-2">
+<div id="s2-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <line id="s2-rule" x1="200" y1="395" x2="1720" y2="395" stroke="#022B42" stroke-width="3" opacity="0.25"/>
+  </svg>
+
+  <div id="s2-eq-main" data-tex="5x + 1 = A(x + 2) + B(x - 1)" data-maxw="1500"></div>
+
+  <div id="s2-note-x1">x = 1</div>
+  <div id="s2-note-xm2">x = −2</div>
+
+  <div id="s2-boxA" class="s2-ansbox" style="left:200px; top:690px; width:300px; height:120px;">
+    <div id="s2-Aeq" data-tex="A = 2"></div>
+  </div>
+  <div id="s2-Acap" class="s2-anscap" style="left:200px; top:830px; width:300px; text-align:center;">A</div>
+
+  <div id="s2-boxB" class="s2-ansbox" style="left:560px; top:690px; width:300px; height:120px;">
+    <div id="s2-Beq" data-tex="B = 3"></div>
+  </div>
+  <div id="s2-Bcap" class="s2-anscap" style="left:560px; top:830px; width:300px; text-align:center;">B</div>
+
+  <div class="work" id="s2-work">
+    <div class="line" id="s2-l1" data-tex="[[e:5x + 1]] = [[r:A(x + 2) + B(x - 1)]]"></div>
+    <div class="line" id="s2-l2" data-from="s2-l1" data-why="put x = 1: the B term becomes 0" data-tex="[[e:5(1) + 1]] = [[r:A(1 + 2) + B(1 - 1)]]"></div>
+    <div class="line" id="s2-l3" data-from="s2-l2" data-tex="[[e:6]] = [[r:3A]]"></div>
+    <div class="line" id="s2-l4" data-from="s2-l3" data-tex="[[a:A]] = 2"></div>
+    <div class="line" id="s2-l5" data-tex="[[e:5x + 1]] = [[r:A(x + 2) + B(x - 1)]]"></div>
+    <div class="line" id="s2-l6" data-from="s2-l5" data-why="put x = −2: the A term becomes 0" data-tex="[[e:5(-2) + 1]] = [[r:A(-2 + 2) + B(-2 - 1)]]"></div>
+    <div class="line" id="s2-l7" data-from="s2-l6" data-tex="[[e:-9]] = [[r:-3B]]"></div>
+    <div class="line" id="s2-l8" data-from="s2-l7" data-tex="[[b:B]] = 3"></div>
+  </div>
+</div>
+
+</section>
+<section class="scene" id="scene-3">
+<section id="s3-scene">
+  <div id="s3-answer-wrap">
+    <div id="s3-answer" data-tex="\dfrac{5x+1}{(x-1)(x+2)} \;=\; \dfrac{2}{x-1} + \dfrac{3}{x+2}" data-maxw="1500"></div>
+  </div>
+
+  <div id="s3-check-label">Check: combine over a common denominator</div>
+
+  <div class="work" id="s3-work">
+    <div class="line" id="s3-l2" data-tex="\dfrac{2}{x-1} + \dfrac{3}{x+2} = \dfrac{[[p:2(x+2)]] + [[q:3(x-1)]]}{(x-1)(x+2)}" data-maxw="1450"></div>
+    <div class="line" id="s3-l3" data-from="s3-l2" data-why="expand the numerator" data-tex="= \dfrac{[[p:2x+4]] + [[q:3x-3]]}{(x-1)(x+2)}" data-maxw="1450"></div>
+    <div class="line" id="s3-l4" data-from="s3-l3" data-why="collect like terms" data-tex="= \dfrac{[[n:5x+1]]}{(x-1)(x+2)}" data-maxw="1450"></div>
+  </div>
+
+  <svg id="s3-tick" viewBox="0 0 120 120">
+    <path id="s3-tick-path" d="M 15 62 L 48 96 L 105 22"
+          fill="none" stroke="#D93A17" stroke-width="10"
+          stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+
+  <div id="s3-conclude">The decomposition is correct</div>
+</section>
+
+</section>
+<section class="scene" id="scene-4">
+<div id="s4-title">y = f(x)</div>
+<div id="s4-eqbox"><div id="s4-eq" data-tex="y = \dfrac{5x+1}{(x-1)(x+2)}" data-maxw="580"></div></div>
+<div id="s4-note"><div id="s4-noteA" data-tex="f(x) = \dfrac{2}{x-1}+\dfrac{3}{x+2}" data-maxw="360"></div></div>
+<div id="s4-graph"></div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const COLORS = {"ground":"#FBF8F1","ink":"#022B42","teal":"#12B8A1","tealText":"#0A7466","coral":"#D93A17","coralFill":"#EE4623","yellow":"#F5D65B","soft":"#E3EEF2","dim":"#5B6B75"};
+  // Worked maths: tags, notes, work boxes and the moves that write lines.
+
+function prepTex(src) {
+  return String(src).replace(/\[\[([A-Za-z][\w]*):([\s\S]*?)\]\]/g, function (m, name, body) {
+    return '\\htmlClass{wk-' + name + '}{' + body + '}';
+  });
+}
+function texOptions() {
+  // \htmlClass is an HTML extension: allowed for our tags, without KaTeX's strict-mode warning.
+  return { throwOnError: false, displayMode: false, output: 'html',
+    trust: function (ctx) { return ctx.command === '\\htmlClass'; },
+    strict: function (code) { return code === 'htmlExtension' ? 'ignore' : 'warn'; } };
+}
+function texLeaves(root, skipTagged) {
+  var out = [];
+  root.querySelectorAll('.katex-html span, .katex-html svg').forEach(function (el) {
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
+    if (el.tagName.toLowerCase() !== 'svg' && el.children.length) return;
+    if (skipTagged && el.closest('[class*="wk-"]')) return;
+    if (el.classList.contains('strut') || el.classList.contains('vlist-s')) return;
+    out.push(el);
+  });
+  return out.sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
+}
+function tagOf(el) {
+  for (var i = 0; i < el.classList.length; i++) if (el.classList[i].indexOf('wk-') === 0) return el.classList[i];
+  return '';
+}
+// Lines are laid out once, before any tween; a work box rolls up so the line
+// being written is inside it, and lines that leave the top fade out.
+function rollTo(line, t) {
+  var box = line.closest('.work');
+  var roll = box && box.querySelector('.work-roll');
+  if (!roll) return;
+  var need = line.offsetTop + line.offsetHeight - box.clientHeight + 12;
+  var had = box.__rolled || 0;
+  if (need <= had) return;
+  box.__rolled = need;
+  tl.to(roll, { y: -need, duration: 0.7, ease: 'power2.inOut' }, Math.max(0, t - 0.7));
+  Array.prototype.forEach.call(roll.children, function (other) {
+    if (other.offsetTop < need && other.offsetTop >= had) tl.to(other, { opacity: 0, duration: 0.4 }, Math.max(0, t - 0.7));
+  });
+}
+function writeIn(el, t, leaves, span) {
+  var n = leaves.length;
+  leaves.forEach(function (leaf, i) {
+    tl.fromTo(leaf, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out' }, t + (n > 1 ? span * i / (n - 1) : 0));
+  });
+  var why = el.querySelector('.why');
+  if (why) tl.fromTo(why, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, t + span + 0.3);
+}
+function write(sel, t) {
+  document.querySelectorAll(sel).forEach(function (el) {
+    rollTo(el, t);
+    var leaves = texLeaves(el, false);
+    writeIn(el, t, leaves, Math.min(1.6, 0.35 + leaves.length * 0.04));
+  });
+}
+function transform(sel, t) {
+  document.querySelectorAll(sel).forEach(function (el) {
+    var from = document.getElementById(el.getAttribute('data-from') || '');
+    if (!from) { console.error('transform(' + sel + '): data-from must name an earlier line'); write('#' + el.id, t); return; }
+    rollTo(el, t);
+    var ink = getComputedStyle(el).color;
+    var flown = 0;
+    el.querySelectorAll('[class*="wk-"]').forEach(function (piece) {
+      var tag = tagOf(piece);
+      var old = from.querySelector('.' + tag);
+      if (!old) { tl.fromTo(piece, { opacity: 0 }, { opacity: 1, duration: 0.5 }, t + 1.2); return; }
+      var a = old.getBoundingClientRect(), b = piece.getBoundingClientRect();
+      var at = t + flown * 0.15;
+      flown++;
+      tl.fromTo(piece, { opacity: 0 }, { opacity: 1, duration: 0.05 }, at);
+      tl.fromTo(piece, { x: a.left - b.left, y: a.top - b.top, color: COLORS.coral },
+        { x: 0, y: 0, duration: 1.0, ease: 'power2.inOut', immediateRender: false }, at);
+      tl.to(piece, { color: ink, duration: 0.6 }, at + 1.8);
+      tl.to(old, { color: COLORS.coral, duration: 0.2 }, at);
+      tl.to(old, { color: ink, duration: 0.5 }, at + 1.0);
+    });
+    var rest = texLeaves(el, true);
+    var after = t + (flown ? 1.0 + flown * 0.15 : 0);
+    writeIn(el, after, rest, Math.min(1.2, 0.3 + rest.length * 0.03));
+    tl.to(from, { opacity: 0.45, duration: 0.6 }, after + 0.4);
+  });
+}
+function strike(sel, t) {
+  tl.fromTo(sel, { backgroundImage: 'linear-gradient(' + COLORS.coral + ',' + COLORS.coral + ')', backgroundRepeat: 'no-repeat',
+    backgroundPosition: '0% 55%', backgroundSize: '0% 5px' },
+    { backgroundSize: '100% 5px', duration: 0.6, ease: 'power2.out' }, t);
+}
+function mark(sel, t) {
+  tl.fromTo(sel, { boxShadow: '0 0 0 0px rgba(217,58,23,0)' },
+    { boxShadow: '0 0 0 5px ' + COLORS.coral, duration: 0.6, ease: 'expo.out' }, t);
+}
+function trace(sel, t, dur) {
+  dur = dur || 3;
+  document.querySelectorAll(sel).forEach(function (path) {
+    if (typeof path.getTotalLength !== 'function') { console.error('trace(' + sel + '): not a graph curve'); return; }
+    var len = Math.ceil(path.getTotalLength()) + 2;
+    tl.fromTo(path, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+      { strokeDashoffset: 0, duration: dur, ease: 'none' }, t);
+    var pen = document.getElementById(path.id + '-pen');
+    if (!pen) return;
+    var frames = [], k, N = 60;
+    for (k = 0; k <= N; k++) {
+      var p = path.getPointAtLength(len * k / N);
+      frames.push({ attr: { cx: Math.round(p.x * 10) / 10, cy: Math.round(p.y * 10) / 10 }, duration: dur / N });
+    }
+    var first = path.getPointAtLength(0);
+    tl.fromTo(pen, { opacity: 0, attr: { cx: first.x, cy: first.y } }, { opacity: 1, duration: 0.2 }, t);
+    tl.to(pen, { keyframes: frames, ease: 'none' }, t);
+    tl.to(pen, { opacity: 0, duration: 0.4 }, t + dur + 0.3);
+  });
+}
+
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    var tex = prepTex(el.getAttribute('data-tex'));
+    var why = el.getAttribute('data-why');
+    if (why) {
+      el.style.display = 'flex'; el.style.flexWrap = 'wrap'; el.style.alignItems = 'baseline'; el.style.rowGap = '2px';
+      var holder = document.createElement('span');
+      var note = document.createElement('span');
+      note.className = 'why'; note.textContent = why;
+      el.appendChild(holder); el.appendChild(note);
+      katex.render(tex, holder, texOptions());
+    } else katex.render(tex, el, texOptions());
+  });
+  // Pieces fly across the line above on purpose: the layout audit is told so.
+  document.querySelectorAll('.work').forEach(function (box) {
+    var roll = document.createElement('div');
+    roll.className = 'work-roll';
+    while (box.firstChild) roll.appendChild(box.firstChild);
+    box.appendChild(roll);
+    box.querySelectorAll('.line, .line *').forEach(function (el) { el.setAttribute('data-layout-allow-overlap', ''); });
+    box.setAttribute('data-layout-allow-overlap', '');
+    roll.setAttribute('data-layout-allow-overlap', '');
+  });
+
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  // Graphs: the model describes them, this code plots every point.
+
+function compileExpr(src) {
+  var s = String(src).replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/[·×]/g, '*').replace(/−/g, '-').replace(/π/g, 'pi');
+  var i = 0;
+  var FN = {
+    asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+    sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, abs: Math.abs, exp: Math.exp,
+    ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; }
+  };
+  var NAMES = ['asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'exp', 'ln', 'log'];
+  function fail(m) { throw new Error('cannot read the formula "' + src + '": ' + m); }
+  function bin(op, a, b) {
+    if (op === '+') return function (x) { return a(x) + b(x); };
+    if (op === '-') return function (x) { return a(x) - b(x); };
+    if (op === '*') return function (x) { return a(x) * b(x); };
+    if (op === '/') return function (x) { return a(x) / b(x); };
+    return function (x) { return Math.pow(a(x), b(x)); };
+  }
+  function startsFactor(c) { return c !== undefined && /[0-9.a-zA-Z(]/.test(c); }
+  function expr() {
+    var f = term();
+    while (s[i] === '+' || s[i] === '-') { var op = s[i++]; f = bin(op, f, term()); }
+    return f;
+  }
+  function term() {
+    var f = unary();
+    for (;;) {
+      var c = s[i];
+      if (c === '*' || c === '/') { i++; f = bin(c, f, unary()); }
+      else if (startsFactor(c)) f = bin('*', f, power());
+      else return f;
+    }
+  }
+  function unary() {
+    if (s[i] === '-') { i++; var f = unary(); return function (x) { return -f(x); }; }
+    if (s[i] === '+') { i++; return unary(); }
+    return power();
+  }
+  function power() {
+    var b = atom();
+    if (s[i] === '^') { i++; return bin('^', b, unary()); }
+    return b;
+  }
+  function atom() {
+    var c = s[i];
+    if (c === undefined) fail('it ends too early');
+    if (c === '(') {
+      i++;
+      var inner = expr();
+      if (s[i] !== ')') fail('a bracket is not closed');
+      i++;
+      return inner;
+    }
+    var num = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if (num) { i += num[0].length; var n = parseFloat(num[0]); return function () { return n; }; }
+    var word = /^[a-zA-Z]+/.exec(s.slice(i));
+    if (!word) fail('unexpected "' + c + '"');
+    var w = word[0];
+    for (var k = 0; k < NAMES.length; k++) {
+      if (w.indexOf(NAMES[k]) === 0) {
+        var g = FN[NAMES[k]];
+        i += NAMES[k].length;
+        var arg = s[i] === '(' ? atom() : power();
+        return function (x) { return g(arg(x)); };
+      }
+    }
+    if (w.indexOf('pi') === 0) { i += 2; return function () { return Math.PI; }; }
+    if (w[0] === 'x') { i++; return function (x) { return x; }; }
+    if (w[0] === 'e') { i++; return function () { return Math.E; }; }
+    fail('unknown name "' + w + '" (write the formula in x)');
+  }
+  var f = expr();
+  if (i < s.length) fail('unexpected "' + s[i] + '"');
+  return f;
+}
+
+
+function graph(sel, spec) {
+  try { drawGraph(sel, spec || {}); } catch (err) { console.error('graph(' + sel + '): ' + (err && err.message)); }
+}
+function drawGraph(sel, spec) {
+  var host = document.querySelector(sel);
+  if (!host) throw new Error('there is no element ' + sel + ' in the html');
+  var id = host.id;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  function range(r, name) {
+    if (!r || r.length !== 2 || !(Number(r[0]) < Number(r[1]))) throw new Error(name + ' must be [smallest, largest]');
+    return [Number(r[0]), Number(r[1])];
+  }
+  var xr = range(spec.x, 'x'), yr = range(spec.y, 'y');
+  var W = host.clientWidth || 900, H = host.clientHeight || 600;
+  var L = 76, R = 40, T = 30, B = 56;
+  function X(v) { return L + (v - xr[0]) / (xr[1] - xr[0]) * (W - L - R); }
+  function Y(v) { return H - B - (v - yr[0]) / (yr[1] - yr[0]) * (H - T - B); }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function nice(span) {
+    var raw = span / 8, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), unit = raw / mag;
+    return (unit < 1.5 ? 1 : unit < 3.5 ? 2 : unit < 7.5 ? 5 : 10) * mag;
+  }
+  function ticks(r, step) {
+    var out = [], first = Math.ceil(r[0] / step - 1e-9);
+    for (var k = first; k * step <= r[1] + 1e-9; k++) out.push(Math.round(k * step * 1e6) / 1e6);
+    return out;
+  }
+  function fmt(v) { var t = Math.round(v * 1000) / 1000; if (t === 0) t = 0; return String(t).replace('-', '−'); }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function color(name, fallback) { return COLORS[name] || fallback; }
+  var step = spec.step || [], xs = Number(step[0]) || nice(xr[1] - xr[0]), ys = Number(step[1]) || nice(yr[1] - yr[0]);
+  var ax = xr[0] <= 0 && xr[1] >= 0 ? X(0) : L, ay = yr[0] <= 0 && yr[1] >= 0 ? Y(0) : H - B;
+  var ink = COLORS.ink, dim = COLORS.dim, soft = COLORS.soft;
+  var svg = [];
+  svg.push('<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0;overflow:visible">');
+  svg.push('<defs><clipPath id="' + id + '-clip"><rect x="' + (L - 4) + '" y="' + (T - 4) + '" width="' + (W - L - R + 8) + '" height="' + (H - T - B + 8) + '"/></clipPath>');
+  svg.push('<marker id="' + id + '-tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + ink + '"/></marker></defs>');
+  svg.push('<g id="' + id + '-axes">');
+  ticks(xr, xs).forEach(function (v) {
+    svg.push('<line x1="' + r1(X(v)) + '" y1="' + T + '" x2="' + r1(X(v)) + '" y2="' + (H - B) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(X(v) - ax) > 1) svg.push('<text x="' + r1(X(v)) + '" y="' + r1(ay + 34) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  ticks(yr, ys).forEach(function (v) {
+    svg.push('<line x1="' + L + '" y1="' + r1(Y(v)) + '" x2="' + (W - R) + '" y2="' + r1(Y(v)) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(Y(v) - ay) > 1) svg.push('<text x="' + r1(ax - 12) + '" y="' + r1(Y(v) + 8) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  svg.push('<line x1="' + (L - 10) + '" y1="' + r1(ay) + '" x2="' + (W - R + 14) + '" y2="' + r1(ay) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<line x1="' + r1(ax) + '" y1="' + (H - B + 10) + '" x2="' + r1(ax) + '" y2="' + (T - 14) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<text x="' + (W - R + 18) + '" y="' + r1(ay + 10) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.xLabel || 'x') + '</text>');
+  svg.push('<text x="' + r1(ax + 14) + '" y="' + (T - 4) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.yLabel || 'y') + '</text>');
+  svg.push('</g>');
+
+  var span = yr[1] - yr[0];
+  var defaults = ['teal', 'coral', 'ink'];
+  (spec.curves || []).forEach(function (c, n) {
+    if (!c.id) throw new Error('every curve needs an id');
+    var d = '';
+    if (c.f) {
+      var f = compileExpr(c.f);
+      var from = c.from !== undefined ? Number(c.from) : xr[0], to = c.to !== undefined ? Number(c.to) : xr[1];
+      var steps = 480, pen = false, last = null;
+      for (var k = 0; k <= steps; k++) {
+        var x = from + (to - from) * k / steps, y = f(x);
+        var ok = isFinite(y) && y > yr[0] - 0.15 * span && y < yr[1] + 0.15 * span && !(last !== null && Math.abs(y - last) > span);
+        if (ok) { d += (pen ? 'L' : 'M') + r1(X(x)) + ',' + r1(Y(y)); pen = true; } else pen = false;
+        last = isFinite(y) ? y : null;
+      }
+    } else if (c.points && c.points.length > 1) {
+      var p = c.points.map(function (q) { return [X(Number(q[0])), Y(Number(q[1]))]; });
+      d = 'M' + r1(p[0][0]) + ',' + r1(p[0][1]);
+      for (var j = 0; j < p.length - 1; j++) {
+        if (c.smooth === false || p.length < 3) { d += 'L' + r1(p[j + 1][0]) + ',' + r1(p[j + 1][1]); continue; }
+        var p0 = p[j - 1] || p[j], p1 = p[j], p2 = p[j + 1], p3 = p[j + 2] || p2;
+        d += 'C' + r1(p1[0] + (p2[0] - p0[0]) / 6) + ',' + r1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
+          r1(p2[0] - (p3[0] - p1[0]) / 6) + ',' + r1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + r1(p2[0]) + ',' + r1(p2[1]);
+      }
+    } else throw new Error('curve ' + c.id + ' needs f (a formula in x) or points');
+    if (!d) throw new Error('curve ' + c.id + ' has no point inside the y range; widen y');
+    svg.push('<path id="' + esc(c.id) + '" d="' + d + '" fill="none" stroke="' + color(c.color, COLORS[defaults[n % 3]]) + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#' + id + '-clip)"/>');
+    // The pen trace() moves along the curve; invisible until then.
+    svg.push('<circle id="' + esc(c.id) + '-pen" cx="0" cy="0" r="13" fill="' + COLORS.coralFill + '" stroke="' + COLORS.ground + '" stroke-width="4" opacity="0" clip-path="url(#' + id + '-clip)"/>');
+  });
+  (spec.guides || []).forEach(function (g) {
+    if (!g.id) throw new Error('every guide needs an id');
+    var line;
+    // With to: from the axis to that value. Without: right across the plot (an asymptote).
+    if (g.x !== undefined) line = g.to !== undefined ? [X(g.x), ay, X(g.x), Y(g.to)] : [X(g.x), H - B, X(g.x), T];
+    else if (g.y !== undefined) line = g.to !== undefined ? [ax, Y(g.y), X(g.to), Y(g.y)] : [L, Y(g.y), W - R, Y(g.y)];
+    else throw new Error('guide ' + g.id + ' needs x or y');
+    svg.push('<line id="' + esc(g.id) + '" x1="' + r1(line[0]) + '" y1="' + r1(line[1]) + '" x2="' + r1(line[2]) + '" y2="' + r1(line[3]) + '" stroke="' + color(g.color, dim) + '" stroke-width="3" stroke-linecap="round"' + (g.dashed ? ' stroke-dasharray="14 12"' : '') + '/>');
+  });
+  (spec.dots || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every dot needs an id and at: [x, y]');
+    svg.push('<circle id="' + esc(o.id) + '" cx="' + r1(X(o.at[0])) + '" cy="' + r1(Y(o.at[1])) + '" r="11" fill="' + color(o.color, COLORS.coral) + '" stroke="' + COLORS.ground + '" stroke-width="3"/>');
+  });
+  svg.push('</svg>');
+  host.innerHTML = svg.join('');
+
+  // Notes are HTML so they can hold typeset maths; placed beside their point.
+  (spec.notes || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every note needs an id and at: [x, y]');
+    var el = document.createElement('div');
+    el.id = o.id;
+    el.style.cssText = 'position:absolute;white-space:nowrap;color:' + color(o.color, ink) + ';font:600 30px Inter, sans-serif;';
+    if (o.tex) { el.style.fontSize = '40px'; katex.render(String(o.tex), el, { throwOnError: false, output: 'html' }); }
+    else el.textContent = String(o.text || '');
+    host.appendChild(el);
+    var px = X(o.at[0]), py = Y(o.at[1]), w = el.offsetWidth, h = el.offsetHeight, gap = 18;
+    var place = o.place || 'above-right';
+    var left = place.indexOf('left') >= 0 ? px - w - gap : place.indexOf('right') >= 0 ? px + gap : px - w / 2;
+    var top = place.indexOf('above') >= 0 ? py - h - gap : place.indexOf('below') >= 0 ? py + gap : py - h / 2;
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+  });
+}
+
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      // A line's note wraps under it when there is no room beside it.
+      const work = el.closest('.work');
+      const room = Number(el.getAttribute('data-maxw')) ||
+        (work ? work.clientWidth - 30 : 1820 - (box.left - root.left));
+      // .katex is inline: its scrollWidth is 0, so measure its box.
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.getBoundingClientRect().width;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 31.3);
+  appear('#scene-2, #title-2', 32, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 72.1);
+  appear('#scene-3, #title-3', 72.8, 'fade');
+  tl.to('#scene-3, #title-3', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 104);
+  appear('#scene-4, #title-4', 104.7, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace) {
+  {
+appear('#s1-board', S[0], 'fade');
+draw('#s1-rule', S[0], 0.8);
+appear('#s1-lhs', S[0], 'rise');
+appear('#s1-note1', S[0] + 0.5, 'fade');
+
+appear('#s1-eq', S[1], 'fade');
+appear('#s1-rhs', S[1] + 0.2, 'rise');
+appear('#s1-note2', S[1] + 0.6, 'fade');
+
+dim('#s1-note1', S[2]);
+dim('#s1-note2', S[2]);
+write('#s1-l1', S[2] + 0.3);
+appear('#s1-note3', S[2] + 0.8, 'fade');
+
+  }
+  })([0.6,11.3,23.3], 0, 31.8, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace) {
+  {
+// Step 4: identity with x = 1 noted
+appear('#s2-rule', S[0], 'fade');
+appear('#s2-eq-main', S[0], 'rise');
+appear('#s2-note-x1', S[0] + 0.6, 'pop');
+write('#s2-l1', S[0] + 0.8);
+
+// Step 5: substitute x = 1
+transform('#s2-l2', S[1]);
+strike('#s2-l2 .wk-r', S[1] + 2.2);
+transform('#s2-l3', S[1] + 2.6);
+
+// Step 6: A = 2, then note x = -2
+dim('#s2-eq-main', S[2]);
+dim('#s2-note-x1', S[2]);
+focus('#s2-eq-main', S[2] + 0.2);
+appear('#s2-note-xm2', S[2] + 0.8, 'pop');
+transform('#s2-l4', S[2] + 1.2);
+mark('#s2-l4', S[2] + 2.6);
+appear('#s2-boxA', S[2] + 3.0, 'pop');
+appear('#s2-Aeq', S[2] + 3.0, 'pop');
+write('#s2-l5', S[2] + 3.4);
+
+// Step 7: substitute x = -2
+focus('#s2-eq-main', S[3] + 0.2);
+focus('#s2-note-xm2', S[3] + 0.4);
+transform('#s2-l6', S[3] + 0.6);
+strike('#s2-l6 .wk-r', S[3] + 2.6);
+transform('#s2-l7', S[3] + 3.0);
+
+// Step 8: B = 3
+transform('#s2-l8', S[4]);
+mark('#s2-l8', S[4] + 1.0);
+appear('#s2-boxB', S[4] + 1.4, 'pop');
+appear('#s2-Beq', S[4] + 1.4, 'pop');
+
+  }
+  })([32.6,40.7,48.8,57.7,66.7], 31.8, 72.6, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace) {
+  {
+appear('#s3-answer', S[0], 'rise');
+
+appear('#s3-check-label', S[1]);
+write('#s3-l2', S[1]);
+
+transform('#s3-l3', S[2]);
+
+transform('#s3-l4', S[2] + 2.2);
+mark('#s3-l4', S[2] + 3.2);
+
+draw('#s3-tick-path', S[3], 0.8);
+appear('#s3-conclude', S[3] + 0.7, 'fade');
+
+  }
+  })([73.4,82.4,88.7,98.1], 72.6, 104.5, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace);
+  // scene 4
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace) {
+  {
+graph('#s4-graph', { x: [-6.5, 6.5], y: [-4.2, 4.2], xLabel: 'x', yLabel: 'y',
+  curves: [
+    { id: 's4-c1', f: '(5x+1)/((x-1)(x+2))', color: 'teal', from: -6.5, to: -2.05 },
+    { id: 's4-c2', f: '(5x+1)/((x-1)(x+2))', color: 'teal', from: -1.95, to: 0.95 },
+    { id: 's4-c3', f: '(5x+1)/((x-1)(x+2))', color: 'teal', from: 1.05, to: 6.5 }
+  ],
+  dots: [
+    { id: 's4-pY', at: [0, -0.5] },
+    { id: 's4-pX', at: [-0.2, 0] }
+  ],
+  guides: [
+    { id: 's4-v1', x: 1, dashed: true },
+    { id: 's4-v2', x: -2, dashed: true },
+    { id: 's4-h', y: 0, dashed: true }
+  ],
+  notes: [
+    { id: 's4-nY', at: [0, -0.5], tex: '(0,\,-\tfrac{1}{2})', place: 'below-right' },
+    { id: 's4-nX', at: [-0.2, 0], tex: '(-\tfrac{1}{5},\,0)', place: 'above-left' },
+    { id: 's4-nV1', at: [1, 0], tex: 'x=1', place: 'above-right' },
+    { id: 's4-nV2', at: [-2, 0], tex: 'x=-2', place: 'above-left' },
+    { id: 's4-nH', at: [4.5, 0], tex: 'y=0', place: 'below-right' }
+  ]
+});
+
+appear('#s4-graph-axes', S[0]);
+write('#s4-eq', S[0] + 0.3);
+appear('#s4-noteA', S[0] + 0.6);
+
+draw('#s4-v1', S[1], 0.8);
+draw('#s4-v2', S[1] + 0.4, 0.8);
+appear('#s4-nV1', S[1] + 0.5);
+appear('#s4-nV2', S[1] + 0.9);
+dim('#s4-eq', S[1] + 0.9);
+
+appear('#s4-pY', S[2] + 0.2, 'pop');
+appear('#s4-nY', S[2] + 0.5);
+
+appear('#s4-pX', S[3] + 0.2, 'pop');
+appear('#s4-nX', S[3] + 0.5);
+
+draw('#s4-h', S[4], 0.9);
+appear('#s4-nH', S[4] + 0.7);
+
+trace('#s4-c1', S[5] + 0.2, 2.5);
+dim('#s4-nV2', S[5] + 0.4);
+dim('#s4-nH', S[5] + 0.4);
+
+trace('#s4-c2', S[6] + 0.2, 2.5);
+dim('#s4-nV1', S[6] + 0.4);
+dim('#s4-nX', S[6] + 0.4);
+dim('#s4-nY', S[6] + 0.4);
+
+trace('#s4-c3', S[7] + 0.2, 2.5);
+
+  }
+  })([105.3,114.7,124.5,135.6,146.3,155.3,166.8,175.8], 104.5, 186.2, appear, draw, travel, dim, focus, hide, camera, graph, write, transform, strike, mark, trace);
+    tl.set({}, {}, 187);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

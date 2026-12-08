@@ -1,0 +1,233 @@
+{
+  "title": "Completing the Square: Turning Point",
+  "idea": "Completing the square rewrites a quadratic in turning-point form, so the vertex is read directly as (h, k).",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Complete the square",
+      "picture": "A blank whiteboard with the title 'Completing the square' at the top. Below, the quadratic expression x² + 6x + 5 is written in large clear font, centred.",
+      "steps": [
+        {
+          "say": "We start with the quadratic expression x squared plus six x plus five.",
+          "show": "The expression x² + 6x + 5 appears on the board."
+        },
+        {
+          "say": "We focus on the first two terms, x squared plus six x, to build a perfect square.",
+          "show": "Underline x² + 6x; the +5 is left aside."
+        },
+        {
+          "say": "We take half of the coefficient of x, which is three, and square it to get nine.",
+          "show": "Write: half of 6 is 3; 3² = 9."
+        },
+        {
+          "say": "We add and subtract nine, so the value of the expression does not change.",
+          "show": "Write: x² + 6x + 9 − 9 + 5."
+        },
+        {
+          "say": "The first three terms form a perfect square: x plus three, all squared.",
+          "show": "Write: (x + 3)² − 9 + 5."
+        },
+        {
+          "say": "Finally, combine the constants: negative nine plus five is negative four.",
+          "show": "Write: (x + 3)² − 4."
+        }
+      ]
+    },
+    {
+      "title": "Find the turning point",
+      "picture": "The completed square form (x + 3)² − 4 is at the top. Below it, a set of axes is drawn with x and y axes labelled, ready for the graph.",
+      "steps": [
+        {
+          "say": "The completed square form tells us the turning point directly.",
+          "show": "Highlight (x + 3)² − 4."
+        },
+        {
+          "say": "The squared term is always zero or positive, so its smallest value is zero.",
+          "show": "Write: (x + 3)² ≥ 0, with a note 'smallest value 0'."
+        },
+        {
+          "say": "That smallest value occurs when x plus three equals zero, so x equals negative three.",
+          "show": "Write: x + 3 = 0 ⇒ x = −3."
+        },
+        {
+          "say": "At that x, the whole expression equals negative four.",
+          "show": "Write: y = 0 − 4 = −4 when x = −3."
+        },
+        {
+          "say": "So the turning point is at negative three, negative four.",
+          "show": "Write: Turning point = (−3, −4)."
+        },
+        {
+          "say": "Check by substituting x equals negative three into the original expression: nine minus eighteen plus five.",
+          "show": "Write: (−3)² + 6(−3) + 5 = 9 − 18 + 5 = −4. ✓"
+        }
+      ]
+    },
+    {
+      "title": "See it on the graph",
+      "picture": "The same axes, now with the parabola y = x² + 6x + 5 drawn. The turning point (−3, −4) is marked with a dot and labelled.",
+      "steps": [
+        {
+          "say": "On the graph, the parabola opens upwards because the coefficient of x squared is positive.",
+          "show": "The U-shaped curve is drawn, with a note 'opens upwards'."
+        },
+        {
+          "say": "The turning point is the lowest point of the curve, at negative three, negative four.",
+          "show": "The point (−3, −4) is marked and labelled 'minimum'."
+        },
+        {
+          "say": "The completed square form gives us this point without needing to plot points.",
+          "show": "Write: (x + 3)² − 4 gives minimum at (−3, −4)."
+        },
+        {
+          "say": "So completing the square is a quick way to find the turning point of any quadratic.",
+          "show": "Final summary: 'Completing the square → turning point (h, k) from (x − h)² + k.'"
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Complete the square",
+        "picture": "A blank whiteboard with the title 'Completing the square' at the top. Below, the quadratic expression x² + 6x + 5 is written in large clear font, centred.",
+        "start": 0,
+        "end": 49.6,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We start with the quadratic expression x squared plus six x plus five.",
+            "show": "The expression x² + 6x + 5 appears on the board.",
+            "start": 0.6,
+            "end": 8.3
+          },
+          {
+            "n": 2,
+            "say": "We focus on the first two terms, x squared plus six x, to build a perfect square.",
+            "show": "Underline x² + 6x; the +5 is left aside.",
+            "start": 8.3,
+            "end": 17.6
+          },
+          {
+            "n": 3,
+            "say": "We take half of the coefficient of x, which is three, and square it to get nine.",
+            "show": "Write: half of 6 is 3; 3² = 9.",
+            "start": 17.6,
+            "end": 27
+          },
+          {
+            "n": 4,
+            "say": "We add and subtract nine, so the value of the expression does not change.",
+            "show": "Write: x² + 6x + 9 − 9 + 5.",
+            "start": 27,
+            "end": 35.1
+          },
+          {
+            "n": 5,
+            "say": "The first three terms form a perfect square: x plus three, all squared.",
+            "show": "Write: (x + 3)² − 9 + 5.",
+            "start": 35.1,
+            "end": 42.8
+          },
+          {
+            "n": 6,
+            "say": "Finally, combine the constants: negative nine plus five is negative four.",
+            "show": "Write: (x + 3)² − 4.",
+            "start": 42.8,
+            "end": 49.6
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Find the turning point",
+        "picture": "The completed square form (x + 3)² − 4 is at the top. Below it, a set of axes is drawn with x and y axes labelled, ready for the graph.",
+        "start": 49.6,
+        "end": 94.5,
+        "steps": [
+          {
+            "n": 7,
+            "say": "The completed square form tells us the turning point directly.",
+            "show": "Highlight (x + 3)² − 4.",
+            "start": 50.4,
+            "end": 56.7
+          },
+          {
+            "n": 8,
+            "say": "The squared term is always zero or positive, so its smallest value is zero.",
+            "show": "Write: (x + 3)² ≥ 0, with a note 'smallest value 0'.",
+            "start": 56.7,
+            "end": 64.8
+          },
+          {
+            "n": 9,
+            "say": "That smallest value occurs when x plus three equals zero, so x equals negative three.",
+            "show": "Write: x + 3 = 0 ⇒ x = −3.",
+            "start": 64.8,
+            "end": 73.3
+          },
+          {
+            "n": 10,
+            "say": "At that x, the whole expression equals negative four.",
+            "show": "Write: y = 0 − 4 = −4 when x = −3.",
+            "start": 73.3,
+            "end": 79.2
+          },
+          {
+            "n": 11,
+            "say": "So the turning point is at negative three, negative four.",
+            "show": "Write: Turning point = (−3, −4).",
+            "start": 79.2,
+            "end": 85.6
+          },
+          {
+            "n": 12,
+            "say": "Check by substituting x equals negative three into the original expression: nine minus eighteen plus five.",
+            "show": "Write: (−3)² + 6(−3) + 5 = 9 − 18 + 5 = −4. ✓",
+            "start": 85.6,
+            "end": 94.5
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "See it on the graph",
+        "picture": "The same axes, now with the parabola y = x² + 6x + 5 drawn. The turning point (−3, −4) is marked with a dot and labelled.",
+        "start": 94.5,
+        "end": 130.5,
+        "steps": [
+          {
+            "n": 13,
+            "say": "On the graph, the parabola opens upwards because the coefficient of x squared is positive.",
+            "show": "The U-shaped curve is drawn, with a note 'opens upwards'.",
+            "start": 95.3,
+            "end": 103.9
+          },
+          {
+            "n": 14,
+            "say": "The turning point is the lowest point of the curve, at negative three, negative four.",
+            "show": "The point (−3, −4) is marked and labelled 'minimum'.",
+            "start": 103.9,
+            "end": 112.4
+          },
+          {
+            "n": 15,
+            "say": "The completed square form gives us this point without needing to plot points.",
+            "show": "Write: (x + 3)² − 4 gives minimum at (−3, −4).",
+            "start": 112.4,
+            "end": 120
+          },
+          {
+            "n": 16,
+            "say": "So completing the square is a quick way to find the turning point of any quadratic.",
+            "show": "Final summary: 'Completing the square → turning point (h, k) from (x − h)² + k.'",
+            "start": 120,
+            "end": 129
+          }
+        ]
+      }
+    ],
+    "total": 131
+  }
+}
