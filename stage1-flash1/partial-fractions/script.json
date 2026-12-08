@@ -1,0 +1,167 @@
+{
+  "title": "Partial Fractions: Two Linear Factors",
+  "idea": "Any fraction with two distinct linear factors can be split into a sum of simple fractions by writing A over the first factor plus B over the second, then choosing x values that eliminate each unknown.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Setting up the identity",
+      "picture": "The fraction (5x + 1) / ((x - 1)(x + 2)) written large at top left, with a downward arrow leading to an equals sign and two empty fraction boxes side by side at bottom right, labelled A over (x - 1) and B over (x + 2).",
+      "steps": [
+        {
+          "say": "We want to split this single fraction into two simpler fractions, each with one linear factor underneath.",
+          "show": "(5x + 1) / ((x - 1)(x + 2)) appears at the top, with an arrow pointing down to an equals sign."
+        },
+        {
+          "say": "So we write it as A over x minus one, plus B over x plus two, where A and B are numbers we must find.",
+          "show": "Right of the equals sign, two boxes appear: A/(x - 1) + B/(x + 2), with A and B circled as unknown constants."
+        },
+        {
+          "say": "Multiplying both sides by the product of the two linear factors clears the denominators completely.",
+          "show": "A note shows multiplying through by (x - 1)(x + 2), and below it: 5x + 1 = A(x + 2) + B(x - 1)."
+        }
+      ]
+    },
+    {
+      "title": "Choosing values to find A and B",
+      "picture": "The cleared equation 5x + 1 = A(x + 2) + B(x - 1) written across the centre, with x = 1 and x = -2 shown as two highlighted branch arrows pointing to separate calculation lines below.",
+      "steps": [
+        {
+          "say": "To kill the B term, choose x equals one, because then x minus one becomes zero.",
+          "show": "A branch arrow labelled x = 1 points down from the main equation to a blank working line."
+        },
+        {
+          "say": "Substituting x equals one gives six equals three A, so A equals two.",
+          "show": "Under x = 1: 6 = 3A, then A = 2, with A = 2 circled."
+        },
+        {
+          "say": "To kill the A term, choose x equals minus two, because then x plus two becomes zero.",
+          "show": "A second branch arrow labelled x = -2 points down to another working line."
+        },
+        {
+          "say": "Substituting x equals minus two gives minus nine equals minus three B, so B equals three.",
+          "show": "Under x = -2: -9 = -3B, then B = 3, with B = 3 circled."
+        }
+      ]
+    },
+    {
+      "title": "Writing the final answer",
+      "picture": "The original expression (5x + 1) / ((x - 1)(x + 2)) at the top, equals sign below, and the two found fractions 2/(x - 1) + 3/(x + 2) assembling in place with A = 2 and B = 3 shown feeding into them.",
+      "steps": [
+        {
+          "say": "We have A equals two and B equals three, so we put these numbers back into our split form.",
+          "show": "Arrows from A = 2 and B = 3 point into the empty numerator boxes of A/(x - 1) + B/(x + 2)."
+        },
+        {
+          "say": "So five x plus one over the two factors equals two over x minus one, plus three over x plus two.",
+          "show": "(5x + 1) / ((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2), the full answer in a box."
+        },
+        {
+          "say": "Splitting a fraction with two linear factors means writing A over one factor plus B over the other, then choosing x to eliminate each unknown.",
+          "show": "A one-line summary banner: method = set up A and B, clear denominators, pick x to kill each term."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Setting up the identity",
+        "picture": "The fraction (5x + 1) / ((x - 1)(x + 2)) written large at top left, with a downward arrow leading to an equals sign and two empty fraction boxes side by side at bottom right, labelled A over (x - 1) and B over (x + 2).",
+        "start": 0,
+        "end": 31.4,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We want to split this single fraction into two simpler fractions, each with one linear factor underneath.",
+            "show": "(5x + 1) / ((x - 1)(x + 2)) appears at the top, with an arrow pointing down to an equals sign.",
+            "start": 0.6,
+            "end": 10
+          },
+          {
+            "n": 2,
+            "say": "So we write it as A over x minus one, plus B over x plus two, where A and B are numbers we must find.",
+            "show": "Right of the equals sign, two boxes appear: A/(x - 1) + B/(x + 2), with A and B circled as unknown constants.",
+            "start": 10,
+            "end": 22.9
+          },
+          {
+            "n": 3,
+            "say": "Multiplying both sides by the product of the two linear factors clears the denominators completely.",
+            "show": "A note shows multiplying through by (x - 1)(x + 2), and below it: 5x + 1 = A(x + 2) + B(x - 1).",
+            "start": 22.9,
+            "end": 31.4
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Choosing values to find A and B",
+        "picture": "The cleared equation 5x + 1 = A(x + 2) + B(x - 1) written across the centre, with x = 1 and x = -2 shown as two highlighted branch arrows pointing to separate calculation lines below.",
+        "start": 31.4,
+        "end": 67.1,
+        "steps": [
+          {
+            "n": 4,
+            "say": "To kill the B term, choose x equals one, because then x minus one becomes zero.",
+            "show": "A branch arrow labelled x = 1 points down from the main equation to a blank working line.",
+            "start": 32.2,
+            "end": 41.1
+          },
+          {
+            "n": 5,
+            "say": "Substituting x equals one gives six equals three A, so A equals two.",
+            "show": "Under x = 1: 6 = 3A, then A = 2, with A = 2 circled.",
+            "start": 41.1,
+            "end": 48.8
+          },
+          {
+            "n": 6,
+            "say": "To kill the A term, choose x equals minus two, because then x plus two becomes zero.",
+            "show": "A second branch arrow labelled x = -2 points down to another working line.",
+            "start": 48.8,
+            "end": 58.2
+          },
+          {
+            "n": 7,
+            "say": "Substituting x equals minus two gives minus nine equals minus three B, so B equals three.",
+            "show": "Under x = -2: -9 = -3B, then B = 3, with B = 3 circled.",
+            "start": 58.2,
+            "end": 67.1
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Writing the final answer",
+        "picture": "The original expression (5x + 1) / ((x - 1)(x + 2)) at the top, equals sign below, and the two found fractions 2/(x - 1) + 3/(x + 2) assembling in place with A = 2 and B = 3 shown feeding into them.",
+        "start": 67.1,
+        "end": 103.7,
+        "steps": [
+          {
+            "n": 8,
+            "say": "We have A equals two and B equals three, so we put these numbers back into our split form.",
+            "show": "Arrows from A = 2 and B = 3 point into the empty numerator boxes of A/(x - 1) + B/(x + 2).",
+            "start": 67.9,
+            "end": 78.2
+          },
+          {
+            "n": 9,
+            "say": "So five x plus one over the two factors equals two over x minus one, plus three over x plus two.",
+            "show": "(5x + 1) / ((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2), the full answer in a box.",
+            "start": 78.2,
+            "end": 89.3
+          },
+          {
+            "n": 10,
+            "say": "Splitting a fraction with two linear factors means writing A over one factor plus B over the other, then choosing x to eliminate each unknown.",
+            "show": "A one-line summary banner: method = set up A and B, clear denominators, pick x to kill each term.",
+            "start": 89.3,
+            "end": 102.2
+          }
+        ]
+      }
+    ],
+    "total": 104
+  }
+}

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-root { font-family: "Inter", sans-serif; color: #022B42; }
+
+#s1-root .s1-eq { position: absolute; white-space: nowrap; }
+#s1-root .s1-eq .katex { font-size: 62px; }
+
+#s1-labUnknown { position: absolute; font-size: 32px; font-weight: 700; color: #0A7466; letter-spacing: 0.01em; }
+
+#s1-ringA, #s1-ringB { fill: none; stroke: #D93A17; stroke-width: 4; }
+
+#s2-scene { font-family: Inter, sans-serif; color: #022B42; }
+#s2-scene .s2-lbl { font-size: 32px; font-weight: 700; letter-spacing: 0.5px; }
+#s2-scene .s2-eq { font-size: 60px; }
+#s2-main { position: absolute; left: 420px; top: 265px; }
+#s2-lblA { position: absolute; left: 645px; top: 488px; color: #5B6B75; }
+#s2-lblB { position: absolute; left: 1195px; top: 488px; color: #5B6B75; }
+#s2-eqA1 { position: absolute; left: 560px; top: 640px; }
+#s2-eqA2 { position: absolute; left: 580px; top: 780px; }
+#s2-eqB1 { position: absolute; left: 1100px; top: 640px; }
+#s2-eqB2 { position: absolute; left: 1120px; top: 780px; }
+
+#s3-scene { font-family: "Inter", system-ui, sans-serif; }
+#s3-scene .s3-lbl { font-size: 32px; font-weight: 700; fill: #022B42; }
+#s3-scene .s3-eq text { color: #022B42; }
+.s3-htmllbl { position: absolute; font-size: 32px; font-weight: 700; color: #022B42; }
+.s3-arrowhead { fill: #D93A17; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="104" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Partial Fractions: Two Linear Factors</p>
+<h1 class="scene-title" id="title-1">Setting up the identity</h1>
+<h1 class="scene-title" id="title-2">Choosing values to find A and B</h1>
+<h1 class="scene-title" id="title-3">Writing the final answer</h1>
+<section class="scene" id="scene-1">
+<div id="s1-root" style="position:absolute;inset:0">
+<svg id="s1-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+  <!-- box under the original fraction's denominator -->
+  <rect id="s1-facbox" x="120" y="418" width="400" height="84" rx="8" fill="none" stroke="#E3EEF2" stroke-width="3"/>
+
+  <!-- arrow down -->
+  <path id="s1-arrow" d="M 330 640 L 330 780" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+  <path id="s1-arrowhead" d="M 308 756 L 330 782 L 352 756" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- equals sign -->
+  <g id="s1-eqsign">
+    <rect id="s1-eqbar1" x="452" y="778" width="62" height="5" rx="2.5" fill="#022B42"/>
+    <rect id="s1-eqbar2" x="452" y="818" width="62" height="5" rx="2.5" fill="#022B42"/>
+  </g>
+
+  <!-- first fraction box -->
+  <rect id="s1-box1f" x="580" y="700" width="340" height="200" rx="14" fill="#E3EEF2" stroke="#12B8A1" stroke-width="4"/>
+
+  <!-- second fraction box -->
+  <rect id="s1-box2f" x="1110" y="700" width="340" height="200" rx="14" fill="#E3EEF2" stroke="#12B8A1" stroke-width="4"/>
+
+  <circle id="s1-ringA" cx="656" cy="742" r="34"/>
+  <circle id="s1-ringB" cx="1186" cy="742" r="34"/>
+
+  <!-- clearing rule under the "multiply through" note -->
+  <rect id="s1-noterule" x="0" y="0" width="0" height="0" fill="none"/>
+</svg>
+
+<div id="s1-eqfrac" class="s1-eq" data-tex="\dfrac{5x+1}{(x-1)(x+2)}" data-maxw="520" style="left:110px;top:270px"></div>
+
+<div id="s1-eqA" class="s1-eq" data-tex="A" data-maxw="120" style="left:624px;top:712px"></div>
+<div id="s1-ruleAline" style="position:absolute;left:602px;top:806px;width:220px;height:4px;background:#022B42"></div>
+<div id="s1-eqAden" class="s1-eq" data-tex="x-1" data-maxw="220" style="left:604px;top:818px"></div>
+
+<div id="s1-plus" class="s1-eq" data-tex="+" data-maxw="100" style="left:962px;top:770px"></div>
+
+<div id="s1-eqB" class="s1-eq" data-tex="B" data-maxw="120" style="left:1154px;top:712px"></div>
+<div id="s1-ruleBline" style="position:absolute;left:1132px;top:806px;width:220px;height:4px;background:#022B42"></div>
+<div id="s1-eqBden" class="s1-eq" data-tex="x+2" data-maxw="220" style="left:1134px;top:818px"></div>
+
+<div id="s1-labUnknown" style="left:1500px;top:600px;opacity:0">unknown numbers</div>
+
+<div id="s1-note" class="s1-eq" data-tex="\times\,(x-1)(x+2)" data-maxw="460" style="left:1330px;top:300px"></div>
+<div id="s1-cleared" class="s1-eq" data-tex="5x+1=A(x+2)+B(x-1)" data-maxw="960" style="left:930px;top:490px"></div>
+</div>
+
+</section>
+<section class="scene" id="scene-2">
+<section id="s2-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- main equation band -->
+    <rect id="s2-mainbg" x="400" y="240" width="1180" height="150" rx="16"
+          fill="#E3EEF2" stroke="none"/>
+
+    <!-- branch A: from main equation down to left working area -->
+    <path id="s2-branchA" d="M 720 405 L 720 505 Q 720 545 760 545 L 810 545"
+          fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+    <path id="s2-headA" d="M 810 545 L 788 533 M 810 545 L 788 557"
+          fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- branch B: from main equation down to right working area -->
+    <path id="s2-branchB" d="M 1260 405 L 1260 505 Q 1260 545 1220 545 L 1170 545"
+          fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+    <path id="s2-headB" d="M 1170 545 L 1192 533 M 1170 545 L 1192 557"
+          fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- circles around results -->
+    <ellipse id="s2-circleA" cx="760" cy="810" rx="150" ry="72"
+             fill="none" stroke="#EE4623" stroke-width="4"/>
+    <ellipse id="s2-circleB" cx="1290" cy="810" rx="150" ry="72"
+             fill="none" stroke="#EE4623" stroke-width="4"/>
+  </svg>
+
+  <div id="s2-main" class="s2-eq" data-tex="5x+1=A(x+2)+B(x-1)" data-maxw="1150"></div>
+
+  <div id="s2-lblA" class="s2-lbl">x = 1</div>
+  <div id="s2-lblB" class="s2-lbl">x = &#8722;2</div>
+
+  <div id="s2-eqA1" class="s2-eq" data-tex="6=3A"></div>
+  <div id="s2-eqA2" class="s2-eq" data-tex="A=2"></div>
+  <div id="s2-eqB1" class="s2-eq" data-tex="-9=-3B"></div>
+  <div id="s2-eqB2" class="s2-eq" data-tex="B=3"></div>
+</section>
+
+</section>
+<section class="scene" id="scene-3">
+<div id="s3-wrap" style="position:absolute;inset:0">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- original expression box at top -->
+    <rect id="s3-topbox" x="700" y="210" width="520" height="120" rx="14" fill="#E3EEF2" stroke="#022B42" stroke-width="3"/>
+    <!-- equals sign between top expression and split form -->
+    <line id="s3-eql1" x1="940" y1="380" x2="980" y2="380" stroke="#022B42" stroke-width="4"/>
+    <line id="s3-eql2" x1="940" y1="412" x2="980" y2="412" stroke="#022B42" stroke-width="4"/>
+
+    <!-- empty numerator boxes of split form -->
+    <rect id="s3-boxA" x="760" y="470" width="90" height="70" rx="10" fill="none" stroke="#022B42" stroke-width="3"/>
+    <rect id="s3-boxB" x="1090" y="470" width="90" height="70" rx="10" fill="none" stroke="#022B42" stroke-width="3"/>
+    <!-- fraction bars for split form -->
+    <line id="s3-barA" x1="740" y1="580" x2="870" y2="580" stroke="#022B42" stroke-width="4"/>
+    <line id="s3-barB" x1="1070" y1="580" x2="1200" y2="580" stroke="#022B42" stroke-width="4"/>
+    <!-- plus between the two split fractions -->
+    <line id="s3-plus1" x1="920" y1="560" x2="960" y2="560" stroke="#022B42" stroke-width="4"/>
+    <line id="s3-plus2" x1="940" y1="540" x2="940" y2="580" stroke="#022B42" stroke-width="4"/>
+
+    <!-- A = 2 and B = 3 found values -->
+    <text id="s3-Aeq" x="330" y="330" font-size="60" font-weight="700" fill="#022B42">A = 2</text>
+    <text id="s3-Beq" x="1480" y="330" font-size="60" font-weight="700" fill="#022B42">B = 3</text>
+
+    <!-- arrows feeding A and B into numerator boxes -->
+    <path id="s3-arrA" d="M 470 350 C 600 420 700 460 790 498" fill="none" stroke="#D93A17" stroke-width="4"/>
+    <path id="s3-arrAhead" d="M 770 482 L 800 500 L 786 470" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="s3-arrB" d="M 1450 350 C 1320 420 1220 460 1150 498" fill="none" stroke="#D93A17" stroke-width="4"/>
+    <path id="s3-arrBhead" d="M 1170 470 L 1140 500 L 1154 482" fill="none" stroke="#D93A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- final answer box (arrives step 9) -->
+    <rect id="s3-ansbox" x="480" y="700" width="960" height="120" rx="16" fill="none" stroke="#D93A17" stroke-width="4"/>
+
+    <!-- summary banner (step 10) -->
+    <rect id="s3-banner" x="160" y="860" width="1600" height="110" rx="14" fill="#E3EEF2" stroke="#022B42" stroke-width="3"/>
+  </svg>
+
+  <!-- original expression -->
+  <div id="s3-orig" data-tex="\frac{5x+1}{(x-1)(x+2)}" data-maxw="440"
+       style="position:absolute;left:960px;top:270px;transform:translate(-50%,-50%);color:#022B42"></div>
+
+  <!-- denominators of split form -->
+  <div id="s3-denA" data-tex="x-1" data-maxw="150"
+       style="position:absolute;left:805px;top:625px;transform:translate(-50%,-50%);color:#022B42"></div>
+  <div id="s3-denB" data-tex="x+2" data-maxw="150"
+       style="position:absolute;left:1135px;top:625px;transform:translate(-50%,-50%);color:#022B42"></div>
+
+  <!-- filled numerators (arrive step 8) -->
+  <div id="s3-numA" data-tex="2" style="position:absolute;left:805px;top:505px;transform:translate(-50%,-50%);color:#D93A17"></div>
+  <div id="s3-numB" data-tex="3" style="position:absolute;left:1135px;top:505px;transform:translate(-50%,-50%);color:#D93A17"></div>
+
+  <!-- full answer line (step 9) -->
+  <div id="s3-answer" data-tex="\frac{5x+1}{(x-1)(x+2)}=\frac{2}{x-1}+\frac{3}{x+2}" data-maxw="900"
+       style="position:absolute;left:960px;top:760px;transform:translate(-50%,-50%);color:#022B42"></div>
+
+  <!-- summary banner text (step 10) -->
+  <div id="s3-bantext" style="position:absolute;left:960px;top:915px;transform:translate(-50%,-50%);
+       font-size:34px;font-weight:700;color:#022B42;white-space:nowrap">
+    Set up A and B &nbsp;→&nbsp; clear denominators &nbsp;→&nbsp; pick x to kill each term
+  </div>
+</div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 30.9);
+  appear('#scene-2, #title-2', 31.6, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 66.6);
+  appear('#scene-3, #title-3', 67.3, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// STEP 1: original fraction + arrow + equals sign
+appear("#s1-eqfrac", S[0] + 0.1, "fade");
+draw("#s1-facbox", S[0] + 0.5, 0.8);
+draw("#s1-arrow", S[0] + 0.8, 0.7);
+appear("#s1-arrowhead", S[0] + 1.35, "fade");
+appear("#s1-eqsign", S[0] + 1.3, "fade");
+
+// STEP 2: two boxes + A/(x-1) + B/(x+2)
+draw("#s1-box1f", S[1] + 0.1, 0.8);
+draw("#s1-box2f", S[1] + 0.1, 0.8);
+appear("#s1-eqA", S[1] + 0.3, "fade");
+appear("#s1-ruleAline", S[1] + 0.35, "fade");
+appear("#s1-eqAden", S[1] + 0.35, "fade");
+appear("#s1-plus", S[1] + 0.55, "fade");
+appear("#s1-eqB", S[1] + 0.7, "fade");
+appear("#s1-ruleBline", S[1] + 0.75, "fade");
+appear("#s1-eqBden", S[1] + 0.75, "fade");
+appear("#s1-ringA", S[1] + 1.0, "pop");
+appear("#s1-ringB", S[1] + 1.1, "pop");
+appear("#s1-labUnknown", S[1] + 1.2, "fade");
+
+// dim earlier parts as step 2 closes
+dim("#s1-eqfrac", S[1] + 1.3);
+dim("#s1-facbox", S[1] + 1.3);
+dim("#s1-eqsign", S[1] + 1.3);
+dim("#s1-arrow", S[1] + 1.3);
+dim("#s1-arrowhead", S[1] + 1.3);
+
+// STEP 3: multiply through note + cleared equation
+appear("#s1-note", S[2] + 0.1, "fade");
+appear("#s1-cleared", S[2] + 0.8, "fade");
+
+// step 3 focus: cleared equation is the new focus, boxes settle back
+dim("#s1-box1f", S[2] + 1.3);
+dim("#s1-box2f", S[2] + 1.3);
+dim("#s1-ringA", S[2] + 1.3);
+dim("#s1-ringB", S[2] + 1.3);
+dim("#s1-labUnknown", S[2] + 1.3);
+dim("#s1-eqA", S[2] + 1.3);
+dim("#s1-eqAden", S[2] + 1.3);
+dim("#s1-ruleAline", S[2] + 1.3);
+dim("#s1-eqB", S[2] + 1.3);
+dim("#s1-eqBden", S[2] + 1.3);
+dim("#s1-ruleBline", S[2] + 1.3);
+dim("#s1-plus", S[2] + 1.3);
+
+  }
+  })([0.6,10,22.9], 0, 31.4, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// s2 — Choosing values to find A and B
+// Opening picture: cleared identity equation visible.
+
+// --- Step 4: branch to x = 1 ---
+draw("#s2-branchA", S[0] + 0.2, 0.8);
+appear("#s2-headA", S[0] + 0.95, "fade");
+appear("#s2-lblA", S[0] + 0.3, "fade");
+focus("#s2-lblA", S[0] + 0.3);
+
+// --- Step 5: solve under x = 1 ---
+appear("#s2-eqA1", S[1] + 0.2, "rise");
+appear("#s2-eqA2", S[1] + 0.8, "rise");
+draw("#s2-circleA", S[1] + 1.3, 0.7);
+dim("#s2-lblA", S[1] + 0.2);
+
+// --- Step 6: branch to x = -2 ---
+draw("#s2-branchB", S[2] + 0.2, 0.8);
+appear("#s2-headB", S[2] + 0.95, "fade");
+appear("#s2-lblB", S[2] + 0.3, "fade");
+focus("#s2-lblB", S[2] + 0.3);
+dim("#s2-eqA1", S[2] + 0.2);
+dim("#s2-eqA2", S[2] + 0.2);
+
+// --- Step 7: solve under x = -2 ---
+appear("#s2-eqB1", S[3] + 0.2, "rise");
+appear("#s2-eqB2", S[3] + 0.8, "rise");
+draw("#s2-circleB", S[3] + 1.3, 0.7);
+dim("#s2-lblB", S[3] + 0.2);
+
+  }
+  })([32.2,41.1,48.8,58.2], 31.4, 67.1, appear, draw, travel, dim, focus, hide, camera);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// ===== Scene 3: Writing the final answer =====
+
+// ---------- STEP 8: feed A=2 and B=3 into the numerator boxes ----------
+appear("#s3-Aeq", S[0] + 0.05, "fade");
+appear("#s3-Beq", S[0] + 0.05, "fade");
+
+// arrows draw in (first appearance)
+draw("#s3-arrA", S[0] + 0.2, 0.7);
+draw("#s3-arrAhead", S[0] + 0.2, 0.7);
+draw("#s3-arrB", S[0] + 0.3, 0.7);
+draw("#s3-arrBhead", S[0] + 0.3, 0.7);
+
+// numbers land in boxes, focus colour
+appear("#s3-numA", S[0] + 0.6, "pop");
+appear("#s3-numB", S[0] + 0.7, "pop");
+
+// ---------- STEP 9: full answer in a box ----------
+// make room: dim everything from step 8, fade the feeding arrows
+dim("#s3-Aeq", S[1] + 0.05);
+dim("#s3-Beq", S[1] + 0.05);
+dim("#s3-arrA", S[1] + 0.05);
+dim("#s3-arrAhead", S[1] + 0.05);
+dim("#s3-arrB", S[1] + 0.05);
+dim("#s3-arrBhead", S[1] + 0.05);
+
+// the full answer and its box arrive in open space below
+appear("#s3-answer", S[1] + 0.2, "rise");
+draw("#s3-ansbox", S[1] + 0.3, 0.9);
+
+// ---------- STEP 10: one-line summary banner ----------
+// make room: dim the working above, clear space for the banner
+dim("#s3-orig", S[2] + 0.05);
+dim("#s3-numA", S[2] + 0.05);
+dim("#s3-numB", S[2] + 0.05);
+dim("#s3-denA", S[2] + 0.05);
+dim("#s3-denB", S[2] + 0.05);
+dim("#s3-answer", S[2] + 0.05);
+dim("#s3-ansbox", S[2] + 0.05);
+
+appear("#s3-banner", S[2] + 0.2, "rise");
+appear("#s3-bantext", S[2] + 0.3, "fade");
+
+  }
+  })([67.9,78.2,89.3], 67.1, 103.7, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 104);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>
