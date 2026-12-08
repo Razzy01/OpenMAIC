@@ -31,8 +31,8 @@ able to picture afterwards, and the level (for example "A-level biology").
 
 - A diagram video: 2 or 3 scenes; 2 to 4 steps per scene; 6 to 10 steps in all
   (at most 90 seconds).
-- A worked-maths video (kind "maths"): 2 to 4 scenes; up to 6 steps per scene;
-  6 to 18 steps in all (up to about 3 minutes). It is slower because nothing is
+- A worked-maths video (kind "maths"): 2 to 4 scenes; up to 8 steps per scene;
+  6 to 20 steps in all (up to about 3½ minutes). It is slower because nothing is
   skipped (see Worked maths).
 - A scene is one picture that grows. It starts from the simplest true picture;
   every step adds or changes **one** part, and that part appears when it is named.

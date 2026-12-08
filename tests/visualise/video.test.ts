@@ -81,7 +81,7 @@ describe('video script', () => {
     const checked = validateScript(bad);
     expect(checked.ok).toBe(false);
     if (!checked.ok) {
-      expect(checked.problems.join('\n')).toMatch(/4 steps; a maths video has 6 to 18/);
+      expect(checked.problems.join('\n')).toMatch(/4 steps; a maths video has 6 to 20/);
       expect(checked.problems.join('\n')).toMatch(/step 1 "say"/);
     }
   });

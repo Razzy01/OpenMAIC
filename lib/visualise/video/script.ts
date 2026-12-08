@@ -13,7 +13,7 @@ import { z } from 'zod';
  */
 export const LIMITS = {
   diagram: { scenes: [2, 3], stepsPerScene: [2, 4], steps: [6, 10], seconds: 90 },
-  maths: { scenes: [2, 4], stepsPerScene: [2, 6], steps: [6, 18], seconds: 180 },
+  maths: { scenes: [2, 4], stepsPerScene: [2, 8], steps: [6, 20], seconds: 210 },
 } as const;
 
 const stepSchema = z.object({
@@ -24,7 +24,7 @@ const stepSchema = z.object({
 const sceneSchema = z.object({
   title: z.string().trim().min(1).max(80),
   picture: z.string().trim().min(1).max(800),
-  steps: z.array(stepSchema).min(2).max(6),
+  steps: z.array(stepSchema).min(2).max(8),
 });
 
 export const videoScriptSchema = z.object({
