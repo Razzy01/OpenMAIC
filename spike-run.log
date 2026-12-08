@@ -1,0 +1,18 @@
+
+== photosynthesis
+script: 9 steps, 99s
+round 1: check failed, 25 findings
+round 2: check failed, 10 findings
+round 3: check failed, 11 findings
+snapshots at 10.0,18.5,28.8,40.8,51.9,64.8,76.8,86.6,96.4
+time 104s
+
+== partial-fractions
+script: 9 steps, 98s
+round 1: check failed, 10 findings
+round 2: check failed, 5 findings
+round 3: check failed, 5 findings
+snapshots at 9.6,22.9,32.7,43.4,54.1,63.1,73.4,82.8,96.1
+time 68s
+
+model deepseek-chat: 8 calls, 33743 input tokens, 32081 output tokens
