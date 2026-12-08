@@ -1,0 +1,2 @@
+The model could not write a valid video script in 3 attempts
+step 6 "say" has 36 words; at most 24

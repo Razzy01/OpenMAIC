@@ -1,0 +1,7 @@
+[resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
+Model deepseek:deepseek-flash; image review on; thinking off; results in eval/visualise-video/results/deepseek-deepseek-flash/2026-12-08T19-47-00
+== partial-fractions
+  script
+  FAILED: The model could not write a valid video script in 3 attempts
+  step 6 "say" has 36 words; at most 24
+Tokens: 6548 input, 4717 output. Report: eval/visualise-video/results/deepseek-deepseek-flash/2026-12-08T19-47-00/report.md
