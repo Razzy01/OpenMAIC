@@ -56,7 +56,14 @@ able to picture afterwards, and the level (for example "A-level biology").
 - **Nothing moves while it is read.** The new part arrives in the first 1.5 s of
   its step, then the picture holds still.
 - **Shapes read as what they are.** A membrane looks like a membrane, a protein
-  like a protein, a graph has axes.
+  like a protein.
+- **Graphs are exact.** A graph is plotted from its formula or data with the
+  ready-made graph, never sketched: the curve, the turning point and the crossings
+  sit exactly where the maths puts them. The important points are marked and
+  labelled with their values.
+- **Everything on screen is visible when it should be.** No step leaves the
+  picture emptier than before unless something was removed on purpose to make
+  room, and nothing is cut off at the edge.
 - **Maths is typeset**, one equation per line, each new line under the previous
   one; signs (+, −, =) are part of the equation, never drawn shapes. A box around
   an equation fits it snugly. Crosses and marks never cover words.

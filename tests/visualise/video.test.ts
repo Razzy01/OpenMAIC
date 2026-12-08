@@ -4,8 +4,10 @@ import { Script } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 import { parseFindings, sceneFindings, type Finding } from '@/lib/visualise/video/findings';
+import { emptyFrameFindings, inkShare, stepEnds } from '@/lib/visualise/video/frames';
 import { generateVideo, type VideoChecker, type VideoLimits } from '@/lib/visualise/video/generate';
-import { buildPage, CLASSROOM_ASSETS, type SceneParts } from '@/lib/visualise/video/page';
+import { compileExpression, EXPR_JS, GRAPH_JS } from '@/lib/visualise/video/graph';
+import { buildPage, CLASSROOM_ASSETS, PALETTE, type SceneParts } from '@/lib/visualise/video/page';
 import { timeScript, validateScript, type VideoScript } from '@/lib/visualise/video/script';
 import { parseVisualiseSkill } from '@/lib/visualise/video/skill';
 import { staticProblems, syntaxProblem } from '@/lib/visualise/video/static-check';
@@ -260,5 +262,172 @@ describe('generateVideo', () => {
     expect(looked).toEqual([3, 3]);
     expect(result.errors).toBe(0);
     expect(result.drawn[0].css).not.toContain('left: 1px');
+  });
+
+  it('checks at every step end and sends a scene its blank frames to fix', async () => {
+    const checked: (number[] | undefined)[] = [];
+    let round = 0;
+    const checker: VideoChecker = {
+      assets: CLASSROOM_ASSETS,
+      async check(_html, seconds) {
+        checked.push(seconds);
+        return [];
+      },
+      async snapshot(_html, seconds) {
+        return seconds.map(() => new Uint8Array([1]));
+      },
+      // Round 1: scene 2's last step goes blank; after the fix it is fine.
+      async frames() {
+        return round++ === 0 ? [0.1, 0.12, 0.15, 0.1, 0.12, 0.01] : [0.1, 0.12, 0.15, 0.1, 0.12, 0.14];
+      },
+    };
+    const fixed = { ...scene(2), css: '#s2-eq { position: absolute; left: 700px; top: 500px; }' };
+    const result = await generateVideo(
+      { topic: 'Partial fractions' },
+      {
+        skill: SKILL,
+        checker,
+        callModel: async (_system, prompt) => {
+          if (prompt.includes('DRAW SCENE 2') && prompt.includes('[error] frame_mostly_empty')) return blocks(fixed);
+          if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
+          if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
+          return JSON.stringify(SCRIPT);
+        },
+      },
+      limits,
+    );
+    expect(checked[0]).toEqual(stepEnds(result.timed));
+    expect(result.errors).toBe(0);
+    expect(result.drawn[1].css).toContain('left: 700px');
+  });
+});
+
+describe('graph helper', () => {
+  it('reads formulas the way they are written in class', () => {
+    const at = (f: string, x: number) => compileExpression(f)(x);
+    expect(at('(x+3)^2 - 4', -3)).toBe(-4);
+    expect(at('2x^2', 3)).toBe(18);
+    expect(at('-x^2', 2)).toBe(-4);
+    expect(at('3(x+1)', 1)).toBe(6);
+    expect(at('(x-1)(x+2)', 2)).toBe(4);
+    expect(at('2sin x', Math.PI / 2)).toBeCloseTo(2);
+    expect(at('sin(pi/2) + e^0', 0)).toBeCloseTo(2);
+    expect(at('ln x', Math.E)).toBeCloseTo(1);
+    expect(at('1/x', 4)).toBe(0.25);
+    expect(() => compileExpression('(x+1')).toThrow(/not closed/);
+    expect(() => compileExpression('y + 1')).toThrow(/unknown name "y"/);
+  });
+
+  it('plots the curve from the formula, with the vertex where the maths puts it', () => {
+    const host = {
+      id: 's2-graph',
+      clientWidth: 1000,
+      clientHeight: 740,
+      style: {} as Record<string, string>,
+      innerHTML: '',
+      children: [] as unknown[],
+      appendChild(child: unknown) {
+        this.children.push(child);
+      },
+    };
+    const run = new Function(
+      'document',
+      'getComputedStyle',
+      'katex',
+      'console',
+      `const COLORS = ${JSON.stringify(PALETTE)};\n${EXPR_JS}\n${GRAPH_JS}\nreturn graph;`,
+    );
+    const errors: string[] = [];
+    const graph = run(
+      { querySelector: (sel: string) => (sel === '#s2-graph' ? host : null) },
+      () => ({ position: 'absolute' }),
+      {},
+      { error: (m: string) => errors.push(m) },
+    );
+    graph('#s2-graph', {
+      x: [-7, 2],
+      y: [-5, 8],
+      curves: [{ id: 's2-curve', f: '(x+3)^2 - 4' }],
+      dots: [{ id: 's2-vertex', at: [-3, -4] }],
+      guides: [{ id: 's2-gx', x: -3, to: -4 }],
+    });
+    expect(errors).toEqual([]);
+    // Plot area: x 76..960 for -7..2, y 684..30 for -5..8.
+    const X = 76 + (4 / 9) * 884;
+    const Y = 684 - (1 / 13) * 654;
+    expect(host.innerHTML).toContain(`id="s2-vertex" cx="${Math.round(X * 10) / 10}" cy="${Math.round(Y * 10) / 10}"`);
+    const d = host.innerHTML.match(/id="s2-curve" d="([^"]+)"/)![1];
+    const points = [...d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const lowest = points.reduce((a, b) => (b[1] > a[1] ? b : a));
+    expect(lowest[0]).toBeCloseTo(X, -1);
+    expect(lowest[1]).toBeCloseTo(Y, 0);
+    expect(host.innerHTML).toContain('id="s2-graph-axes"');
+
+    graph('#s2-missing', {});
+    expect(errors[0]).toMatch(/no element #s2-missing/);
+  });
+});
+
+describe('frame and layout checks', () => {
+  const timed = timeScript(SCRIPT);
+
+  it('treats text cut off at the canvas edge as an error', () => {
+    const [finding] = parseFindings(
+      JSON.stringify({ layout: { findings: [{ code: 'canvas_overflow', severity: 'info', message: 'Text extends outside', time: 24 }] } }),
+    );
+    expect(finding.severity).toBe('error');
+    expect(sceneFindings([finding], timed.scenes[1], scene(2))[0]).toMatch(/canvas_overflow/);
+  });
+
+  it('flags a frame that is empty or shows far less than before', () => {
+    const findings = emptyFrameFindings(timed, [0.1, 0.12, 0.02, 0.001, 0.05, 0.06]);
+    expect(findings.map((f) => f.message)).toEqual([
+      expect.stringMatching(/end of step 3 the scene shows much less/),
+      expect.stringMatching(/step 4 is almost empty/),
+    ]);
+    // Routed to the scene by its time.
+    expect(sceneFindings(findings, timed.scenes[1], scene(2))).toHaveLength(1);
+    expect(emptyFrameFindings(timed, [0.05, 0.1, 0.12, 0.05, 0.06, 0.07])).toEqual([]);
+  });
+
+  it('measures how much of a frame is drawn, below the header', () => {
+    const width = 100;
+    const height = 100;
+    const data = new Uint8Array(width * height * 3);
+    for (let i = 0; i < data.length; i += 3) data.set([0xfb, 0xf8, 0xf1], i);
+    expect(inkShare({ width, height, channels: 3, data })).toBe(0);
+    // Ink the bottom half.
+    for (let i = (width * height * 3) / 2; i < data.length; i += 3) data.set([2, 43, 66], i);
+    // Rows 17..99 in steps of 2 are measured (42); rows 50..98 are inked (25).
+    expect(inkShare({ width, height, channels: 3, data })).toBeCloseTo(25 / 42, 5);
+  });
+
+  it('rejects elements made by script, hidden elements and bad graphs', () => {
+    const problems = staticProblems(SCRIPT, timed.scenes[1], {
+      css: '#s2-zoom { display: none; }',
+      html: '<g id="s2-zoom"></g><div id="s2-graph"></div>',
+      js: "const d = document.createElement('div'); d.textContent = 'x';\ngraph('#s2-plot', { x: [0, 1], y: [0, 1], curves: [{ id: 'curve', f: '(x+1' }] });",
+    });
+    const text = problems.join('\n');
+    expect(text).toMatch(/js makes or changes elements/);
+    expect(text).toMatch(/never hide elements/);
+    expect(text).toMatch(/no element with id s2-plot/);
+    expect(text).toMatch(/cannot read the formula "\(x\+1"/);
+    expect(text).toMatch(/graph part ids must start with s2-: curve/);
+    expect(
+      staticProblems(SCRIPT, timed.scenes[1], {
+        css: '',
+        html: '<div id="s2-graph" style="position:absolute;left:260px;top:220px;width:1000px;height:740px"></div><div id="s2-eq" data-tex="x^2"></div>',
+        js: "graph('#s2-graph', { x: [-7, 2], y: [-5, 8], curves: [{ id: 's2-curve', f: '(x+3)^2 - 4' }] });\nappear('#s2-graph-axes', S[0]);\ndraw('#s2-curve', S[0] + 0.5, 1.5);\nappear('#s2-eq', S[1]);",
+      }),
+    ).toEqual([]);
+  });
+
+  it('builds a page with the graph helper inside', () => {
+    const html = buildPage(timed, [scene(1), scene(2)], { topic: 'Graphs', assets: CLASSROOM_ASSETS });
+    const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
+    expect(inline).toContain('function graph(sel, spec)');
+    expect(inline).toMatch(/camera, graph\);/);
+    expect(() => new Script(inline)).not.toThrow();
   });
 });

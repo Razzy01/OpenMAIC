@@ -23,6 +23,12 @@ export interface Finding {
 
 /** Findings we never send back: about our skeleton, not the model's drawing. */
 const IGNORED = new Set(['composition_file_too_large']);
+/**
+ * Findings HyperFrames reports more softly than a lesson can afford. Text cut
+ * off at the canvas edge is only "info" there (off-canvas motion can be on
+ * purpose in a film); in an explainer it is always a broken frame.
+ */
+const RAISED: Record<string, Finding['severity']> = { canvas_overflow: 'error' };
 
 function readBox(value: unknown): Finding['box'] {
   if (!value || typeof value !== 'object') return undefined;
@@ -55,9 +61,10 @@ export function parseFindings(raw: string): Finding[] {
       const severity = String(v.severity ?? v.level ?? 'error').toLowerCase();
       const time = Number(v.time ?? v.at);
       const hint = v.fixHint ?? v.fix;
+      const code = String(v.code ?? v.rule ?? '');
       list.push({
-        severity: severity === 'warning' || severity === 'info' ? severity : 'error',
-        code: String(v.code ?? v.rule ?? ''),
+        severity: RAISED[code] ?? (severity === 'warning' || severity === 'info' ? severity : 'error'),
+        code,
         message,
         selector: typeof v.selector === 'string' ? v.selector : undefined,
         time: Number.isFinite(time) ? time : undefined,
@@ -125,7 +132,8 @@ export function sceneFindings(findings: Finding[], scene: TimedScene, parts: Sce
 
 export const FIX_HINTS = `How to fix:
 - content_overlap: two blocks share the same spot at that moment (often an equation placed where an earlier one still shows). Move one to free space, or hide() the earlier one before the new one appears. For labels: move one of the two labels to free space (keep it next to its part, with a leader line), or dim/remove the label from an earlier step before the new one arrives. Never shrink text below 28px.
-- canvas_overflow / container_overflow: pull the element inside x 100..1820, y 200..1000.
+- canvas_overflow / container_overflow: text runs off the canvas and is cut. Pull the element inside x 100..1820, y 200..1000, give a long equation data-maxw, or split it over two lines.
+- frame_mostly_empty: at that moment the scene shows far less than it did a step earlier, so something meant to be on screen is invisible. Look for a hide() with no later appear(), a group hidden while its children appear, or a part placed off the canvas.
 - contrast: use ink ${PALETTE.ink}, teal text ${PALETTE.tealText} or focus ${PALETTE.coral} for text; never teal ${PALETTE.teal} or yellow for text.
 - invalid_inline_script_syntax: your js does not parse; fix the line named.
 - line_unread / dead_stretch: give text more time on screen, or add one small move in the long still stretch.`;

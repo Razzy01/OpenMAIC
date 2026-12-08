@@ -14,6 +14,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 import { parseFindings } from './findings';
+import { inkShare } from './frames';
 import type { VideoChecker } from './generate';
 import type { PageAssets } from './page';
 
@@ -82,25 +83,40 @@ export function createCliChecker(options: CliCheckerOptions = {}): VideoChecker 
   };
   return {
     assets: LOCAL_ASSETS,
-    async check(html) {
+    async check(html, seconds) {
       const dir = await preparePage(html);
       try {
-        const raw = await hyperframes(dir, ['check', '--json']);
+        // Its own samples are spread evenly; ours add the end of every step,
+        // when each picture is complete (a late caption can fall between theirs).
+        const at = seconds?.length ? ['--at', seconds.join(',')] : [];
+        const raw = await hyperframes(dir, ['check', '--json', ...at]);
         await writeFile(path.join(dir, 'check.json'), raw);
         return parseFindings(raw);
       } finally {
         await finish(dir, 'check');
       }
     },
-    async snapshot(html, seconds) {
-      const dir = await preparePage(html);
-      try {
-        await hyperframes(dir, ['snapshot', '--at', seconds.join(','), '--no-end', '--describe', 'false', '-o', 'shots']);
-        const files = (await readdir(path.join(dir, 'shots'))).filter((f) => f.endsWith('.png')).sort();
-        return await Promise.all(files.map((f) => readFile(path.join(dir, 'shots', f))));
-      } finally {
-        await finish(dir, 'snapshot');
-      }
+    snapshot: (html, seconds) => shoot(html, seconds, 'snapshot'),
+    async frames(html, seconds) {
+      const images = await shoot(html, seconds, 'frames');
+      return Promise.all(images.map(pngInkShare));
     },
   };
+
+  async function shoot(html: string, seconds: number[], label: string): Promise<Uint8Array[]> {
+    const dir = await preparePage(html);
+    try {
+      await hyperframes(dir, ['snapshot', '--at', seconds.join(','), '--no-end', '--describe', 'false', '-o', 'shots']);
+      const files = (await readdir(path.join(dir, 'shots'))).filter((f) => f.endsWith('.png')).sort();
+      return await Promise.all(files.map((f) => readFile(path.join(dir, 'shots', f))));
+    } finally {
+      await finish(dir, label);
+    }
+  }
+}
+
+async function pngInkShare(png: Uint8Array): Promise<number> {
+  const { default: sharp } = await import('sharp');
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  return inkShare({ width: info.width, height: info.height, channels: info.channels, data });
 }

@@ -10,6 +10,7 @@ import type { CallModel } from '../generate';
 import { VisualiseGenerationError } from '../generate';
 import { extractJson } from '../validate';
 import { FIX_HINTS, sceneFindings, type Finding } from './findings';
+import { emptyFrameFindings, stepEnds } from './frames';
 import { buildPage, CLASSROOM_ASSETS, type PageAssets, type SceneParts } from './page';
 import {
   drawSystemPrompt,
@@ -29,10 +30,12 @@ import { staticProblems, syntaxProblem } from './static-check';
 export interface VideoChecker {
   /** Where pages built for this checker load KaTeX and GSAP from. */
   assets: PageAssets;
-  /** `hyperframes check` findings for a page. */
-  check(html: string): Promise<Finding[]>;
+  /** `hyperframes check` findings for a page, also sampled at the given seconds. */
+  check(html: string, seconds?: number[]): Promise<Finding[]>;
   /** PNG frames of a page at the given seconds. */
   snapshot(html: string, seconds: number[]): Promise<Uint8Array[]>;
+  /** How much of the drawing area each frame at the given seconds shows (0..1). */
+  frames?(html: string, seconds: number[]): Promise<number[]>;
 }
 
 /** A model call with images, for models that can see them. */
@@ -199,10 +202,28 @@ export async function generateVideo(
   // 4. Check, send each scene only its own problems, keep the best version.
   const page = (parts: SceneParts[], assets: PageAssets) =>
     buildPage(timed, parts, { topic: script!.title, language: request.language, assets });
+  // HyperFrames' findings plus frames that went blank, both at every step end.
+  const times = stepEnds(timed);
+  const inspect = async (parts: SceneParts[]) => {
+    const html = page(parts, deps.checker.assets);
+    const [findings, shares] = await Promise.all([
+      deps.checker.check(html, times),
+      deps.checker.frames?.(html, times).catch((error: unknown) => {
+        log.push(`frame check skipped: ${error instanceof Error ? error.message : String(error)}`);
+        return undefined;
+      }),
+    ]);
+    if (!shares) return findings;
+    if (shares.length !== times.length) {
+      log.push(`frame check skipped: ${shares.length} frames for ${times.length} times`);
+      return findings;
+    }
+    return [...findings, ...emptyFrameFindings(timed, shares)];
+  };
   let best = { drawn: [...drawn], findings: [] as Finding[], ...score([]) };
   for (let round = 1; round <= limits.checkRounds; round++) {
     progress('check', `round ${round}`);
-    const findings = await deps.checker.check(page(drawn, deps.checker.assets));
+    const findings = await inspect(drawn);
     const now = score(findings);
     if (round === 1 || better(now, best)) best = { drawn: [...drawn], findings, ...now };
     const perScene = timed.scenes.map((scene, i) => sceneFindings(findings, scene, drawn[i]));
@@ -250,7 +271,7 @@ export async function generateVideo(
           log.push(`look scene ${scene.n}: ${error instanceof Error ? error.message : String(error)}`);
         }
       }
-      const findings = await deps.checker.check(page(looked, deps.checker.assets));
+      const findings = await inspect(looked);
       const now = score(findings);
       log.push(`after look ${round}: ${now.errors} errors, ${now.warnings} warnings`);
       // The look fixes what the checker can't see; it must not add what it can.

@@ -5,6 +5,7 @@
  * HyperFrames seeks. The model writes only each scene's css, html and js, and
  * animates with the ready-made moves defined here.
  */
+import { EXPR_JS, GRAPH_JS } from './graph';
 import type { TimedScript } from './script';
 
 export const PALETTE = {
@@ -45,7 +46,7 @@ export const CLASSROOM_ASSETS: PageAssets = {
 };
 
 /** The names the model's js may use; anything else is ours. */
-export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera'];
+export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph'];
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -73,7 +74,7 @@ export function buildPage(
   {
 ${drawn[i].js}
   }
-  })(${JSON.stringify(s.steps.map((step) => step.start))}, ${s.start}, ${s.end}, appear, draw, travel, dim, focus, hide, camera);`,
+  })(${JSON.stringify(s.steps.map((step) => step.start))}, ${s.start}, ${s.end}, appear, draw, travel, dim, focus, hide, camera, graph);`,
     )
     .join('\n');
   // Scene changes: the fade-in is the scene's first appearance; the fade-out is a
@@ -153,6 +154,11 @@ ${sections}
   function camera(sel, t, to) {
     tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
   }
+
+  // Graphs: the model describes them, this code plots every point.
+  const COLORS = ${JSON.stringify(PALETTE)};
+${EXPR_JS}
+${GRAPH_JS}
 
   function build() {
     // Maths is readable on a phone (never under 48px unless it must shrink to

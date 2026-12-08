@@ -73,7 +73,18 @@ IDS: every id and class you create starts with the scene prefix we give you (for
 
 THE LOOK (Studyzi): ground ${PALETTE.ground}; ink ${PALETTE.ink} for text and outlines; teal ${PALETTE.teal} as the subject's main fill (never for text; teal text uses ${PALETTE.tealText}); focus colour ${PALETTE.coral} for the ONE thing in focus at each step (text or arrow; ${PALETTE.coralFill} for filled shapes); yellow ${PALETTE.yellow} for light or highlights; soft ${PALETTE.soft} for regions. Text that has passed out of focus turns ${PALETTE.dim}. Font "Inter" 400/700. Lines 3-4px.
 
-DRAWING: draw with inline SVG (one <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">) plus absolutely positioned HTML text if you prefer.
+DRAWING: draw with inline SVG (one <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">) plus absolutely positioned HTML text if you prefer. Write every element, with its text, in the html block; the js only animates (never createElement, innerHTML, textContent or appendChild). Never hide anything with display:none, visibility:hidden or the hidden attribute: an element is invisible until its appear() or draw() anyway.
+
+GRAPHS: any graph (a function, a straight line, a speed-time or energy curve, data) uses the ready-made graph(); never draw axes or curves by hand. In the html put an empty box where the graph goes, for example <div id="s2-graph" style="position:absolute; left:260px; top:220px; width:1000px; height:740px"></div>. At the top of the js call
+graph('#s2-graph', { x: [-7, 2], y: [-5, 8], xLabel: 'x', yLabel: 'y',
+  curves: [{ id: 's2-curve', f: '(x+3)^2 - 4' }],
+  dots: [{ id: 's2-vertex', at: [-3, -4] }],
+  guides: [{ id: 's2-gx', x: -3, to: -4 }],
+  notes: [{ id: 's2-vnote', at: [-3, -4], tex: '(-3,\\\\,-4)', place: 'below-right' }] });
+- f is a formula in x: + - * / ^, brackets, sin cos tan sqrt abs ln log exp, pi, e; 2x means 2*x. For data or a shape with no formula use points: [[x, y], ...] (a smooth curve through them; smooth: false for straight segments). Optional per curve: color ('teal' | 'coral' | 'ink' | 'yellow'), from/to to draw only part of x.
+- dots mark points; guides are lines from an axis to a point (x: a, to: b runs up from the x-axis at x = a to y = b; y: b, to: a runs across from the y-axis); notes label a point (text or tex) with place 'above' | 'below' | 'left' | 'right' | 'above-right' | 'above-left' | 'below-right' | 'below-left'.
+- Choose x and y ranges that show the important points with room around them. The graph makes #s2-graph-axes (axes, grid, numbers) and every part with the id you gave. Reveal them with the moves: appear('#s2-graph-axes', t), draw('#s2-curve', t, 1.5), appear('#s2-vertex', t, 'pop'), draw('#s2-gx', t), appear('#s2-vnote', t).
+- All coordinates are graph values, never pixels: the graph computes every point, so its shape is exact.
 
 MATHS: every equation or expression is an element with data-tex="LaTeX" and NO text inside (for example <div id="s1-eq1" data-tex="\\frac{5x+1}{(x-1)(x+2)}"></div>); we typeset it with KaTeX before the timeline is built. Never write fractions or powers as plain text. Equations that might be wide get data-maxw="pixels" (the width they may use); we shrink them to fit.
 
@@ -87,7 +98,7 @@ MOTION: you animate ONLY with these ready-made moves (they are built correctly f
 - camera(sel, t, {scale, x, y}) moves/zooms a wrapper <g> or <div> holding the drawing (1.2 s), for "zoom into the part that matters".
 Elements not passed to appear()/draw() are visible for the whole scene: that is the opening picture.
 Do not write any other animation code: no gsap, no tl, no loops, no Math.random, Date, timers, fetch or requestAnimationFrame. No CSS transforms on elements you camera(). No external images, fonts or <script> tags.
-CODE: your js runs inside our function; don't redeclare S, T0, T1 or the move names.
+CODE: your js runs inside our function; don't redeclare S, T0, T1, graph or the move names.
 
 Reply with exactly three fenced blocks in this order and nothing else:
 \`\`\`css

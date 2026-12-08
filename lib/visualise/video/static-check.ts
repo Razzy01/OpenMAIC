@@ -4,6 +4,7 @@
  */
 import { Script } from 'node:vm';
 
+import { compileExpression, graphFormulas } from './graph';
 import { SCENE_PARAMS, type SceneParts } from './page';
 import type { TimedScene, VideoScript } from './script';
 
@@ -20,6 +21,28 @@ export function syntaxProblem(js: string): string {
     const text = line > 0 ? (js.split('\n')[line - 1] ?? '') : '';
     return `your js has a syntax error: ${message}${text ? ` (line ${line}: ${text.trim().slice(0, 120)})` : ''}`;
   }
+}
+
+/** graph() calls: the box exists, the formulas read, and the parts' ids are this scene's. */
+function graphProblems(parts: SceneParts, prefix: string, htmlIds: string[]): string[] {
+  if (!/\bgraph\s*\(/.test(parts.js)) return [];
+  const problems: string[] = [];
+  const hosts = [...parts.js.matchAll(/\bgraph\s*\(\s*(['"`])#([\w-]+)\1/g)].map((m) => m[2]);
+  const missing = hosts.filter((id) => !htmlIds.includes(id));
+  if (missing.length) {
+    problems.push(`graph() draws into an empty box from the html, but there is no element with id ${missing.join(', ')}`);
+  }
+  for (const formula of graphFormulas(parts.js)) {
+    try {
+      compileExpression(formula);
+    } catch (error) {
+      problems.push(`${error instanceof Error ? error.message : String(error)}; write it in x with + - * / ^, brackets and sin cos tan sqrt abs ln log exp`);
+    }
+  }
+  const partIds = [...parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
+  const foreign = partIds.filter((id) => !id.startsWith(prefix));
+  if (foreign.length) problems.push(`graph part ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
+  return problems;
 }
 
 const FORBIDDEN =
@@ -54,6 +77,21 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
       'the animation uses something forbidden (repeat:-1, Math.random, Date, timers, requestAnimationFrame, fetch or import)',
     );
   }
+  // Elements made by script escape HyperFrames' layout audit (overlaps go
+  // unreported) and break its contract that every timed element is in the HTML.
+  if (/createElement(NS)?\s*\(|\.innerHTML\b|\.outerHTML\b|insertAdjacent(HTML|Element|Text)|\.(append|appendChild|prepend|insertBefore|replaceChildren)\s*\(|\.textContent\s*=|\.innerText\s*=/.test(parts.js)) {
+    problems.push(
+      'the js makes or changes elements (createElement, innerHTML, textContent, appendChild...); write every element, with its text, in the html block; the js only animates',
+    );
+  }
+  // Our moves animate opacity: an element hidden another way never shows up.
+  const hiddenStyle = /display\s*:\s*none|visibility\s*:\s*hidden/i;
+  if (hiddenStyle.test(parts.html) || hiddenStyle.test(parts.css) || /<[^>]*\shidden(\s|=|>|\/)/.test(parts.html)) {
+    problems.push(
+      'never hide elements with display:none, visibility:hidden or the hidden attribute; they would never show. Every element is already invisible until its appear() or draw(), so just leave it visible in the html',
+    );
+  }
+  problems.push(...graphProblems(parts, prefix, ids));
   if (/\b(gsap|tl)\s*\./.test(parts.js)) {
     problems.push('use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera); no gsap or tl calls');
   }
