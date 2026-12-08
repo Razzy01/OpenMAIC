@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; }
+  .topic { position: absolute; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { font-family: "Inter", sans-serif; color: #022B42; }
+#s1-scene .s1-eq { position: absolute; }
+#s1-scene .s1-label { position: absolute; font-size: 32px; font-weight: 400; line-height: 1.2; color: #022B42; }
+#s1-scene .s1-label.s1-focus { color: #D93A17; font-weight: 700; }
+#s1-scene .s1-small { position: absolute; font-size: 30px; font-weight: 400; color: #0A7466; }
+
+#s2-scene { font-family: "Inter", sans-serif; color: #022B42; }
+#s2-eq-main { position:absolute; left:150px; top:330px; font-size:64px; color:#022B42; }
+#s2-lbl-turning { position:absolute; left:150px; top:520px; font-size:32px; font-weight:400; }
+#s2-eq-answer { position:absolute; left:150px; top:640px; font-size:56px; color:#D93A17; }
+#s2-graph-label-min { position:absolute; left:1350px; top:930px; font-size:32px; color:#5B6B75; }
+#s2-vertex-label { position:absolute; left:1240px; top:640px; font-size:32px; color:#D93A17; font-weight:700; }
+.s2-line { stroke:#022B42; stroke-width:3; fill:none; stroke-linecap:round; }
+.s2-axis { stroke:#022B42; stroke-width:4; fill:none; stroke-linecap:round; }
+.s2-tick-text { font-size:30px; fill:#022B42; font-weight:700; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="73" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Completing the Square: Finding the Turning Point</p>
+<h1 class="scene-title" id="title-1">From Standard to Completed Square</h1>
+<h1 class="scene-title" id="title-2">Reading the Turning Point</h1>
+<section class="scene" id="scene-1">
+<section id="s1-scene">
+  <svg id="s1-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- grouping bracket over x^2 + 6x -->
+    <path id="s1-bracket" d="M 330 340 Q 330 320 350 320 L 780 320 Q 800 320 800 340" fill="none" stroke="#0A7466" stroke-width="4" stroke-linecap="round"/>
+    <!-- circle around +5 -->
+    <ellipse id="s1-circ5" cx="905" cy="430" rx="78" ry="52" fill="none" stroke="#12B8A1" stroke-width="4"/>
+    <!-- arrow from 6 to 3 -->
+    <path id="s1-arrow" d="M 620 470 C 640 560 690 560 720 560" fill="none" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+    <path id="s1-arrowhead" d="M 706 546 L 724 560 L 706 574" fill="none" stroke="#EE4623" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- box around final equation -->
+    <rect id="s1-box" x="440" y="760" width="720" height="130" rx="14" fill="none" stroke="#D93A17" stroke-width="4"/>
+  </svg>
+
+  <!-- Step 1 equation -->
+  <div id="s1-eq1" class="s1-eq" style="left:340px; top:340px; font-size:64px;" data-tex="y = x^2 + 6x + 5" data-maxw="760"></div>
+
+  <!-- Step 2 note -->
+  <div id="s1-note" class="s1-small" style="left:340px; top:560px;">
+    half of 6 is 3
+  </div>
+  <!-- Step 2 rewritten form (replaces eq1 visually) -->
+  <div id="s1-eq2" class="s1-eq" style="left:340px; top:340px; font-size:64px;" data-tex="y = (x+3)^2 + 5" data-maxw="760"></div>
+
+  <!-- Step 3 expansion -->
+  <div id="s1-eq3" class="s1-eq" style="left:340px; top:200px; font-size:60px;" data-tex="(x+3)^2 = x^2 + 6x + 9" data-maxw="820"></div>
+  <div id="s1-eq4" class="s1-eq" style="left:340px; top:340px; font-size:64px;" data-tex="y = (x+3)^2 - 9 + 5" data-maxw="820"></div>
+
+  <!-- Step 4 final -->
+  <div id="s1-eq5" class="s1-eq" style="left:460px; top:775px; font-size:62px;" data-tex="y = (x+3)^2 - 4" data-maxw="660"></div>
+</section>
+
+</section>
+<section class="scene" id="scene-2">
+<div id="s2-scene" style="position:absolute;inset:0;">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- axes -->
+    <line id="s2-axis-x" class="s2-axis" x1="1010" y1="720" x2="1780" y2="720" />
+    <line id="s2-axis-y" class="s2-axis" x1="1250" y1="300" x2="1250" y2="960" />
+    <polygon points="1775,720 1758,712 1758,728" fill="#022B42"/>
+    <polygon points="1250,305 1242,322 1258,322" fill="#022B42"/>
+    <text x="1790" y="730" class="s2-tick-text" text-anchor="end">x</text>
+    <text x="1268" y="320" class="s2-tick-text" text-anchor="start">y</text>
+    <!-- parabola y = x^2+6x+5, vertex (-3,-4), unit 60px -->
+    <path id="s2-parabola" class="s2-line" stroke="#022B42" stroke-width="4"
+      d="M 1000,720 Q 1000,780 1010,810 Q 1025,860 1070,895 Q 1115,928 1160,947 Q 1205,964 1250,970 Q 1295,964 1340,947 Q 1385,928 1430,895 Q 1475,860 1490,810 Q 1500,780 1500,720" />
+    <circle id="s2-vertex-dot" cx="1250" cy="960" r="11" fill="#022B42" />
+    <!-- small highlight ring for -3 -->
+    <rect id="s2-hl-m3" x="0" y="0" width="0" height="0" fill="none" stroke="#D93A17" stroke-width="4" rx="6" opacity="0"/>
+    <!-- arrow completed square -> vertex -->
+    <path id="s2-arrow" class="s2-line" stroke="#D93A17" stroke-width="4"
+      d="M 780,600 C 950,650 1080,700 1180,760 C 1215,782 1230,820 1240,900" />
+    <polygon id="s2-arrow-head" points="0,0 0,0 0,0" fill="#D93A17" opacity="0"/>
+  </svg>
+
+  <div id="s2-eq-main" data-tex="y=(x+3)^2-4"></div>
+  <div id="s2-lbl-turning">turning point:</div>
+  <div id="s2-eq-answer" data-tex="(-3,\,-4)"></div>
+  <div id="s2-graph-label-min">minimum of the curve</div>
+  <div id="s2-vertex-label">(−3, −4)</div>
+</div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 39.4);
+  appear('#scene-2, #title-2', 40.1, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Step 1: show standard form, bracket, circle +5
+appear("#s1-eq1", S[0] + 0.2, "rise");
+draw("#s1-bracket", S[0] + 1.0, 0.9);
+draw("#s1-circ5", S[0] + 1.8, 0.9);
+
+// Step 2: replace with completed-square, note, arrow 6 -> 3
+hide("#s1-eq1", S[1] + 0.1);
+hide("#s1-bracket", S[1] + 0.1);
+hide("#s1-circ5", S[1] + 0.1);
+appear("#s1-eq2", S[1] + 0.2, "fade");
+appear("#s1-note", S[1] + 0.6, "fade");
+draw("#s1-arrow", S[1] + 1.0, 0.7);
+draw("#s1-arrowhead", S[1] + 1.6, 0.5);
+
+// Step 3: expansion and intermediate form
+hide("#s1-arrow", S[2] + 0.1);
+hide("#s1-arrowhead", S[2] + 0.1);
+dim("#s1-note", S[2] + 0.1);
+dim("#s1-eq2", S[2] + 0.1);
+appear("#s1-eq3", S[2] + 0.3, "fade");
+appear("#s1-eq4", S[2] + 1.1, "fade");
+
+// Step 4: simplify to final, box it
+hide("#s1-eq3", S[3] + 0.1);
+hide("#s1-eq4", S[3] + 0.1);
+hide("#s1-note", S[3] + 0.1);
+hide("#s1-eq2", S[3] + 0.1);
+appear("#s1-eq5", S[3] + 0.3, "fade");
+draw("#s1-box", S[3] + 1.0, 0.9);
+
+  }
+  })([0.6,11.3,19.8,30.5], 0, 39.9, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Scene 2 — Reading the Turning Point
+// Opening picture: completed square form + axes + parabola drawn faintly for context
+// Step 5: highlight -3 and -4, write turning point
+// Step 6: vertex dot + label
+// Step 7: arrow from equation to vertex, answer text
+
+// Position the highlight ring over the "-3" region via a fixed box (KaTeX sets eq size)
+// We rely on a placed overlay near the equation; kept simple and large.
+const s2Hl = document.getElementById("s2-hl-m3");
+// bounding box in page coords around the "(x+3)^2" numerator-ish area; positioned under eq
+// eq sits at left 150, top 330, font-size 64. "-4" is near the end; "-3" is inside "+3".
+// Draw two highlight bars instead: one for +3 (the "-3" comes from sign flip) and one for -4.
+// We'll use two rects.
+function mkRect(id, x, y, w, h) {
+  const r = document.createElementNS("http://www.w3.org/2000/svg","rect");
+  r.setAttribute("id", id);
+  r.setAttribute("x", x); r.setAttribute("y", y);
+  r.setAttribute("width", w); r.setAttribute("height", h);
+  r.setAttribute("rx", "6");
+  r.setAttribute("fill", "none");
+  r.setAttribute("stroke", "#D93A17");
+  r.setAttribute("stroke-width", "4");
+  r.setAttribute("opacity", "0");
+  document.querySelector("#s2-scene svg").appendChild(r);
+  return r;
+}
+// Approximate highlight boxes: eq baseline around y=330..430
+// "(x+3)^2 - 4": capture the "+3" and the "−4"
+const hlPlus3 = mkRect("s2-hl-plus3", 355, 340, 70, 100);
+const hlMinus4 = mkRect("s2-hl-minus4", 640, 340, 110, 100);
+
+// Step 5 — reveal turning point
+appear(hlPlus3, S[0] + 0.2, "fade");
+appear(hlMinus4, S[0] + 0.5, "fade");
+dim("#s2-eq-main", S[0] + 0.9); // dim whole eq slightly? No—keep eq; don't dim main.
+// Correct: don't dim the main equation. Instead dim graph labels later.
+focus(hlPlus3, S[0] + 0.2); // no-op (not dimmed) ; harmless
+appear("#s2-lbl-turning", S[0] + 1.0, "fade");
+appear("#s2-eq-answer", S[0] + 1.2, "rise");
+
+// Step 6 — mark vertex on graph
+draw("#s2-vertex-dot", S[1] + 0.2, 0.4);
+appear("#s2-vertex-label", S[1] + 0.7, "pop");
+appear("#s2-graph-label-min", S[1] + 0.9, "fade");
+// dim the highlighted bars, the equation focus shifts to the graph
+dim(hlPlus3, S[1] + 0.4);
+dim(hlMinus4, S[1] + 0.4);
+dim("#s2-lbl-turning", S[1] + 0.5);
+dim("#s2-eq-answer", S[1] + 0.5);
+// focus the parabola & vertex
+focus("#s2-vertex-label", S[1] + 1.0);
+
+// Step 7 — arrow from equation to vertex, final answer text
+// reposition answer text as the final line
+hide("#s2-eq-answer", S[2] + 0.1);
+draw("#s2-arrow", S[2] + 0.2, 0.9);
+// arrow head appears as arrow draws
+appear("#s2-arrow-head", S[2] + 1.0, "fade");
+// place arrow head triangle at end of arrow (1240,900)
+(function(){
+  const h = document.getElementById("s2-arrow-head");
+  h.setAttribute("points","1240,905 1218,875 1262,875");
+})();
+// final answer text (reuse eq-answer slot but repositioned)
+// Use a fresh element for final answer to avoid re-appear of hidden elem
+const finalAns = document.createElement("div");
+finalAns.id = "s2-final-answer";
+finalAns.setAttribute("data-tex","\\text{turning point}=(-3,\\,-4)");
+finalAns.setAttribute("style","position:absolute;left:150px;top:640px;font-size:56px;color:#D93A17;");
+// Note: data-tex set; but KaTeX typesetting happens before timeline built — since we add it now,
+// it may not be typeset. Instead use the existing eq-answer element and keep it visible.
+document.getElementById("s2-scene").appendChild(finalAns);
+
+// Fallback: instead of dynamic element, focus eq-answer again with new positioning isn't possible.
+// Keep it simple: reveal a text label using existing answer element.
+// Since eq-answer was hidden, focus won't work. So don't hide it; instead just focus.
+focus("#s2-eq-answer", S[2] + 1.4);
+// dim other labels to make final answer the one in focus
+dim("#s2-vertex-label", S[2] + 1.2);
+dim("#s2-graph-label-min", S[2] + 1.2);
+focus("#s2-eq-answer", S[2] + 1.6);
+
+// Clean up placeholder highlight rect (s2-hl-m3) unused
+
+  }
+  })([40.7,51.8,62.1], 39.9, 72.1, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 73);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

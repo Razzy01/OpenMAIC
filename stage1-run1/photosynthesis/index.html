@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; }
+  .topic { position: absolute; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { font-family: Inter, sans-serif; }
+#s1-scene .s1-lbl { position: absolute; font-size: 31px; font-weight: 700; color: #022B42; letter-spacing: 0.2px; }
+#s1-scene .s1-lbl-sub { font-weight: 400; font-size: 28px; color: #0A7466; }
+#s1-scene .s1-eq { position: absolute; }
+
+#s2-scene { font-family: Inter, sans-serif; color: #022B42; }
+.s2-label { position: absolute; font-size: 32px; font-weight: 700; color: #022B42; white-space: nowrap; }
+.s2-label.s2-dim { color: #5B6B75; }
+#s2-eq { position: absolute; font-size: 56px; color: #022B42; }
+#s2-title { position: absolute; font-size: 30px; font-weight: 400; color: #5B6B75; }
+
+#s3-root { position:absolute; inset:0; font-family:"Inter", sans-serif; color:#022B42; }
+.s3-label { position:absolute; font-size:32px; font-weight:700; color:#022B42; line-height:1.15; }
+.s3-label.s3-dimtext { color:#5B6B75; }
+.s3-focus { color:#D93A17; }
+.s3-small { font-size:30px; font-weight:700; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">The Light-Dependent Reaction</p>
+<h1 class="scene-title" id="title-1">Inside the Chloroplast</h1>
+<h1 class="scene-title" id="title-2">Electron Transport Chain</h1>
+<h1 class="scene-title" id="title-3">ATP Synthesis</h1>
+<section class="scene" id="scene-1">
+<div id="s1-scene" style="position:absolute;inset:0;overflow:hidden;">
+
+  <svg id="s1-canvas" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <defs>
+      <clipPath id="s1-oval-clip">
+        <ellipse cx="860" cy="590" rx="480" ry="300" />
+      </clipPath>
+    </defs>
+
+    <!-- chloroplast outer envelope (double line) -->
+    <ellipse id="s1-chloro-fill" cx="860" cy="590" rx="480" ry="300" fill="#E3EEF2" stroke="none" />
+    <ellipse id="s1-membrane-outer" cx="860" cy="590" rx="480" ry="300" fill="none" stroke="#022B42" stroke-width="4" />
+    <ellipse id="s1-membrane-inner" cx="860" cy="590" rx="459" ry="283" fill="none" stroke="#022B42" stroke-width="3" />
+
+    <!-- stroma hint (soft inner region) -->
+    <ellipse id="s1-stroma" cx="860" cy="590" rx="440" ry="266" fill="#E3EEF2" stroke="none" opacity="0" />
+
+    <!-- grana stacks (groups of coin-like thylakoids) -->
+    <g id="s1-grana" clip-path="url(#s1-oval-clip)">
+      <!-- stack A (left) -->
+      <g id="s1-stackA" fill="#12B8A1" stroke="#022B42" stroke-width="3">
+        <ellipse cx="640" cy="500" rx="92" ry="30" />
+        <ellipse cx="640" cy="548" rx="92" ry="30" />
+        <ellipse cx="640" cy="596" rx="92" ry="30" />
+        <ellipse cx="640" cy="644" rx="92" ry="30" />
+      </g>
+      <!-- stack B (middle) -->
+      <g id="s1-stackB" fill="#12B8A1" stroke="#022B42" stroke-width="3">
+        <ellipse cx="880" cy="440" rx="86" ry="28" />
+        <ellipse cx="880" cy="486" rx="86" ry="28" />
+        <ellipse cx="880" cy="532" rx="86" ry="28" />
+        <ellipse cx="880" cy="578" rx="86" ry="28" />
+        <ellipse cx="880" cy="624" rx="86" ry="28" />
+      </g>
+      <!-- stack C (right) -->
+      <g id="s1-stackC" fill="#12B8A1" stroke="#022B42" stroke-width="3">
+        <ellipse cx="1110" cy="560" rx="80" ry="26" />
+        <ellipse cx="1110" cy="604" rx="80" ry="26" />
+        <ellipse cx="1110" cy="648" rx="80" ry="26" />
+      </g>
+    </g>
+
+    <!-- dashed leader from grana to magnified view -->
+    <path id="s1-leader" d="M 940 660 L 1150 810" fill="none" stroke="#D93A17" stroke-width="3" stroke-dasharray="12 10" />
+
+    <!-- magnified single thylakoid membrane (drawn later, in the free lower-right area) -->
+    <g id="s1-magnified">
+      <rect id="s1-mag-band" x="1010" y="820" width="700" height="120" rx="18" fill="#12B8A1" stroke="#022B42" stroke-width="4" />
+      <line id="s1-mag-upper" x1="1010" y1="836" x2="1710" y2="836" stroke="#022B42" stroke-width="3" />
+      <line id="s1-mag-lower" x1="1010" y1="924" x2="1710" y2="924" stroke="#022B42" stroke-width="3" />
+      <!-- embedded proteins hint -->
+      <g id="s1-mag-proteins" fill="#EE4623" stroke="#022B42" stroke-width="3">
+        <rect x="1090" y="832" width="70" height="96" rx="14" />
+        <rect x="1240" y="832" width="56" height="96" rx="12" />
+        <rect x="1420" y="832" width="70" height="96" rx="14" />
+      </g>
+    </g>
+
+    <!-- leader line for chloroplast label -->
+    <line id="s1-chloro-leader" x1="1340" y1="430" x2="1240" y2="500" stroke="#022B42" stroke-width="3" />
+  </svg>
+
+  <!-- labels -->
+  <div class="s1-lbl" id="s1-lbl-chloro" style="left:1352px;top:400px;">Chloroplast</div>
+
+  <div class="s1-lbl" id="s1-lbl-grana" style="left:250px;top:470px;">Thylakoid stacks <span class="s1-lbl-sub">(grana)</span></div>
+  <line id="s1-grana-leader" style="position:absolute;left:0;top:0;display:none" />
+
+  <div class="s1-lbl" id="s1-lbl-mag" style="left:1030px;top:960px;">Thylakoid membrane</div>
+
+  <div class="s1-lbl" id="s1-lbl-stroma" style="left:980px;top:690px;">Stroma</div>
+</div>
+
+</section>
+<section class="scene" id="scene-2">
+<div id="s2-scene" style="position:absolute;inset:0">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- thylakoid membrane band -->
+    <rect id="s2-membrane-a" x="160" y="520" width="1600" height="130" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-membrane-b" x1="160" y1="520" x2="1760" y2="520" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-membrane-c" x1="160" y1="650" x2="1760" y2="650" stroke="#022B42" stroke-width="4"/>
+
+    <!-- photosystem II -->
+    <rect id="s2-psii" x="360" y="440" width="180" height="290" rx="60" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+    <!-- electron transport chain carriers -->
+    <rect id="s2-car1" x="680" y="470" width="110" height="230" rx="48" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+    <rect id="s2-car2" x="880" y="470" width="110" height="230" rx="48" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+    <rect id="s2-car3" x="1080" y="470" width="110" height="230" rx="48" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+    <!-- photosystem I -->
+    <rect id="s2-psi" x="1350" y="440" width="180" height="290" rx="60" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+
+    <!-- sun symbol at PSII -->
+    <circle id="s2-sun1" cx="450" cy="270" r="46" fill="#F5D65B" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray1" x1="450" y1="200" x2="450" y2="176" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray2" x1="450" y1="340" x2="450" y2="364" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray3" x1="380" y1="270" x2="356" y2="270" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray4" x1="520" y1="270" x2="544" y2="270" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray5" x1="400" y1="220" x2="383" y2="203" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray6" x1="500" y1="220" x2="517" y2="203" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray7" x1="400" y1="320" x2="383" y2="337" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-sun1-ray8" x1="500" y1="320" x2="517" y2="337" stroke="#022B42" stroke-width="4"/>
+    <!-- arrow from sun to PSII -->
+    <line id="s2-sun1-arrow" x1="450" y1="380" x2="450" y2="428" stroke="#D93A17" stroke-width="5"/>
+
+    <!-- electron (moves) -->
+    <circle id="s2-electron" cx="450" cy="560" r="20" fill="#1D6FB8" stroke="#022B42" stroke-width="3" style="opacity:0"/>
+
+    <!-- protons (H+) pumped, appear in step 5 -->
+    <g id="s2-protons" style="opacity:0">
+      <circle cx="760" cy="470" r="22" fill="#7B5BC4" stroke="#022B42" stroke-width="3"/>
+      <circle cx="960" cy="470" r="22" fill="#7B5BC4" stroke="#022B42" stroke-width="3"/>
+      <circle cx="1160" cy="470" r="22" fill="#7B5BC4" stroke="#022B42" stroke-width="3"/>
+    </g>
+    <line id="s2-pump1" x1="735" y1="490" x2="735" y2="680" stroke="#D93A17" stroke-width="4" style="opacity:0"/>
+    <line id="s2-pump2" x1="935" y1="490" x2="935" y2="680" stroke="#D93A17" stroke-width="4" style="opacity:0"/>
+    <line id="s2-pump3" x1="1135" y1="490" x2="1135" y2="680" stroke="#D93A17" stroke-width="4" style="opacity:0"/>
+
+    <!-- water molecule near PSII (step 6) -->
+    <g id="s2-water" style="opacity:0">
+      <circle cx="300" cy="860" r="16" fill="#E3EEF2" stroke="#022B42" stroke-width="3"/>
+      <circle cx="270" cy="895" r="16" fill="#E3EEF2" stroke="#022B42" stroke-width="3"/>
+      <circle cx="330" cy="895" r="16" fill="#E3EEF2" stroke="#022B42" stroke-width="3"/>
+    </g>
+    <line id="s2-water-arrow" x1="330" y1="840" x2="410" y2="740" stroke="#D93A17" stroke-width="4" style="opacity:0"/>
+    <!-- O2 released -->
+    <g id="s2-o2" style="opacity:0">
+      <circle cx="210" cy="940" r="16" fill="#7B5BC4" stroke="#022B42" stroke-width="3"/>
+      <circle cx="250" cy="940" r="16" fill="#7B5BC4" stroke="#022B42" stroke-width="3"/>
+    </g>
+    <!-- protons into lumen from water (step 6) -->
+    <g id="s2-waterprotons" style="opacity:0">
+      <circle id="s2-wp1" cx="300" cy="800" r="20" fill="#7B5BC4" stroke="#022B42" stroke-width="3"/>
+      <circle id="s2-wp2" cx="380" cy="800" r="20" fill="#7B5BC4" stroke="#022B42" stroke-width="3"/>
+    </g>
+
+    <!-- sun symbol at PSI (step 7) -->
+    <circle id="s2-sun2" cx="1440" cy="270" r="46" fill="#F5D65B" stroke="#022B42" stroke-width="4" style="opacity:0"/>
+    <line id="s2-sun2-arrow" x1="1440" y1="380" x2="1440" y2="428" stroke="#D93A17" stroke-width="5" style="opacity:0"/>
+
+    <!-- electron 2 at PSI -->
+    <circle id="s2-electron2" cx="1440" cy="560" r="20" fill="#1D6FB8" stroke="#022B42" stroke-width="3" style="opacity:0"/>
+
+    <!-- NADP+ box (step 7) -->
+    <rect id="s2-nadp-box" x="1560" y="740" width="240" height="110" rx="14" fill="none" stroke="#022B42" stroke-width="4" style="opacity:0"/>
+    <line id="s2-nadp-arrow" x1="1440" y1="700" x2="1520" y2="790" stroke="#D93A17" stroke-width="4" style="opacity:0"/>
+    <circle id="s2-nadp-proton" cx="1580" cy="720" r="20" fill="#7B5BC4" stroke="#022B42" stroke-width="3" style="opacity:0"/>
+  </svg>
+
+  <!-- HTML labels -->
+  <div class="s2-label" id="s2-lbl-lumen" style="left:1500px;top:700px">Thylakoid space</div>
+  <div class="s2-label" id="s2-lbl-stroma" style="left:1500px;top:440px">Stroma</div>
+  <div class="s2-label" id="s2-lbl-psii" style="left:370px;top:742px">Photosystem II</div>
+  <div class="s2-label" id="s2-lbl-chain" style="left:790px;top:742px">Electron transport chain</div>
+  <div class="s2-label" id="s2-lbl-psi" style="left:1370px;top:742px">Photosystem I</div>
+  <div class="s2-label" id="s2-lbl-light" style="left:480px;top:196px;opacity:0">Light</div>
+  <div class="s2-label" id="s2-lbl-h" style="left:640px;top:380px;opacity:0">H⁺</div>
+  <div id="s2-lbl-nadp" class="s2-label" style="left:1590px;top:775px;opacity:0">NADP⁺</div>
+  <div id="s2-lbl-nadph" class="s2-label" style="left:1520px;top:880px;opacity:0">NADPH</div>
+</div>
+
+</section>
+<section class="scene" id="scene-3">
+<div id="s3-root">
+<svg id="s3-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+  <defs></defs>
+
+  <!-- Membrane band -->
+  <rect id="s3-membrane" x="180" y="520" width="1560" height="90" rx="8"
+        fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+  <rect id="s3-membrane-in" x="192" y="534" width="1536" height="62" rx="4"
+        fill="none" stroke="#022B42" stroke-width="3"/>
+
+  <!-- Stroma region hint (above) -->
+  <text x="1500" y="290" font-family="Inter" font-size="30" font-weight="700" fill="#5B6B75">Stroma</text>
+  <text x="260" y="930" font-family="Inter" font-size="30" font-weight="700" fill="#5B6B75">Thylakoid space</text>
+
+  <!-- ATP synthase: channel + stalk (drawn at right side of membrane) -->
+  <rect id="s3-channel" x="1330" y="500" width="110" height="130" rx="18"
+        fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+  <rect id="s3-channel-lum" x="1348" y="620" width="74" height="70" rx="10"
+        fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+  <rect id="s3-stalk" x="1362" y="360" width="46" height="145" rx="14"
+        fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+  <circle id="s3-knob" cx="1385" cy="335" r="52"
+        fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+
+  <!-- ATP synthase label moved to free right-side space with leader line -->
+  <path id="s3-synthlead" d="M 1442 335 L 1500 335" fill="none" stroke="#022B42" stroke-width="3"/>
+
+  <!-- H+ symbols in thylakoid space -->
+  <g id="s3-lumen-h" font-family="Inter" font-size="34" font-weight="700" fill="#0A7466">
+    <text x="420" y="800">H⁺</text>
+    <text x="560" y="850">H⁺</text>
+    <text x="700" y="790">H⁺</text>
+    <text x="840" y="860">H⁺</text>
+    <text x="980" y="800">H⁺</text>
+    <text x="1120" y="855">H⁺</text>
+    <text x="1230" y="790">H⁺</text>
+    <text x="500" y="915">H⁺</text>
+    <text x="760" y="920">H⁺</text>
+    <text x="1010" y="915">H⁺</text>
+  </g>
+
+  <!-- H+ symbols in stroma -->
+  <g id="s3-stroma-h" font-family="Inter" font-size="34" font-weight="700" fill="#5B6B75">
+    <text x="420" y="400">H⁺</text>
+    <text x="760" y="360">H⁺</text>
+    <text x="1050" y="410">H⁺</text>
+  </g>
+
+  <!-- Gradient arrow -->
+  <path id="s3-gradline" d="M 250 700 L 250 470" fill="none" stroke="#D93A17" stroke-width="4"/>
+  <path id="s3-gradhead" d="M 238 486 L 250 462 L 262 486" fill="none" stroke="#D93A17" stroke-width="4"/>
+
+  <!-- Flow arrows through ATP synthase (step 9) -->
+  <path id="s3-flow1" d="M 1210 700 L 1385 690 L 1385 470" fill="none" stroke="#EE4623" stroke-width="5"/>
+  <path id="s3-flow1h" d="M 1373 486 L 1385 462 L 1397 486" fill="none" stroke="#EE4623" stroke-width="5"/>
+  <path id="s3-flow2" d="M 1120 760 L 1385 720" fill="none" stroke="#EE4623" stroke-width="5"/>
+
+  <!-- ATP molecule (step 9) -->
+  <g id="s3-atp">
+    <rect x="760" y="560" width="120" height="60" rx="30" fill="#F5D65B" stroke="#022B42" stroke-width="4"/>
+    <text x="820" y="602" text-anchor="middle" font-family="Inter" font-size="30" font-weight="700" fill="#022B42">ATP</text>
+  </g>
+</svg>
+
+<div id="s3-gradlabel" class="s3-label s3-small" style="left:270px; top:560px;">H⁺ gradient</div>
+<div id="s3-atplabel" class="s3-label s3-small" style="left:790px; top:630px;">ATP</div>
+<div id="s3-synthlabel" class="s3-label" style="left:1510px; top:318px;">ATP synthase</div>
+</div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 24.8);
+  appear('#scene-2, #title-2', 25.5, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 61.9);
+  appear('#scene-3, #title-3', 62.6, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Scene 1 — Inside the Chloroplast
+// S[0]=0.6, S[1]=7.8, S[2]=17.2 ; scene T0=0, T1=25.3
+
+// ---------- Opening picture: the chloroplast membrane draws first ----------
+// membrane outlines draw in during step 1
+draw('#s1-chloro-fill', S[0], 0.8);
+draw('#s1-membrane-outer', S[0] + 0.05, 0.9);
+draw('#s1-membrane-inner', S[0] + 0.2, 0.9);
+
+// chloroplast label + leader arrive with the membrane
+appear('#s1-chloro-leader', S[0] + 0.9, 'fade');
+appear('#s1-lbl-chloro', S[0] + 0.9, 'rise');
+
+// ---------- Step 2: grana appear ----------
+// make room: move the chloroplast label out of the way of the stacks (fade it out first)
+dim('#s1-lbl-chloro', S[1]);
+dim('#s1-chloro-leader', S[1]);
+dim('#s1-membrane-inner', S[1] + 0.1);
+
+// the stacks grow in
+appear('#s1-stackA', S[1] + 0.3, 'rise');
+appear('#s1-stackB', S[1] + 0.55, 'rise');
+appear('#s1-stackC', S[1] + 0.8, 'rise');
+
+// grana label + leader, together with the stacks
+draw('#s1-grana-leader', S[1] + 0.8, 0.7);
+appear('#s1-lbl-grana', S[1] + 1.0, 'rise');
+
+// stroma label once the fluid region reads
+appear('#s1-lbl-stroma', S[1] + 1.3, 'fade');
+
+// ---------- Step 3: zoom toward the magnified membrane ----------
+// dim the earlier parts so the magnification stands out
+dim('#s1-stackA', S[2]);
+dim('#s1-stackB', S[2]);
+dim('#s1-stackC', S[2]);
+dim('#s1-lbl-grana', S[2]);
+dim('#s1-lbl-stroma', S[2]);
+dim('#s1-grana-leader', S[2]);
+
+// magnified view draws in, in the free lower-right area
+draw('#s1-mag-band', S[2] + 0.2, 0.9);
+draw('#s1-mag-upper', S[2] + 0.6, 0.7);
+draw('#s1-mag-lower', S[2] + 0.7, 0.7);
+appear('#s1-mag-proteins', S[2] + 0.9, 'pop');
+
+// dashed leader connects grana to the magnified membrane
+draw('#s1-leader', S[2] + 1.0, 0.8);
+
+// magnified label, together with the membrane
+appear('#s1-lbl-mag', S[2] + 1.2, 'rise');
+
+  }
+  })([0.6,7.8,17.2], 0, 25.3, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Scene 2 — Electron Transport Chain
+appear('#s2-electron', S[0] + 0.6, 'pop');
+draw('#s2-sun1-arrow', S[0] + 0.9, 0.7);
+appear('#s2-lbl-light', S[0] + 1.0, 'fade');
+focus('#s2-lbl-psii', S[0] + 0.6);
+travel('#s2-electron', [[450,560],[560,560],[620,560],[690,560]], S[0] + 1.1, 1.6);
+
+// Step 5 — down the chain, protons pumped
+dim('#s2-lbl-light', S[1]);
+dim('#s2-sun1-arrow', S[1]);
+focus('#s2-lbl-chain', S[1] + 0.2);
+travel('#s2-electron', [[690,560],[790,560],[880,560],[990,560],[1080,560],[1180,560]], S[1] + 0.4, 2.2);
+appear('#s2-protons', S[1] + 0.8, 'fade');
+appear('#s2-pump1', S[1] + 1.0, 'fade');
+appear('#s2-pump2', S[1] + 1.3, 'fade');
+appear('#s2-pump3', S[1] + 1.6, 'fade');
+appear('#s2-lbl-h', S[1] + 1.0, 'fade');
+
+// Step 6 — photolysis at PSII
+dim('#s2-lbl-chain', S[2]);
+dim('#s2-lbl-h', S[2]);
+hide('#s2-electron', S[2] + 0.1);
+appear('#s2-water', S[2] + 0.3, 'fade');
+appear('#s2-water-arrow', S[2] + 0.6, 'fade');
+appear('#s2-waterprotons', S[2] + 0.9, 'fade');
+appear('#s2-o2', S[2] + 1.5, 'fade');
+focus('#s2-lbl-psii', S[2] + 0.3);
+
+// Step 7 — PSI excites electron to NADP+
+dim('#s2-lbl-psii', S[3]);
+dim('#s2-water', S[3]);
+dim('#s2-water-arrow', S[3]);
+dim('#s2-waterprotons', S[3]);
+dim('#s2-protons', S[3]);
+dim('#s2-pump1', S[3]);
+dim('#s2-pump2', S[3]);
+dim('#s2-pump3', S[3]);
+appear('#s2-sun2', S[3] + 0.3, 'fade');
+appear('#s2-sun2-arrow', S[3] + 0.6, 'fade');
+appear('#s2-electron2', S[3] + 0.8, 'pop');
+focus('#s2-lbl-psi', S[3] + 0.3);
+appear('#s2-nadp-box', S[3] + 1.0, 'fade');
+appear('#s2-lbl-nadp', S[3] + 1.0, 'fade');
+appear('#s2-nadp-arrow', S[3] + 1.3, 'fade');
+appear('#s2-nadp-proton', S[3] + 1.3, 'fade');
+travel('#s2-electron2', [[1440,560],[1480,650],[1520,760]], S[3] + 1.5, 1.5);
+appear('#s2-lbl-nadph', S[3] + 3.2, 'fade');
+
+  }
+  })([26.1,34.6,44.9,53.4], 25.3, 62.4, appear, draw, travel, dim, focus, hide, camera);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// s3 — ATP Synthesis: proton gradient, flow through ATP synthase, ATP + NADPH
+const s3svg = document.getElementById('s3-svg');
+
+// ---------- STEP 8 ----------
+// Focus the gradient arrow + label, lumen protons first.
+appear('#s3-lumen-h', S[0] + 0.1, 'fade');
+appear('#s3-stroma-h', S[0] + 0.3, 'fade');
+draw('#s3-gradline', S[0] + 0.5, 0.8);
+appear('#s3-gradhead', S[0] + 0.9, 'fade');
+appear('#s3-gradlabel', S[0] + 1.0, 'fade');
+dim('#s3-synthlabel', S[0] + 1.2);
+
+// ---------- STEP 9 ----------
+// Flow arrows through ATP synthase; ATP appears.
+appear('#s3-flow1', S[1] + 0.1, 'fade');
+appear('#s3-flow1h', S[1] + 0.2, 'fade');
+appear('#s3-flow2', S[1] + 0.4, 'fade');
+appear('#s3-atp', S[1] + 0.9, 'pop');
+appear('#s3-atplabel', S[1] + 1.0, 'fade');
+// gradient now dims; ATP synthase label is the thing working
+dim('#s3-gradline', S[1] + 0.2);
+dim('#s3-gradhead', S[1] + 0.2);
+dim('#s3-gradlabel', S[1] + 0.2);
+focus('#s3-synthlabel', S[1] + 0.2);
+
+// ---------- STEP 10 ----------
+// Make room: fade the flow arrows and H+ scatter, keep ATP + synthase
+hide('#s3-flow1', S[2] + 0.1);
+hide('#s3-flow1h', S[2] + 0.1);
+hide('#s3-flow2', S[2] + 0.1);
+dim('#s3-lumen-h', S[2] + 0.3);
+dim('#s3-stroma-h', S[2] + 0.3);
+focus('#s3-atp', S[2] + 0.5);
+focus('#s3-atplabel', S[2] + 0.5);
+
+  }
+  })([63.2,72.5,82.8], 62.4, 92.4, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 93);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

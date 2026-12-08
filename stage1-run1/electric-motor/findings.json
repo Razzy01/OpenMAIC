@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "text_occluded",
+    "message": "Text is hidden beneath an opaque element.",
+    "selector": "#topic",
+    "time": 44,
+    "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+    "raw": "{\"code\":\"text_occluded\",\"severity\":\"error\",\"time\":44,\"selector\":\"#topic\",\"message\":\"Text is hidden beneath an opaque element.\",\"rect\":{\"left\":100,\"top\":48,\"right\":405.81,\"bottom\":82,\"width\":305.81,\"height\":34},\"containerSelector\":\"#s2-scene\",\"text\":\"How a DC Motor Turns\",\"fixHint\":\"Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.\",\"coveredFraction\":1,\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":100,\"y\":48,\"width\":305.81,\"height\":34},\"firstSeen\":44,\"lastSeen\":63.556,\"occurrences\":3}"
+  },
+  {
+    "severity": "error",
+    "code": "text_occluded",
+    "message": "Text is hidden beneath an opaque element.",
+    "selector": "#title-2",
+    "time": 44,
+    "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+    "raw": "{\"code\":\"text_occluded\",\"severity\":\"error\",\"time\":44,\"selector\":\"#title-2\",\"message\":\"Text is hidden beneath an opaque element.\",\"rect\":{\"left\":100,\"top\":92,\"right\":983.59,\"bottom\":155,\"width\":883.59,\"height\":63},\"containerSelector\":\"#s2-scene\",\"text\":\"The Commutator Reverses Current\",\"fixHint\":\"Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.\",\"coveredFraction\":1,\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":100,\"y\":92,\"width\":883.59,\"height\":63},\"firstSeen\":44,\"lastSeen\":63.556,\"occurrences\":3}"
+  }
+]

@@ -1,0 +1,61 @@
+[resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
+Model deepseek:deepseek-chat; image review off; results in eval/visualise-video/results/deepseek-deepseek-chat/2026-12-08T10-12-01
+== photosynthesis
+  script
+  voice
+  draw
+  check round 1
+  check round 2
+  done
+  script: 3 scenes, 10 steps, 93s, kind diagram
+  check 1: 1 errors, 0 warnings (by scene: 0/0/1)
+  check 2: 0 errors, 0 warnings (by scene: 0/0/0)
+  0 errors, 0 warnings, 6 calls, 48s
+== partial-fractions
+  script
+  voice
+  draw
+  check round 1
+  done
+  script: 3 scenes, 9 steps, 82s, kind maths
+  check 1: 0 errors, 0 warnings (by scene: 0/0/0)
+  0 errors, 0 warnings, 6 calls, 25s
+== electric-motor
+  script
+  voice
+  draw
+  check round 1
+  check round 2
+  check round 3
+  done
+  script attempt 1: there are 11 steps; use 6 to 10 in all
+  script: 3 scenes, 10 steps, 88s, kind diagram
+  check 1: 2 errors, 0 warnings (by scene: 0/1/0)
+  check 2: 2 errors, 0 warnings (by scene: 0/1/0)
+  check 3: 2 errors, 0 warnings (by scene: 0/1/0)
+  2 errors, 0 warnings, 7 calls, 66s
+== completing-the-square
+  script
+  voice
+  draw
+  check round 1
+  check round 2
+  check round 3
+  done
+  script: 2 scenes, 7 steps, 73s, kind maths
+  check 1: 9 errors, 5 warnings (by scene: 3/0)
+  check 2: 9 errors, 5 warnings (by scene: 3/0)
+  check 3: 9 errors, 5 warnings (by scene: 3/0)
+  9 errors, 5 warnings, 5 calls, 52s
+== enzyme-action
+  script
+  voice
+  draw
+  check round 1
+  check round 2
+  done
+  script: 3 scenes, 10 steps, 88s, kind diagram
+  check 1: 0 errors, 4 warnings (by scene: 1/1/2)
+  check 2: 0 errors, 0 warnings (by scene: 0/0/0)
+  0 errors, 0 warnings, 8 calls, 40s
+Tokens: 76612 input, 55813 output. Report: eval/visualise-video/results/deepseek-deepseek-chat/2026-12-08T10-12-01/report.md

@@ -1,0 +1,128 @@
+[
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mathnormal",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":11.625,\"selector\":\"span.mord.mathnormal\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":340,\"top\":354,\"right\":377.95,\"bottom\":427,\"width\":37.95,\"height\":73},\"containerSelector\":\"span.mord.mathnormal\",\"text\":\"y\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":340,\"y\":354,\"width\":37.95,\"height\":73},\"firstSeen\":11.625,\"lastSeen\":30.875,\"occurrences\":83}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mrel",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":11.625,\"selector\":\"span.mrel\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":402.22,\"top\":341,\"right\":462.47,\"bottom\":432,\"width\":60.25,\"height\":91},\"containerSelector\":\"span.mrel\",\"text\":\"=\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":402.22,\"y\":341,\"width\":60.25,\"height\":91},\"firstSeen\":11.625,\"lastSeen\":30.875,\"occurrences\":83}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mathnormal",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":11.625,\"selector\":\"span.mord.mathnormal\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":514.09,\"top\":354,\"right\":558.39,\"bottom\":427,\"width\":44.3,\"height\":73},\"containerSelector\":\"span.mord.mathnormal\",\"text\":\"x\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":514.09,\"y\":354,\"width\":44.3,\"height\":73},\"firstSeen\":11.625,\"lastSeen\":30.875,\"occurrences\":83}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mbin",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":11.625,\"selector\":\"span.mbin\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":575.59,\"top\":341,\"right\":635.84,\"bottom\":432,\"width\":60.25,\"height\":91},\"containerSelector\":\"span.mbin\",\"text\":\"+\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":575.59,\"y\":341,\"width\":60.25,\"height\":91},\"firstSeen\":11.625,\"lastSeen\":30.875,\"occurrences\":83}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":11.625,\"selector\":\"span.mord\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":847.52,\"top\":341,\"right\":886.23,\"bottom\":432,\"width\":38.72,\"height\":91},\"containerSelector\":\"span.mord\",\"text\":\"5\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":847.52,\"y\":341,\"width\":38.72,\"height\":91},\"firstSeen\":11.625,\"lastSeen\":30.875,\"occurrences\":83}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mopen",
+    "time": 21,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":21,\"selector\":\"span.mopen\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":483.97,\"top\":341,\"right\":514.09,\"bottom\":432,\"width\":30.13,\"height\":91},\"containerSelector\":\"span.mopen\",\"text\":\"(\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":483.97,\"y\":341,\"width\":30.13,\"height\":91},\"firstSeen\":21,\"lastSeen\":30.875,\"occurrences\":81}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord",
+    "time": 21,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":21,\"selector\":\"span.mord\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":653.05,\"top\":341,\"right\":691.77,\"bottom\":432,\"width\":38.72,\"height\":91},\"containerSelector\":\"span.mord\",\"text\":\"3\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":653.05,\"y\":341,\"width\":38.72,\"height\":91},\"firstSeen\":21,\"lastSeen\":30.875,\"occurrences\":81}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mclose",
+    "time": 21,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":21,\"selector\":\"span.mclose\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":691.77,\"top\":341,\"right\":721.89,\"bottom\":432,\"width\":30.13,\"height\":91},\"containerSelector\":\"span.mclose\",\"text\":\")\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":691.77,\"y\":341,\"width\":30.13,\"height\":91},\"firstSeen\":21,\"lastSeen\":30.875,\"occurrences\":81}"
+  },
+  {
+    "severity": "error",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mtight",
+    "time": 21,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"error\",\"time\":21,\"selector\":\"span.mord.mtight\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":721.89,\"top\":332.89,\"right\":749,\"bottom\":396.89,\"width\":27.11,\"height\":64},\"containerSelector\":\"span.mord.mtight\",\"text\":\"2\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":721.89,\"y\":332.89,\"width\":27.11,\"height\":64},\"firstSeen\":21,\"lastSeen\":30.875,\"occurrences\":81}"
+  },
+  {
+    "severity": "warning",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mathnormal",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"warning\",\"time\":11.625,\"selector\":\"span.mord.mathnormal\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":483.97,\"top\":354,\"right\":528.27,\"bottom\":427,\"width\":44.3,\"height\":73},\"containerSelector\":\"span.mopen\",\"text\":\"x\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":483.97,\"y\":354,\"width\":44.3,\"height\":73},\"firstSeen\":11.625,\"lastSeen\":11.75,\"occurrences\":2}"
+  },
+  {
+    "severity": "warning",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mtight",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"warning\",\"time\":11.625,\"selector\":\"span.mord.mtight\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":528.27,\"top\":332.89,\"right\":555.38,\"bottom\":396.89,\"width\":27.11,\"height\":64},\"containerSelector\":\"span.mord.mathnormal\",\"text\":\"2\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":528.27,\"y\":332.89,\"width\":27.11,\"height\":64},\"firstSeen\":11.625,\"lastSeen\":11.75,\"occurrences\":2}"
+  },
+  {
+    "severity": "warning",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"warning\",\"time\":11.625,\"selector\":\"span.mord\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":653.89,\"top\":341,\"right\":692.61,\"bottom\":432,\"width\":38.72,\"height\":91},\"containerSelector\":\"span.mord\",\"text\":\"6\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":653.89,\"y\":341,\"width\":38.72,\"height\":91},\"firstSeen\":11.625,\"lastSeen\":11.75,\"occurrences\":2}"
+  },
+  {
+    "severity": "warning",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mathnormal",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"warning\",\"time\":11.625,\"selector\":\"span.mord.mathnormal\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":692.61,\"top\":354,\"right\":736.91,\"bottom\":427,\"width\":44.3,\"height\":73},\"containerSelector\":\"span.mclose\",\"text\":\"x\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":692.61,\"y\":354,\"width\":44.3,\"height\":73},\"firstSeen\":11.625,\"lastSeen\":11.75,\"occurrences\":2}"
+  },
+  {
+    "severity": "warning",
+    "code": "content_overlap",
+    "message": "Two text blocks overlap and may render unreadable.",
+    "selector": "span.mord.mathnormal",
+    "time": 11.625,
+    "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+    "raw": "{\"code\":\"content_overlap\",\"severity\":\"warning\",\"time\":11.625,\"selector\":\"span.mord.mathnormal\",\"message\":\"Two text blocks overlap and may render unreadable.\",\"rect\":{\"left\":692.61,\"top\":354,\"right\":736.91,\"bottom\":427,\"width\":44.3,\"height\":73},\"containerSelector\":\"span.mord.mtight\",\"text\":\"x\",\"fixHint\":\"Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":692.61,\"y\":354,\"width\":44.3,\"height\":73},\"firstSeen\":11.625,\"lastSeen\":11.75,\"occurrences\":2}"
+  }
+]

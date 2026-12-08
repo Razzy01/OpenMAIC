@@ -1,0 +1,167 @@
+{
+  "title": "How Enzymes Speed Up Reactions",
+  "idea": "An enzyme speeds up a reaction by its active site changing shape slightly to grip the substrate (induced fit), lowering the activation energy so products form faster, while the enzyme itself is unchanged and can be reused.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Enzyme and Substrate Meet",
+      "picture": "A large rounded enzyme shape with a shallow V-shaped notch (active site) at the top. A small substrate shape sits to the right, slightly above the enzyme.",
+      "steps": [
+        {
+          "say": "Here is an enzyme with its active site, and here is the substrate molecule it acts on.",
+          "show": "Enzyme labeled 'Enzyme' with 'Active site' pointing to the V-shaped notch. Substrate labeled 'Substrate' floating to the right."
+        },
+        {
+          "say": "The substrate moves towards the active site and begins to fit into it.",
+          "show": "Substrate moves closer to the active site; arrow from substrate to active site labeled 'substrate approaches'."
+        },
+        {
+          "say": "When the substrate binds, the active site changes shape slightly to grip it tightly. This is induced fit.",
+          "show": "Substrate sits in the active site; the active site edges curve inward around the substrate. Label 'Induced fit: active site moulds to substrate'."
+        },
+        {
+          "say": "Now the enzyme and substrate form an enzyme–substrate complex, held closely together.",
+          "show": "Enzyme with substrate firmly in the active site; bracket around both labeled 'Enzyme–substrate complex'."
+        }
+      ]
+    },
+    {
+      "title": "Lowering Activation Energy",
+      "picture": "A reaction coordinate graph: x-axis labeled 'Progress of reaction', y-axis labeled 'Energy'. A high curve for uncatalysed reaction and a lower curve for enzyme-catalysed reaction, both starting and ending at the same energy levels.",
+      "steps": [
+        {
+          "say": "Every reaction needs a minimum energy to start, called the activation energy. This is shown by the high peak.",
+          "show": "Graph with one high curve labeled 'uncatalysed'; peak marked 'Activation energy' with a vertical arrow."
+        },
+        {
+          "say": "The enzyme–substrate complex provides a lower-energy route, so the activation energy is lowered.",
+          "show": "Second, lower curve appears labeled 'catalysed'; smaller peak marked 'lower activation energy' with a shorter arrow."
+        },
+        {
+          "say": "With a lower activation energy, more collisions are successful, so the reaction happens faster.",
+          "show": "Labels 'faster reaction' near the lower curve; a small clock icon with a speed-up arrow."
+        }
+      ]
+    },
+    {
+      "title": "Products Leave, Enzyme Reused",
+      "picture": "Enzyme with active site empty again, and two product shapes moving away to the right. A thermometer icon in the corner.",
+      "steps": [
+        {
+          "say": "The reaction is complete, and the products leave the active site.",
+          "show": "Two product shapes separate from the enzyme and move away; label 'Products leave'."
+        },
+        {
+          "say": "The enzyme is unchanged and can be used again for another substrate.",
+          "show": "Enzyme returns to original shape; label 'Enzyme unchanged and reused'; a new substrate approaches."
+        },
+        {
+          "say": "But if the temperature is too high, the active site loses its shape and the enzyme is denatured.",
+          "show": "Thermometer rises; enzyme shape distorts, active site collapses; label 'Denatured at high temperature'."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Enzyme and Substrate Meet",
+        "picture": "A large rounded enzyme shape with a shallow V-shaped notch (active site) at the top. A small substrate shape sits to the right, slightly above the enzyme.",
+        "start": 0,
+        "end": 34.7,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is an enzyme with its active site, and here is the substrate molecule it acts on.",
+            "show": "Enzyme labeled 'Enzyme' with 'Active site' pointing to the V-shaped notch. Substrate labeled 'Substrate' floating to the right.",
+            "start": 0.6,
+            "end": 10
+          },
+          {
+            "n": 2,
+            "say": "The substrate moves towards the active site and begins to fit into it.",
+            "show": "Substrate moves closer to the active site; arrow from substrate to active site labeled 'substrate approaches'.",
+            "start": 10,
+            "end": 17.6
+          },
+          {
+            "n": 3,
+            "say": "When the substrate binds, the active site changes shape slightly to grip it tightly. This is induced fit.",
+            "show": "Substrate sits in the active site; the active site edges curve inward around the substrate. Label 'Induced fit: active site moulds to substrate'.",
+            "start": 17.6,
+            "end": 27.5
+          },
+          {
+            "n": 4,
+            "say": "Now the enzyme and substrate form an enzyme–substrate complex, held closely together.",
+            "show": "Enzyme with substrate firmly in the active site; bracket around both labeled 'Enzyme–substrate complex'.",
+            "start": 27.5,
+            "end": 34.7
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Lowering Activation Energy",
+        "picture": "A reaction coordinate graph: x-axis labeled 'Progress of reaction', y-axis labeled 'Energy'. A high curve for uncatalysed reaction and a lower curve for enzyme-catalysed reaction, both starting and ending at the same energy levels.",
+        "start": 34.7,
+        "end": 61.5,
+        "steps": [
+          {
+            "n": 5,
+            "say": "Every reaction needs a minimum energy to start, called the activation energy. This is shown by the high peak.",
+            "show": "Graph with one high curve labeled 'uncatalysed'; peak marked 'Activation energy' with a vertical arrow.",
+            "start": 35.5,
+            "end": 45.7
+          },
+          {
+            "n": 6,
+            "say": "The enzyme–substrate complex provides a lower-energy route, so the activation energy is lowered.",
+            "show": "Second, lower curve appears labeled 'catalysed'; smaller peak marked 'lower activation energy' with a shorter arrow.",
+            "start": 45.7,
+            "end": 53.4
+          },
+          {
+            "n": 7,
+            "say": "With a lower activation energy, more collisions are successful, so the reaction happens faster.",
+            "show": "Labels 'faster reaction' near the lower curve; a small clock icon with a speed-up arrow.",
+            "start": 53.4,
+            "end": 61.5
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Products Leave, Enzyme Reused",
+        "picture": "Enzyme with active site empty again, and two product shapes moving away to the right. A thermometer icon in the corner.",
+        "start": 61.5,
+        "end": 87.6,
+        "steps": [
+          {
+            "n": 8,
+            "say": "The reaction is complete, and the products leave the active site.",
+            "show": "Two product shapes separate from the enzyme and move away; label 'Products leave'.",
+            "start": 62.3,
+            "end": 69.1
+          },
+          {
+            "n": 9,
+            "say": "The enzyme is unchanged and can be used again for another substrate.",
+            "show": "Enzyme returns to original shape; label 'Enzyme unchanged and reused'; a new substrate approaches.",
+            "start": 69.1,
+            "end": 76.3
+          },
+          {
+            "n": 10,
+            "say": "But if the temperature is too high, the active site loses its shape and the enzyme is denatured.",
+            "show": "Thermometer rises; enzyme shape distorts, active site collapses; label 'Denatured at high temperature'.",
+            "start": 76.3,
+            "end": 86.1
+          }
+        ]
+      }
+    ],
+    "total": 88
+  }
+}

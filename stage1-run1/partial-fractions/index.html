@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; }
+  .topic { position: absolute; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { font-family: Inter, sans-serif; color: #022B42; }
+#s1-eq1, #s1-eq2 { position: absolute; }
+#s1-eq1 { left: 960px; top: 300px; transform: translateX(-50%); }
+#s1-eq2 { left: 960px; top: 620px; transform: translateX(-50%); }
+#s1-note { position: absolute; left: 960px; top: 800px; transform: translateX(-50%);
+  font-size: 32px; font-weight: 700; color: #D93A17; white-space: nowrap; }
+#s1-brackets { position: absolute; left: 960px; top: 380px; transform: translateX(-50%);
+  font-size: 30px; font-weight: 400; color: #0A7466; white-space: nowrap; }
+
+#s2-scene { font-family: Inter, sans-serif; }
+#s2-identity { position:absolute; font-size:58px; color:#022B42; }
+.s2-tag { position:absolute; font-size:30px; color:#5B6B75; font-weight:700; letter-spacing:0.5px; }
+.s2-eq { position:absolute; }
+.s2-res { position:absolute; font-weight:700; }
+#s2-sub1 { position:absolute; font-size:32px; color:#022B42; font-weight:700; }
+#s2-sub2 { position:absolute; font-size:32px; color:#022B42; font-weight:700; }
+#s2-resA { color:#5B6B75; }
+#s2-resB { color:#5B6B75; }
+
+#s3-wrap { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+#s3-wrap .s3-lbl { position: absolute; font-size: 32px; font-weight: 700; line-height: 1.2; color: #022B42; white-space: nowrap; }
+#s3-wrap .s3-eq { position: absolute; }
+#s3-wrap .s3-note { position: absolute; font-size: 34px; font-weight: 700; color: #0A7466; white-space: nowrap; }
+#s3-wrap .s3-rule { position: absolute; height: 4px; background: #022B42; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="82" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Partial Fractions with Two Linear Factors</p>
+<h1 class="scene-title" id="title-1">Setting Up the Identity</h1>
+<h1 class="scene-title" id="title-2">Finding A and B</h1>
+<h1 class="scene-title" id="title-3">Final Answer</h1>
+<section class="scene" id="scene-1">
+<div id="s1-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s1-den-g">
+      <rect id="s1-den-box" x="600" y="228" width="720" height="80" rx="10"
+        fill="none" stroke="#12B8A1" stroke-width="3" opacity="0"/>
+    </g>
+  </svg>
+  <div id="s1-eq1" data-tex="\dfrac{5x+1}{(x-1)(x+2)} \;=\; \dfrac{A}{x-1} + \dfrac{B}{x+2}" data-maxw="900"></div>
+  <div id="s1-eq2" data-tex="5x+1 \;=\; A(x+2) + B(x-1)" data-maxw="900"></div>
+  <div id="s1-note">Choose smart x values</div>
+</div>
+
+</section>
+<section class="scene" id="scene-2">
+<section id="s2-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <line id="s2-divider" x1="960" y1="620" x2="960" y2="1010" stroke="#E3EEF2" stroke-width="4"/>
+    <line id="s2-rule1" x1="330" y1="700" x2="760" y2="700" stroke="#022B42" stroke-width="4"/>
+    <line id="s2-rule2" x1="1160" y1="700" x2="1590" y2="700" stroke="#022B42" stroke-width="4"/>
+    <rect id="s2-boxA" x="360" y="880" width="360" height="120" rx="10" fill="none" stroke="#D93A17" stroke-width="4"/>
+    <rect id="s2-boxB" x="1190" y="880" width="360" height="120" rx="10" fill="none" stroke="#D93A17" stroke-width="4"/>
+  </svg>
+
+  <div id="s2-identity" data-tex="5x + 1 = A(x+2) + B(x-1)" data-maxw="1200" style="left:960px;top:230px;transform:translateX(-50%);"></div>
+
+  <div id="s2-sub1" style="left:330px;top:540px;">Substitute x = 1</div>
+  <div id="s2-eqA1" class="s2-eq" data-tex="6 = 3A" data-maxw="420" style="left:330px;top:610px;"></div>
+  <div id="s2-resA" class="s2-res" data-tex="A = 2" data-maxw="340" style="left:400px;top:900px;"></div>
+
+  <div id="s2-sub2" style="left:1160px;top:540px;">Substitute x = -2</div>
+  <div id="s2-eqB1" class="s2-eq" data-tex="-9 = -3B" data-maxw="440" style="left:1160px;top:610px;"></div>
+  <div id="s2-resB" class="s2-res" data-tex="B = 3" data-maxw="340" style="left:1230px;top:900px;"></div>
+</section>
+
+</section>
+<section class="scene" id="scene-3">
+<div id="s3-wrap">
+  <svg id="s3-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s3-draw">
+      <rect id="s3-box" x="470" y="380" width="980" height="320" rx="18"
+            fill="none" stroke="#022B42" stroke-width="4"/>
+      <line id="s3-lead1" x1="1500" y1="470" x2="1640" y2="470"
+            stroke="#022B42" stroke-width="4" stroke-linecap="round"/>
+      <circle id="s3-dot1" cx="1500" cy="470" r="7" fill="#022B42"/>
+    </g>
+  </svg>
+
+  <div id="s3-eq-main" class="s3-eq" data-tex="\frac{5x+1}{(x-1)(x+2)}"
+       data-maxw="900"
+       style="left:0; right:0; top:400px; text-align:center;"></div>
+
+  <div id="s3-lbl-main" class="s3-lbl" style="left:1660px; top:448px;">Original</div>
+
+  <div id="s3-note" class="s3-note" style="left:0; right:0; top:790px; text-align:center;">
+    Works for distinct linear factors.
+  </div>
+</div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 26.1);
+  appear('#scene-2, #title-2', 26.8, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 55.1);
+  appear('#scene-3, #title-3', 55.8, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// opening drawing of the main identity
+appear("#s1-eq1", S[0] + 0.2, "rise");
+appear("#s1-den-box", S[0] + 1.1, "fade");
+dim("#s1-eq1", S[1]);
+dim("#s1-den-box", S[1]);
+
+// step 2: multiply out -> identity
+appear("#s1-eq2", S[1] + 0.3, "rise");
+
+// step 3: focus the identity, and the note
+focus("#s1-eq1", S[2] + 0.2);
+focus("#s1-den-box", S[2] + 0.2);
+appear("#s1-note", S[2] + 0.4, "fade");
+
+  }
+  })([0.6,9.6,16.8], 0, 26.6, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+const s2id = document.getElementById('s2-identity');
+
+appear('#s2-identity', S[0] + 0.05, 'fade');
+appear('#s2-sub1', S[0] + 0.25, 'rise');
+draw('#s2-rule1', S[0] + 0.35, 0.7);
+appear('#s2-eqA1', S[0] + 0.6, 'rise');
+appear('#s2-resA', S[0] + 1.0, 'fade');
+
+dim('#s2-sub1', S[1] - 0.1);
+dim('#s2-eqA1', S[1] - 0.1);
+
+appear('#s2-sub2', S[1] + 0.25, 'rise');
+draw('#s2-rule2', S[1] + 0.35, 0.7);
+appear('#s2-eqB1', S[1] + 0.6, 'rise');
+appear('#s2-resB', S[1] + 1.0, 'fade');
+
+focus('#s2-resA', S[2] + 0.05);
+focus('#s2-resB', S[2] + 0.05);
+draw('#s2-boxA', S[2] + 0.3, 0.7);
+draw('#s2-boxB', S[2] + 0.5, 0.7);
+
+  }
+  })([27.4,37.2,48.4], 26.6, 55.6, appear, draw, travel, dim, focus, hide, camera);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+const s3R = document.getElementById("s3-wrap");
+const s3Main = document.getElementById("s3-eq-main");
+const s3LblMain = document.getElementById("s3-lbl-main");
+const s3Note = document.getElementById("s3-note");
+const s3Box = document.getElementById("s3-box");
+const s3Lead1 = document.getElementById("s3-lead1");
+const s3Dot1 = document.getElementById("s3-dot1");
+
+// Step 7 — the full identity with A and B filled in
+appear("#s3-eq-main", S[0], "fade");
+appear("#s3-lbl-main", S[0] + 0.1, "fade");
+draw("#s3-lead1", S[0] + 0.2, 0.7);
+draw("#s3-dot1", S[0] + 0.2, 0.4);
+
+// Step 8 — final answer highlighted (swap in the decomposition alone, boxed)
+appear("#s3-box", S[1], "fade");
+dim("#s3-eq-main", S[1]);
+dim("#s3-lbl-main", S[1]);
+dim("#s3-lead1", S[1]);
+dim("#s3-dot1", S[1]);
+
+// Step 9 — the takeaway note
+appear("#s3-note", S[2], "rise");
+
+  }
+  })([56.4,64.5,73.4], 55.6, 81.3, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 82);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "title": "Completing the Square: Finding the Turning Point",
+  "idea": "Completing the square rewrites a quadratic in turning-point form, so the vertex is read directly as the minimum point of the parabola.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "From Standard to Completed Square",
+      "picture": "Equation y = x squared plus 6x plus 5 written at the top left, with the x squared and 6x terms bracketed together and the plus 5 outside.",
+      "steps": [
+        {
+          "say": "Start with y equals x squared plus six x plus five. We want to rewrite it in completed square form.",
+          "show": "y = x² + 6x + 5 appears; the x² and 6x terms are grouped with a light bracket, and +5 is circled."
+        },
+        {
+          "say": "Take half of the six, which is three, and write x plus three all squared.",
+          "show": "A note: half of 6 is 3. The bracket becomes (x + 3)² with an arrow from 6 to 3."
+        },
+        {
+          "say": "But x plus three squared gives x squared plus six x plus nine. So we must subtract nine to balance.",
+          "show": "Show (x + 3)² = x² + 6x + 9. Then write y = (x + 3)² − 9 + 5."
+        },
+        {
+          "say": "Simplify minus nine plus five to minus four. So y equals x plus three squared minus four.",
+          "show": "The expression simplifies: y = (x + 3)² − 4, with −9 + 5 shown collapsing to −4."
+        }
+      ]
+    },
+    {
+      "title": "Reading the Turning Point",
+      "picture": "The completed square form y = (x + 3)² − 4 written large, with a small set of axes to the right showing a parabola opening upwards.",
+      "steps": [
+        {
+          "say": "The completed square form tells us the turning point directly: it is at x equals minus three, y equals minus four.",
+          "show": "Highlight the −3 from (x + 3) and the −4. Write turning point: (−3, −4) next to the equation."
+        },
+        {
+          "say": "On the graph, this is the lowest point of the parabola. The curve touches the minimum at (−3, −4).",
+          "show": "On the axes, plot the parabola y = x² + 6x + 5 and mark the vertex at (−3, −4) with a dot and label."
+        },
+        {
+          "say": "So completing the square gives us the turning point without needing to plot or differentiate.",
+          "show": "An arrow from the completed square form to the vertex on the graph, with text: turning point = (−3, −4)."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "From Standard to Completed Square",
+        "picture": "Equation y = x squared plus 6x plus 5 written at the top left, with the x squared and 6x terms bracketed together and the plus 5 outside.",
+        "start": 0,
+        "end": 39.9,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Start with y equals x squared plus six x plus five. We want to rewrite it in completed square form.",
+            "show": "y = x² + 6x + 5 appears; the x² and 6x terms are grouped with a light bracket, and +5 is circled.",
+            "start": 0.6,
+            "end": 11.3
+          },
+          {
+            "n": 2,
+            "say": "Take half of the six, which is three, and write x plus three all squared.",
+            "show": "A note: half of 6 is 3. The bracket becomes (x + 3)² with an arrow from 6 to 3.",
+            "start": 11.3,
+            "end": 19.8
+          },
+          {
+            "n": 3,
+            "say": "But x plus three squared gives x squared plus six x plus nine. So we must subtract nine to balance.",
+            "show": "Show (x + 3)² = x² + 6x + 9. Then write y = (x + 3)² − 9 + 5.",
+            "start": 19.8,
+            "end": 30.5
+          },
+          {
+            "n": 4,
+            "say": "Simplify minus nine plus five to minus four. So y equals x plus three squared minus four.",
+            "show": "The expression simplifies: y = (x + 3)² − 4, with −9 + 5 shown collapsing to −4.",
+            "start": 30.5,
+            "end": 39.9
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Reading the Turning Point",
+        "picture": "The completed square form y = (x + 3)² − 4 written large, with a small set of axes to the right showing a parabola opening upwards.",
+        "start": 39.9,
+        "end": 72.1,
+        "steps": [
+          {
+            "n": 5,
+            "say": "The completed square form tells us the turning point directly: it is at x equals minus three, y equals minus four.",
+            "show": "Highlight the −3 from (x + 3) and the −4. Write turning point: (−3, −4) next to the equation.",
+            "start": 40.7,
+            "end": 51.8
+          },
+          {
+            "n": 6,
+            "say": "On the graph, this is the lowest point of the parabola. The curve touches the minimum at (−3, −4).",
+            "show": "On the axes, plot the parabola y = x² + 6x + 5 and mark the vertex at (−3, −4) with a dot and label.",
+            "start": 51.8,
+            "end": 62.1
+          },
+          {
+            "n": 7,
+            "say": "So completing the square gives us the turning point without needing to plot or differentiate.",
+            "show": "An arrow from the completed square form to the vertex on the graph, with text: turning point = (−3, −4).",
+            "start": 62.1,
+            "end": 70.6
+          }
+        ]
+      }
+    ],
+    "total": 73
+  }
+}

@@ -1,0 +1,5 @@
+script attempt 1: there are 11 steps; use 6 to 10 in all
+script: 3 scenes, 10 steps, 88s, kind diagram
+check 1: 2 errors, 0 warnings (by scene: 0/1/0)
+check 2: 2 errors, 0 warnings (by scene: 0/1/0)
+check 3: 2 errors, 0 warnings (by scene: 0/1/0)

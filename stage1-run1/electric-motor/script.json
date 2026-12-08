@@ -1,0 +1,167 @@
+{
+  "title": "How a DC Motor Turns",
+  "idea": "A current-carrying coil in a magnetic field experiences forces that make it turn, and a split-ring commutator reverses the current every half turn so the turning continues in the same direction.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Forces on the Coil",
+      "picture": "A rectangular coil seen from above, placed between the north pole (left, labelled N) and south pole (right, labelled S) of a magnet. The coil sides are vertical lines: left side AB, right side CD. Magnetic field lines run from N to S (left to right) as horizontal arrows.",
+      "steps": [
+        {
+          "say": "Here is a coil of wire sitting between the north and south poles of a magnet.",
+          "show": "Coil drawn between N and S poles; magnetic field lines from N to S added as horizontal arrows."
+        },
+        {
+          "say": "Current flows through the coil: up the left side and down the right side.",
+          "show": "Current arrows on the coil sides: up on AB, down on CD; label 'current' near the arrows."
+        },
+        {
+          "say": "By Fleming's left-hand rule, the left side is pushed out of the page and the right side into the page.",
+          "show": "Force arrow on AB pointing out of the page (dot symbol) labelled F; force arrow on CD pointing into the page (cross symbol) labelled F."
+        },
+        {
+          "say": "These two opposite forces make the coil rotate about its axis.",
+          "show": "Curved arrow around the coil showing rotation; label 'coil turns'."
+        }
+      ]
+    },
+    {
+      "title": "The Commutator Reverses Current",
+      "picture": "Zoom into the split-ring commutator: a ring split into two half-rings attached to the coil ends, with two carbon brushes pressing on it from opposite sides, connected to a battery.",
+      "steps": [
+        {
+          "say": "The coil is connected to a split-ring commutator, which rotates with the coil.",
+          "show": "Split ring with two halves labelled 'commutator'; brushes touching the ring; battery symbol connected to brushes."
+        },
+        {
+          "say": "As the coil turns, each brush swaps from one half-ring to the other.",
+          "show": "Arrows showing the ring rotating; highlight the gap between half-rings passing the brushes."
+        },
+        {
+          "say": "This swap reverses the current direction in the coil every half turn.",
+          "show": "Current arrows on the coil flip direction; label 'current reversed'."
+        },
+        {
+          "say": "So the forces on the sides swap too, and the coil keeps turning the same way.",
+          "show": "Force arrows on the coil sides swap direction; curved arrow still shows the same rotation direction; label 'same direction'."
+        }
+      ]
+    },
+    {
+      "title": "The Motor Keeps Turning",
+      "picture": "The full motor: coil between magnet poles, commutator and brushes, battery, and a rotating arrow around the coil. A small graph shows current direction against time as a square wave.",
+      "steps": [
+        {
+          "say": "The commutator reverses the current every half turn, so the forces always push the coil the same way round.",
+          "show": "Graph of current against time showing square wave flipping every half turn; label 'current reverses every half turn'."
+        },
+        {
+          "say": "That is how a simple DC motor converts electrical energy into continuous rotation.",
+          "show": "Full diagram with energy label 'electrical → kinetic' and a continuous rotation arrow."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Forces on the Coil",
+        "picture": "A rectangular coil seen from above, placed between the north pole (left, labelled N) and south pole (right, labelled S) of a magnet. The coil sides are vertical lines: left side AB, right side CD. Magnetic field lines run from N to S (left to right) as horizontal arrows.",
+        "start": 0,
+        "end": 35.1,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is a coil of wire sitting between the north and south poles of a magnet.",
+            "show": "Coil drawn between N and S poles; magnetic field lines from N to S added as horizontal arrows.",
+            "start": 0.6,
+            "end": 9.6
+          },
+          {
+            "n": 2,
+            "say": "Current flows through the coil: up the left side and down the right side.",
+            "show": "Current arrows on the coil sides: up on AB, down on CD; label 'current' near the arrows.",
+            "start": 9.6,
+            "end": 17.6
+          },
+          {
+            "n": 3,
+            "say": "By Fleming's left-hand rule, the left side is pushed out of the page and the right side into the page.",
+            "show": "Force arrow on AB pointing out of the page (dot symbol) labelled F; force arrow on CD pointing into the page (cross symbol) labelled F.",
+            "start": 17.6,
+            "end": 28.3
+          },
+          {
+            "n": 4,
+            "say": "These two opposite forces make the coil rotate about its axis.",
+            "show": "Curved arrow around the coil showing rotation; label 'coil turns'.",
+            "start": 28.3,
+            "end": 35.1
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "The Commutator Reverses Current",
+        "picture": "Zoom into the split-ring commutator: a ring split into two half-rings attached to the coil ends, with two carbon brushes pressing on it from opposite sides, connected to a battery.",
+        "start": 35.1,
+        "end": 67.4,
+        "steps": [
+          {
+            "n": 5,
+            "say": "The coil is connected to a split-ring commutator, which rotates with the coil.",
+            "show": "Split ring with two halves labelled 'commutator'; brushes touching the ring; battery symbol connected to brushes.",
+            "start": 35.9,
+            "end": 43.6
+          },
+          {
+            "n": 6,
+            "say": "As the coil turns, each brush swaps from one half-ring to the other.",
+            "show": "Arrows showing the ring rotating; highlight the gap between half-rings passing the brushes.",
+            "start": 43.6,
+            "end": 51.2
+          },
+          {
+            "n": 7,
+            "say": "This swap reverses the current direction in the coil every half turn.",
+            "show": "Current arrows on the coil flip direction; label 'current reversed'.",
+            "start": 51.2,
+            "end": 58.4
+          },
+          {
+            "n": 8,
+            "say": "So the forces on the sides swap too, and the coil keeps turning the same way.",
+            "show": "Force arrows on the coil sides swap direction; curved arrow still shows the same rotation direction; label 'same direction'.",
+            "start": 58.4,
+            "end": 67.4
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "The Motor Keeps Turning",
+        "picture": "The full motor: coil between magnet poles, commutator and brushes, battery, and a rotating arrow around the coil. A small graph shows current direction against time as a square wave.",
+        "start": 67.4,
+        "end": 87.6,
+        "steps": [
+          {
+            "n": 9,
+            "say": "The commutator reverses the current every half turn, so the forces always push the coil the same way round.",
+            "show": "Graph of current against time showing square wave flipping every half turn; label 'current reverses every half turn'.",
+            "start": 68.2,
+            "end": 78.5
+          },
+          {
+            "n": 10,
+            "say": "That is how a simple DC motor converts electrical energy into continuous rotation.",
+            "show": "Full diagram with energy label 'electrical → kinetic' and a continuous rotation arrow.",
+            "start": 78.5,
+            "end": 86.1
+          }
+        ]
+      }
+    ],
+    "total": 88
+  }
+}

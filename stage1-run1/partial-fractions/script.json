@@ -1,0 +1,156 @@
+{
+  "title": "Partial Fractions with Two Linear Factors",
+  "idea": "To split a rational expression with distinct linear factors, set up unknown constants over each factor, multiply out, and substitute strategic x-values to find them.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Setting Up the Identity",
+      "picture": "The equation (5x + 1)/((x-1)(x+2)) = A/(x-1) + B/(x+2) is written at the top, with a blank space below for the next step.",
+      "steps": [
+        {
+          "say": "We want to split this fraction into two simpler fractions with unknown numerators A and B.",
+          "show": "The equation (5x + 1)/((x-1)(x+2)) = A/(x-1) + B/(x+2) appears."
+        },
+        {
+          "say": "Multiply both sides by the common denominator (x-1)(x+2) to clear the fractions.",
+          "show": "The equation 5x + 1 = A(x+2) + B(x-1) appears below."
+        },
+        {
+          "say": "Now we have an identity that must hold for all x. We can choose smart values for x.",
+          "show": "The equation 5x + 1 = A(x+2) + B(x-1) remains, with a note 'Choose x values'."
+        }
+      ]
+    },
+    {
+      "title": "Finding A and B",
+      "picture": "The identity 5x + 1 = A(x+2) + B(x-1) is centered, with two substitution steps shown side by side.",
+      "steps": [
+        {
+          "say": "Set x equal to 1. Then the B term vanishes, leaving 6 equals 3A, so A equals 2.",
+          "show": "Substitute x=1: 6 = 3A, then A = 2 written next to it."
+        },
+        {
+          "say": "Set x equal to negative 2. Then the A term vanishes, leaving negative 9 equals negative 3B, so B equals 3.",
+          "show": "Substitute x=-2: -9 = -3B, then B = 3 written next to it."
+        },
+        {
+          "say": "We have found both constants: A is 2 and B is 3.",
+          "show": "A = 2 and B = 3 highlighted."
+        }
+      ]
+    },
+    {
+      "title": "Final Answer",
+      "picture": "The original expression and the partial fraction decomposition with A and B filled in.",
+      "steps": [
+        {
+          "say": "Substitute A and B back into the partial fractions to get the final answer.",
+          "show": "The equation (5x + 1)/((x-1)(x+2)) = 2/(x-1) + 3/(x+2) appears."
+        },
+        {
+          "say": "So the fraction splits into 2 over x minus 1 plus 3 over x plus 2.",
+          "show": "The final answer 2/(x-1) + 3/(x+2) is highlighted."
+        },
+        {
+          "say": "This method works whenever the denominator has distinct linear factors.",
+          "show": "A note appears: 'Works for distinct linear factors.'"
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Setting Up the Identity",
+        "picture": "The equation (5x + 1)/((x-1)(x+2)) = A/(x-1) + B/(x+2) is written at the top, with a blank space below for the next step.",
+        "start": 0,
+        "end": 26.6,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We want to split this fraction into two simpler fractions with unknown numerators A and B.",
+            "show": "The equation (5x + 1)/((x-1)(x+2)) = A/(x-1) + B/(x+2) appears.",
+            "start": 0.6,
+            "end": 9.6
+          },
+          {
+            "n": 2,
+            "say": "Multiply both sides by the common denominator (x-1)(x+2) to clear the fractions.",
+            "show": "The equation 5x + 1 = A(x+2) + B(x-1) appears below.",
+            "start": 9.6,
+            "end": 16.8
+          },
+          {
+            "n": 3,
+            "say": "Now we have an identity that must hold for all x. We can choose smart values for x.",
+            "show": "The equation 5x + 1 = A(x+2) + B(x-1) remains, with a note 'Choose x values'.",
+            "start": 16.8,
+            "end": 26.6
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Finding A and B",
+        "picture": "The identity 5x + 1 = A(x+2) + B(x-1) is centered, with two substitution steps shown side by side.",
+        "start": 26.6,
+        "end": 55.6,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Set x equal to 1. Then the B term vanishes, leaving 6 equals 3A, so A equals 2.",
+            "show": "Substitute x=1: 6 = 3A, then A = 2 written next to it.",
+            "start": 27.4,
+            "end": 37.2
+          },
+          {
+            "n": 5,
+            "say": "Set x equal to negative 2. Then the A term vanishes, leaving negative 9 equals negative 3B, so B equals 3.",
+            "show": "Substitute x=-2: -9 = -3B, then B = 3 written next to it.",
+            "start": 37.2,
+            "end": 48.4
+          },
+          {
+            "n": 6,
+            "say": "We have found both constants: A is 2 and B is 3.",
+            "show": "A = 2 and B = 3 highlighted.",
+            "start": 48.4,
+            "end": 55.6
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Final Answer",
+        "picture": "The original expression and the partial fraction decomposition with A and B filled in.",
+        "start": 55.6,
+        "end": 81.3,
+        "steps": [
+          {
+            "n": 7,
+            "say": "Substitute A and B back into the partial fractions to get the final answer.",
+            "show": "The equation (5x + 1)/((x-1)(x+2)) = 2/(x-1) + 3/(x+2) appears.",
+            "start": 56.4,
+            "end": 64.5
+          },
+          {
+            "n": 8,
+            "say": "So the fraction splits into 2 over x minus 1 plus 3 over x plus 2.",
+            "show": "The final answer 2/(x-1) + 3/(x+2) is highlighted.",
+            "start": 64.5,
+            "end": 73.4
+          },
+          {
+            "n": 9,
+            "say": "This method works whenever the denominator has distinct linear factors.",
+            "show": "A note appears: 'Works for distinct linear factors.'",
+            "start": 73.4,
+            "end": 79.8
+          }
+        ]
+      }
+    ],
+    "total": 82
+  }
+}
