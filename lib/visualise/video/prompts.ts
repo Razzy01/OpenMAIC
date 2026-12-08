@@ -93,7 +93,7 @@ MATHS: every equation or expression is an element with data-tex="LaTeX" and NO t
 
 WORKED MATHS (any scene whose maths is worked line by line): put the lines in a work box, a <div class="work"> positioned and sized by you, with one <div class="line"> per line of working, in order. Never position lines yourself: the box stacks them, and when it is full it scrolls up on its own.
 <div class="work" id="s1-work" style="left:140px; top:230px; width:1100px; height:760px">
-  <div class="line" id="s1-l1" data-tex="\frac{[[n:5x+1]]}{(x-1)(x+2)} = \frac{[[a:A]]}{x-1} + \frac{[[b:B]]}{x+2}"></div>
+  <div class="line" id="s1-l1" data-tex="\\frac{[[n:5x+1]]}{(x-1)(x+2)} = \\frac{[[a:A]]}{x-1} + \\frac{[[b:B]]}{x+2}"></div>
   <div class="line" id="s1-l2" data-from="s1-l1" data-why="multiply both sides by (x−1)(x+2)" data-tex="[[n:5x+1]] = [[a:A]](x+2) + [[b:B]](x-1)"></div>
   <div class="line" id="s1-l3" data-from="s1-l2" data-why="put x = 1: the B term becomes 0" data-tex="[[n:5(1)+1]] = [[a:A(1+2)]] + [[b:B(1-1)]]"></div>
   <div class="line" id="s1-l4" data-from="s1-l3" data-tex="[[n:6]] = [[a:3A]]"></div>

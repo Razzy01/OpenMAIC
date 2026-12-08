@@ -465,7 +465,7 @@ describe('worked maths', () => {
   const timed = timeScript(SCRIPT);
   const LINES = [
     '<div class="work" id="s2-work" style="left:140px;top:230px;width:1100px;height:760px">',
-    '<div class="line" id="s2-l1" data-tex="\frac{[[n:5x+1]]}{(x-1)(x+2)} = \frac{[[a:A]]}{x-1} + \frac{[[b:B]]}{x+2}"></div>',
+    '<div class="line" id="s2-l1" data-tex="\\frac{[[n:5x+1]]}{(x-1)(x+2)} = \\frac{[[a:A]]}{x-1} + \\frac{[[b:B]]}{x+2}"></div>',
     '<div class="line" id="s2-l2" data-from="s2-l1" data-why="multiply both sides" data-tex="[[n:5x+1]] = [[a:A]](x+2) + [[b:B]](x-1)"></div>',
     '<div class="line" id="s2-l3" data-from="s2-l2" data-tex="[[n:6]] = [[a:3A]]"></div>',
     '</div>',
@@ -474,7 +474,7 @@ describe('worked maths', () => {
 
   it('turns tags into classes KaTeX keeps', () => {
     expect(texTags('[[n:5x+1]] = [[a2:A]](x+2)')).toEqual(['n', 'a2']);
-    expect(prepTex('[[n:5x+1]] = [[a:\frac{A}{2}]]')).toBe('\htmlClass{wk-n}{5x+1} = \htmlClass{wk-a}{\frac{A}{2}}');
+    expect(prepTex('[[n:5x+1]] = [[a:\\frac{A}{2}]]')).toBe('\\htmlClass{wk-n}{5x+1} = \\htmlClass{wk-a}{\\frac{A}{2}}');
   });
 
   it('accepts lines of working that carry their pieces down', () => {
@@ -484,7 +484,7 @@ describe('worked maths', () => {
   it('catches broken LaTeX, open tags, lines from nowhere and the wrong move', () => {
     const html = [
       '<div class="work" id="s2-work">',
-      '<div class="line" id="s2-l1" data-tex="\frac{[[n:5x+1]]}{(x-1)"></div>',
+      '<div class="line" id="s2-l1" data-tex="\\frac{[[n:5x+1]]}{(x-1)"></div>',
       '<div class="line" id="s2-l2" data-from="s2-l9" data-tex="[[n:5x+1 = 3"></div>',
       '<div class="line" id="s2-l3" data-from="s2-l1" data-tex="[[m:6]] = 3A"></div>',
       '<div class="line" id="s2-l4" data-tex="A = 2"></div>',
@@ -507,7 +507,7 @@ describe('worked maths', () => {
     for (const name of ['function write(', 'function transform(', 'function strike(', 'function mark(', 'function trace(', 'work-roll']) {
       expect(inline).toContain(name);
     }
-    expect(inline).toContain("ctx.command === '\\htmlClass'");
+    expect(inline).toContain("ctx.command === '\\\\htmlClass'");
     expect(GRAPH_JS).toContain('-pen');
     expect(() => new Script(inline)).not.toThrow();
   });
