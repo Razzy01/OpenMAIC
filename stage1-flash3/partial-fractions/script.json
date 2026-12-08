@@ -1,0 +1,167 @@
+{
+  "title": "Partial Fractions with Two Linear Factors",
+  "idea": "A fraction with two different linear factors in the denominator can be split into simpler fractions by writing A over the first factor plus B over the second, then substituting the values that make each factor zero.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Setting up the split",
+      "picture": "On a whiteboard, the fraction (5x + 1) / ((x - 1)(x + 2)) is written large and centred, with its two linear factors labelled underneath.",
+      "steps": [
+        {
+          "say": "Here is a fraction with two linear factors in the denominator: x minus one, and x plus two.",
+          "show": "The expression (5x + 1) / ((x - 1)(x + 2)) appears, with small arrows labelling (x - 1) and (x + 2) as the two factors."
+        },
+        {
+          "say": "Because the factors are different, we guess it splits into A over x minus one, plus B over x plus two.",
+          "show": "To the right, the identity is written: (5x + 1) / ((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2)."
+        },
+        {
+          "say": "A and B are just unknown numbers we have to find, so the equation must hold for every x.",
+          "show": "The letters A and B are circled in the identity, with the note 'for all x' underneath."
+        }
+      ]
+    },
+    {
+      "title": "Clearing the denominators",
+      "picture": "The same identity is shown, with blank space beneath it ready for the multiplied-out version.",
+      "steps": [
+        {
+          "say": "Multiply both sides by x minus one times x plus two to clear all the denominators.",
+          "show": "A curved arrow runs from the left-hand denominator across the equals sign, and the identity is rewritten below."
+        },
+        {
+          "say": "On the left we are left with just 5x plus 1, and the denominators disappear.",
+          "show": "New line: 5x + 1 = A(x + 2) + B(x - 1). The denominators are struck through and vanish."
+        },
+        {
+          "say": "Now pick x equals one, so the B bracket becomes zero and only A survives.",
+          "show": "The value x = 1 is written beside the equation, and the term B(x - 1) is faded out with a small 'times zero' note."
+        },
+        {
+          "say": "That gives 6 equals 3A, so A equals 2.",
+          "show": "Working appears: 5(1) + 1 = A(1 + 2), so 6 = 3A, giving A = 2, with A = 2 boxed."
+        }
+      ]
+    },
+    {
+      "title": "Finding B and the answer",
+      "picture": "The cleared equation 5x + 1 = A(x + 2) + B(x - 1) sits at the top, with A = 2 already boxed.",
+      "steps": [
+        {
+          "say": "Now pick x equals minus two, so the A bracket becomes zero and B is left alone.",
+          "show": "x = -2 is written in, the term A(x + 2) fades out, leaving 5(-2) + 1 = B(-2 - 1)."
+        },
+        {
+          "say": "That gives minus 9 equals minus 3B, so B equals 3.",
+          "show": "Working: -9 = -3B, giving B = 3, with B = 3 boxed beside A = 2."
+        },
+        {
+          "say": "So the fraction splits into 2 over x minus one, plus 3 over x plus two.",
+          "show": "The final answer 2/(x - 1) + 3/(x + 2) is written large and centred, with the boxes A = 2 and B = 3 above it."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Setting up the split",
+        "picture": "On a whiteboard, the fraction (5x + 1) / ((x - 1)(x + 2)) is written large and centred, with its two linear factors labelled underneath.",
+        "start": 0,
+        "end": 31.8,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is a fraction with two linear factors in the denominator: x minus one, and x plus two.",
+            "show": "The expression (5x + 1) / ((x - 1)(x + 2)) appears, with small arrows labelling (x - 1) and (x + 2) as the two factors.",
+            "start": 0.6,
+            "end": 10.4
+          },
+          {
+            "n": 2,
+            "say": "Because the factors are different, we guess it splits into A over x minus one, plus B over x plus two.",
+            "show": "To the right, the identity is written: (5x + 1) / ((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2).",
+            "start": 10.4,
+            "end": 21.6
+          },
+          {
+            "n": 3,
+            "say": "A and B are just unknown numbers we have to find, so the equation must hold for every x.",
+            "show": "The letters A and B are circled in the identity, with the note 'for all x' underneath.",
+            "start": 21.6,
+            "end": 31.8
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Clearing the denominators",
+        "picture": "The same identity is shown, with blank space beneath it ready for the multiplied-out version.",
+        "start": 31.8,
+        "end": 64.5,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Multiply both sides by x minus one times x plus two to clear all the denominators.",
+            "show": "A curved arrow runs from the left-hand denominator across the equals sign, and the identity is rewritten below.",
+            "start": 32.6,
+            "end": 41.6
+          },
+          {
+            "n": 5,
+            "say": "On the left we are left with just 5x plus 1, and the denominators disappear.",
+            "show": "New line: 5x + 1 = A(x + 2) + B(x - 1). The denominators are struck through and vanish.",
+            "start": 41.6,
+            "end": 50.1
+          },
+          {
+            "n": 6,
+            "say": "Now pick x equals one, so the B bracket becomes zero and only A survives.",
+            "show": "The value x = 1 is written beside the equation, and the term B(x - 1) is faded out with a small 'times zero' note.",
+            "start": 50.1,
+            "end": 58.6
+          },
+          {
+            "n": 7,
+            "say": "That gives 6 equals 3A, so A equals 2.",
+            "show": "Working appears: 5(1) + 1 = A(1 + 2), so 6 = 3A, giving A = 2, with A = 2 boxed.",
+            "start": 58.6,
+            "end": 64.5
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Finding B and the answer",
+        "picture": "The cleared equation 5x + 1 = A(x + 2) + B(x - 1) sits at the top, with A = 2 already boxed.",
+        "start": 64.5,
+        "end": 92,
+        "steps": [
+          {
+            "n": 8,
+            "say": "Now pick x equals minus two, so the A bracket becomes zero and B is left alone.",
+            "show": "x = -2 is written in, the term A(x + 2) fades out, leaving 5(-2) + 1 = B(-2 - 1).",
+            "start": 65.3,
+            "end": 74.7
+          },
+          {
+            "n": 9,
+            "say": "That gives minus 9 equals minus 3B, so B equals 3.",
+            "show": "Working: -9 = -3B, giving B = 3, with B = 3 boxed beside A = 2.",
+            "start": 74.7,
+            "end": 81.5
+          },
+          {
+            "n": 10,
+            "say": "So the fraction splits into 2 over x minus one, plus 3 over x plus two.",
+            "show": "The final answer 2/(x - 1) + 3/(x + 2) is written large and centred, with the boxes A = 2 and B = 3 above it.",
+            "start": 81.5,
+            "end": 90.5
+          }
+        ]
+      }
+    ],
+    "total": 92
+  }
+}

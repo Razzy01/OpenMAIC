@@ -1,0 +1,167 @@
+{
+  "title": "The Light-Dependent Reaction",
+  "idea": "Light energy drives electrons along the thylakoid membrane, producing ATP and reduced NADP while water replaces lost electrons and protons power ATP synthase.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Inside the Chloroplast",
+      "picture": "A simple chloroplast drawn as an oval with a double outer membrane; inside, a stack of green discs (thylakoids) with the surrounding fluid labelled stroma.",
+      "steps": [
+        {
+          "say": "This is a chloroplast, the organelle where photosynthesis happens. The green stacks are thylakoids, and the fluid around them is the stroma.",
+          "show": "Chloroplast outline with labels: 'chloroplast', 'thylakoid', 'stroma'."
+        },
+        {
+          "say": "The light-dependent reaction takes place on the thylakoid membrane. Let's zoom in on one thylakoid disc.",
+          "show": "A magnifying circle zooms into one thylakoid disc, enlarging it to fill the scene; the other discs fade."
+        },
+        {
+          "say": "Embedded in the membrane are protein complexes: photosystem two, the electron transport chain, photosystem one, and ATP synthase.",
+          "show": "On the enlarged membrane, four labelled shapes appear from left to right: 'photosystem II', 'electron transport chain', 'photosystem I', 'ATP synthase'."
+        }
+      ]
+    },
+    {
+      "title": "Electrons and Protons",
+      "picture": "The enlarged thylakoid membrane with photosystem II, electron transport chain, photosystem I and ATP synthase embedded; the thylakoid space is below the membrane and the stroma above.",
+      "steps": [
+        {
+          "say": "Light strikes photosystem two. Its electrons become excited and are passed along the electron transport chain.",
+          "show": "Sunlight arrow hits photosystem II; an electron (small circle labelled 'e−') leaves it and moves along the chain with a curved arrow."
+        },
+        {
+          "say": "Water is split by photolysis to replace those electrons. This releases oxygen and protons into the thylakoid space.",
+          "show": "Water molecule 'H₂O' splits at photosystem II; arrows show 'e−' entering PSII, 'O₂' leaving, and 'H⁺' moving into the thylakoid space."
+        },
+        {
+          "say": "The electrons reach photosystem one and are re-excited by light, then accepted by NADP, which is reduced to NADPH.",
+          "show": "Electron reaches photosystem I; another light arrow; electron passes to 'NADP' which becomes 'NADPH' at the stroma side."
+        },
+        {
+          "say": "Meanwhile protons accumulate inside the thylakoid space, building up a concentration gradient.",
+          "show": "Several 'H⁺' symbols fill the thylakoid space; a label 'high H⁺' inside and 'low H⁺' in the stroma."
+        }
+      ]
+    },
+    {
+      "title": "Making ATP",
+      "picture": "Same membrane view, focusing on ATP synthase with protons crowded in the thylakoid space and few in the stroma.",
+      "steps": [
+        {
+          "say": "Protons flow down their concentration gradient, from the thylakoid space back into the stroma, through ATP synthase.",
+          "show": "Arrows show 'H⁺' passing through ATP synthase from thylakoid space to stroma; the enzyme rotates."
+        },
+        {
+          "say": "This flow drives ATP synthase to join ADP and inorganic phosphate, making ATP. This is chemiosmosis.",
+          "show": "At the stroma side of ATP synthase, 'ADP + Pi' becomes 'ATP'; label 'chemiosmosis' appears."
+        },
+        {
+          "say": "So light energy is converted into chemical energy: ATP and reduced NADP are passed to the light-independent reaction.",
+          "show": "Two products 'ATP' and 'NADPH' shown as arrows leaving the membrane towards the stroma, with the overall summary 'light energy → chemical energy'."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Inside the Chloroplast",
+        "picture": "A simple chloroplast drawn as an oval with a double outer membrane; inside, a stack of green discs (thylakoids) with the surrounding fluid labelled stroma.",
+        "start": 0,
+        "end": 30.9,
+        "steps": [
+          {
+            "n": 1,
+            "say": "This is a chloroplast, the organelle where photosynthesis happens. The green stacks are thylakoids, and the fluid around them is the stroma.",
+            "show": "Chloroplast outline with labels: 'chloroplast', 'thylakoid', 'stroma'.",
+            "start": 0.6,
+            "end": 12.2
+          },
+          {
+            "n": 2,
+            "say": "The light-dependent reaction takes place on the thylakoid membrane. Let's zoom in on one thylakoid disc.",
+            "show": "A magnifying circle zooms into one thylakoid disc, enlarging it to fill the scene; the other discs fade.",
+            "start": 12.2,
+            "end": 21.1
+          },
+          {
+            "n": 3,
+            "say": "Embedded in the membrane are protein complexes: photosystem two, the electron transport chain, photosystem one, and ATP synthase.",
+            "show": "On the enlarged membrane, four labelled shapes appear from left to right: 'photosystem II', 'electron transport chain', 'photosystem I', 'ATP synthase'.",
+            "start": 21.1,
+            "end": 30.9
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Electrons and Protons",
+        "picture": "The enlarged thylakoid membrane with photosystem II, electron transport chain, photosystem I and ATP synthase embedded; the thylakoid space is below the membrane and the stroma above.",
+        "start": 30.9,
+        "end": 68,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Light strikes photosystem two. Its electrons become excited and are passed along the electron transport chain.",
+            "show": "Sunlight arrow hits photosystem II; an electron (small circle labelled 'e−') leaves it and moves along the chain with a curved arrow.",
+            "start": 31.7,
+            "end": 40.7
+          },
+          {
+            "n": 5,
+            "say": "Water is split by photolysis to replace those electrons. This releases oxygen and protons into the thylakoid space.",
+            "show": "Water molecule 'H₂O' splits at photosystem II; arrows show 'e−' entering PSII, 'O₂' leaving, and 'H⁺' moving into the thylakoid space.",
+            "start": 40.7,
+            "end": 50.5
+          },
+          {
+            "n": 6,
+            "say": "The electrons reach photosystem one and are re-excited by light, then accepted by NADP, which is reduced to NADPH.",
+            "show": "Electron reaches photosystem I; another light arrow; electron passes to 'NADP' which becomes 'NADPH' at the stroma side.",
+            "start": 50.5,
+            "end": 60.8
+          },
+          {
+            "n": 7,
+            "say": "Meanwhile protons accumulate inside the thylakoid space, building up a concentration gradient.",
+            "show": "Several 'H⁺' symbols fill the thylakoid space; a label 'high H⁺' inside and 'low H⁺' in the stroma.",
+            "start": 60.8,
+            "end": 68
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Making ATP",
+        "picture": "Same membrane view, focusing on ATP synthase with protons crowded in the thylakoid space and few in the stroma.",
+        "start": 68,
+        "end": 98.5,
+        "steps": [
+          {
+            "n": 8,
+            "say": "Protons flow down their concentration gradient, from the thylakoid space back into the stroma, through ATP synthase.",
+            "show": "Arrows show 'H⁺' passing through ATP synthase from thylakoid space to stroma; the enzyme rotates.",
+            "start": 68.8,
+            "end": 78.2
+          },
+          {
+            "n": 9,
+            "say": "This flow drives ATP synthase to join ADP and inorganic phosphate, making ATP. This is chemiosmosis.",
+            "show": "At the stroma side of ATP synthase, 'ADP + Pi' becomes 'ATP'; label 'chemiosmosis' appears.",
+            "start": 78.2,
+            "end": 87.2
+          },
+          {
+            "n": 10,
+            "say": "So light energy is converted into chemical energy: ATP and reduced NADP are passed to the light-independent reaction.",
+            "show": "Two products 'ATP' and 'NADPH' shown as arrows leaving the membrane towards the stroma, with the overall summary 'light energy → chemical energy'.",
+            "start": 87.2,
+            "end": 97
+          }
+        ]
+      }
+    ],
+    "total": 99
+  }
+}

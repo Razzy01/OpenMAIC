@@ -1,0 +1,156 @@
+{
+  "title": "Completing the Square: Finding the Turning Point",
+  "idea": "Completing the square rewrites a quadratic in turning-point form, so the turning point is (−3, −4) for y = x² + 6x + 5.",
+  "kind": "maths",
+  "scenes": [
+    {
+      "title": "Start with the quadratic",
+      "picture": "The equation y = x² + 6x + 5 written large at the top, with the terms x², 6x and 5 each in a coloured box below.",
+      "steps": [
+        {
+          "say": "We start with the quadratic expression x squared plus six x plus five.",
+          "show": "The expression x² + 6x + 5 appears, with each term highlighted in a different colour."
+        },
+        {
+          "say": "Notice the middle term is six x. We will use half of its coefficient.",
+          "show": "The 6 in 6x is circled and an arrow points to 'half of 6 = 3' written below."
+        }
+      ]
+    },
+    {
+      "title": "Complete the square",
+      "picture": "The expression x² + 6x + 5 with space to write the completed square form below it. The number 3 is shown as half of 6.",
+      "steps": [
+        {
+          "say": "Half of six is three, so we write x plus three squared.",
+          "show": "Below the expression, (x + 3)² is written."
+        },
+        {
+          "say": "But expanding x plus three squared gives x squared plus six x plus nine.",
+          "show": "To the right, the expansion (x + 3)² = x² + 6x + 9 appears."
+        },
+        {
+          "say": "We have an extra nine, so we subtract nine, then add the original plus five, giving minus four.",
+          "show": "The form (x + 3)² − 9 + 5 is written, then simplifies to (x + 3)² − 4, with −9 and +5 combining to −4."
+        }
+      ]
+    },
+    {
+      "title": "Find the turning point",
+      "picture": "A coordinate grid with the parabola y = x² + 6x + 5 drawn, and the completed square form (x + 3)² − 4 shown above the graph.",
+      "steps": [
+        {
+          "say": "The completed square form tells us the turning point directly.",
+          "show": "The equation y = (x + 3)² − 4 is written above the graph."
+        },
+        {
+          "say": "The turning point occurs when x plus three equals zero, so x equals minus three.",
+          "show": "On the graph, a vertical dashed line at x = −3 is drawn, and the point (−3, ?) is marked."
+        },
+        {
+          "say": "Substituting x equals minus three gives y equals minus four.",
+          "show": "The point (−3, −4) is plotted and labelled on the parabola."
+        },
+        {
+          "say": "So the turning point is at minus three, minus four, the lowest point of the parabola.",
+          "show": "The parabola is shown with its vertex at (−3, −4), and the label 'turning point (−3, −4)' appears."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Start with the quadratic",
+        "picture": "The equation y = x² + 6x + 5 written large at the top, with the terms x², 6x and 5 each in a coloured box below.",
+        "start": 0,
+        "end": 16.3,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We start with the quadratic expression x squared plus six x plus five.",
+            "show": "The expression x² + 6x + 5 appears, with each term highlighted in a different colour.",
+            "start": 0.6,
+            "end": 8.3
+          },
+          {
+            "n": 2,
+            "say": "Notice the middle term is six x. We will use half of its coefficient.",
+            "show": "The 6 in 6x is circled and an arrow points to 'half of 6 = 3' written below.",
+            "start": 8.3,
+            "end": 16.3
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Complete the square",
+        "picture": "The expression x² + 6x + 5 with space to write the completed square form below it. The number 3 is shown as half of 6.",
+        "start": 16.3,
+        "end": 42.3,
+        "steps": [
+          {
+            "n": 3,
+            "say": "Half of six is three, so we write x plus three squared.",
+            "show": "Below the expression, (x + 3)² is written.",
+            "start": 17.1,
+            "end": 24.4
+          },
+          {
+            "n": 4,
+            "say": "But expanding x plus three squared gives x squared plus six x plus nine.",
+            "show": "To the right, the expansion (x + 3)² = x² + 6x + 9 appears.",
+            "start": 24.4,
+            "end": 32.4
+          },
+          {
+            "n": 5,
+            "say": "We have an extra nine, so we subtract nine, then add the original plus five, giving minus four.",
+            "show": "The form (x + 3)² − 9 + 5 is written, then simplifies to (x + 3)² − 4, with −9 and +5 combining to −4.",
+            "start": 32.4,
+            "end": 42.3
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Find the turning point",
+        "picture": "A coordinate grid with the parabola y = x² + 6x + 5 drawn, and the completed square form (x + 3)² − 4 shown above the graph.",
+        "start": 42.3,
+        "end": 74.7,
+        "steps": [
+          {
+            "n": 6,
+            "say": "The completed square form tells us the turning point directly.",
+            "show": "The equation y = (x + 3)² − 4 is written above the graph.",
+            "start": 43.1,
+            "end": 49.4
+          },
+          {
+            "n": 7,
+            "say": "The turning point occurs when x plus three equals zero, so x equals minus three.",
+            "show": "On the graph, a vertical dashed line at x = −3 is drawn, and the point (−3, ?) is marked.",
+            "start": 49.4,
+            "end": 57.9
+          },
+          {
+            "n": 8,
+            "say": "Substituting x equals minus three gives y equals minus four.",
+            "show": "The point (−3, −4) is plotted and labelled on the parabola.",
+            "start": 57.9,
+            "end": 64.3
+          },
+          {
+            "n": 9,
+            "say": "So the turning point is at minus three, minus four, the lowest point of the parabola.",
+            "show": "The parabola is shown with its vertex at (−3, −4), and the label 'turning point (−3, −4)' appears.",
+            "start": 64.3,
+            "end": 73.2
+          }
+        ]
+      }
+    ],
+    "total": 75
+  }
+}

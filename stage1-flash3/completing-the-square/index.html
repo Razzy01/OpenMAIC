@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { font-family: Inter, sans-serif; }
+.s1-label { position: absolute; font-weight: 700; color: #022B42; font-size: 32px; }
+.s1-term { position: absolute; font-weight: 700; font-size: 34px; }
+.s1-half-note { position: absolute; font-weight: 700; font-size: 34px; color: #022B42; }
+
+#s2-scene { font-family: Inter, sans-serif; }
+.s2-lbl { font-family: Inter, sans-serif; font-weight: 700; }
+
+#s3-scene { font-family: Inter, system-ui, sans-serif; }
+#s3-eq1 { position: absolute; left: 100px; top: 210px; font-size: 60px; color: #022B42; }
+#s3-lab1 { position: absolute; left: 100px; top: 180px; font-size: 32px; font-weight: 700; color: #0A7466; }
+#s3-tp { position: absolute; left: 1180px; top: 700px; font-size: 32px; font-weight: 700; color: #D93A17; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="75" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Completing the Square: Finding the Turning Point</p>
+<h1 class="scene-title" id="title-1">Start with the quadratic</h1>
+<h1 class="scene-title" id="title-2">Complete the square</h1>
+<h1 class="scene-title" id="title-3">Find the turning point</h1>
+<section class="scene" id="scene-1">
+<section id="s1-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <!-- equation -->
+    <g id="s1-eqwrap">
+      <rect id="s1-eqbox" x="560" y="260" width="800" height="170" rx="14" fill="none" stroke="#022B42" stroke-width="4"></rect>
+    </g>
+    <!-- term boxes -->
+    <rect id="s1-box-x2" x="600" y="620" width="200" height="150" rx="14" fill="#E3EEF2" stroke="#0A7466" stroke-width="4"></rect>
+    <rect id="s1-box-6x" x="860" y="620" width="200" height="150" rx="14" fill="#E3EEF2" stroke="#022B42" stroke-width="4"></rect>
+    <rect id="s1-box-c" x="1120" y="620" width="200" height="150" rx="14" fill="#E3EEF2" stroke="#5B6B75" stroke-width="4"></rect>
+    <!-- circle around 6 -->
+    <circle id="s1-circle6" cx="925" cy="695" r="46" fill="none" stroke="#D93A17" stroke-width="4"></circle>
+    <!-- arrow from 6x down to half-of-6 note -->
+    <path id="s1-arrow" d="M 960 800 L 960 880" fill="none" stroke="#D93A17" stroke-width="4"></path>
+    <path id="s1-arrowhead" d="M 940 860 L 960 884 L 980 860" fill="none" stroke="#D93A17" stroke-width="4"></path>
+  </svg>
+
+  <div id="s1-eq1" data-tex="y = x^2 + 6x + 5" data-maxw="740" style="position:absolute; left:600px; top:295px;"></div>
+
+  <div id="s1-t-x2" class="s1-term" data-tex="x^2" style="left:665px; top:665px; color:#0A7466"></div>
+  <div id="s1-t-6x" class="s1-term" data-tex="6x" style="left:920px; top:665px; color:#022B42"></div>
+  <div id="s1-t-c" class="s1-term" data-tex="5" style="left:1190px; top:665px; color:#5B6B75"></div>
+
+  <div id="s1-half-note" class="s1-half-note" style="left:790px; top:905px;">half of 6 = 3</div>
+</section>
+
+</section>
+<section class="scene" id="scene-2">
+<div id="s2-scene" style="position:absolute;inset:0">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <line id="s2-rule1" x1="520" y1="470" x2="1400" y2="470" stroke="#022B42" stroke-width="4"/>
+    <path id="s2-half-arc" d="M 900 320 C 980 250, 1120 250, 1180 360" fill="none" stroke="#0A7466" stroke-width="4"/>
+    <path id="s2-simp-arc" d="M 1050 560 C 1130 560, 1200 620, 1230 700" fill="none" stroke="#022B42" stroke-width="4"/>
+    <polygon id="s2-simp-head" points="1230,700 1210,690 1222,678" fill="#022B42"/>
+  </svg>
+
+  <!-- original expression x² + 6x + 5 -->
+  <div id="s2-term1" class="s2-lbl" data-tex="x^2" style="position:absolute;left:560px;top:255px;font-size:64px;color:#0A7466"></div>
+  <div id="s2-plus1" class="s2-lbl" data-tex="+" style="position:absolute;left:700px;top:255px;font-size:64px;color:#022B42"></div>
+  <div id="s2-term2" class="s2-lbl" data-tex="6x" style="position:absolute;left:760px;top:255px;font-size:64px;color:#0A7466"></div>
+  <div id="s2-plus2" class="s2-lbl" data-tex="+" style="position:absolute;left:920px;top:255px;font-size:64px;color:#022B42"></div>
+  <div id="s2-term3" class="s2-lbl" data-tex="5" style="position:absolute;left:980px;top:255px;font-size:64px;color:#022B42"></div>
+
+  <!-- label: 3 is half of 6 (moved clear of the expansion column) -->
+  <div id="s2-half-lbl" class="s2-lbl" style="position:absolute;left:1210px;top:420px;font-size:32px;color:#0A7466">half of 6 = 3</div>
+
+  <!-- Step 3: (x+3)² written below -->
+  <div id="s2-result3" class="s2-lbl" data-tex="(x+3)^2" style="position:absolute;left:560px;top:520px;font-size:64px;color:#D93A17"></div>
+
+  <!-- Step 4: expansion to the right (stacked, no overlap) -->
+  <div id="s2-expand" class="s2-lbl" data-tex="(x+3)^2" style="position:absolute;left:1300px;top:230px;font-size:52px;color:#022B42" data-maxw="480"></div>
+  <div id="s2-exp-result" class="s2-lbl" data-tex="=x^2+6x+9" style="position:absolute;left:1300px;top:310px;font-size:52px;color:#022B42" data-maxw="480"></div>
+  <div id="s2-exp-lbl" class="s2-lbl" style="position:absolute;left:1300px;top:390px;font-size:30px;color:#0A7466">expanding gives 9</div>
+
+  <!-- Step 5: (x+3)² - 9 + 5 -->
+  <div id="s2-form5" class="s2-lbl" data-tex="(x+3)^2-9+5" style="position:absolute;left:560px;top:520px;font-size:64px;color:#D93A17" data-maxw="700"></div>
+
+  <!-- Step 5: simplified (x+3)² - 4 -->
+  <div id="s2-final" class="s2-lbl" data-tex="(x+3)^2-4" style="position:absolute;left:560px;top:820px;font-size:64px;color:#D93A17" data-maxw="700"></div>
+
+  <!-- simplify note -->
+  <div id="s2-simp-lbl" class="s2-lbl" style="position:absolute;left:1250px;top:790px;font-size:30px;color:#0A7466">−9 + 5 = −4</div>
+</div>
+
+</section>
+<section class="scene" id="scene-3">
+<section id="s3-scene">
+  <div id="s3-lab1">Turning-point form</div>
+  <div id="s3-eq1" data-tex="y = (x+3)^2 - 4" data-maxw="760"></div>
+
+  <div id="s3-graph" style="position:absolute; left:260px; top:300px; width:1180px; height:660px"></div>
+
+  <div id="s3-tp">turning point (−3, −4)</div>
+</section>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  // Graphs: the model describes them, this code plots every point.
+  const COLORS = {"ground":"#FBF8F1","ink":"#022B42","teal":"#12B8A1","tealText":"#0A7466","coral":"#D93A17","coralFill":"#EE4623","yellow":"#F5D65B","soft":"#E3EEF2","dim":"#5B6B75"};
+
+function compileExpr(src) {
+  var s = String(src).replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/[·×]/g, '*').replace(/−/g, '-').replace(/π/g, 'pi');
+  var i = 0;
+  var FN = {
+    asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+    sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, abs: Math.abs, exp: Math.exp,
+    ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; }
+  };
+  var NAMES = ['asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'exp', 'ln', 'log'];
+  function fail(m) { throw new Error('cannot read the formula "' + src + '": ' + m); }
+  function bin(op, a, b) {
+    if (op === '+') return function (x) { return a(x) + b(x); };
+    if (op === '-') return function (x) { return a(x) - b(x); };
+    if (op === '*') return function (x) { return a(x) * b(x); };
+    if (op === '/') return function (x) { return a(x) / b(x); };
+    return function (x) { return Math.pow(a(x), b(x)); };
+  }
+  function startsFactor(c) { return c !== undefined && /[0-9.a-zA-Z(]/.test(c); }
+  function expr() {
+    var f = term();
+    while (s[i] === '+' || s[i] === '-') { var op = s[i++]; f = bin(op, f, term()); }
+    return f;
+  }
+  function term() {
+    var f = unary();
+    for (;;) {
+      var c = s[i];
+      if (c === '*' || c === '/') { i++; f = bin(c, f, unary()); }
+      else if (startsFactor(c)) f = bin('*', f, power());
+      else return f;
+    }
+  }
+  function unary() {
+    if (s[i] === '-') { i++; var f = unary(); return function (x) { return -f(x); }; }
+    if (s[i] === '+') { i++; return unary(); }
+    return power();
+  }
+  function power() {
+    var b = atom();
+    if (s[i] === '^') { i++; return bin('^', b, unary()); }
+    return b;
+  }
+  function atom() {
+    var c = s[i];
+    if (c === undefined) fail('it ends too early');
+    if (c === '(') {
+      i++;
+      var inner = expr();
+      if (s[i] !== ')') fail('a bracket is not closed');
+      i++;
+      return inner;
+    }
+    var num = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if (num) { i += num[0].length; var n = parseFloat(num[0]); return function () { return n; }; }
+    var word = /^[a-zA-Z]+/.exec(s.slice(i));
+    if (!word) fail('unexpected "' + c + '"');
+    var w = word[0];
+    for (var k = 0; k < NAMES.length; k++) {
+      if (w.indexOf(NAMES[k]) === 0) {
+        var g = FN[NAMES[k]];
+        i += NAMES[k].length;
+        var arg = s[i] === '(' ? atom() : power();
+        return function (x) { return g(arg(x)); };
+      }
+    }
+    if (w.indexOf('pi') === 0) { i += 2; return function () { return Math.PI; }; }
+    if (w[0] === 'x') { i++; return function (x) { return x; }; }
+    if (w[0] === 'e') { i++; return function () { return Math.E; }; }
+    fail('unknown name "' + w + '" (write the formula in x)');
+  }
+  var f = expr();
+  if (i < s.length) fail('unexpected "' + s[i] + '"');
+  return f;
+}
+
+
+function graph(sel, spec) {
+  try { drawGraph(sel, spec || {}); } catch (err) { console.error('graph(' + sel + '): ' + (err && err.message)); }
+}
+function drawGraph(sel, spec) {
+  var host = document.querySelector(sel);
+  if (!host) throw new Error('there is no element ' + sel + ' in the html');
+  var id = host.id;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  function range(r, name) {
+    if (!r || r.length !== 2 || !(Number(r[0]) < Number(r[1]))) throw new Error(name + ' must be [smallest, largest]');
+    return [Number(r[0]), Number(r[1])];
+  }
+  var xr = range(spec.x, 'x'), yr = range(spec.y, 'y');
+  var W = host.clientWidth || 900, H = host.clientHeight || 600;
+  var L = 76, R = 40, T = 30, B = 56;
+  function X(v) { return L + (v - xr[0]) / (xr[1] - xr[0]) * (W - L - R); }
+  function Y(v) { return H - B - (v - yr[0]) / (yr[1] - yr[0]) * (H - T - B); }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function nice(span) {
+    var raw = span / 8, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), unit = raw / mag;
+    return (unit < 1.5 ? 1 : unit < 3.5 ? 2 : unit < 7.5 ? 5 : 10) * mag;
+  }
+  function ticks(r, step) {
+    var out = [], first = Math.ceil(r[0] / step - 1e-9);
+    for (var k = first; k * step <= r[1] + 1e-9; k++) out.push(Math.round(k * step * 1e6) / 1e6);
+    return out;
+  }
+  function fmt(v) { var t = Math.round(v * 1000) / 1000; if (t === 0) t = 0; return String(t).replace('-', '−'); }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function color(name, fallback) { return COLORS[name] || fallback; }
+  var step = spec.step || [], xs = Number(step[0]) || nice(xr[1] - xr[0]), ys = Number(step[1]) || nice(yr[1] - yr[0]);
+  var ax = xr[0] <= 0 && xr[1] >= 0 ? X(0) : L, ay = yr[0] <= 0 && yr[1] >= 0 ? Y(0) : H - B;
+  var ink = COLORS.ink, dim = COLORS.dim, soft = COLORS.soft;
+  var svg = [];
+  svg.push('<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="position:absolute;left:0;top:0;overflow:visible">');
+  svg.push('<defs><clipPath id="' + id + '-clip"><rect x="' + (L - 4) + '" y="' + (T - 4) + '" width="' + (W - L - R + 8) + '" height="' + (H - T - B + 8) + '"/></clipPath>');
+  svg.push('<marker id="' + id + '-tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + ink + '"/></marker></defs>');
+  svg.push('<g id="' + id + '-axes">');
+  ticks(xr, xs).forEach(function (v) {
+    svg.push('<line x1="' + r1(X(v)) + '" y1="' + T + '" x2="' + r1(X(v)) + '" y2="' + (H - B) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(X(v) - ax) > 1) svg.push('<text x="' + r1(X(v)) + '" y="' + r1(ay + 34) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  ticks(yr, ys).forEach(function (v) {
+    svg.push('<line x1="' + L + '" y1="' + r1(Y(v)) + '" x2="' + (W - R) + '" y2="' + r1(Y(v)) + '" stroke="' + soft + '" stroke-width="2"/>');
+    if (Math.abs(Y(v) - ay) > 1) svg.push('<text x="' + r1(ax - 12) + '" y="' + r1(Y(v) + 8) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="24" fill="' + dim + '">' + fmt(v) + '</text>');
+  });
+  svg.push('<line x1="' + (L - 10) + '" y1="' + r1(ay) + '" x2="' + (W - R + 14) + '" y2="' + r1(ay) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<line x1="' + r1(ax) + '" y1="' + (H - B + 10) + '" x2="' + r1(ax) + '" y2="' + (T - 14) + '" stroke="' + ink + '" stroke-width="3" marker-end="url(#' + id + '-tip)"/>');
+  svg.push('<text x="' + (W - R + 18) + '" y="' + r1(ay + 10) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.xLabel || 'x') + '</text>');
+  svg.push('<text x="' + r1(ax + 14) + '" y="' + (T - 4) + '" font-family="KaTeX_Math, serif" font-style="italic" font-size="34" fill="' + ink + '">' + esc(spec.yLabel || 'y') + '</text>');
+  svg.push('</g>');
+
+  var span = yr[1] - yr[0];
+  var defaults = ['teal', 'coral', 'ink'];
+  (spec.curves || []).forEach(function (c, n) {
+    if (!c.id) throw new Error('every curve needs an id');
+    var d = '';
+    if (c.f) {
+      var f = compileExpr(c.f);
+      var from = c.from !== undefined ? Number(c.from) : xr[0], to = c.to !== undefined ? Number(c.to) : xr[1];
+      var steps = 480, pen = false, last = null;
+      for (var k = 0; k <= steps; k++) {
+        var x = from + (to - from) * k / steps, y = f(x);
+        var ok = isFinite(y) && y > yr[0] - 3 * span && y < yr[1] + 3 * span && !(last !== null && Math.abs(y - last) > span);
+        if (ok) { d += (pen ? 'L' : 'M') + r1(X(x)) + ',' + r1(Y(y)); pen = true; } else pen = false;
+        last = isFinite(y) ? y : null;
+      }
+    } else if (c.points && c.points.length > 1) {
+      var p = c.points.map(function (q) { return [X(Number(q[0])), Y(Number(q[1]))]; });
+      d = 'M' + r1(p[0][0]) + ',' + r1(p[0][1]);
+      for (var j = 0; j < p.length - 1; j++) {
+        if (c.smooth === false || p.length < 3) { d += 'L' + r1(p[j + 1][0]) + ',' + r1(p[j + 1][1]); continue; }
+        var p0 = p[j - 1] || p[j], p1 = p[j], p2 = p[j + 1], p3 = p[j + 2] || p2;
+        d += 'C' + r1(p1[0] + (p2[0] - p0[0]) / 6) + ',' + r1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
+          r1(p2[0] - (p3[0] - p1[0]) / 6) + ',' + r1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + r1(p2[0]) + ',' + r1(p2[1]);
+      }
+    } else throw new Error('curve ' + c.id + ' needs f (a formula in x) or points');
+    if (!d) throw new Error('curve ' + c.id + ' has no point inside the y range; widen y');
+    svg.push('<path id="' + esc(c.id) + '" d="' + d + '" fill="none" stroke="' + color(c.color, COLORS[defaults[n % 3]]) + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#' + id + '-clip)"/>');
+  });
+  (spec.guides || []).forEach(function (g) {
+    if (!g.id) throw new Error('every guide needs an id');
+    var line;
+    if (g.x !== undefined) line = [X(g.x), ay, X(g.x), g.to !== undefined ? Y(g.to) : T];
+    else if (g.y !== undefined) line = [ax, Y(g.y), g.to !== undefined ? X(g.to) : W - R, Y(g.y)];
+    else throw new Error('guide ' + g.id + ' needs x or y');
+    svg.push('<line id="' + esc(g.id) + '" x1="' + r1(line[0]) + '" y1="' + r1(line[1]) + '" x2="' + r1(line[2]) + '" y2="' + r1(line[3]) + '" stroke="' + color(g.color, dim) + '" stroke-width="3" stroke-linecap="round"/>');
+  });
+  (spec.dots || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every dot needs an id and at: [x, y]');
+    svg.push('<circle id="' + esc(o.id) + '" cx="' + r1(X(o.at[0])) + '" cy="' + r1(Y(o.at[1])) + '" r="11" fill="' + color(o.color, COLORS.coral) + '" stroke="' + COLORS.ground + '" stroke-width="3"/>');
+  });
+  svg.push('</svg>');
+  host.innerHTML = svg.join('');
+
+  // Notes are HTML so they can hold typeset maths; placed beside their point.
+  (spec.notes || []).forEach(function (o) {
+    if (!o.id || !o.at) throw new Error('every note needs an id and at: [x, y]');
+    var el = document.createElement('div');
+    el.id = o.id;
+    el.style.cssText = 'position:absolute;white-space:nowrap;color:' + color(o.color, ink) + ';font:600 30px Inter, sans-serif;';
+    if (o.tex) { el.style.fontSize = '40px'; katex.render(String(o.tex), el, { throwOnError: false, output: 'html' }); }
+    else el.textContent = String(o.text || '');
+    host.appendChild(el);
+    var px = X(o.at[0]), py = Y(o.at[1]), w = el.offsetWidth, h = el.offsetHeight, gap = 18;
+    var place = o.place || 'above-right';
+    var left = place.indexOf('left') >= 0 ? px - w - gap : place.indexOf('right') >= 0 ? px + gap : px - w / 2;
+    var top = place.indexOf('above') >= 0 ? py - h - gap : place.indexOf('below') >= 0 ? py + gap : py - h / 2;
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+  });
+}
+
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 15.8);
+  appear('#scene-2, #title-2', 16.5, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 41.8);
+  appear('#scene-3, #title-3', 42.5, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph) {
+  {
+appear('#s1-eqwrap', S[0], 'fade');
+appear('#s1-eq1', S[0] + 0.15, 'rise');
+
+appear('#s1-box-x2', S[0] + 0.9, 'pop');
+appear('#s1-t-x2', S[0] + 1.0, 'fade');
+appear('#s1-box-6x', S[0] + 1.2, 'pop');
+appear('#s1-t-6x', S[0] + 1.3, 'fade');
+appear('#s1-box-c', S[0] + 1.5, 'pop');
+appear('#s1-t-c', S[0] + 1.6, 'fade');
+
+// step 2
+dim('#s1-box-x2', S[1]);
+dim('#s1-t-x2', S[1]);
+dim('#s1-box-c', S[1]);
+dim('#s1-t-c', S[1]);
+draw('#s1-circle6', S[1] + 0.1, 0.8);
+draw('#s1-arrow', S[1] + 0.9, 0.7);
+draw('#s1-arrowhead', S[1] + 1.5, 0.4);
+appear('#s1-half-note', S[1] + 1.7, 'rise');
+
+  }
+  })([0.6,8.3], 0, 16.3, appear, draw, travel, dim, focus, hide, camera, graph);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph) {
+  {
+// Step ordering
+const s2T0 = S[0]; // 17.1
+const s2T1 = S[1]; // 24.4
+const s2T2 = S[2]; // 32.4
+
+// Opening picture: the expression x^2 + 6x + 5 and rule
+appear('#s2-term1', s2T0, 'fade');
+appear('#s2-plus1', s2T0, 'fade');
+appear('#s2-term2', s2T0, 'fade');
+appear('#s2-plus2', s2T0, 'fade');
+appear('#s2-term3', s2T0, 'fade');
+draw('#s2-rule1', s2T0);
+
+// Step 3: half arc and label, then (x+3)^2
+draw('#s2-half-arc', s2T0 + 0.3);
+appear('#s2-half-lbl', s2T0 + 0.5, 'fade');
+appear('#s2-result3', s2T0 + 0.9, 'rise');
+
+// Step 4: expansion to the right (arrives first)
+appear('#s2-expand', s2T1 + 0.2, 'fade');
+appear('#s2-exp-result', s2T1 + 0.5, 'fade');
+appear('#s2-exp-lbl', s2T1 + 0.8, 'fade');
+
+// then dim the earlier parts
+dim('#s2-term1', s2T1 + 1.0);
+dim('#s2-plus1', s2T1 + 1.0);
+dim('#s2-term2', s2T1 + 1.0);
+dim('#s2-plus2', s2T1 + 1.0);
+dim('#s2-term3', s2T1 + 1.0);
+dim('#s2-half-arc', s2T1 + 1.0);
+dim('#s2-half-lbl', s2T1 + 1.0);
+dim('#s2-result3', s2T1 + 1.0);
+
+// dim expansion before step 5 writes the final form
+dim('#s2-expand', s2T2);
+dim('#s2-exp-result', s2T2);
+dim('#s2-exp-lbl', s2T2);
+
+// Step 5: clear the previous form before the new one arrives in the same spot
+hide('#s2-result3', s2T2 + 0.1);
+appear('#s2-form5', s2T2 + 0.2, 'rise');
+dim('#s2-form5', s2T2 + 0.9);
+
+// simplify arrow
+draw('#s2-simp-arc', s2T2 + 1.0);
+draw('#s2-simp-head', s2T2 + 1.4);
+
+// final form
+appear('#s2-final', s2T2 + 1.6, 'rise');
+appear('#s2-simp-lbl', s2T2 + 2.0, 'fade');
+
+  }
+  })([17.1,24.4,32.4], 16.3, 42.3, appear, draw, travel, dim, focus, hide, camera, graph);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera, graph) {
+  {
+graph('#s3-graph', {
+  x: [-7, 2], y: [-6, 8], xLabel: 'x', yLabel: 'y',
+  curves: [{ id: 's3-parab', f: '(x+3)^2 - 4', color: 'teal' }],
+  dots: [
+    { id: 's3-dotx', at: [-3, 0] },
+    { id: 's3-vertex', at: [-3, -4] }
+  ],
+  guides: [
+    { id: 's3-gx', x: -3, to: 0 },
+    { id: 's3-gy', y: -4, to: -3 }
+  ],
+  notes: [
+    { id: 's3-nx', at: [-3, 0], tex: 'x=-3', place: 'above-right' },
+    { id: 's3-nv', at: [-3, -4], tex: '(-3,\\,-4)', place: 'below-right' }
+  ]
+});
+
+appear('#s3-lab1', S[0], 'fade');
+appear('#s3-eq1', S[0] + 0.2, 'rise');
+appear('#s3-graph-axes', S[0] + 0.6, 'fade');
+draw('#s3-parab', S[0] + 0.9, 1.5);
+
+draw('#s3-gx', S[1] + 0.1, 0.8);
+appear('#s3-dotx', S[1] + 0.75, 'pop');
+appear('#s3-nx', S[1] + 1.0, 'fade');
+dim('#s3-lab1', S[1]);
+
+draw('#s3-gy', S[2] + 0.1, 0.8);
+appear('#s3-vertex', S[2] + 0.75, 'pop');
+appear('#s3-nv', S[2] + 1.0, 'fade');
+dim('#s3-eq1', S[2]);
+
+appear('#s3-tp', S[3] + 0.1, 'rise');
+focus('#s3-eq1', S[3] + 0.2);
+focus('#s3-lab1', S[3] + 0.2);
+
+  }
+  })([43.1,49.4,57.9,64.3], 42.3, 74.7, appear, draw, travel, dim, focus, hide, camera, graph);
+    tl.set({}, {}, 75);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "title": "How a DC Motor Turns",
+  "idea": "A current-carrying coil in a magnetic field experiences opposite forces on its two sides, creating a turning effect, and a split-ring commutator reverses the current every half turn so the coil keeps spinning in the same direction.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Coil in a Magnetic Field",
+      "picture": "A rectangular coil seen from above, placed between a north pole on the left and a south pole on the right. Magnetic field lines run from north to south, shown as horizontal arrows from left to right. The coil is vertical, with its left side near the north pole and its right side near the south pole.",
+      "steps": [
+        {
+          "say": "Here is a rectangular coil of wire sitting between the north and south poles of a magnet.",
+          "show": "The coil and the two magnet poles appear, with field lines from north to south."
+        },
+        {
+          "say": "The magnetic field goes from the north pole to the south pole, straight across the coil.",
+          "show": "Arrows on the field lines point from left to right, from N to S."
+        },
+        {
+          "say": "Now a current flows through the coil, going up the left side and down the right side.",
+          "show": "Current arrows appear on the coil: up on the left side, down on the right side."
+        }
+      ]
+    },
+    {
+      "title": "Forces on the Coil",
+      "picture": "A close-up of the left side of the coil, showing the current going up and the magnetic field going right. A left hand is drawn to apply Fleming's left-hand rule.",
+      "steps": [
+        {
+          "say": "Use Fleming's left-hand rule: first finger field, second finger current, thumb gives the force.",
+          "show": "A left hand appears with first finger pointing right (field), second finger pointing up (current), thumb pointing out of the page."
+        },
+        {
+          "say": "On the left side, the force pushes the wire out of the page, towards you.",
+          "show": "A force arrow labelled F points out of the page on the left side of the coil."
+        },
+        {
+          "say": "On the right side, the current is opposite, so the force is opposite: into the page.",
+          "show": "A force arrow labelled F points into the page on the right side of the coil."
+        },
+        {
+          "say": "These two opposite forces make the coil turn about its axis, like a steering wheel.",
+          "show": "Curved arrows show the coil rotating clockwise when viewed from above."
+        }
+      ]
+    },
+    {
+      "title": "The Split-Ring Commutator",
+      "picture": "The same coil now seen from the side, with a split-ring commutator at the axis: two half-rings with a gap between them, and two carbon brushes pressing against them. Wires from the battery connect to the brushes.",
+      "steps": [
+        {
+          "say": "After half a turn, the coil would push the wrong way and stop turning back and forth.",
+          "show": "The coil has rotated 180 degrees; the force arrows now would reverse the rotation, shown by a wobbling arrow."
+        },
+        {
+          "say": "The split-ring commutator swaps the connections every half turn, reversing the current in the coil.",
+          "show": "The two half-rings rotate with the coil; the gap passes the brushes, so each brush now touches the other half-ring."
+        },
+        {
+          "say": "With the current reversed, the forces swap sides, so the coil keeps turning the same way.",
+          "show": "Current arrows on the coil reverse direction; force arrows now push in the same rotational sense as before, with a continuous circular arrow labelled 'continuous rotation'."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Coil in a Magnetic Field",
+        "picture": "A rectangular coil seen from above, placed between a north pole on the left and a south pole on the right. Magnetic field lines run from north to south, shown as horizontal arrows from left to right. The coil is vertical, with its left side near the north pole and its right side near the south pole.",
+        "start": 0,
+        "end": 28.3,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is a rectangular coil of wire sitting between the north and south poles of a magnet.",
+            "show": "The coil and the two magnet poles appear, with field lines from north to south.",
+            "start": 0.6,
+            "end": 10
+          },
+          {
+            "n": 2,
+            "say": "The magnetic field goes from the north pole to the south pole, straight across the coil.",
+            "show": "Arrows on the field lines point from left to right, from N to S.",
+            "start": 10,
+            "end": 18.9
+          },
+          {
+            "n": 3,
+            "say": "Now a current flows through the coil, going up the left side and down the right side.",
+            "show": "Current arrows appear on the coil: up on the left side, down on the right side.",
+            "start": 18.9,
+            "end": 28.3
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Forces on the Coil",
+        "picture": "A close-up of the left side of the coil, showing the current going up and the magnetic field going right. A left hand is drawn to apply Fleming's left-hand rule.",
+        "start": 28.3,
+        "end": 63.2,
+        "steps": [
+          {
+            "n": 4,
+            "say": "Use Fleming's left-hand rule: first finger field, second finger current, thumb gives the force.",
+            "show": "A left hand appears with first finger pointing right (field), second finger pointing up (current), thumb pointing out of the page.",
+            "start": 29.1,
+            "end": 37.2
+          },
+          {
+            "n": 5,
+            "say": "On the left side, the force pushes the wire out of the page, towards you.",
+            "show": "A force arrow labelled F points out of the page on the left side of the coil.",
+            "start": 37.2,
+            "end": 45.7
+          },
+          {
+            "n": 6,
+            "say": "On the right side, the current is opposite, so the force is opposite: into the page.",
+            "show": "A force arrow labelled F points into the page on the right side of the coil.",
+            "start": 45.7,
+            "end": 54.7
+          },
+          {
+            "n": 7,
+            "say": "These two opposite forces make the coil turn about its axis, like a steering wheel.",
+            "show": "Curved arrows show the coil rotating clockwise when viewed from above.",
+            "start": 54.7,
+            "end": 63.2
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "The Split-Ring Commutator",
+        "picture": "The same coil now seen from the side, with a split-ring commutator at the axis: two half-rings with a gap between them, and two carbon brushes pressing against them. Wires from the battery connect to the brushes.",
+        "start": 63.2,
+        "end": 92.4,
+        "steps": [
+          {
+            "n": 8,
+            "say": "After half a turn, the coil would push the wrong way and stop turning back and forth.",
+            "show": "The coil has rotated 180 degrees; the force arrows now would reverse the rotation, shown by a wobbling arrow.",
+            "start": 64,
+            "end": 73.4
+          },
+          {
+            "n": 9,
+            "say": "The split-ring commutator swaps the connections every half turn, reversing the current in the coil.",
+            "show": "The two half-rings rotate with the coil; the gap passes the brushes, so each brush now touches the other half-ring.",
+            "start": 73.4,
+            "end": 81.9
+          },
+          {
+            "n": 10,
+            "say": "With the current reversed, the forces swap sides, so the coil keeps turning the same way.",
+            "show": "Current arrows on the coil reverse direction; force arrows now push in the same rotational sense as before, with a continuous circular arrow labelled 'continuous rotation'.",
+            "start": 81.9,
+            "end": 90.9
+          }
+        ]
+      }
+    ],
+    "total": 93
+  }
+}

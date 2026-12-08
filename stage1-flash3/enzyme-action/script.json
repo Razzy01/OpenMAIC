@@ -1,0 +1,167 @@
+{
+  "title": "Enzyme Action: Induced Fit",
+  "idea": "An enzyme speeds up a reaction by its active site changing shape slightly to grip the substrate, lowering the activation energy, then releasing products and being reused unchanged.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Enzyme and Substrate",
+      "picture": "A large rounded enzyme shape with a small notch labelled 'active site' on its right side; a separate small square substrate labelled 'substrate' floats to the left.",
+      "steps": [
+        {
+          "say": "This is an enzyme, a protein with a special pocket called the active site.",
+          "show": "Enzyme shape appears with a notch labelled 'active site'."
+        },
+        {
+          "say": "The substrate is the molecule the enzyme will act on.",
+          "show": "A small square labelled 'substrate' appears to the left of the enzyme."
+        },
+        {
+          "say": "The substrate collides with the active site and begins to fit in.",
+          "show": "Substrate moves toward the active site; an arrow shows the collision."
+        }
+      ]
+    },
+    {
+      "title": "Induced Fit and Reaction",
+      "picture": "A close-up of the active site gripping the substrate; the enzyme's active site is slightly moulded around the substrate, and the enzyme–substrate complex is labelled.",
+      "steps": [
+        {
+          "say": "The active site changes shape slightly to grip the substrate tightly, like a hand closing.",
+          "show": "The active site edges curve inward around the substrate; label 'induced fit' appears."
+        },
+        {
+          "say": "This enzyme–substrate complex lowers the activation energy needed for the reaction.",
+          "show": "Label 'enzyme–substrate complex'; a small energy graph appears showing a lower hump labelled 'lower activation energy'."
+        },
+        {
+          "say": "The reaction happens faster, and the substrate is converted into products.",
+          "show": "The substrate splits into two smaller shapes labelled 'products' inside the active site."
+        }
+      ]
+    },
+    {
+      "title": "Products Leave, Enzyme Reused",
+      "picture": "The enzyme with its active site returning to the original shape; two product shapes move away to the right; a high-temperature symbol and a denatured enzyme are shown on the right.",
+      "steps": [
+        {
+          "say": "The products leave the active site, and the enzyme returns to its original shape.",
+          "show": "Products move out to the right; the active site relaxes back to the original notch; label 'enzyme unchanged'."
+        },
+        {
+          "say": "The enzyme is reused and can catalyse the same reaction again and again.",
+          "show": "A curved arrow loops back from the enzyme to a new substrate approaching; label 'reused'."
+        },
+        {
+          "say": "But high temperature denatures the enzyme: the active site loses its shape and the substrate no longer fits.",
+          "show": "A flame symbol and 'high temperature' label appear; the enzyme's active site becomes distorted; substrate bounces off; label 'denatured'."
+        },
+        {
+          "say": "So the induced fit grips the substrate, lowers activation energy, and the enzyme is unchanged and reused.",
+          "show": "Summary line appears at the bottom: 'Induced fit → lower activation energy → products leave → enzyme reused unchanged.'"
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Enzyme and Substrate",
+        "picture": "A large rounded enzyme shape with a small notch labelled 'active site' on its right side; a separate small square substrate labelled 'substrate' floats to the left.",
+        "start": 0,
+        "end": 22.3,
+        "steps": [
+          {
+            "n": 1,
+            "say": "This is an enzyme, a protein with a special pocket called the active site.",
+            "show": "Enzyme shape appears with a notch labelled 'active site'.",
+            "start": 0.6,
+            "end": 8.7
+          },
+          {
+            "n": 2,
+            "say": "The substrate is the molecule the enzyme will act on.",
+            "show": "A small square labelled 'substrate' appears to the left of the enzyme.",
+            "start": 8.7,
+            "end": 15
+          },
+          {
+            "n": 3,
+            "say": "The substrate collides with the active site and begins to fit in.",
+            "show": "Substrate moves toward the active site; an arrow shows the collision.",
+            "start": 15,
+            "end": 22.3
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Induced Fit and Reaction",
+        "picture": "A close-up of the active site gripping the substrate; the enzyme's active site is slightly moulded around the substrate, and the enzyme–substrate complex is labelled.",
+        "start": 22.3,
+        "end": 45.1,
+        "steps": [
+          {
+            "n": 4,
+            "say": "The active site changes shape slightly to grip the substrate tightly, like a hand closing.",
+            "show": "The active site edges curve inward around the substrate; label 'induced fit' appears.",
+            "start": 23.1,
+            "end": 31.6
+          },
+          {
+            "n": 5,
+            "say": "This enzyme–substrate complex lowers the activation energy needed for the reaction.",
+            "show": "Label 'enzyme–substrate complex'; a small energy graph appears showing a lower hump labelled 'lower activation energy'.",
+            "start": 31.6,
+            "end": 38.4
+          },
+          {
+            "n": 6,
+            "say": "The reaction happens faster, and the substrate is converted into products.",
+            "show": "The substrate splits into two smaller shapes labelled 'products' inside the active site.",
+            "start": 38.4,
+            "end": 45.1
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Products Leave, Enzyme Reused",
+        "picture": "The enzyme with its active site returning to the original shape; two product shapes move away to the right; a high-temperature symbol and a denatured enzyme are shown on the right.",
+        "start": 45.1,
+        "end": 82.4,
+        "steps": [
+          {
+            "n": 7,
+            "say": "The products leave the active site, and the enzyme returns to its original shape.",
+            "show": "Products move out to the right; the active site relaxes back to the original notch; label 'enzyme unchanged'.",
+            "start": 45.9,
+            "end": 54
+          },
+          {
+            "n": 8,
+            "say": "The enzyme is reused and can catalyse the same reaction again and again.",
+            "show": "A curved arrow loops back from the enzyme to a new substrate approaching; label 'reused'.",
+            "start": 54,
+            "end": 61.7
+          },
+          {
+            "n": 9,
+            "say": "But high temperature denatures the enzyme: the active site loses its shape and the substrate no longer fits.",
+            "show": "A flame symbol and 'high temperature' label appear; the enzyme's active site becomes distorted; substrate bounces off; label 'denatured'.",
+            "start": 61.7,
+            "end": 71.5
+          },
+          {
+            "n": 10,
+            "say": "So the induced fit grips the substrate, lowers activation energy, and the enzyme is unchanged and reused.",
+            "show": "Summary line appears at the bottom: 'Induced fit → lower activation energy → products leave → enzyme reused unchanged.'",
+            "start": 71.5,
+            "end": 80.9
+          }
+        ]
+      }
+    ],
+    "total": 83
+  }
+}

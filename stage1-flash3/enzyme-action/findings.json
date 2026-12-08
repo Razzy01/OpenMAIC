@@ -1,0 +1,101 @@
+[
+  {
+    "severity": "warning",
+    "code": "console_warning",
+    "message": "GSAP target #s2-product-left not found. https://gsap.com",
+    "selector": "[data-composition-id]",
+    "time": 0,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "raw": "{\"code\":\"console_warning\",\"severity\":\"warning\",\"message\":\"GSAP target #s2-product-left not found. https://gsap.com\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{\"data-composition-id\":\"main\",\"data-start\":\"0\",\"data-duration\":\"83\",\"data-width\":\"1920\",\"data-height\":\"1080\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"time\":0,\"url\":\"http://127.0.0.1:39541/\",\"line\":135}"
+  },
+  {
+    "severity": "warning",
+    "code": "console_warning",
+    "message": "GSAP target  not found. https://gsap.com",
+    "selector": "[data-composition-id]",
+    "time": 0,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "raw": "{\"code\":\"console_warning\",\"severity\":\"warning\",\"message\":\"GSAP target  not found. https://gsap.com\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{\"data-composition-id\":\"main\",\"data-start\":\"0\",\"data-duration\":\"83\",\"data-width\":\"1920\",\"data-height\":\"1080\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"time\":0,\"url\":\"http://127.0.0.1:39541/\",\"line\":135}"
+  },
+  {
+    "severity": "warning",
+    "code": "console_warning",
+    "message": "GSAP target #s2-product-right not found. https://gsap.com",
+    "selector": "[data-composition-id]",
+    "time": 0,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "raw": "{\"code\":\"console_warning\",\"severity\":\"warning\",\"message\":\"GSAP target #s2-product-right not found. https://gsap.com\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{\"data-composition-id\":\"main\",\"data-start\":\"0\",\"data-duration\":\"83\",\"data-width\":\"1920\",\"data-height\":\"1080\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"time\":0,\"url\":\"http://127.0.0.1:39541/\",\"line\":135}"
+  },
+  {
+    "severity": "warning",
+    "code": "console_warning",
+    "message": "GSAP target  not found. https://gsap.com",
+    "selector": "[data-composition-id]",
+    "time": 0,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "raw": "{\"code\":\"console_warning\",\"severity\":\"warning\",\"message\":\"GSAP target  not found. https://gsap.com\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{\"data-composition-id\":\"main\",\"data-start\":\"0\",\"data-duration\":\"83\",\"data-width\":\"1920\",\"data-height\":\"1080\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"time\":0,\"url\":\"http://127.0.0.1:39541/\",\"line\":135}"
+  },
+  {
+    "severity": "warning",
+    "code": "console_warning",
+    "message": "GSAP target  not found. https://gsap.com",
+    "selector": "[data-composition-id]",
+    "time": 44.7,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "raw": "{\"code\":\"console_warning\",\"severity\":\"warning\",\"message\":\"GSAP target  not found. https://gsap.com\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{\"data-composition-id\":\"main\",\"data-start\":\"0\",\"data-duration\":\"83\",\"data-width\":\"1920\",\"data-height\":\"1080\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"time\":44.7,\"url\":\"http://127.0.0.1:39541/\",\"line\":135}"
+  },
+  {
+    "severity": "warning",
+    "code": "console_warning",
+    "message": "GSAP target  not found. https://gsap.com",
+    "selector": "[data-composition-id]",
+    "time": 44.7,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 1080
+    },
+    "raw": "{\"code\":\"console_warning\",\"severity\":\"warning\",\"message\":\"GSAP target  not found. https://gsap.com\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{\"data-composition-id\":\"main\",\"data-start\":\"0\",\"data-duration\":\"83\",\"data-width\":\"1920\",\"data-height\":\"1080\"},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"time\":44.7,\"url\":\"http://127.0.0.1:39541/\",\"line\":135}"
+  },
+  {
+    "severity": "warning",
+    "code": "contrast_aa_failure",
+    "message": "Contrast is 2.21:1; WCAG AA requires 3:1.",
+    "selector": "#s3-lbl-nofit",
+    "time": 80.5,
+    "text": "substrate no longer fits",
+    "box": {
+      "x": 1468,
+      "y": 620,
+      "width": 320,
+      "height": 72
+    },
+    "raw": "{\"code\":\"contrast_aa_failure\",\"severity\":\"warning\",\"message\":\"Contrast is 2.21:1; WCAG AA requires 3:1.\",\"text\":\"substrate no longer fits\",\"fg\":\"rgb(91,107,117)\",\"bg\":\"rgb(18,184,161)\",\"ratio\":2.21,\"requiredRatio\":3,\"suggestedColor\":\"rgb(74,86,95)\",\"large\":true,\"selector\":\"#s3-lbl-nofit\",\"dataAttributes\":{},\"sourceFile\":\"index.html\",\"bbox\":{\"x\":1468,\"y\":620,\"width\":320,\"height\":72},\"time\":80.5}"
+  }
+]
