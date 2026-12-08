@@ -1,0 +1,7 @@
+script attempt 1: there are 11 steps; use 6 to 10
+script: 3 scenes, 10 steps, 96s, kind diagram
+round 1: 1 errors, 1 warnings (by scene: 2/0/0)
+round 2: 1 errors, 1 warnings (by scene: 2/0/0)
+round 3: 1 errors, 1 warnings (by scene: 2/0/0)
+snapshots at 7.9,17.2,25.3,37.7,45.8,55.2,64.6,75.2,83.7,94.0
+time 52s

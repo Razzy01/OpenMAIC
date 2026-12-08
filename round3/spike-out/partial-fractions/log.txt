@@ -1,0 +1,6 @@
+script: 3 scenes, 10 steps, 97s, kind maths
+round 1: 1 errors, 1 warnings (by scene: 2/0/0)
+round 2: 0 errors, 1 warnings (by scene: 1/0/0)
+round 3: 0 errors, 1 warnings (by scene: 1/0/0)
+snapshots at 9.6,19.4,31.9,40.7,50.1,61.3,73.7,80.8,85.9,94.8
+time 75s
