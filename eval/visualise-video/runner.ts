@@ -9,6 +9,10 @@
  * Required env:
  *   EVAL_VISUALISE_MODEL   e.g. deepseek:deepseek-v4-flash, anthropic:claude-..., google:gemini-...
  * Optional:
+ *   EVAL_VISUALISE_KEY_ENV the NAME of the variable holding the provider key, when the
+ *                          provider is not configured in the model settings (e.g.
+ *                          DEEPSEEK_API_KEY with --env-file=.env.local); the key itself
+ *                          never goes on the command line
  *   EVAL_VISUALISE_LOOK=0  skip the image review even when the model can see images
  *
  * Usage:
@@ -25,7 +29,7 @@ import { createCliChecker, LOCAL_ASSETS } from '@/lib/visualise/video/cli-checke
 import { generateVideo, type LookModel } from '@/lib/visualise/video/generate';
 import { buildPage } from '@/lib/visualise/video/page';
 import { loadVisualiseSkill } from '@/lib/visualise/video/skill';
-import { resolveEvalModel } from '../shared/resolve-model';
+import { resolveModel } from '@/lib/server/resolve-model';
 import { createRunDir } from '../shared/run-dir';
 import { TOPICS } from './topics';
 
@@ -36,8 +40,11 @@ async function main() {
   const topics = wanted.length ? TOPICS.filter((t) => wanted.includes(t.slug)) : TOPICS;
   if (!topics.length) throw new Error(`No such topic. Topics: ${TOPICS.map((t) => t.slug).join(', ')}`);
 
-  const resolved = await resolveEvalModel('EVAL_VISUALISE_MODEL');
-  const { model, thinkingConfig, serverManaged, modelString } = resolved;
+  const modelString = process.env.EVAL_VISUALISE_MODEL;
+  if (!modelString) throw new Error('Set EVAL_VISUALISE_MODEL, e.g. deepseek:deepseek-chat');
+  const keyEnv = process.env.EVAL_VISUALISE_KEY_ENV;
+  const resolved = await resolveModel({ modelString, apiKey: keyEnv ? process.env[keyEnv] : undefined });
+  const { model, thinkingConfig, serverManaged } = resolved;
   const canSee = Boolean(resolved.modelInfo?.capabilities?.vision) && process.env.EVAL_VISUALISE_LOOK !== '0';
   const runDir = createRunDir(OUTPUT_DIR, modelString);
   const skill = loadVisualiseSkill();
