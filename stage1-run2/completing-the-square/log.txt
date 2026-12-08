@@ -1,0 +1,3 @@
+script attempt 1: scenes.2.steps: Too small: expected array to have >=2 items
+script: 3 scenes, 9 steps, 79s, kind maths
+check 1: 0 errors, 0 warnings (by scene: 0/0/0)

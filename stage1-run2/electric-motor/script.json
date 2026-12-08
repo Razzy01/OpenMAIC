@@ -1,0 +1,130 @@
+{
+  "title": "How a DC Motor Turns",
+  "idea": "A current-carrying coil in a magnetic field experiences forces that make it turn, and a split-ring commutator reverses the current every half turn so it keeps turning the same way.",
+  "kind": "diagram",
+  "scenes": [
+    {
+      "title": "Forces on the Coil",
+      "picture": "A rectangular coil seen from above, placed between two magnet poles: North pole on the left, South pole on the right. The coil's left side is near the North pole and its right side is near the South pole. Magnetic field arrows point from North to South (left to right). The coil is connected to a battery.",
+      "steps": [
+        {
+          "say": "Here is a coil of wire sitting between the north and south poles of a magnet.",
+          "show": "Draw the rectangular coil between the two magnet poles, with the North pole on the left and South pole on the right."
+        },
+        {
+          "say": "When current flows through the coil, each side of the coil becomes an electromagnet.",
+          "show": "Show current arrows moving around the coil, and label the left and right sides of the coil."
+        },
+        {
+          "say": "Using Fleming's left-hand rule, the force on the left side is upward, and on the right side it is downward.",
+          "show": "Add an upward force arrow on the left side of the coil and a downward force arrow on the right side. Label them F."
+        },
+        {
+          "say": "These opposite forces make the coil rotate about its axis, turning it like a wheel.",
+          "show": "Add a curved arrow around the coil's axis showing rotation, and label it 'turns'."
+        }
+      ]
+    },
+    {
+      "title": "The Commutator Reverses Current",
+      "picture": "A close-up of the split-ring commutator: two half-rings attached to the coil's ends, with two carbon brushes pressing against them, connected to a battery. The coil is shown edge-on with its sides labeled.",
+      "steps": [
+        {
+          "say": "If the current stayed the same, the forces would soon push the coil the wrong way and it would stop.",
+          "show": "Show the coil after half a turn: the left side is now on the right. The force arrows still point the same way, so they now oppose rotation. Add a 'stops' label."
+        },
+        {
+          "say": "The split-ring commutator solves this: as the coil passes the vertical, the brushes swap which half-ring they touch.",
+          "show": "Draw the two half-rings and brushes. Show the coil rotating past vertical, and highlight the gap between the half-rings."
+        },
+        {
+          "say": "This reverses the current in the coil, so the force on each side flips direction and keeps the coil turning the same way.",
+          "show": "Show the current arrows reversing direction in the coil, and the force arrows now pointing to keep rotation going. Add a curved arrow showing continued rotation in the same direction."
+        },
+        {
+          "say": "So a DC motor turns steadily because the commutator reverses the current every half turn.",
+          "show": "Summarise with the coil between the poles, force arrows, and the commutator labeled 'reverses current every half turn'."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Forces on the Coil",
+        "picture": "A rectangular coil seen from above, placed between two magnet poles: North pole on the left, South pole on the right. The coil's left side is near the North pole and its right side is near the South pole. Magnetic field arrows point from North to South (left to right). The coil is connected to a battery.",
+        "start": 0,
+        "end": 36.9,
+        "steps": [
+          {
+            "n": 1,
+            "say": "Here is a coil of wire sitting between the north and south poles of a magnet.",
+            "show": "Draw the rectangular coil between the two magnet poles, with the North pole on the left and South pole on the right.",
+            "start": 0.6,
+            "end": 9.6
+          },
+          {
+            "n": 2,
+            "say": "When current flows through the coil, each side of the coil becomes an electromagnet.",
+            "show": "Show current arrows moving around the coil, and label the left and right sides of the coil.",
+            "start": 9.6,
+            "end": 17.6
+          },
+          {
+            "n": 3,
+            "say": "Using Fleming's left-hand rule, the force on the left side is upward, and on the right side it is downward.",
+            "show": "Add an upward force arrow on the left side of the coil and a downward force arrow on the right side. Label them F.",
+            "start": 17.6,
+            "end": 28.3
+          },
+          {
+            "n": 4,
+            "say": "These opposite forces make the coil rotate about its axis, turning it like a wheel.",
+            "show": "Add a curved arrow around the coil's axis showing rotation, and label it 'turns'.",
+            "start": 28.3,
+            "end": 36.9
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "The Commutator Reverses Current",
+        "picture": "A close-up of the split-ring commutator: two half-rings attached to the coil's ends, with two carbon brushes pressing against them, connected to a battery. The coil is shown edge-on with its sides labeled.",
+        "start": 36.9,
+        "end": 80.2,
+        "steps": [
+          {
+            "n": 5,
+            "say": "If the current stayed the same, the forces would soon push the coil the wrong way and it would stop.",
+            "show": "Show the coil after half a turn: the left side is now on the right. The force arrows still point the same way, so they now oppose rotation. Add a 'stops' label.",
+            "start": 37.7,
+            "end": 48.4
+          },
+          {
+            "n": 6,
+            "say": "The split-ring commutator solves this: as the coil passes the vertical, the brushes swap which half-ring they touch.",
+            "show": "Draw the two half-rings and brushes. Show the coil rotating past vertical, and highlight the gap between the half-rings.",
+            "start": 48.4,
+            "end": 58.2
+          },
+          {
+            "n": 7,
+            "say": "This reverses the current in the coil, so the force on each side flips direction and keeps the coil turning the same way.",
+            "show": "Show the current arrows reversing direction in the coil, and the force arrows now pointing to keep rotation going. Add a curved arrow showing continued rotation in the same direction.",
+            "start": 58.2,
+            "end": 70.2
+          },
+          {
+            "n": 8,
+            "say": "So a DC motor turns steadily because the commutator reverses the current every half turn.",
+            "show": "Summarise with the coil between the poles, force arrows, and the commutator labeled 'reverses current every half turn'.",
+            "start": 70.2,
+            "end": 78.7
+          }
+        ]
+      }
+    ],
+    "total": 81
+  }
+}

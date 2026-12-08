@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { font-family: Inter, sans-serif; color: #022B42; }
+#s1-scene .s1-lbl { position: absolute; font-size: 32px; font-weight: 400; color: #5B6B75; }
+#s1-scene .s1-eq { position: absolute; }
+
+#s2-wrap { position:absolute; inset:0; }
+#s2-eq1 { position:absolute; left:170px; top:400px; width:560px; text-align:left; }
+#s2-eq2 { position:absolute; left:170px; top:600px; width:560px; text-align:left; }
+.s2-lab { position:absolute; font-family:"Inter"; font-weight:700; color:#022B42; font-size:32px; white-space:nowrap; }
+#s2-note { position:absolute; left:170px; top:770px; font-family:"Inter"; font-weight:700; color:#5B6B75; font-size:30px; }
+
+#s3-wrap { position: absolute; inset: 0; }
+#s3-eq { position: absolute; left: 150px; top: 430px; }
+#s3-eq2 { position: absolute; left: 150px; top: 560px; }
+.s3-lab { position: absolute; font-family: "Inter", sans-serif; font-weight: 700; font-size: 32px; color: #022B42; }
+#s3-labform { left: 150px; top: 360px; }
+#s3-labvertex { left: 1180px; top: 640px; }
+#s3-labvp { left: 980px; top: 860px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="79" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">Completing the Square: Finding the Turning Point</p>
+<h1 class="scene-title" id="title-1">From Expanded to Completed Square</h1>
+<h1 class="scene-title" id="title-2">Seeing the Turning Point</h1>
+<h1 class="scene-title" id="title-3">The Key Idea</h1>
+<section class="scene" id="scene-1">
+<div id="s1-scene">
+  <svg id="s1-svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s1-draw">
+      <!-- underline under the 6 in the top equation -->
+      <line id="s1-u6" x1="470" y1="360" x2="530" y2="360" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+      <!-- underline under the 3 in (x+3)^2 -->
+      <line id="s1-u3" x1="470" y1="560" x2="510" y2="560" stroke="#D93A17" stroke-width="4" stroke-linecap="round"/>
+      <!-- box around final answer -->
+      <rect id="s1-box" x="120" y="800" width="1160" height="130" rx="8" fill="none" stroke="#12B8A1" stroke-width="4"/>
+    </g>
+  </svg>
+
+  <!-- Step 1: main equation -->
+  <div id="s1-eq-top" class="s1-eq" data-tex="x^2 + 6x + 5" style="left:120px; top:210px; font-size:88px;" data-maxw="900"></div>
+
+  <!-- Step 2: (x+3)^2 -->
+  <div id="s1-eq-half" class="s1-eq" data-tex="(x+3)^2" style="left:120px; top:430px; font-size:88px;" data-maxw="900"></div>
+  <div id="s1-lbl-half" class="s1-lbl" style="left:620px; top:460px;">halve 6 → 3</div>
+
+  <!-- Step 3: expansion and subtract 9 -->
+  <div id="s1-eq-exp" class="s1-eq" data-tex="(x+3)^2 = x^2 + 6x + 9" style="left:120px; top:600px; font-size:60px;" data-maxw="1100"></div>
+  <div id="s1-eq-minus9" class="s1-eq" data-tex="(x+3)^2 - 9" style="left:120px; top:700px; font-size:60px;" data-maxw="900"></div>
+
+  <!-- Step 4: final completed square with answer -->
+  <div id="s1-eq-final" class="s1-eq" data-tex="x^2 + 6x + 5 = (x+3)^2 - 4" style="left:150px; top:825px; font-size:64px;" data-maxw="1100"></div>
+  <div id="s1-lbl-res" class="s1-lbl" style="left:1320px; top:845px;">−9 + 5 = −4</div>
+</div>
+
+</section>
+<section class="scene" id="scene-2">
+<div id="s2-wrap">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s2-grid"></g>
+    <!-- region: axes are static opening picture -->
+    <g id="s2-axes" stroke="#022B42" stroke-width="4" fill="none">
+      <line id="s2-xaxis" x1="760" y1="640" x2="1720" y2="640"/>
+      <line id="s2-yaxis" x1="1000" y1="250" x2="1000" y2="960"/>
+      <polygon points="1720,640 1704,632 1704,648" fill="#022B42" stroke="none"/>
+      <polygon points="1000,250 992,266 1008,266" fill="#022B42" stroke="none"/>
+    </g>
+    <!-- parabola -->
+    <path id="s2-parab" fill="none" stroke="#12B8A1" stroke-width="5"
+      d="M 1060 262 Q 1005 380 918 460 Q 852 518 800 620 Q 780 662 800 720 Q 852 830 918 880 Q 1005 950 1060 1000"/>
+    <!-- vertex point -->
+    <circle id="s2-vdot" cx="800" cy="720" r="13" fill="#EE4623" stroke="#022B42" stroke-width="3"/>
+    <!-- yellow mark of x=-3 on axis -->
+    <line id="s2-xmark" x1="800" y1="640" x2="800" y2="690" stroke="#F5D65B" stroke-width="4"/>
+  </svg>
+
+  <div id="s2-eq1" data-tex="(x+3)^2-4" data-maxw="560"></div>
+  <div id="s2-eq2" data-tex="y=(x-h)^2+k" data-maxw="560"></div>
+
+  <div id="s2-ytick" class="s2-lab" style="left:1015px; top:150px;">y</div>
+  <div id="s2-xtick" class="s2-lab" style="left:1690px; top:660px;">x</div>
+  <div id="s2-note">vertex form</div>
+
+  <div id="s2-lab-tp" class="s2-lab" style="left:1200px; top:790px;">turning point</div>
+  <div id="s2-lab-x" class="s2-lab" style="left:770px; top:590px;">−3</div>
+  <div id="s2-lab-y" class="s2-lab" style="left:1060px; top:900px;">−4</div>
+</div>
+
+</section>
+<section class="scene" id="scene-3">
+<div id="s3-wrap">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s3-grid">
+      <line id="s3-xaxis" x1="900" y1="640" x2="1720" y2="640" stroke="#022B42" stroke-width="4"/>
+      <line id="s3-yaxis" x1="1180" y1="240" x2="1180" y2="960" stroke="#022B42" stroke-width="4"/>
+      <path id="s3-arrowx" d="M1710,632 L1730,640 L1710,648" fill="none" stroke="#022B42" stroke-width="4"/>
+      <path id="s3-arrowy" d="M1172,250 L1180,230 L1188,250" fill="none" stroke="#022B42" stroke-width="4"/>
+      <path id="s3-parabola" d="M960,240 Q1180,760 1420,240" fill="none" stroke="#12B8A1" stroke-width="5"/>
+      <circle id="s3-vertex" cx="1180" cy="640" r="11" fill="#EE4623"/>
+      <line id="s3-la" x1="990" y1="800" x2="1168" y2="650" stroke="#D93A17" stroke-width="3"/>
+    </g>
+  </svg>
+  <div id="s3-labform" class="s3-lab">Completed square form</div>
+  <div id="s3-eq" data-tex="y=(x+3)^2-4" data-maxw="700"></div>
+  <div id="s3-labvertex" class="s3-lab">Turning point</div>
+  <div id="s3-labvp" class="s3-lab">(-3, -4)</div>
+</div>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 34.2);
+  appear('#scene-2, #title-2', 34.9, 'fade');
+  tl.to('#scene-2, #title-2', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 59.7);
+  appear('#scene-3, #title-3', 60.4, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Step 1: the quadratic appears
+appear("#s1-eq-top", S[0] + 0.3, "rise");
+draw("#s1-u6", S[0] + 1.0, 0.7);
+
+// Step 2: halve and write (x+3)^2
+appear("#s1-eq-half", S[1] + 0.4, "rise");
+draw("#s1-u3", S[1] + 1.0, 0.7);
+appear("#s1-lbl-half", S[1] + 1.1, "fade");
+focus("#s1-eq-half", S[1] + 0.4);
+dim("#s1-u6", S[1] + 1.6);
+dim("#s1-eq-top", S[1] + 1.6);
+dim("#s1-u3", S[2] + 0.1);
+
+// Step 3: expansion and subtract 9
+appear("#s1-eq-exp", S[2] + 0.4, "rise");
+appear("#s1-eq-minus9", S[2] + 1.6, "rise");
+dim("#s1-eq-half", S[2] + 0.4);
+dim("#s1-lbl-half", S[2] + 0.4);
+focus("#s1-eq-exp", S[2] + 0.4);
+
+// Step 4: final completed square
+hide("#s1-eq-minus9", S[3] + 0.05);
+hide("#s1-eq-exp", S[3] + 0.05);
+appear("#s1-eq-final", S[3] + 0.4, "rise");
+appear("#s1-lbl-res", S[3] + 1.1, "fade");
+draw("#s1-box", S[3] + 1.6, 0.8);
+
+  }
+  })([0.6,7.8,17.2,27.5], 0, 34.7, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Opening picture: grid lines, axes labels
+var s2g = document.getElementById("s2-grid");
+var s2lines = "";
+for (var i = -4; i <= 6; i++) { if (i === 0) continue;
+  var x = 1000 + i * 80; if (x > 940 && x < 1720) s2lines += '<line x1="'+x+'" y1="300" x2="'+x+'" y2="960" stroke="#E3EEF2" stroke-width="2"/>';
+}
+for (var j = -4; j <= 6; j++) { if (j === 0) continue;
+  var y = 640 - j * 80; if (y > 250 && y < 960) s2lines += '<line x1="780" y1="'+y+'" x2="1720" y2="'+y+'" stroke="#E3EEF2" stroke-width="2"/>';
+}
+s2g.innerHTML = s2lines;
+
+appear("#s2-ytick", T0 + 0.1, "fade");
+appear("#s2-xtick", T0 + 0.1, "fade");
+
+// Step 5: highlight completed square form, write vertex form
+appear("#s2-eq1", S[0] + 0.1, "rise");
+appear("#s2-eq2", S[0] + 0.7, "rise");
+appear("#s2-note", S[0] + 0.9, "fade");
+
+// Step 6: plot the point (-3,-4)
+appear("#s2-lab-x", S[1] + 0.2, "fade");
+appear("#s2-lab-y", S[1] + 0.3, "fade");
+draw("#s2-xmark", S[1] + 0.3, 0.6);
+appear("#s2-vdot", S[1] + 0.7, "pop");
+appear("#s2-lab-tp", S[1] + 1.0, "fade");
+dim("#s2-eq1", S[1] + 0.1);
+
+// Step 7: sketch the parabola opening upwards, vertex marked
+focus("#s2-eq1", S[2] + 0.1);
+dim("#s2-lab-tp", S[2] + 0.2);
+draw("#s2-parab", S[2] + 0.2, 1.0);
+focus("#s2-lab-tp", S[2] + 1.1);
+
+  }
+  })([35.5,42.3,50.4], 34.7, 60.2, appear, draw, travel, dim, focus, hide, camera);
+  // scene 3
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+appear("#s3-labform", S[0] + 0.1, "fade");
+appear("#s3-eq", S[0] + 0.2, "rise");
+draw("#s3-xaxis", S[0] + 0.3, 0.7);
+draw("#s3-yaxis", S[0] + 0.5, 0.7);
+draw("#s3-parabola", S[0] + 0.8, 0.9);
+draw("#s3-vertex", S[0] + 1.7, 0.6);
+appear("#s3-labvertex", S[0] + 1.8, "fade");
+appear("#s3-labvp", S[0] + 1.9, "fade");
+draw("#s3-la", S[0] + 2.0, 0.6);
+
+focus("#s3-eq", S[1] + 0.1);
+focus("#s3-vertex", S[1] + 0.3);
+focus("#s3-labvp", S[1] + 0.4);
+
+  }
+  })([61,69.1], 60.2, 78.7, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 79);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>

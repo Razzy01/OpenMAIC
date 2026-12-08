@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="English">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+  .scene { position: absolute; inset: 0; z-index: 1; }
+  /* The header always paints above the drawing: a scene can't cover it. */
+  .topic { position: absolute; z-index: 10; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: #0A7466; }
+  .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: #022B42; }
+  .katex { color: inherit; white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
+#s1-scene { --s1-ink:#022B42; --s1-teal:#12B8A1; --s1-tealtext:#0A7466; --s1-focus:#D93A17; --s1-focusfill:#EE4623; --s1-yellow:#F5D65B; --s1-soft:#E3EEF2; --s1-dim:#5B6B75; }
+#s1-scene .s1-label { position:absolute; font-family:Inter,sans-serif; font-weight:700; font-size:32px; color:#022B42; white-space:nowrap; }
+#s1-scene .s1-small { font-weight:400; }
+#s1-scene .s1-eq { position:absolute; }
+
+#s2-scene { font-family: Inter, sans-serif; }
+.s2-lbl { font: 700 32px Inter, sans-serif; fill: #022B42; }
+.s2-lbl-mid { font: 400 30px Inter, sans-serif; fill: #5B6B75; }
+.s2-focus { fill: #D93A17 !important; }
+.s2-html { position: absolute; font: 700 32px Inter, sans-serif; color: #022B42; white-space: nowrap; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="81" data-width="1920" data-height="1080">
+  <div id="stage">
+<p class="topic" id="topic">How a DC Motor Turns</p>
+<h1 class="scene-title" id="title-1">Forces on the Coil</h1>
+<h1 class="scene-title" id="title-2">The Commutator Reverses Current</h1>
+<section class="scene" id="scene-1">
+<div id="s1-scene" style="position:absolute;inset:0">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+  <!-- MAGNET NORTH POLE (left) -->
+  <g id="s1-np">
+    <rect id="s1-np-body" x="200" y="380" width="150" height="320" fill="#E3EEF2" stroke="#022B42" stroke-width="4" rx="6"/>
+    <text x="275" y="760" text-anchor="middle" font-family="Inter" font-weight="700" font-size="46" fill="#022B42">N</text>
+  </g>
+  <!-- MAGNET SOUTH POLE (right) -->
+  <g id="s1-sp">
+    <rect id="s1-sp-body" x="1570" y="380" width="150" height="320" fill="#E3EEF2" stroke="#022B42" stroke-width="4" rx="6"/>
+    <text x="1645" y="760" text-anchor="middle" font-family="Inter" font-weight="700" font-size="46" fill="#022B42">S</text>
+  </g>
+
+  <!-- FIELD ARROWS (left to right) -->
+  <g id="s1-field" stroke="#5B6B75" stroke-width="3" fill="none">
+    <line id="s1-fa1" x1="360" y1="300" x2="1560" y2="300"/>
+    <line id="s1-fa2" x1="360" y1="540" x2="1560" y2="540"/>
+    <line id="s1-fa3" x1="360" y1="780" x2="1560" y2="780"/>
+  </g>
+  <g id="s1-fieldheads" fill="#5B6B75">
+    <polygon points="1560,300 1530,286 1530,314"/>
+    <polygon points="1560,540 1530,526 1530,554"/>
+    <polygon points="1560,780 1530,766 1530,794"/>
+  </g>
+
+  <!-- COIL (rectangle seen from above / edge-on slab) -->
+  <g id="s1-coil">
+    <rect id="s1-coil-body" x="660" y="380" width="600" height="320" fill="none" stroke="#022B42" stroke-width="5" rx="4"/>
+    <rect id="s1-coil-inner" x="700" y="420" width="520" height="240" fill="#12B8A1" opacity="0.10"/>
+  </g>
+
+  <!-- AXIS -->
+  <line id="s1-axis" x1="960" y1="240" x2="960" y2="840" stroke="#022B42" stroke-width="3" stroke-dasharray="10 12"/>
+
+  <!-- CURRENT ARROWS (path around the coil) -->
+  <g id="s1-current" fill="none" stroke="#0A7466" stroke-width="4">
+    <polyline id="s1-cur1" points="660,440 960,440 1260,440"/>
+    <polyline id="s1-cur2" points="1260,560 1260,640 960,640 660,640 660,560"/>
+  </g>
+  <g id="s1-curheads" fill="#0A7466">
+    <polygon points="1260,440 1230,426 1230,454"/>
+    <polygon points="660,560 646,590 674,590"/>
+  </g>
+
+  <!-- BATTERY (below coil) -->
+  <g id="s1-battery">
+    <line id="s1-wire-l" x1="700" y1="700" x2="700" y2="880" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-wire-r" x1="1220" y1="700" x2="1220" y2="880" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-wire-lb" x1="700" y1="880" x2="880" y2="880" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-wire-rb" x1="1220" y1="880" x2="1040" y2="880" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-bat-long" x1="900" y1="840" x2="900" y2="920" stroke="#022B42" stroke-width="6"/>
+    <line id="s1-bat-short" x1="1020" y1="855" x2="1020" y2="905" stroke="#022B42" stroke-width="6"/>
+    <line id="s1-bat-c1" x1="880" y1="880" x2="900" y2="880" stroke="#022B42" stroke-width="4"/>
+    <line id="s1-bat-c2" x1="1020" y1="880" x2="1040" y2="880" stroke="#022B42" stroke-width="4"/>
+  </g>
+
+  <!-- FORCE ARROWS -->
+  <line id="s1-fleft" x1="700" y1="560" x2="700" y2="360" stroke="#D93A17" stroke-width="6" fill="none"/>
+  <polygon id="s1-flefthead" points="700,340 682,380 718,380" fill="#D93A17"/>
+  <line id="s1-fright" x1="1220" y1="520" x2="1220" y2="720" stroke="#D93A17" stroke-width="6" fill="none"/>
+  <polygon id="s1-frighthead" points="1220,740 1202,700 1238,700" fill="#D93A17"/>
+
+  <!-- ROTATION CURVED ARROW -->
+  <g id="s1-rot" fill="none" stroke="#D93A17" stroke-width="6">
+    <path id="s1-rotarc" d="M 960 200 A 260 260 0 0 1 1220 460"/>
+    <polygon id="s1-rothead" points="1220,460 1188,436 1214,418" fill="#D93A17"/>
+  </g>
+</svg>
+
+<div id="s1-lbl-n" class="s1-label" style="left:255px; top:325px; color:#022B42">North pole</div>
+<div id="s1-lbl-s" class="s1-label" style="left:1520px; top:325px; color:#022B42">South pole</div>
+<div id="s1-lbl-coil" class="s1-label" style="left:900px; top:755px; transform:translateX(-50%); color:#022B42">Coil</div>
+<div id="s1-lbl-field" class="s1-label" style="left:1080px; top:245px; color:#5B6B75; font-weight:400; font-size:30px">Magnetic field</div>
+<div id="s1-lbl-bat" class="s1-label" style="left:960px; top:935px; transform:translateX(-50%); color:#022B42">Battery</div>
+
+<div id="s1-lbl-cur" class="s1-label" style="left:1275px; top:595px; color:#0A7466">Current</div>
+<div id="s1-lbl-left" class="s1-label" style="left:560px; top:490px; transform:translateX(-100%); color:#022B42">Left side</div>
+<div id="s1-lbl-right" class="s1-label" style="left:1360px; top:490px; color:#022B42">Right side</div>
+
+<div id="s1-lbl-fl" class="s1-label" style="left:560px; top:335px; transform:translateX(-100%); color:#D93A17">F</div>
+<div id="s1-lbl-fr" class="s1-label" style="left:1360px; top:715px; color:#D93A17">F</div>
+
+<div id="s1-lbl-turns" class="s1-label" style="left:1290px; top:230px; color:#D93A17">turns</div>
+</div>
+
+</section>
+<section class="scene" id="scene-2">
+<section id="s2-scene">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">
+    <g id="s2-world">
+      <!-- Magnet blocks -->
+      <rect id="s2-poleN" x="160" y="420" width="260" height="340" rx="10" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+      <rect id="s2-poleS" x="1500" y="420" width="260" height="340" rx="10" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+      <text id="s2-nLbl" class="s2-lbl" x="290" y="400" text-anchor="middle">N pole</text>
+      <text id="s2-sLbl" class="s2-lbl" x="1630" y="400" text-anchor="middle">S pole</text>
+
+      <!-- Field arrows N -> S -->
+      <g id="s2-field" stroke="#0A7466" stroke-width="4" fill="none">
+        <line x1="440" y1="490" x2="540" y2="490"/>
+        <line x1="1380" y1="490" x2="1480" y2="490"/>
+        <line x1="440" y1="690" x2="540" y2="690"/>
+        <line x1="1380" y1="690" x2="1480" y2="690"/>
+      </g>
+      <g id="s2-fieldHeads" fill="#0A7466">
+        <path d="M540 490 l-16 -9 v18 z"/>
+        <path d="M1480 490 l-16 -9 v18 z"/>
+        <path d="M540 690 l-16 -9 v18 z"/>
+        <path d="M1480 690 l-16 -9 v18 z"/>
+      </g>
+
+      <!-- Coil edge-on: vertical bar (top view of coil frame) -->
+      <g id="s2-coil">
+        <rect id="s2-coilBody" x="900" y="440" width="120" height="300" rx="8" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+        <line id="s2-coilMid" x1="960" y1="440" x2="960" y2="740" stroke="#022B42" stroke-width="3"/>
+        <line id="s2-leadL" x1="900" y1="740" x2="880" y2="860" stroke="#022B42" stroke-width="4" fill="none"/>
+        <line id="s2-leadR" x1="1020" y1="740" x2="1040" y2="860" stroke="#022B42" stroke-width="4" fill="none"/>
+      </g>
+
+      <!-- Commutator -->
+      <g id="s2-comm">
+        <circle id="s2-ring" cx="960" cy="900" r="72" fill="none" stroke="#022B42" stroke-width="4"/>
+        <path id="s2-gap" d="M960 828 m0 0 a72 72 0 0 1 0 144" fill="none" stroke="#D93A17" stroke-width="6" stroke-dasharray="6 10"/>
+        <rect id="s2-brushL" x="836" y="884" width="52" height="32" rx="4" fill="#5B6B75" stroke="#022B42" stroke-width="3"/>
+        <rect id="s2-brushR" x="1032" y="884" width="52" height="32" rx="4" fill="#5B6B75" stroke="#022B42" stroke-width="3"/>
+      </g>
+      <text id="s2-ringLbl" class="s2-lbl" x="1120" y="790">half-rings</text>
+      <line id="s2-ringLead" x1="1112" y1="784" x2="1036" y2="848" stroke="#5B6B75" stroke-width="2"/>
+      <text id="s2-gapLbl" class="s2-lbl" x="1120" y="700">gap</text>
+      <line id="s2-gapLead" x1="1112" y1="694" x2="1004" y2="816" stroke="#5B6B75" stroke-width="2"/>
+      <text id="s2-brushLbl" class="s2-lbl" x="700" y="900" text-anchor="end">brushes</text>
+      <line id="s2-brushLead" x1="712" y1="894" x2="832" y2="898" stroke="#5B6B75" stroke-width="2"/>
+
+      <!-- Force arrows (step 5, opposing) -->
+      <g id="s2-forceL" stroke="#D93A17" stroke-width="4" fill="none">
+        <line x1="720" y1="560" x2="850" y2="560"/>
+        <path d="M850 560 l-18 -10 v20 z" fill="#D93A17"/>
+      </g>
+      <g id="s2-forceR" stroke="#D93A17" stroke-width="4" fill="none">
+        <line x1="1200" y1="560" x2="1070" y2="560"/>
+        <path d="M1070 560 l18 -10 v20 z" fill="#D93A17"/>
+      </g>
+      <text id="s2-forceLbl" class="s2-lbl s2-focus" x="960" y="330" text-anchor="middle">force pushes against turn</text>
+      <text id="s2-stopsLbl" class="s2-lbl s2-focus" x="960" y="1010" text-anchor="middle">coil stops</text>
+
+      <!-- Rotation arc -->
+      <path id="s2-rotArc" d="M900 380 a140 140 0 0 1 120 0" fill="none" stroke="#0A7466" stroke-width="4"/>
+      <text id="s2-rotLbl" class="s2-lbl" x="1320" y="330" text-anchor="middle">turning</text>
+      <line id="s2-rotLead" x1="1170" y1="322" x2="1024" y2="360" stroke="#5B6B75" stroke-width="2"/>
+
+      <!-- Current arrows (step 7) -->
+      <g id="s2-currL" stroke="#F5D65B" stroke-width="5" fill="none">
+        <line x1="960" y1="470" x2="960" y2="560"/>
+        <path d="M960 560 l-10 -18 h20 z" fill="#F5D65B"/>
+      </g>
+      <g id="s2-currR" stroke="#F5D65B" stroke-width="5" fill="none">
+        <line x1="960" y1="710" x2="960" y2="620"/>
+        <path d="M960 620 l-10 18 h20 z" fill="#F5D65B"/>
+      </g>
+      <text id="s2-currLbl" class="s2-lbl" x="720" y="620" text-anchor="end">current reversed</text>
+
+      <!-- Force arrows after reversal (step 7) -->
+      <g id="s2-force2L" stroke="#D93A17" stroke-width="4" fill="none">
+        <line x1="850" y1="700" x2="720" y2="700"/>
+        <path d="M720 700 l18 -10 v20 z" fill="#D93A17"/>
+      </g>
+      <g id="s2-force2R" stroke="#D93A17" stroke-width="4" fill="none">
+        <line x1="1070" y1="700" x2="1200" y2="700"/>
+        <path d="M1200 700 l-18 -10 v20 z" fill="#D93A17"/>
+      </g>
+
+      <!-- Battery -->
+      <g id="s2-battery" stroke="#022B42" stroke-width="4" fill="none">
+        <line x1="820" y1="960" x2="1100" y2="960"/>
+        <line x1="890" y1="940" x2="890" y2="980"/>
+        <line x1="1010" y1="936" x2="1010" y2="984"/>
+        <line x1="1022" y1="940" x2="1022" y2="980"/>
+      </g>
+
+      <!-- Summary frame (step 8) -->
+      <text id="s2-sumLbl" class="s2-lbl s2-focus" x="960" y="300" text-anchor="middle">reverses current every half turn</text>
+      <g id="s2-sumForceL" stroke="#D93A17" stroke-width="4" fill="none">
+        <line x1="720" y1="560" x2="850" y2="560"/>
+        <path d="M850 560 l-18 -10 v20 z" fill="#D93A17"/>
+      </g>
+      <g id="s2-sumForceR" stroke="#D93A17" stroke-width="4" fill="none">
+        <line x1="1200" y1="560" x2="1070" y2="560"/>
+        <path d="M1070 560 l18 -10 v20 z" fill="#D93A17"/>
+      </g>
+      <g id="s2-sumComm" fill="none" stroke="#0A7466" stroke-width="4">
+        <circle cx="960" cy="900" r="72"/>
+        <line x1="960" y1="828" x2="960" y2="972"/>
+      </g>
+      <text id="s2-sumCommLbl" class="s2-lbl" x="700" y="950" text-anchor="end">commutator</text>
+      <line id="s2-sumCommLead" x1="712" y1="944" x2="884" y2="912" stroke="#5B6B75" stroke-width="2"/>
+    </g>
+  </svg>
+</section>
+
+</section>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
+  });
+  const tl = gsap.timeline({ paused: true });
+
+  // Ready-made moves: every first appearance is a fromTo (hidden before t);
+  // every later change is a to(), so nothing overwrites a hidden start state.
+  const FROM = { fade: { opacity: 0 }, rise: { opacity: 0, y: 24 }, pop: { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' } };
+  const TO = { fade: { opacity: 1 }, rise: { opacity: 1, y: 0 }, pop: { opacity: 1, scale: 1 } };
+  function appear(sel, t, how) {
+    how = FROM[how] ? how : 'fade';
+    tl.fromTo(sel, FROM[how], Object.assign({ duration: 0.6, ease: 'expo.out' }, TO[how]), t);
+  }
+  function draw(sel, t, dur) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      const len = typeof el.getTotalLength === 'function' ? Math.ceil(el.getTotalLength()) + 2 : 2000;
+      tl.fromTo(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 },
+        { strokeDashoffset: 0, duration: dur || 0.8, ease: 'power2.inOut' }, t);
+    });
+  }
+  function travel(sel, points, t, dur) {
+    const step = (dur || 2) / Math.max(1, points.length);
+    tl.to(sel, { keyframes: points.map(function (p) { return { attr: { cx: p[0], cy: p[1] }, duration: step }; }), ease: 'power1.inOut' }, t);
+  }
+  function dim(sel, t) { tl.to(sel, { opacity: 0.5, duration: 0.4, ease: 'power2.out' }, t); }
+  function focus(sel, t) { tl.to(sel, { opacity: 1, duration: 0.4, ease: 'power2.out' }, t); }
+  function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
+  function camera(sel, t, to) {
+    tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+
+  function build() {
+    // Maths is readable on a phone (never under 48px unless it must shrink to
+    // fit), and a wide equation shrinks to the width it was given (data-maxw)
+    // or to the right edge of the safe area. Measured once, before any tween.
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
+      const box = el.getBoundingClientRect();
+      const root = document.getElementById('root').getBoundingClientRect();
+      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      const inner = el.querySelector('.katex') || el;
+      const width = inner.scrollWidth;
+      if (width > room && room > 50) {
+        const size = parseFloat(getComputedStyle(el).fontSize) || 56;
+        el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';
+      }
+    });
+  tl.to('#scene-1, #title-1', { opacity: 0, duration: 0.5, ease: 'power3.in' }, 36.4);
+  appear('#scene-2, #title-2', 37.1, 'fade');
+  // scene 1
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+appear("#s1-np", S[0], "rise");
+appear("#s1-sp", S[0] + 0.25, "rise");
+appear("#s1-lbl-n", S[0] + 0.4, "fade");
+appear("#s1-lbl-s", S[0] + 0.5, "fade");
+appear("#s1-coil", S[0] + 0.7, "pop");
+appear("#s1-lbl-coil", S[0] + 1.0, "fade");
+draw("#s1-fa1", S[0] + 1.2, 0.8);
+draw("#s1-fa2", S[0] + 1.35, 0.8);
+draw("#s1-fa3", S[0] + 1.5, 0.8);
+appear("#s1-fieldheads", S[0] + 1.9, "fade");
+appear("#s1-lbl-field", S[0] + 2.0, "fade");
+appear("#s1-battery", S[0] + 2.3, "fade");
+appear("#s1-lbl-bat", S[0] + 2.5, "fade");
+
+appear("#s1-current", S[1] + 0.2, "fade");
+appear("#s1-curheads", S[1] + 0.5, "fade");
+appear("#s1-lbl-cur", S[1] + 0.6, "fade");
+appear("#s1-lbl-left", S[1] + 0.9, "fade");
+appear("#s1-lbl-right", S[1] + 1.0, "fade");
+
+dim("#s1-lbl-n", S[2]);
+dim("#s1-lbl-s", S[2]);
+dim("#s1-lbl-field", S[2]);
+dim("#s1-field", S[2]);
+dim("#s1-fieldheads", S[2]);
+focus("#s1-lbl-left", S[2]);
+focus("#s1-lbl-right", S[2]);
+draw("#s1-fleft", S[2] + 0.2, 0.8);
+appear("#s1-flefthead", S[2] + 0.9, "fade");
+draw("#s1-fright", S[2] + 0.4, 0.8);
+appear("#s1-frighthead", S[2] + 1.1, "fade");
+appear("#s1-lbl-fl", S[2] + 1.0, "pop");
+appear("#s1-lbl-fr", S[2] + 1.2, "pop");
+
+dim("#s1-lbl-fl", S[3]);
+dim("#s1-lbl-fr", S[3]);
+dim("#s1-current", S[3]);
+dim("#s1-curheads", S[3]);
+dim("#s1-lbl-cur", S[3]);
+dim("#s1-lbl-left", S[3]);
+dim("#s1-lbl-right", S[3]);
+appear("#s1-rot", S[3] + 0.2, "fade");
+draw("#s1-rotarc", S[3] + 0.2, 0.9);
+appear("#s1-rothead", S[3] + 1.0, "fade");
+appear("#s1-lbl-turns", S[3] + 1.1, "fade");
+
+  }
+  })([0.6,9.6,17.6,28.3], 0, 36.9, appear, draw, travel, dim, focus, hide, camera);
+  // scene 2
+  (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  {
+// Step 5 - after half a turn, forces oppose rotation
+appear("#s2-coil", S[0] + 0.1, "fade");
+draw("#s2-leadL", S[0] + 0.2, 0.7);
+draw("#s2-leadR", S[0] + 0.2, 0.7);
+
+appear("#s2-nLbl", T0 + 0.2, "fade");
+appear("#s2-sLbl", T0 + 0.2, "fade");
+appear("#s2-field", T0 + 0.3, "fade");
+appear("#s2-fieldHeads", T0 + 0.3, "fade");
+
+appear("#s2-forceL", S[0] + 0.6, "fade");
+appear("#s2-forceR", S[0] + 0.6, "fade");
+appear("#s2-forceLbl", S[0] + 0.9, "fade");
+appear("#s2-stopsLbl", S[0] + 1.0, "fade");
+
+// Step 6 - draw commutator split ring and brushes
+appear("#s2-ring", S[1] + 0.1, "fade");
+draw("#s2-gap", S[1] + 0.2, 0.8);
+draw("#s2-brushL", S[1] + 0.4, 0.7);
+draw("#s2-brushR", S[1] + 0.4, 0.7);
+appear("#s2-ringLbl", S[1] + 0.6, "fade");
+appear("#s2-ringLead", S[1] + 0.6, "fade");
+appear("#s2-gapLbl", S[1] + 0.7, "fade");
+appear("#s2-gapLead", S[1] + 0.7, "fade");
+appear("#s2-brushLbl", S[1] + 0.9, "fade");
+appear("#s2-brushLead", S[1] + 0.9, "fade");
+
+// coil passing vertical - remove stops and show rotation
+hide("#s2-stopsLbl", S[1] + 1.2);
+draw("#s2-rotArc", S[1] + 1.3, 0.8);
+appear("#s2-rotLbl", S[1] + 1.5, "fade");
+appear("#s2-rotLead", S[1] + 1.5, "fade");
+
+dim("#s2-field", S[1] + 0.5);
+dim("#s2-fieldHeads", S[1] + 0.5);
+dim("#s2-forceL", S[1] + 0.7);
+dim("#s2-forceR", S[1] + 0.7);
+dim("#s2-forceLbl", S[1] + 0.7);
+
+// Step 7 - current reverses, forces flip, keep turning
+appear("#s2-currL", S[2] + 0.1, "fade");
+appear("#s2-currR", S[2] + 0.1, "fade");
+appear("#s2-force2L", S[2] + 0.5, "fade");
+appear("#s2-force2R", S[2] + 0.5, "fade");
+appear("#s2-currLbl", S[2] + 0.7, "fade");
+
+appear("#s2-battery", S[2] + 0.2, "fade");
+
+dim("#s2-currL", S[2] + 1.2);
+dim("#s2-currR", S[2] + 1.2);
+
+// Step 8 - summary
+hide("#s2-forceL", S[3] + 0.1);
+hide("#s2-forceR", S[3] + 0.1);
+hide("#s2-forceLbl", S[3] + 0.1);
+hide("#s2-rotArc", S[3] + 0.1);
+hide("#s2-rotLbl", S[3] + 0.1);
+hide("#s2-rotLead", S[3] + 0.1);
+hide("#s2-ringLbl", S[3] + 0.1);
+hide("#s2-ringLead", S[3] + 0.1);
+hide("#s2-gapLbl", S[3] + 0.1);
+hide("#s2-gapLead", S[3] + 0.1);
+dim("#s2-ring", S[3] + 0.2);
+dim("#s2-gap", S[3] + 0.2);
+appear("#s2-sumLbl", S[3] + 0.5, "fade");
+appear("#s2-sumForceL", S[3] + 0.7, "fade");
+appear("#s2-sumForceR", S[3] + 0.7, "fade");
+appear("#s2-sumComm", S[3] + 0.9, "fade");
+appear("#s2-sumCommLbl", S[3] + 1.1, "fade");
+appear("#s2-sumCommLead", S[3] + 1.1, "fade");
+
+  }
+  })([37.7,48.4,58.2,70.2], 36.9, 80.2, appear, draw, travel, dim, focus, hide, camera);
+    tl.set({}, {}, 81);
+    window.__timelines["main"] = tl;
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+</script>
+</body>
+</html>
