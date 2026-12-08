@@ -459,7 +459,7 @@ describe('frame and layout checks', () => {
     const html = buildPage(timed, [scene(1), scene(2)], { topic: 'Graphs', assets: CLASSROOM_ASSETS });
     const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
     expect(inline).toContain('function graph(sel, spec)');
-    expect(inline).toMatch(/camera, graph, write, transform, strike, mark, trace\);/);
+    expect(inline).toMatch(/camera, graph, write, transform, strike, mark, trace, pulse\);/);
     expect(() => new Script(inline)).not.toThrow();
   });
 });
@@ -556,8 +556,8 @@ describe('maths board', () => {
     pin: '5x+1 \\equiv A\\yellow{(x+2)} + B\\teal{(x-1)}',
     rows: [
       { id: 'r1', tex: '5(1)+1 = A(1+2) + [[b:B(1-1)]]' },
-      { id: 'r2', from: 'r1', tex: '6 = 3A + [[b:\\coral{B \\times 0}]]' },
-      { id: 'r3', from: 'r2', tex: '6 = 3A \\Rightarrow [[a:A = 2]]' },
+      { id: 'r2', from: 'r1', tex: '[[t:6 = 3A]] + [[b:\\coral{B \\times 0}]]' },
+      { id: 'r3', from: 'r2', tex: '[[t:6 = 3A]] \\Rightarrow [[a:A = 2]]' },
     ],
     steps: [
       { caption: 'Why $x = 1$? It makes $\\teal{(x-1)}$ **zero**.', do: ['pulse pin'] },
