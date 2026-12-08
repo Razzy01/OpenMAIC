@@ -22,6 +22,7 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import vm from 'node:vm';
 
 const run = promisify(execFile);
 
@@ -160,7 +161,8 @@ THE LOOK (Studyzi): ground ${PALETTE.ground}; ink ${PALETTE.ink} for text and ou
 
 DRAWING: draw the subject with inline SVG (one <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0">) plus absolutely positioned HTML text if you prefer. Shapes must read as what they are. Every part gets its label right next to it, with a short leader line if needed, and the label appears with its part.
 LAYOUT: before writing, plan a grid. Give each label its own free spot; no two labels within 40px of each other; no label crossing a shape's outline or another line. A scene has at most 8 labels. When a step adds something where an old label sits, dim or remove the old label first.
-MATHS: every equation or expression is an element with data-tex="LaTeX" and NO text inside (for example <div id="s1-eq1" data-tex="\\frac{5x+1}{(x-1)(x+2)}"></div>); we typeset it with KaTeX before the timeline is built. Never write fractions or powers as plain text. Equations 56-64px, one per line, each new line under the previous one with at least 24px between lines; the key line in focus colour.
+MATHS: every equation or expression is an element with data-tex="LaTeX" and NO text inside (for example <div id="s1-eq1" data-tex="\\frac{5x+1}{(x-1)(x+2)}"></div>); we typeset it with KaTeX before the timeline is built. Never write fractions or powers as plain text. Equations 56-64px, one per line, each new line under the previous one with at least 24px between lines; the key line in focus colour. Signs (+, -, =) belong inside the LaTeX; never draw them as shapes. A box around an equation fits it snugly (about 24px padding), never a big empty box. Crosses or marks never cover words.
+CODE: your js runs inside our function; don't redeclare S, T0, T1 or the move names.
 
 MOTION: you animate ONLY with these ready-made moves (they are built correctly for frame-by-frame seeking). \`S\` holds the absolute start times of this scene's steps (S[0] is its first step); T0/T1 are when the scene is on screen. Every time you pass is absolute seconds, e.g. S[1] + 0.3.
 - appear(sel, t, how)        the element's FIRST appearance; it is hidden before t. how = "fade" | "rise" | "pop" (default "fade"). Call it at most once per element.
@@ -213,9 +215,23 @@ function blocks(reply) {
   return { css: get('css'), html: get('html'), js: get('js') };
 }
 
+/** A syntax error in a scene's js, with the line it is on, or ''. */
+function syntaxProblem(js) {
+  try {
+    new vm.Script(`(function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {\n{\n${js}\n}\n})`);
+    return '';
+  } catch (error) {
+    const line = Number((error.stack || '').match(/:(\d+)\n/)?.[1]) - 2;
+    const text = line > 0 ? js.split('\n')[line - 1] : '';
+    return `your js has a syntax error: ${error.message}${text ? ` (line ${line}: ${text.trim().slice(0, 120)})` : ''}`;
+  }
+}
+
 /** Problems we can see without a browser. */
 function staticProblems(script, scene, parts) {
   const problems = [];
+  const syntax = syntaxProblem(parts.js);
+  if (syntax) problems.push(syntax);
   const prefix = `s${scene.n}-`;
   const ids = [...parts.html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   const foreign = ids.filter((id) => !id.startsWith(prefix));
@@ -251,7 +267,9 @@ function page(timed, drawn, topicTitle) {
     .map(
       (s, i) => `  // scene ${s.n}
   (function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {
+  { // the scene's own block: its names can't clash with ours
 ${drawn[i].js}
+  }
   })(${JSON.stringify(s.steps.map((st) => st.start))}, ${s.start}, ${s.end}, appear, draw, travel, dim, focus, hide, camera);`,
     )
     .join('\n');
@@ -282,7 +300,7 @@ ${drawn[i].js}
   .topic { position: absolute; left: 100px; top: 48px; margin: 0; font: 700 28px "Inter", sans-serif; color: ${PALETTE.tealText}; }
   .scene-title { position: absolute; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: ${PALETTE.ink}; }
   .katex { color: inherit; white-space: nowrap; }
-  [data-tex] { white-space: nowrap; }
+  [data-tex] { white-space: nowrap; font-size: 56px; }
 ${css}
 </style>
 </head>
@@ -332,6 +350,8 @@ ${sections}
     // Wide equations shrink to the width they were given (data-maxw) or to the
     // right edge of the safe area. Measured once, before any tween.
     document.querySelectorAll('[data-tex]').forEach(function (el) {
+      // Readable on a phone: maths is never set below 48px unless it must shrink to fit.
+      if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
       const box = el.getBoundingClientRect();
       const root = document.getElementById('root').getBoundingClientRect();
       const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
@@ -548,7 +568,8 @@ async function makeTopic(slug) {
             .join('\n')}\n\n${FIX_HINTS}\n\nKeep the same drawing and timing; fix every problem. Reply with the three corrected blocks.`,
         );
         try {
-          drawn[i] = blocks(reply);
+          const next = blocks(reply);
+          if (!syntaxProblem(next.js)) drawn[i] = next; // never swap in broken code
         } catch {
           // keep the previous version
         }
