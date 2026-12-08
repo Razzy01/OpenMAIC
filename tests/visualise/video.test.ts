@@ -460,3 +460,64 @@ describe('frame and layout checks', () => {
     expect(() => new Script(inline)).not.toThrow();
   });
 });
+
+describe('worked maths', () => {
+  const timed = timeScript(SCRIPT);
+  const LINES = [
+    '<div class="work" id="s2-work" style="left:140px;top:230px;width:1100px;height:760px">',
+    '<div class="line" id="s2-l1" data-tex="\frac{[[n:5x+1]]}{(x-1)(x+2)} = \frac{[[a:A]]}{x-1} + \frac{[[b:B]]}{x+2}"></div>',
+    '<div class="line" id="s2-l2" data-from="s2-l1" data-why="multiply both sides" data-tex="[[n:5x+1]] = [[a:A]](x+2) + [[b:B]](x-1)"></div>',
+    '<div class="line" id="s2-l3" data-from="s2-l2" data-tex="[[n:6]] = [[a:3A]]"></div>',
+    '</div>',
+  ].join('\n');
+  const JS = "write('#s2-l1', S[0]);\ntransform('#s2-l2', S[1]);\ntransform('#s2-l3', S[2]);\nstrike('#s2-l2 .wk-b', S[2] + 2);\nmark('#s2-l3', S[2] + 3);";
+
+  it('turns tags into classes KaTeX keeps', () => {
+    expect(texTags('[[n:5x+1]] = [[a2:A]](x+2)')).toEqual(['n', 'a2']);
+    expect(prepTex('[[n:5x+1]] = [[a:\frac{A}{2}]]')).toBe('\htmlClass{wk-n}{5x+1} = \htmlClass{wk-a}{\frac{A}{2}}');
+  });
+
+  it('accepts lines of working that carry their pieces down', () => {
+    expect(staticProblems(SCRIPT, timed.scenes[1], { css: '', html: LINES, js: JS })).toEqual([]);
+  });
+
+  it('catches broken LaTeX, open tags, lines from nowhere and the wrong move', () => {
+    const html = [
+      '<div class="work" id="s2-work">',
+      '<div class="line" id="s2-l1" data-tex="\frac{[[n:5x+1]]}{(x-1)"></div>',
+      '<div class="line" id="s2-l2" data-from="s2-l9" data-tex="[[n:5x+1 = 3"></div>',
+      '<div class="line" id="s2-l3" data-from="s2-l1" data-tex="[[m:6]] = 3A"></div>',
+      '<div class="line" id="s2-l4" data-tex="A = 2"></div>',
+      '</div>',
+    ].join('\n');
+    const js = "write('#s2-l1', S[0]); write('#s2-l3', S[1]); transform('#s2-l4', S[2]); strike('#s2-l1 .wk-q', S[2]);";
+    const text = staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js }).join('\n');
+    expect(text).toMatch(/#s2-l1: the LaTeX does not read/);
+    expect(text).toMatch(/#s2-l2: every \[\[name: \.\.\.\]\] tag needs its closing/);
+    expect(text).toMatch(/data-from="s2-l9", which must be the id of a line above/);
+    expect(text).toMatch(/#s2-l3 comes from #s2-l1 but no tagged piece carries over/);
+    expect(text).toMatch(/use transform\('#s2-l3', t\)/);
+    expect(text).toMatch(/transform\('#s2-l4'\) needs data-from/);
+    expect(text).toMatch(/nothing in the scene has them: \.wk-q/);
+  });
+
+  it('builds a page with the worked-maths moves, the work box and the pen', () => {
+    const html = buildPage(timed, [scene(1), { css: '', html: LINES, js: JS }], { topic: 'Partial fractions', assets: CLASSROOM_ASSETS });
+    const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
+    for (const name of ['function write(', 'function transform(', 'function strike(', 'function mark(', 'function trace(', 'work-roll']) {
+      expect(inline).toContain(name);
+    }
+    expect(inline).toContain("ctx.command === '\\htmlClass'");
+    expect(GRAPH_JS).toContain('-pen');
+    expect(() => new Script(inline)).not.toThrow();
+  });
+
+  it('gives worked maths a longer script than a diagram', () => {
+    const long = structuredClone(SCRIPT);
+    long.scenes.push(structuredClone(SCRIPT.scenes[1]), structuredClone(SCRIPT.scenes[1]));
+    expect(validateScript(long).ok).toBe(true);
+    const checked = validateScript({ ...long, kind: 'diagram' });
+    expect(checked.ok).toBe(false);
+    if (!checked.ok) expect(checked.problems.join('\n')).toMatch(/4 scenes; a diagram video has 2 to 3/);
+  });
+});
