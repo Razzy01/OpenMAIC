@@ -29,7 +29,11 @@ able to picture afterwards, and the level (for example "A-level biology").
 
 ## Script
 
-- 2 or 3 scenes; 2 to 4 steps per scene; 6 to 10 steps in all.
+- A diagram video: 2 or 3 scenes; 2 to 4 steps per scene; 6 to 10 steps in all
+  (at most 90 seconds).
+- A worked-maths video (kind "maths"): 2 to 4 scenes; up to 6 steps per scene;
+  6 to 18 steps in all (up to about 3 minutes). It is slower because nothing is
+  skipped (see Worked maths).
 - A scene is one picture that grows. It starts from the simplest true picture;
   every step adds or changes **one** part, and that part appears when it is named.
 - A new scene starts a fresh picture: usually a zoom into the part that matters
@@ -40,6 +44,26 @@ able to picture afterwards, and the level (for example "A-level biology").
 - Every fact must be correct for the level. The last step states the one idea in
   one sentence.
 - Speech, labels and titles are in the classroom's language.
+
+### Worked maths
+
+The student must be able to follow every move without a pen in hand.
+
+- **One line of working per step.** Each step writes exactly one new line, and
+  the "show" gives that line in full and says which parts come from the line
+  above (for example "5x+1 and A, B carry down; (x+2) and (x−1) are new").
+- **Nothing is skipped.** Multiplying out, cancelling, collecting terms and
+  substituting a value each get their own line. "Multiply both sides by
+  (x−1)(x+2)" is a step; the line it produces is shown, not just its result.
+- **Say why a choice is made.** When a value is chosen (x = 1 because it makes
+  the B term zero), the step says so, and the term that vanishes is shown
+  becoming 0 before it is dropped.
+- **Check the answer** when it is quick: put the parts back together, or test one
+  value.
+- **A graph is built, not shown.** Axes first; then the lines it can't cross
+  (asymptotes); then the key points one at a time with their values (crossings,
+  turning points); and only then the curve is traced through them, with the
+  speech saying what the pen is doing.
 
 ## Drawing
 
@@ -67,6 +91,10 @@ able to picture afterwards, and the level (for example "A-level biology").
 - **Maths is typeset**, one equation per line, each new line under the previous
   one; signs (+, −, =) are part of the equation, never drawn shapes. A box around
   an equation fits it snugly. Crosses and marks never cover words.
+- **Working moves.** The pieces that carry from one line to the next travel down
+  into their new places, so the eye follows them; what is new is written in after
+  them. A short note beside the line says what was done ("multiply both sides by
+  …"). A term that becomes zero is struck through; the answer is boxed.
 - **Text is big enough for a phone**: labels 30–34px, equations 56–64px, nothing
   under 28px.
 - No legends, bullet lists, cards in a row, glow, gradients, shadows or emoji.

@@ -6,6 +6,7 @@
  * animates with the ready-made moves defined here.
  */
 import { EXPR_JS, GRAPH_JS } from './graph';
+import { WORK_JS, WORK_SETUP_JS, workCss } from './work';
 import type { TimedScript } from './script';
 
 export const PALETTE = {
@@ -46,7 +47,7 @@ export const CLASSROOM_ASSETS: PageAssets = {
 };
 
 /** The names the model's js may use; anything else is ours. */
-export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph'];
+export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph', 'write', 'transform', 'strike', 'mark', 'trace'];
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -74,7 +75,7 @@ export function buildPage(
   {
 ${drawn[i].js}
   }
-  })(${JSON.stringify(s.steps.map((step) => step.start))}, ${s.start}, ${s.end}, appear, draw, travel, dim, focus, hide, camera, graph);`,
+  })(${JSON.stringify(s.steps.map((step) => step.start))}, ${s.start}, ${s.end}, ${SCENE_PARAMS.slice(3).join(', ')});`,
     )
     .join('\n');
   // Scene changes: the fade-in is the scene's first appearance; the fade-out is a
@@ -110,6 +111,7 @@ ${drawn[i].js}
   .scene-title { position: absolute; z-index: 10; left: 100px; top: 92px; margin: 0; font: 700 52px "Inter", sans-serif; color: ${PALETTE.ink}; }
   .katex { color: inherit; white-space: nowrap; }
   [data-tex] { white-space: nowrap; font-size: 56px; }
+${workCss(PALETTE.coral)}
 ${css}
 </style>
 </head>
@@ -123,11 +125,12 @@ ${sections}
 </div>
 <script>
   window.__timelines = window.__timelines || {};
-  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
-  document.querySelectorAll('[data-tex]').forEach(function (el) {
-    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false, output: 'html' });
-  });
   const tl = gsap.timeline({ paused: true });
+  const COLORS = ${JSON.stringify(PALETTE)};
+  // Worked maths: tags, notes, work boxes and the moves that write lines.
+${WORK_JS}
+  // Maths: HTML output only (no hidden MathML copy for the layout audit to trip on).
+${WORK_SETUP_JS}
 
   // Ready-made moves: every first appearance is a fromTo (hidden before t);
   // every later change is a to(), so nothing overwrites a hidden start state.
@@ -156,7 +159,6 @@ ${sections}
   }
 
   // Graphs: the model describes them, this code plots every point.
-  const COLORS = ${JSON.stringify(PALETTE)};
 ${EXPR_JS}
 ${GRAPH_JS}
 
@@ -168,9 +170,13 @@ ${GRAPH_JS}
       if ((parseFloat(getComputedStyle(el).fontSize) || 0) < 48) el.style.fontSize = '56px';
       const box = el.getBoundingClientRect();
       const root = document.getElementById('root').getBoundingClientRect();
-      const room = Number(el.getAttribute('data-maxw')) || (1820 - (box.left - root.left));
+      // A line's note wraps under it when there is no room beside it.
+      const work = el.closest('.work');
+      const room = Number(el.getAttribute('data-maxw')) ||
+        (work ? work.clientWidth - 30 : 1820 - (box.left - root.left));
+      // .katex is inline: its scrollWidth is 0, so measure its box.
       const inner = el.querySelector('.katex') || el;
-      const width = inner.scrollWidth;
+      const width = inner.getBoundingClientRect().width;
       if (width > room && room > 50) {
         const size = parseFloat(getComputedStyle(el).fontSize) || 56;
         el.style.fontSize = Math.max(32, Math.floor(size * room / width)) + 'px';

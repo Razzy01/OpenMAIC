@@ -11,6 +11,7 @@ import { buildPage, CLASSROOM_ASSETS, PALETTE, type SceneParts } from '@/lib/vis
 import { timeScript, validateScript, type VideoScript } from '@/lib/visualise/video/script';
 import { parseVisualiseSkill } from '@/lib/visualise/video/skill';
 import { staticProblems, syntaxProblem } from '@/lib/visualise/video/static-check';
+import { prepTex, texTags } from '@/lib/visualise/video/work';
 
 const SKILL = parseVisualiseSkill(readFileSync(path.join(process.cwd(), 'skills/visualise/SKILL.md'), 'utf8'));
 
@@ -80,7 +81,7 @@ describe('video script', () => {
     const checked = validateScript(bad);
     expect(checked.ok).toBe(false);
     if (!checked.ok) {
-      expect(checked.problems.join('\n')).toMatch(/4 steps; use 6 to 10/);
+      expect(checked.problems.join('\n')).toMatch(/4 steps; a maths video has 6 to 18/);
       expect(checked.problems.join('\n')).toMatch(/step 1 "say"/);
     }
   });
@@ -455,7 +456,7 @@ describe('frame and layout checks', () => {
     const html = buildPage(timed, [scene(1), scene(2)], { topic: 'Graphs', assets: CLASSROOM_ASSETS });
     const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
     expect(inline).toContain('function graph(sel, spec)');
-    expect(inline).toMatch(/camera, graph\);/);
+    expect(inline).toMatch(/camera, graph, write, transform, strike, mark, trace\);/);
     expect(() => new Script(inline)).not.toThrow();
   });
 });

@@ -158,7 +158,7 @@ function drawGraph(sel, spec) {
       var steps = 480, pen = false, last = null;
       for (var k = 0; k <= steps; k++) {
         var x = from + (to - from) * k / steps, y = f(x);
-        var ok = isFinite(y) && y > yr[0] - 3 * span && y < yr[1] + 3 * span && !(last !== null && Math.abs(y - last) > span);
+        var ok = isFinite(y) && y > yr[0] - 0.15 * span && y < yr[1] + 0.15 * span && !(last !== null && Math.abs(y - last) > span);
         if (ok) { d += (pen ? 'L' : 'M') + r1(X(x)) + ',' + r1(Y(y)); pen = true; } else pen = false;
         last = isFinite(y) ? y : null;
       }
@@ -174,14 +174,17 @@ function drawGraph(sel, spec) {
     } else throw new Error('curve ' + c.id + ' needs f (a formula in x) or points');
     if (!d) throw new Error('curve ' + c.id + ' has no point inside the y range; widen y');
     svg.push('<path id="' + esc(c.id) + '" d="' + d + '" fill="none" stroke="' + color(c.color, COLORS[defaults[n % 3]]) + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#' + id + '-clip)"/>');
+    // The pen trace() moves along the curve; invisible until then.
+    svg.push('<circle id="' + esc(c.id) + '-pen" cx="0" cy="0" r="13" fill="' + COLORS.coralFill + '" stroke="' + COLORS.ground + '" stroke-width="4" opacity="0" clip-path="url(#' + id + '-clip)"/>');
   });
   (spec.guides || []).forEach(function (g) {
     if (!g.id) throw new Error('every guide needs an id');
     var line;
-    if (g.x !== undefined) line = [X(g.x), ay, X(g.x), g.to !== undefined ? Y(g.to) : T];
-    else if (g.y !== undefined) line = [ax, Y(g.y), g.to !== undefined ? X(g.to) : W - R, Y(g.y)];
+    // With to: from the axis to that value. Without: right across the plot (an asymptote).
+    if (g.x !== undefined) line = g.to !== undefined ? [X(g.x), ay, X(g.x), Y(g.to)] : [X(g.x), H - B, X(g.x), T];
+    else if (g.y !== undefined) line = g.to !== undefined ? [ax, Y(g.y), X(g.to), Y(g.y)] : [L, Y(g.y), W - R, Y(g.y)];
     else throw new Error('guide ' + g.id + ' needs x or y');
-    svg.push('<line id="' + esc(g.id) + '" x1="' + r1(line[0]) + '" y1="' + r1(line[1]) + '" x2="' + r1(line[2]) + '" y2="' + r1(line[3]) + '" stroke="' + color(g.color, dim) + '" stroke-width="3" stroke-linecap="round"/>');
+    svg.push('<line id="' + esc(g.id) + '" x1="' + r1(line[0]) + '" y1="' + r1(line[1]) + '" x2="' + r1(line[2]) + '" y2="' + r1(line[3]) + '" stroke="' + color(g.color, dim) + '" stroke-width="3" stroke-linecap="round"' + (g.dashed ? ' stroke-dasharray="14 12"' : '') + '/>');
   });
   (spec.dots || []).forEach(function (o) {
     if (!o.id || !o.at) throw new Error('every dot needs an id and at: [x, y]');

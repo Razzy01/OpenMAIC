@@ -1,15 +1,20 @@
 /**
- * The script of a Visualise video: 2-3 scenes, each one picture that grows,
+ * The script of a Visualise video: a few scenes, each one picture that grows,
  * and the timing of every step. The voice is the clock: a step lasts as long
  * as its spoken line (measured from the voice clip when there is one), plus a
  * short hold.
  */
 import { z } from 'zod';
 
-export const MIN_SCENES = 2;
-export const MAX_SCENES = 3;
-export const MIN_STEPS = 6;
-export const MAX_STEPS = 10;
+/**
+ * How long each kind of video may be. Worked maths shows every line of working
+ * as its own step, so it gets more scenes and steps (about three minutes);
+ * a diagram explainer stays short.
+ */
+export const LIMITS = {
+  diagram: { scenes: [2, 3], stepsPerScene: [2, 4], steps: [6, 10], seconds: 90 },
+  maths: { scenes: [2, 4], stepsPerScene: [2, 6], steps: [6, 18], seconds: 180 },
+} as const;
 
 const stepSchema = z.object({
   say: z.string().trim().min(1).max(400),
@@ -19,14 +24,14 @@ const stepSchema = z.object({
 const sceneSchema = z.object({
   title: z.string().trim().min(1).max(80),
   picture: z.string().trim().min(1).max(800),
-  steps: z.array(stepSchema).min(2).max(4),
+  steps: z.array(stepSchema).min(2).max(6),
 });
 
 export const videoScriptSchema = z.object({
   title: z.string().trim().min(1).max(120),
   idea: z.string().trim().min(1).max(400),
   kind: z.enum(['diagram', 'maths']),
-  scenes: z.array(sceneSchema).min(MIN_SCENES).max(MAX_SCENES),
+  scenes: z.array(sceneSchema).min(2).max(4),
 });
 
 export type VideoScript = z.infer<typeof videoScriptSchema>;
@@ -72,9 +77,18 @@ export function validateScript(raw: unknown): ScriptValidation {
   }
   const script = parsed.data;
   const problems: string[] = [];
+  const limits = LIMITS[script.kind];
   const steps = script.scenes.flatMap((scene) => scene.steps);
-  if (steps.length < MIN_STEPS || steps.length > MAX_STEPS) {
-    problems.push(`there are ${steps.length} steps; use ${MIN_STEPS} to ${MAX_STEPS} in all`);
+  if (script.scenes.length < limits.scenes[0] || script.scenes.length > limits.scenes[1]) {
+    problems.push(`there are ${script.scenes.length} scenes; a ${script.kind} video has ${limits.scenes[0]} to ${limits.scenes[1]}`);
+  }
+  script.scenes.forEach((scene, i) => {
+    if (scene.steps.length > limits.stepsPerScene[1]) {
+      problems.push(`scene ${i + 1} has ${scene.steps.length} steps; at most ${limits.stepsPerScene[1]} per scene`);
+    }
+  });
+  if (steps.length < limits.steps[0] || steps.length > limits.steps[1]) {
+    problems.push(`there are ${steps.length} steps; a ${script.kind} video has ${limits.steps[0]} to ${limits.steps[1]} in all`);
   }
   steps.forEach((step, i) => {
     if (SYMBOLS.test(step.say)) {

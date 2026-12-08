@@ -4,9 +4,12 @@
  */
 import { Script } from 'node:vm';
 
+import katex from 'katex';
+
 import { compileExpression, graphFormulas } from './graph';
 import { SCENE_PARAMS, type SceneParts } from './page';
 import type { TimedScene, VideoScript } from './script';
+import { prepTex, texTags } from './work';
 
 /** A syntax error in a scene's js, with the line it is on, or ''. */
 export function syntaxProblem(js: string): string {
@@ -45,6 +48,77 @@ function graphProblems(parts: SceneParts, prefix: string, htmlIds: string[]): st
   return problems;
 }
 
+const decode = (text: string) =>
+  text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+interface TexElement {
+  id: string;
+  tex: string;
+  from?: string;
+}
+
+/** Every element with data-tex, in page order, with its id and data-from. */
+function texElements(html: string): TexElement[] {
+  return [...html.matchAll(/<[a-z][^>]*?\sdata-tex=(["'])([\s\S]*?)\1[^>]*>/gi)].map((m) => ({
+    id: m[0].match(/\sid=(["'])([^"']+)\1/)?.[2] ?? '',
+    tex: decode(m[2]),
+    from: m[0].match(/\sdata-from=(["'])([^"']+)\1/)?.[2],
+  }));
+}
+
+/**
+ * The maths reads (KaTeX accepts it), every tag is closed, and each line of
+ * working names an earlier line it comes from and carries at least one piece
+ * of it, so transform() has something to move.
+ */
+function mathsProblems(parts: SceneParts): string[] {
+  const problems: string[] = [];
+  const lines = texElements(parts.html);
+  const seen = new Map<string, TexElement>();
+  for (const line of lines) {
+    const label = line.id ? `#${line.id}` : `data-tex="${line.tex.slice(0, 40)}"`;
+    const opens = (line.tex.match(/\[\[[A-Za-z]\w*:/g) ?? []).length;
+    const closes = (line.tex.match(/\]\]/g) ?? []).length;
+    if (opens !== closes) problems.push(`${label}: every [[name: ...]] tag needs its closing ]] (and tags never nest)`);
+    try {
+      katex.renderToString(prepTex(line.tex), {
+        throwOnError: true,
+        output: 'html',
+        trust: (ctx) => ctx.command === '\htmlClass',
+      });
+    } catch (error) {
+      problems.push(`${label}: the LaTeX does not read: ${error instanceof Error ? error.message.slice(0, 160) : String(error)}`);
+    }
+    if (line.from) {
+      const source = seen.get(line.from);
+      if (!source) {
+        problems.push(`${label} has data-from="${line.from}", which must be the id of a line above it in the html`);
+      } else {
+        const carried = texTags(line.tex).filter((tag) => texTags(source.tex).includes(tag));
+        if (!carried.length) {
+          problems.push(
+            `${label} comes from #${line.from} but no tagged piece carries over: tag what moves with the same [[name:...]] in both lines`,
+          );
+        }
+      }
+    }
+    if (line.id) seen.set(line.id, line);
+  }
+  // transform() needs data-from; write() on a line that has one loses the motion.
+  const byId = new Map(lines.map((line) => [line.id, line]));
+  for (const m of parts.js.matchAll(/\b(write|transform)\s*\(\s*(['"`])#([\w-]+)\2/g)) {
+    const line = byId.get(m[3]);
+    if (!line) continue;
+    if (m[1] === 'transform' && !line.from) {
+      problems.push(`transform('#${m[3]}') needs data-from on that line (the line it comes from); use write() for a first line`);
+    }
+    if (m[1] === 'write' && line.from) {
+      problems.push(`#${m[3]} comes from #${line.from}: use transform('#${m[3]}', t) so its pieces move down`);
+    }
+  }
+  return problems;
+}
+
 /**
  * Every id and class a move animates exists in the scene: the html, or a part
  * graph() makes. A move aimed at nothing silently does nothing, so the part
@@ -58,8 +132,10 @@ function missingTargets(parts: SceneParts, htmlIds: string[]): string[] {
   const classes = new Set(
     [...parts.html.matchAll(/\bclass=(["'])([^"']+)\1/g)].flatMap((m) => m[2].split(/\s+/).filter(Boolean)),
   );
+  for (const line of texElements(parts.html)) for (const tag of texTags(line.tex)) classes.add(`wk-${tag}`);
+  for (const m of parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)) ids.add(`${m[2]}-pen`);
   const missing = new Set<string>();
-  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
+  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera|write|transform|strike|mark|trace)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
     const selector = m[2];
     if (selector.includes('${')) continue;
     for (const [token] of selector.matchAll(/[#.][\w-]+/g)) {
@@ -124,14 +200,15 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
   }
   problems.push(...graphProblems(parts, prefix, ids));
   problems.push(...missingTargets(parts, ids));
+  problems.push(...mathsProblems(parts));
   if (/\b(gsap|tl)\s*\./.test(parts.js)) {
-    problems.push('use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera); no gsap or tl calls');
+    problems.push('use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera, write, transform, strike, mark, trace); no gsap or tl calls');
   }
-  const firsts = [...parts.js.matchAll(/\b(?:appear|draw)\(\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
+  const firsts = [...parts.js.matchAll(/\b(?:appear|draw|write|transform|trace)\(\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
   const twice = [...new Set(firsts.filter((sel, i) => firsts.indexOf(sel) !== i))];
   if (twice.length) {
     problems.push(
-      `appear()/draw() is called more than once for: ${twice.join(', ')}; an element appears only once (use focus/dim after that)`,
+      `appear()/draw()/write()/transform()/trace() is called more than once for: ${twice.join(', ')}; an element appears only once (use focus/dim after that)`,
     );
   }
   return problems;
