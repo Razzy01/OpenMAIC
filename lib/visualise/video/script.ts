@@ -81,7 +81,8 @@ export function validateScript(raw: unknown): ScriptValidation {
       problems.push(`step ${i + 1} "say" is read aloud: write symbols as words, no LaTeX`);
     }
     const words = countWords(step.say);
-    if (words > 28) problems.push(`step ${i + 1} "say" has ${words} words; at most 24`);
+    // The prompt asks for 12-24 words; only a clearly long line is sent back.
+    if (words > 34) problems.push(`step ${i + 1} "say" has ${words} words; at most 24`);
   });
   return problems.length ? { ok: false, problems } : { ok: true, script };
 }
