@@ -13,7 +13,7 @@ import { z } from 'zod';
  */
 export const LIMITS = {
   diagram: { scenes: [2, 3], stepsPerScene: [2, 4], steps: [6, 10], seconds: 90 },
-  maths: { scenes: [2, 4], stepsPerScene: [2, 8], steps: [6, 20], seconds: 210 },
+  maths: { scenes: [2, 6], stepsPerScene: [2, 8], steps: [6, 24], seconds: 210 },
 } as const;
 
 const stepSchema = z.object({
@@ -35,7 +35,7 @@ export const videoScriptSchema = z.object({
   colors: z
     .object({ teal: z.string().trim().max(80).optional(), yellow: z.string().trim().max(80).optional() })
     .optional(),
-  scenes: z.array(sceneSchema).min(2).max(4),
+  scenes: z.array(sceneSchema).min(2).max(6),
 });
 
 export type VideoScript = z.infer<typeof videoScriptSchema>;
@@ -108,9 +108,9 @@ export function validateScript(raw: unknown): ScriptValidation {
     const words = countWords(step.say);
     // The prompt asks for 12-24 words; only a clearly long line is sent back.
     if (words > 34) problems.push(`step ${i + 1} "say" has ${words} words; at most 24`);
-    if (script.kind === 'maths' && newLines(step.show) > 1) {
+    if (script.kind === 'maths' && newLines(step.show) > 2) {
       problems.push(
-        `step ${i + 1} shows more than one new line of working ("${step.show.slice(0, 80)}"); give each line its own step`,
+        `step ${i + 1} shows more than two new lines of working ("${step.show.slice(0, 80)}"); split it over more steps`,
       );
     }
   });

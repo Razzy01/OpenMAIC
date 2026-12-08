@@ -82,7 +82,7 @@ describe('video script', () => {
     const checked = validateScript(bad);
     expect(checked.ok).toBe(false);
     if (!checked.ok) {
-      expect(checked.problems.join('\n')).toMatch(/4 steps; a maths video has 6 to 20/);
+      expect(checked.problems.join('\n')).toMatch(/4 steps; a maths video has 6 to 24/);
       expect(checked.problems.join('\n')).toMatch(/step 1 "say"/);
     }
   });
@@ -536,9 +536,9 @@ describe('worked maths', () => {
     expect(newLines('The line becomes 6 = 3A + 0; then 6 = 3A; then A = 2.')).toBe(3);
     expect(newLines("Write 'Let x = 1:' below; then substitute: 5(1) + 1 = A(1 + 2) + B(0).")).toBe(1);
     const crammed = structuredClone(SCRIPT);
-    crammed.scenes[1].steps[1].show = '6 = 3A; then A = 2';
+    crammed.scenes[1].steps[1].show = '6 = 3A + 0; then 6 = 3A; then A = 2';
     const checked = validateScript(crammed);
-    expect(!checked.ok && checked.problems.join('\n')).toMatch(/step 5 shows more than one new line/);
+    expect(!checked.ok && checked.problems.join('\n')).toMatch(/step 5 shows more than two new lines/);
     const loose = staticProblems(SCRIPT, timed.scenes[1], {
       css: '',
       html: '<div id="s2-a" data-tex="x+1"></div><div id="s2-b" data-tex="x=2"></div>',
