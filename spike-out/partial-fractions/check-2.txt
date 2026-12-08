@@ -1,0 +1,5 @@
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-crossB-lbl) at 55.953s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-sub2-eq) at 64.134s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-sub1-eq) at 74.441s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-sub2-eq) at 83.603s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-final-eq) at 83.603s

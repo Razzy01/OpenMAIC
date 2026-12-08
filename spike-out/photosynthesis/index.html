@@ -1,0 +1,260 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+#stage { font-family: "Inter", sans-serif; color: #022B42; }
+#ldr-header { position: absolute; left: 96px; top: 54px; }
+#ldr-topic { font-size: 24px; font-weight: 700; color: #12B8A1; letter-spacing: 0.5px; }
+#ldr-title { font-size: 44px; font-weight: 700; color: #022B42; margin-top: 6px; }
+#ldr-svg { position: absolute; left: 0; top: 0; }
+.ldr-label { font-size: 30px; font-weight: 700; fill: #022B42; }
+.ldr-small { font-size: 28px; font-weight: 700; fill: #022B42; }
+.ldr-coral { fill: #EE4623; }
+.ldr-leader { stroke: #022B42; stroke-width: 3; fill: none; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="99" data-width="1920" data-height="1080">
+  <div id="stage">
+<div id="stage">
+  <div id="ldr-header">
+    <div id="ldr-topic">The Light-Dependent Reaction</div>
+    <div id="ldr-title">On the thylakoid membrane</div>
+  </div>
+
+  <svg id="ldr-svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <g id="ldr-world">
+      <!-- Chloroplast outline -->
+      <g id="ldr-chloroplast">
+        <ellipse cx="960" cy="600" rx="720" ry="330" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+        <line id="ldr-lead-chloro" class="ldr-leader" x1="300" y1="360" x2="360" y2="420"/>
+        <text id="ldr-lbl-chloro" class="ldr-label" x="150" y="345">chloroplast</text>
+      </g>
+
+      <!-- Granum stack (thylakoid discs) -->
+      <g id="ldr-granum">
+        <ellipse cx="700" cy="470" rx="150" ry="26" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+        <ellipse cx="700" cy="530" rx="150" ry="26" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+        <ellipse cx="700" cy="590" rx="150" ry="26" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+        <ellipse cx="700" cy="650" rx="150" ry="26" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+        <line id="ldr-lead-mem" class="ldr-leader" x1="850" y1="650" x2="900" y2="700"/>
+        <text id="ldr-lbl-mem" class="ldr-label" x="910" y="712">thylakoid membrane</text>
+      </g>
+
+      <!-- Membrane band (zoomed region) -->
+      <g id="ldr-memband">
+        <rect x="1080" y="430" width="640" height="56" rx="10" fill="#12B8A1" stroke="#022B42" stroke-width="4"/>
+        <text id="ldr-lbl-stroma" class="ldr-small" x="1500" y="410">stroma (outside)</text>
+        <text id="ldr-lbl-lumen" class="ldr-small" x="1500" y="530">thylakoid space</text>
+      </g>
+
+      <!-- Photosystem II -->
+      <g id="ldr-psii">
+        <rect x="1140" y="404" width="120" height="108" rx="26" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+        <circle cx="1175" cy="440" r="12" fill="#12B8A1" stroke="#022B42" stroke-width="3"/>
+        <circle cx="1205" cy="440" r="12" fill="#12B8A1" stroke="#022B42" stroke-width="3"/>
+        <circle cx="1190" cy="475" r="12" fill="#12B8A1" stroke="#022B42" stroke-width="3"/>
+        <text id="ldr-lbl-psii" class="ldr-label" x="1120" y="380">photosystem II</text>
+      </g>
+
+      <!-- Photosystem I -->
+      <g id="ldr-psi">
+        <rect x="1560" y="404" width="120" height="108" rx="26" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+        <circle cx="1595" cy="440" r="12" fill="#12B8A1" stroke="#022B42" stroke-width="3"/>
+        <circle cx="1625" cy="440" r="12" fill="#12B8A1" stroke="#022B42" stroke-width="3"/>
+        <circle cx="1610" cy="475" r="12" fill="#12B8A1" stroke="#022B42" stroke-width="3"/>
+        <text id="ldr-lbl-psi" class="ldr-label" x="1540" y="380">photosystem I</text>
+      </g>
+
+      <!-- Light arrow to PSII -->
+      <g id="ldr-light2">
+        <line id="ldr-light2-line" x1="1050" y1="300" x2="1180" y2="395" stroke="#F5D65B" stroke-width="8" stroke-linecap="round"/>
+        <polygon id="ldr-light2-head" points="1180,395 1150,382 1162,368" fill="#F5D65B"/>
+        <text id="ldr-lbl-light2" class="ldr-label ldr-coral" x="1010" y="285">light</text>
+      </g>
+
+      <!-- Excited electron from PSII -->
+      <g id="ldr-excite">
+        <line id="ldr-excite-arrow" x1="1200" y1="395" x2="1200" y2="300" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+        <polygon id="ldr-excite-head" points="1200,290 1190,312 1210,312" fill="#EE4623"/>
+        <circle id="ldr-e1" cx="1200" cy="395" r="12" fill="#EE4623" stroke="#022B42" stroke-width="3"/>
+        <text id="ldr-lbl-excite" class="ldr-label ldr-coral" x="1225" y="300">excited electron</text>
+      </g>
+
+      <!-- Electron transport chain -->
+      <g id="ldr-etc">
+        <rect x="1290" y="404" width="70" height="108" rx="18" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+        <rect x="1380" y="404" width="70" height="108" rx="18" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+        <rect x="1470" y="404" width="70" height="108" rx="18" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+        <line id="ldr-lead-etc" class="ldr-leader" x1="1415" y1="512" x2="1415" y2="560"/>
+        <text id="ldr-lbl-etc" class="ldr-label" x="1290" y="592">electron transport chain</text>
+      </g>
+
+      <!-- Electron moving along chain -->
+      <circle id="ldr-e2" cx="1260" cy="458" r="12" fill="#EE4623" stroke="#022B42" stroke-width="3"/>
+
+      <!-- Photolysis / water -->
+      <g id="ldr-water">
+        <circle cx="1200" cy="700" r="16" fill="#E3EEF2" stroke="#022B42" stroke-width="3"/>
+        <text id="ldr-lbl-water" class="ldr-small" x="1170" y="745">H₂O</text>
+        <line id="ldr-photo-arrow" x1="1200" y1="680" x2="1200" y2="530" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+        <polygon id="ldr-photo-head" points="1200,520 1190,542 1210,542" fill="#EE4623"/>
+        <text id="ldr-lbl-photo" class="ldr-label ldr-coral" x="1230" y="640">photolysis</text>
+        <text id="ldr-lbl-hplus-a" class="ldr-label" x="1290" y="700">H⁺</text>
+        <text id="ldr-lbl-o2" class="ldr-label" x="1120" y="700">O₂</text>
+      </g>
+
+      <!-- Proton pump arrows -->
+      <g id="ldr-pump">
+        <line id="ldr-pump1" x1="1330" y1="470" x2="1330" y2="560" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+        <polygon id="ldr-pump1h" points="1330,570 1320,548 1340,548" fill="#EE4623"/>
+        <line id="ldr-pump2" x1="1420" y1="470" x2="1420" y2="560" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+        <polygon id="ldr-pump2h" points="1420,570 1410,548 1430,548" fill="#EE4623"/>
+        <text id="ldr-lbl-pump" class="ldr-label ldr-coral" x="1350" y="600">H⁺ pumped in</text>
+        <text id="ldr-lbl-build" class="ldr-label" x="1250" y="640">H⁺ build-up</text>
+      </g>
+
+      <!-- ATP synthase -->
+      <g id="ldr-atpase">
+        <rect x="1440" y="404" width="90" height="108" rx="20" fill="#E3EEF2" stroke="#022B42" stroke-width="4"/>
+        <rect x="1465" y="430" width="40" height="56" rx="8" fill="#FBF8F1" stroke="#022B42" stroke-width="3"/>
+        <text id="ldr-lbl-atpase" class="ldr-label" x="1420" y="380">ATP synthase</text>
+        <line id="ldr-flow1" x1="1485" y1="560" x2="1485" y2="470" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+        <polygon id="ldr-flow1h" points="1485,460 1475,482 1495,482" fill="#EE4623"/>
+      </g>
+
+      <!-- ATP equation -->
+      <g id="ldr-atp-eq">
+        <text id="ldr-lbl-atp" class="ldr-label ldr-coral" x="1560" y="600">ADP + Pi → ATP</text>
+      </g>
+
+      <!-- Light to PSI -->
+      <g id="ldr-light1">
+        <line id="ldr-light1-line" x1="1700" y1="300" x2="1620" y2="395" stroke="#F5D65B" stroke-width="8" stroke-linecap="round"/>
+        <polygon id="ldr-light1-head" points="1620,395 1638,368 1652,382" fill="#F5D65B"/>
+        <text id="ldr-lbl-light1" class="ldr-label ldr-coral" x="1710" y="285">light</text>
+      </g>
+
+      <!-- NADP reduction -->
+      <g id="ldr-nadp">
+        <line id="ldr-nadp-arrow" x1="1620" y1="395" x2="1620" y2="300" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+        <polygon id="ldr-nadp-head" points="1620,290 1610,312 1630,312" fill="#EE4623"/>
+        <circle id="ldr-e3" cx="1620" cy="395" r="12" fill="#EE4623" stroke="#022B42" stroke-width="3"/>
+        <text id="ldr-lbl-nadp" class="ldr-label ldr-coral" x="1290" y="270">NADP + H⁺ + e⁻ → NADPH</text>
+      </g>
+
+      <!-- Summary -->
+      <g id="ldr-summary">
+        <text id="ldr-lbl-atp2" class="ldr-label" x="1560" y="660">ATP</text>
+        <text id="ldr-lbl-nadph2" class="ldr-label" x="1640" y="660">NADPH</text>
+        <line id="ldr-sum-arrow" x1="1620" y1="700" x2="1620" y2="780" stroke="#EE4623" stroke-width="4" stroke-linecap="round"/>
+        <polygon id="ldr-sum-head" points="1620,790 1610,768 1630,768" fill="#EE4623"/>
+        <text id="ldr-lbl-calvin" class="ldr-label" x="1440" y="830">light-independent reaction</text>
+        <text id="ldr-lbl-calvin2" class="ldr-label" x="1440" y="870">(Calvin cycle)</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false });
+  });
+  const tl = gsap.timeline({ paused: true });
+  const S = [0.6,10.4,18.9,29.2,41.2,52.3,65.2,77.2,87];
+  S.forEach(function (t, i) { tl.addLabel('step-' + (i + 1), t); });
+  // ── model-written tweens ──
+// Step 1 — chloroplast + granum + membrane label
+tl.fromTo("#ldr-chloroplast", { opacity: 0, scale: 0.9, transformOrigin: "960px 600px" }, { opacity: 1, scale: 1, duration: 0.8, ease: "expo.out" }, S[0]);
+tl.fromTo("#ldr-granum", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, S[0] + 0.5);
+tl.fromTo("#ldr-lead-chloro", { strokeDasharray: 120, strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.6, ease: "expo.out" }, S[0] + 0.2);
+tl.fromTo("#ldr-lbl-chloro", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[0] + 0.4);
+tl.fromTo("#ldr-lead-mem", { strokeDasharray: 120, strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.7, ease: "expo.out" }, S[0] + 1.0);
+tl.fromTo("#ldr-lbl-mem", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[0] + 1.3);
+
+// Step 2 — membrane band + photosystems
+tl.fromTo("#ldr-memband", { opacity: 0, scaleY: 0.6, transformOrigin: "1400px 458px" }, { opacity: 1, scaleY: 1, duration: 0.7, ease: "expo.out" }, S[1]);
+tl.fromTo("#ldr-lbl-stroma", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[1] + 0.3);
+tl.fromTo("#ldr-lbl-lumen", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[1] + 0.4);
+tl.fromTo("#ldr-psii", { opacity: 0, scale: 0.8, transformOrigin: "1200px 458px" }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, S[1] + 0.6);
+tl.fromTo("#ldr-lbl-psii", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[1] + 0.9);
+tl.fromTo("#ldr-psi", { opacity: 0, scale: 0.8, transformOrigin: "1620px 458px" }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, S[1] + 1.0);
+tl.fromTo("#ldr-lbl-psi", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[1] + 1.3);
+
+// Step 3 — light hits PSII, electron excited
+tl.fromTo("#ldr-light2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[2]);
+tl.fromTo("#ldr-light2-line", { strokeDasharray: 200, strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.7, ease: "expo.out" }, S[2]);
+tl.fromTo("#ldr-light2-head", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[2] + 0.6);
+tl.fromTo("#ldr-lbl-light2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[2] + 0.4);
+tl.fromTo("#ldr-excite-arrow", { strokeDasharray: 120, strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.7, ease: "expo.out" }, S[2] + 1.0);
+tl.fromTo("#ldr-excite-head", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[2] + 1.6);
+tl.fromTo("#ldr-e1", { opacity: 0, y: 0 }, { opacity: 1, y: -90, duration: 1.6, ease: "power1.inOut" }, S[2] + 1.2);
+tl.fromTo("#ldr-lbl-excite", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[2] + 2.0);
+
+// Step 4 — electron transport chain
+tl.fromTo("#ldr-etc", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, S[3]);
+tl.fromTo("#ldr-lead-etc", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.5, ease: "expo.out" }, S[3] + 0.4);
+tl.fromTo("#ldr-lbl-etc", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[3] + 0.6);
+tl.fromTo("#ldr-e2", { opacity: 0, x: 0 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, S[3] + 0.8);
+tl.fromTo("#ldr-e2", { x: 0 }, { x: 220, duration: 2.6, ease: "power1.inOut" }, S[3] + 1.1);
+tl.fromTo("#ldr-e2", { opacity: 1 }, { opacity: 0.45, duration: 0.4, ease: "power1.inOut" }, S[3] + 3.7);
+
+// Step 5 — photolysis
+tl.fromTo("#ldr-water", { opacity: 0, scale: 0.8, transformOrigin: "1200px 700px" }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, S[4]);
+tl.fromTo("#ldr-lbl-water", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[4] + 0.3);
+tl.fromTo("#ldr-photo-arrow", { strokeDasharray: 160, strokeDashoffset: 160 }, { strokeDashoffset: 0, duration: 0.8, ease: "expo.out" }, S[4] + 0.6);
+tl.fromTo("#ldr-photo-head", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[4] + 1.3);
+tl.fromTo("#ldr-lbl-photo", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[4] + 0.9);
+tl.fromTo("#ldr-lbl-hplus-a", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[4] + 1.5);
+tl.fromTo("#ldr-lbl-o2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[4] + 1.7);
+
+// Step 6 — proton pumping
+tl.fromTo("#ldr-pump1", { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.6, ease: "expo.out" }, S[5]);
+tl.fromTo("#ldr-pump1h", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[5] + 0.5);
+tl.fromTo("#ldr-pump2", { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.6, ease: "expo.out" }, S[5] + 0.4);
+tl.fromTo("#ldr-pump2h", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[5] + 0.9);
+tl.fromTo("#ldr-lbl-pump", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[5] + 0.6);
+tl.fromTo("#ldr-lbl-build", { opacity: 0, scale: 0.8, transformOrigin: "1300px 630px" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[5] + 1.2);
+
+// Step 7 — ATP synthase
+tl.fromTo("#ldr-atpase", { opacity: 0, scale: 0.8, transformOrigin: "1485px 458px" }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, S[6]);
+tl.fromTo("#ldr-lbl-atpase", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[6] + 0.3);
+tl.fromTo("#ldr-flow1", { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.7, ease: "expo.out" }, S[6] + 0.6);
+tl.fromTo("#ldr-flow1h", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[6] + 1.2);
+tl.fromTo("#ldr-lbl-atp", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, S[6] + 1.4);
+
+// Step 8 — light to PSI, NADP reduction
+tl.fromTo("#ldr-light1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[7]);
+tl.fromTo("#ldr-light1-line", { strokeDasharray: 160, strokeDashoffset: 160 }, { strokeDashoffset: 0, duration: 0.7, ease: "expo.out" }, S[7]);
+tl.fromTo("#ldr-light1-head", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[7] + 0.6);
+tl.fromTo("#ldr-lbl-light1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[7] + 0.4);
+tl.fromTo("#ldr-nadp-arrow", { strokeDasharray: 120, strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.7, ease: "expo.out" }, S[7] + 1.0);
+tl.fromTo("#ldr-nadp-head", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[7] + 1.6);
+tl.fromTo("#ldr-e3", { opacity: 0, y: 0 }, { opacity: 1, y: -90, duration: 1.6, ease: "power1.inOut" }, S[7] + 1.2);
+tl.fromTo("#ldr-lbl-nadp", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, S[7] + 2.0);
+
+// Step 9 — summary
+tl.fromTo("#ldr-lbl-atp2", { opacity: 0, scale: 0.8, transformOrigin: "1580px 650px" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[8]);
+tl.fromTo("#ldr-lbl-nadph2", { opacity: 0, scale: 0.8, transformOrigin: "1680px 650px" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[8] + 0.3);
+tl.fromTo("#ldr-sum-arrow", { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.7, ease: "expo.out" }, S[8] + 0.6);
+tl.fromTo("#ldr-sum-head", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "expo.out" }, S[8] + 1.2);
+tl.fromTo("#ldr-lbl-calvin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[8] + 1.0);
+tl.fromTo("#ldr-lbl-calvin2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[8] + 1.2);
+
+  // ── end ──
+  tl.set({}, {}, 99);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

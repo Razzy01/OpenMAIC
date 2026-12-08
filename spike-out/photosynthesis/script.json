@@ -1,0 +1,70 @@
+{
+  "title": "The Light-Dependent Reaction on the Thylakoid Membrane",
+  "idea": "Light energy excites electrons in photosystem II, which are replaced by electrons from water; as they pass along the electron transport chain to photosystem I, protons build up in the thylakoid space and flow through ATP synthase to make ATP, while NADP is reduced at the end.",
+  "steps": [
+    {
+      "n": 1,
+      "say": "Inside the chloroplast, the light-dependent reaction happens on the thylakoid membrane, which is folded into stacks called grana.",
+      "show": "A simple chloroplast outline with a stack of thylakoid discs (granum) inside; label 'chloroplast' and 'thylakoid membrane'.",
+      "start": 0.6,
+      "end": 10.4
+    },
+    {
+      "n": 2,
+      "say": "Embedded in the thylakoid membrane are photosystems, protein complexes containing chlorophyll that absorb light energy.",
+      "show": "On the thylakoid membrane, draw two protein complexes labelled 'photosystem II' and 'photosystem I', with small green chlorophyll shapes inside.",
+      "start": 10.4,
+      "end": 18.9
+    },
+    {
+      "n": 3,
+      "say": "Light strikes photosystem II, and the energy excites electrons in its chlorophyll, raising them to a higher energy level.",
+      "show": "A yellow arrow labelled 'light' hits photosystem II; an electron (small circle) jumps up from photosystem II with an upward arrow labelled 'excited electron'.",
+      "start": 18.9,
+      "end": 29.2
+    },
+    {
+      "n": 4,
+      "say": "The excited electron is passed along the electron transport chain, a series of carrier proteins in the membrane, losing energy at each step.",
+      "show": "A chain of carrier proteins between photosystem II and photosystem I; the electron moves along them with small arrows, and a label 'electron transport chain'.",
+      "start": 29.2,
+      "end": 41.2
+    },
+    {
+      "n": 5,
+      "say": "To replace the electron it lost, photosystem II splits water molecules in a process called photolysis, releasing electrons, protons and oxygen.",
+      "show": "Below photosystem II, show water molecules splitting: an arrow labelled 'photolysis' gives an electron to photosystem II, and releases 'H⁺' and 'O₂'.",
+      "start": 41.2,
+      "end": 52.3
+    },
+    {
+      "n": 6,
+      "say": "As electrons move along the chain, energy is used to pump protons from the stroma into the thylakoid space, building up a high concentration there.",
+      "show": "Arrows show H⁺ being pumped from outside the thylakoid (stroma) into the thylakoid space; label 'H⁺ build-up' inside the thylakoid space.",
+      "start": 52.3,
+      "end": 65.2
+    },
+    {
+      "n": 7,
+      "say": "The protons flow back out through ATP synthase, a channel protein, and this flow drives the synthesis of ATP from ADP and phosphate.",
+      "show": "A channel protein labelled 'ATP synthase' in the membrane; H⁺ arrows flow through it from inside to outside; label 'ADP + Pi → ATP'.",
+      "start": 65.2,
+      "end": 77.2
+    },
+    {
+      "n": 8,
+      "say": "Meanwhile, light also excites electrons in photosystem I, and these electrons, together with protons, reduce NADP to NADPH.",
+      "show": "Light arrow hits photosystem I; electron passes to NADP; label 'NADP + H⁺ + e⁻ → NADPH' near the stroma side.",
+      "start": 77.2,
+      "end": 87
+    },
+    {
+      "n": 9,
+      "say": "So the light-dependent reaction uses light energy to make ATP and NADPH, which will power the light-independent reaction.",
+      "show": "Summary labels on the diagram: 'ATP' and 'NADPH' produced, with an arrow pointing to 'light-independent reaction (Calvin cycle)'.",
+      "start": 87,
+      "end": 96.8
+    }
+  ],
+  "total": 99
+}

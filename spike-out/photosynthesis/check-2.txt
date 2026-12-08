@@ -1,0 +1,10 @@
+[error] content_overlap Two text blocks overlap and may render unreadable. (#ldr-lbl-mem) at 42.806s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#ldr-lbl-mem) at 42.972s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#ldr-lbl-etc) at 53.053s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#ldr-lbl-photo) at 53.715s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#ldr-lbl-psi) at 65.614s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#ldr-lbl-etc) at 66.771s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#ldr-lbl-light1) at 79.332s
+[warning] container_overflow Element extends outside a clipping layout container. (#ldr-world) at 5.5s
+[warning] canvas_overflow Text extends outside the composition canvas. (#ldr-lbl-nadp) at 82.5s
+[info] container_overflow Element extends outside a clipping layout container. (#ldr-world) at 93.5s

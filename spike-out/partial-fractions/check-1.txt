@@ -1,0 +1,10 @@
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-crossB-lbl) at 55.953s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-sub2-eq) at 64.134s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-sub1-eq) at 74.441s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-sub2-eq) at 83.603s
+[error] content_overlap Two text blocks overlap and may render unreadable. (#pf-final-eq) at 83.603s
+[error] contrast_aa_failure Contrast is 2.36:1; WCAG AA requires 3:1. (div > div > div > div > div:nth-of-type(1)) at 5.444s
+[error] contrast_aa_failure Contrast is 2.36:1; WCAG AA requires 3:1. (div > div > div > div > div:nth-of-type(1)) at 27.222s
+[error] contrast_aa_failure Contrast is 2.36:1; WCAG AA requires 3:1. (div > div > div > div > div:nth-of-type(1)) at 49s
+[error] contrast_aa_failure Contrast is 2.36:1; WCAG AA requires 3:1. (div > div > div > div > div:nth-of-type(1)) at 70.778s
+[error] contrast_aa_failure Contrast is 2.36:1; WCAG AA requires 3:1. (div > div > div > div > div:nth-of-type(1)) at 92.556s

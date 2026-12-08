@@ -1,0 +1,6 @@
+script: 9 steps, 99s
+round 1: check failed, 25 findings
+round 2: check failed, 10 findings
+round 3: check failed, 11 findings
+snapshots at 10.0,18.5,28.8,40.8,51.9,64.8,76.8,86.6,96.4
+time 104s

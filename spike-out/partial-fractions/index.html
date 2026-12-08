@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #FBF8F1; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBF8F1; }
+  #stage { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #022B42; }
+#stage { font-family: "Inter", sans-serif; }
+.pf-header { position: absolute; left: 96px; top: 54px; }
+.pf-topic { font-size: 24px; font-weight: 700; color: #0E8F7E; letter-spacing: 0.02em; }
+.pf-title { font-size: 44px; font-weight: 700; color: #022B42; margin-top: 6px; }
+.pf-label { font-size: 30px; font-weight: 700; fill: #022B42; }
+.pf-label-sm { font-size: 28px; font-weight: 700; fill: #022B42; }
+.pf-note { font-size: 30px; font-weight: 700; fill: #EE4623; }
+.pf-key { font-size: 34px; font-weight: 700; fill: #022B42; }
+.pf-soft { fill: #E3EEF2; }
+.pf-stroke-ink { stroke: #022B42; fill: none; }
+.pf-stroke-coral { stroke: #EE4623; fill: none; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="98" data-width="1920" data-height="1080">
+  <div id="stage">
+<div id="stage">
+  <div class="pf-header">
+    <div class="pf-topic">Partial Fractions</div>
+    <div class="pf-title" id="pf-title">Splitting a Rational Expression</div>
+  </div>
+
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+    <g id="pf-world">
+
+      <!-- Step 1: original fraction, left side -->
+      <g id="pf-orig">
+        <rect id="pf-orig-panel" x="120" y="300" width="560" height="360" rx="18" class="pf-soft" opacity="0.55"/>
+        <line id="pf-orig-bar" x1="200" y1="480" x2="600" y2="480" class="pf-stroke-ink" stroke-width="4"/>
+        <g id="pf-orig-num">
+          <text x="400" y="440" text-anchor="middle" class="pf-label" font-size="52">5x + 1</text>
+        </g>
+        <g id="pf-orig-den">
+          <text x="400" y="560" text-anchor="middle" class="pf-label" font-size="52">(x − 1)(x + 2)</text>
+        </g>
+        <text id="pf-orig-cap" x="400" y="700" text-anchor="middle" class="pf-label-sm" fill="#0E8F7E">rational expression</text>
+      </g>
+
+      <!-- equals sign -->
+      <text id="pf-eqsign" x="740" y="500" text-anchor="middle" class="pf-label" font-size="64">=</text>
+
+      <!-- Step 2: A/(x-1) + B/(x+2) -->
+      <g id="pf-split">
+        <g id="pf-fracA">
+          <text x="900" y="440" text-anchor="middle" class="pf-label" font-size="52">A</text>
+          <line x1="850" y1="470" x2="950" y2="470" class="pf-stroke-ink" stroke-width="4"/>
+          <text x="900" y="540" text-anchor="middle" class="pf-label" font-size="52">x − 1</text>
+        </g>
+        <text id="pf-plus1" x="1010" y="500" text-anchor="middle" class="pf-label" font-size="52">+</text>
+        <g id="pf-fracB">
+          <text x="1140" y="440" text-anchor="middle" class="pf-label" font-size="52">B</text>
+          <line x1="1090" y1="470" x2="1190" y2="470" class="pf-stroke-ink" stroke-width="4"/>
+          <text x="1140" y="540" text-anchor="middle" class="pf-label" font-size="52">x + 2</text>
+        </g>
+        <text id="pf-split-cap" x="1020" y="640" text-anchor="middle" class="pf-label-sm" fill="#0E8F7E">A, B are constants to find</text>
+      </g>
+
+      <!-- Step 3: cleared equation -->
+      <g id="pf-cleared">
+        <text id="pf-cleared-eq" x="960" y="800" text-anchor="middle" class="pf-label" font-size="52">5x + 1 = A(x + 2) + B(x − 1)</text>
+        <text id="pf-cleared-cap" x="960" y="860" text-anchor="middle" class="pf-label-sm" fill="#0E8F7E">multiply by (x − 1)(x + 2)</text>
+      </g>
+
+      <!-- Step 4: highlight + note -->
+      <g id="pf-allx">
+        <rect id="pf-allx-box" x="560" y="748" width="800" height="76" rx="12" class="pf-stroke-coral" stroke-width="4"/>
+        <text id="pf-allx-note" x="1520" y="800" text-anchor="start" class="pf-note">true for all x</text>
+      </g>
+
+      <!-- Step 5: substitute x = 1 -->
+      <g id="pf-sub1">
+        <text id="pf-sub1-eq" x="960" y="940" text-anchor="middle" class="pf-label" font-size="48">x = 1 :  6 = 3A</text>
+        <line id="pf-crossB" x1="1180" y1="770" x2="1290" y2="770" class="pf-stroke-coral" stroke-width="4"/>
+        <text id="pf-crossB-lbl" x="1235" y="700" text-anchor="middle" class="pf-label-sm" fill="#EE4623">B term = 0</text>
+      </g>
+
+      <!-- Step 6: A = 2, substitute x = -2 -->
+      <g id="pf-sub2">
+        <text id="pf-Aval" x="900" y="380" text-anchor="middle" class="pf-label" font-size="44" fill="#EE4623">A = 2</text>
+        <text id="pf-sub2-eq" x="960" y="1000" text-anchor="middle" class="pf-label" font-size="48">x = −2 :  −9 = −3B</text>
+        <line id="pf-crossA" x1="1120" y1="770" x2="1230" y2="770" class="pf-stroke-coral" stroke-width="4"/>
+        <text id="pf-crossA-lbl" x="1175" y="700" text-anchor="middle" class="pf-label-sm" fill="#EE4623">A term = 0</text>
+      </g>
+
+      <!-- Step 7: B = 3, final identity -->
+      <g id="pf-final">
+        <text id="pf-Bval" x="1140" y="380" text-anchor="middle" class="pf-label" font-size="44" fill="#EE4623">B = 3</text>
+        <text id="pf-final-eq" x="960" y="1000" text-anchor="middle" class="pf-label" font-size="44">(5x + 1)/((x − 1)(x + 2)) = 2/(x − 1) + 3/(x + 2)</text>
+      </g>
+
+      <!-- Step 8: boxed answer -->
+      <g id="pf-answer">
+        <rect id="pf-answer-box" x="700" y="880" width="520" height="110" rx="14" class="pf-stroke-coral" stroke-width="4"/>
+        <text id="pf-answer-eq" x="960" y="950" text-anchor="middle" class="pf-label" font-size="48">2/(x − 1) + 3/(x + 2)</text>
+      </g>
+
+      <!-- Step 9: key idea -->
+      <g id="pf-keyidea">
+        <text id="pf-key-text" x="960" y="1010" text-anchor="middle" class="pf-key">Split into partial fractions by solving for constants.</text>
+      </g>
+
+    </g>
+  </svg>
+</div>
+
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { throwOnError: false, displayMode: false });
+  });
+  const tl = gsap.timeline({ paused: true });
+  const S = [0.6,10,23.3,33.1,43.8,54.5,63.5,73.8,83.2];
+  S.forEach(function (t, i) { tl.addLabel('step-' + (i + 1), t); });
+  // ── model-written tweens ──
+// Step 1 — original fraction (visible from 0)
+tl.fromTo("#pf-orig-panel", { opacity: 0 }, { opacity: 0.55, duration: 0.6, ease: "expo.out" }, S[0] + 0.0);
+tl.fromTo("#pf-orig-bar", { strokeDashoffset: 400, strokeDasharray: 400 }, { strokeDashoffset: 0, duration: 0.8, ease: "expo.out" }, S[0] + 0.2);
+tl.fromTo("#pf-orig-num", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[0] + 0.3);
+tl.fromTo("#pf-orig-den", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[0] + 0.5);
+tl.fromTo("#pf-orig-cap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[0] + 0.9);
+
+// Step 2 — equals sign and split fractions
+tl.fromTo("#pf-eqsign", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, S[1] + 0.0);
+tl.fromTo("#pf-fracA", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, S[1] + 0.3);
+tl.fromTo("#pf-plus1", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "expo.out" }, S[1] + 0.7);
+tl.fromTo("#pf-fracB", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, S[1] + 0.9);
+tl.fromTo("#pf-split-cap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[1] + 1.2);
+
+// Step 3 — cleared equation
+tl.fromTo("#pf-cleared-eq", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, S[2] + 0.2);
+tl.fromTo("#pf-cleared-cap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[2] + 0.8);
+tl.to("#pf-split", { opacity: 0.45, duration: 0.6, ease: "power2.inOut" }, S[2] + 0.2);
+
+// Step 4 — highlight "true for all x"
+tl.fromTo("#pf-allx-box", { opacity: 0, scale: 0.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[3] + 0.2);
+tl.fromTo("#pf-allx-note", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, S[3] + 0.6);
+
+// Step 5 — substitute x = 1
+tl.fromTo("#pf-sub1-eq", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[4] + 0.2);
+tl.fromTo("#pf-crossB", { strokeDashoffset: 120, strokeDasharray: 120 }, { strokeDashoffset: 0, duration: 0.6, ease: "expo.out" }, S[4] + 0.8);
+tl.fromTo("#pf-crossB-lbl", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[4] + 1.1);
+
+// Step 6 — A = 2, substitute x = -2
+tl.fromTo("#pf-Aval", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[5] + 0.0);
+tl.fromTo("#pf-sub2-eq", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, S[5] + 0.6);
+tl.fromTo("#pf-crossA", { strokeDashoffset: 120, strokeDasharray: 120 }, { strokeDashoffset: 0, duration: 0.6, ease: "expo.out" }, S[5] + 1.1);
+tl.fromTo("#pf-crossA-lbl", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, S[5] + 1.4);
+
+// Step 7 — B = 3 and final identity
+tl.fromTo("#pf-Bval", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, S[6] + 0.0);
+tl.fromTo("#pf-final-eq", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, S[6] + 0.6);
+
+// Step 8 — boxed answer
+tl.fromTo("#pf-answer-box", { opacity: 0, scale: 0.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, S[7] + 0.2);
+tl.fromTo("#pf-answer-eq", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "expo.out" }, S[7] + 0.5);
+tl.to("#pf-cleared, #pf-allx, #pf-sub1, #pf-sub2, #pf-final", { opacity: 0.45, duration: 0.6, ease: "power2.inOut" }, S[7] + 0.2);
+
+// Step 9 — key idea at the bottom
+tl.fromTo("#pf-key-text", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, S[8] + 0.3);
+
+  // ── end ──
+  tl.set({}, {}, 98);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
