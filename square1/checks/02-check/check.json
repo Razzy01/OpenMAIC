@@ -1,5 +1,5 @@
 {
-  "ok": true,
+  "ok": false,
   "strict": false,
   "lint": {
     "ok": true,
@@ -10,10 +10,10 @@
       {
         "code": "composition_file_too_large",
         "severity": "warning",
-        "message": "This HTML composition file has 541 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "message": "This HTML composition file has 587 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
-        "sourceFile": "/tmp/visualise-TdRWf8/index.html",
+        "sourceFile": "/tmp/visualise-CACDB6/index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -29,7 +29,7 @@
         "message": "Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
-        "sourceFile": "/tmp/visualise-TdRWf8/index.html",
+        "sourceFile": "/tmp/visualise-CACDB6/index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -49,81 +49,86 @@
     "findings": []
   },
   "layout": {
-    "ok": true,
-    "errorCount": 0,
-    "warningCount": 1,
-    "infoCount": 1,
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 0,
+    "infoCount": 0,
     "findings": [
       {
         "code": "content_overlap",
-        "severity": "warning",
-        "time": 20.053,
-        "selector": "span.mclose",
+        "severity": "error",
+        "time": 100.748,
+        "selector": "#s4-graph-axes > text:nth-of-type(8)",
         "message": "Two text blocks overlap and may render unreadable.",
         "rect": {
-          "left": 1215.26,
-          "top": 136.24,
-          "right": 1241.49,
-          "bottom": 215.33,
-          "width": 26.23,
-          "height": 79.09
+          "left": 1166.41,
+          "top": 728.82,
+          "right": 1198.08,
+          "bottom": 758.07,
+          "width": 31.67,
+          "height": 29.26
         },
-        "containerSelector": "span.mbin",
-        "text": ")",
+        "containerSelector": "span.mord",
+        "text": "−4",
         "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 1215.26,
-          "y": 136.24,
-          "width": 26.23,
-          "height": 79.09
+          "x": 1166.41,
+          "y": 728.82,
+          "width": 31.67,
+          "height": 29.26
         },
-        "firstSeen": 20.053,
-        "lastSeen": 20.205,
-        "occurrences": 2
+        "firstSeen": 100.748,
+        "lastSeen": 140.765,
+        "occurrences": 175
       },
       {
         "code": "content_overlap",
-        "severity": "info",
-        "time": 20.205,
-        "selector": "span.mrel",
+        "severity": "error",
+        "time": 110.399,
+        "selector": "#s4-graph-axes > text:nth-of-type(14)",
         "message": "Two text blocks overlap and may render unreadable.",
         "rect": {
-          "left": 808.48,
-          "top": 140.48,
-          "right": 855.62,
-          "bottom": 211.59,
-          "width": 47.15,
-          "height": 71.11
+          "left": 1225.46,
+          "top": 148.6,
+          "right": 1242.35,
+          "bottom": 180.01,
+          "width": 16.89,
+          "height": 31.41
         },
         "containerSelector": "span.mopen",
-        "text": "=",
+        "text": "y",
         "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 808.48,
-          "y": 140.48,
-          "width": 47.15,
-          "height": 71.11
+          "x": 1225.46,
+          "y": 148.6,
+          "width": 16.89,
+          "height": 31.41
         },
-        "firstSeen": 20.205,
-        "lastSeen": 20.205,
-        "occurrences": 1
+        "firstSeen": 110.399,
+        "lastSeen": 140.765,
+        "occurrences": 133
       }
     ],
-    "duration": 91,
+    "duration": 141,
     "samples": [
-      7.9,
-      18.1,
-      26.1,
-      37.3,
-      46.7,
-      56.8,
-      68,
-      79.1,
-      88.9
+      10.9,
+      19.9,
+      29.7,
+      40.3,
+      49.3,
+      60.8,
+      70.6,
+      79.5,
+      90.7,
+      99.6,
+      108.5,
+      117,
+      126.4,
+      138.4
     ],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
@@ -148,14 +153,14 @@
     "findings": [],
     "enabled": true,
     "samples": [
-      7.9,
-      26.1,
-      46.7,
-      68,
-      88.9
+      10.9,
+      40.3,
+      70.6,
+      99.6,
+      138.4
     ],
-    "checked": 235,
-    "passed": 235
+    "checked": 173,
+    "passed": 173
   },
   "snapshots": {
     "enabled": false,

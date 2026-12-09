@@ -1,16 +1,10 @@
 [resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
-Model deepseek:deepseek-flash; image review on; thinking default; results in eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T10-13-26
+Model deepseek:deepseek-flash; image review on; thinking default; results in eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T10-21-57
 == completing-the-square
   script
   voice
   draw
   check round 1
-  check round 2
-  look round 1
-  done
-  script: 3 scenes, 9 steps, 91s, kind maths
-  check 1: 0 errors, 1 warnings (by scene: 0/1/0)
-  check 2: 0 errors, 0 warnings (by scene: 0/0/0)
-  after look 1: 0 errors, 0 warnings
-  0 errors, 0 warnings, 8 calls, 273s
-Tokens: 29944 input, 49716 output. Report: eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T10-13-26/report.md
+[2026-12-09T10:23:41.667Z] [WARN] [LLM Provider Fetch] LLM provider answered HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 0a658baa-146e-4434-a3cb-536a58567a34)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+  FAILED: Payment Required
+Tokens: 11692 input, 33637 output. Report: eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T10-21-57/report.md
