@@ -15,6 +15,8 @@
  *                          never goes on the command line
  *   EVAL_VISUALISE_BASE_URL an OpenAI-compatible address for the provider, e.g.
  *                          https://integrate.api.nvidia.com/v1 with openai:<model id>
+ *   EVAL_VISUALISE_MINUTES the job's time limit in minutes (default 15); free
+ *                          endpoints can be slow
  *   EVAL_VISUALISE_LOOK=0  skip the image review even when the model can see images
  *   EVAL_VISUALISE_THINKING=off  turn the model's thinking off (on: the model's default)
  *
@@ -29,7 +31,7 @@ import path from 'node:path';
 
 import { streamLLM } from '@/lib/ai/llm';
 import { createCliChecker, LOCAL_ASSETS } from '@/lib/visualise/video/cli-checker';
-import { generateVideo, type LookModel } from '@/lib/visualise/video/generate';
+import { DEFAULT_VIDEO_LIMITS, generateVideo, type LookModel } from '@/lib/visualise/video/generate';
 import { buildPage } from '@/lib/visualise/video/page';
 import { loadVisualiseSkill } from '@/lib/visualise/video/skill';
 import { resolveModel } from '@/lib/server/resolve-model';
@@ -57,6 +59,8 @@ async function main() {
   // Thinking spends output tokens before the blocks are written: leave room for both.
   const maxOutputTokens = thinkingOff ? 12_000 : 32_000;
   const canSee = Boolean(resolved.modelInfo?.capabilities?.vision) && process.env.EVAL_VISUALISE_LOOK !== '0';
+  const minutes = Number(process.env.EVAL_VISUALISE_MINUTES);
+  const limits = minutes > 0 ? { ...DEFAULT_VIDEO_LIMITS, timeMs: minutes * 60_000 } : DEFAULT_VIDEO_LIMITS;
   const runDir = createRunDir(OUTPUT_DIR, modelString);
   const skill = loadVisualiseSkill();
   const usage = { input: 0, output: 0 };
@@ -127,7 +131,7 @@ async function main() {
         lookModel: canSee ? lookModel : undefined,
         checker: createCliChecker({ keepIn: path.join(dir, 'checks') }),
         onProgress: (stage, detail) => console.log(`  ${stage}${detail ? ` ${detail}` : ''}`),
-      });
+      }, limits);
       const seconds = Math.round((Date.now() - started) / 1000);
       // A page that opens from this folder, and one frame at the end of every step.
       const localPage = buildPage(result.timed, result.drawn, {
