@@ -1,0 +1,9 @@
+[resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
+Model openai:z-ai/glm-5.3-flash; image review off; thinking default; results in eval/visualise-video/results/openai-z-ai-glm-5.3-flash/2026-12-09T14-55-43
+== completing-the-square
+  script
+[2026-12-09T15:00:45.327Z] [WARN] [LLM Provider Fetch] LLM provider answered HTTP 504: 
+  voice
+  draw
+  FAILED: The video job ran out of its time or model-call budget
+Tokens: 6636 input, 42868 output. Report: eval/visualise-video/results/openai-z-ai-glm-5.3-flash/2026-12-09T14-55-43/report.md
