@@ -84,7 +84,7 @@ export const boardSchema = z.object({
     .array(
       z.object({
         caption: z.string().trim().min(1).max(320).optional(),
-        do: z.array(z.string().trim()).max(6).default([]),
+        do: z.array(z.string().trim()).max(8).default([]),
       }),
     )
     .min(1)
@@ -223,7 +223,7 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
   const ids = [...board.rows.map((r) => r.id), ...[...parts.keys()].filter((id) => id !== 'axes')];
   const twice = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
   if (twice.length) problems.push(`ids must be different: ${twice.join(', ')} is used more than once`);
-  const reserved = ids.filter((id) => /^(pin|axes|rows|graph|c\d+)$/.test(id));
+  const reserved = ids.filter((id) => /^(pin|axes|rows|graph|cap\d+)$/.test(id));
   if (reserved.length) problems.push(`these ids are ours, choose others: ${reserved.join(', ')}`);
 
   // The maths reads; "from" names the pin or a row above.
@@ -407,7 +407,7 @@ export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: 
   if (board.graph) html.push(`<div class="bd-graph" id="${p}graph"></div>`);
   board.steps.forEach((step, i) => {
     const caption = step.caption ?? fallbackCaptions[i] ?? '';
-    if (caption) html.push(`<p class="cap" id="${p}c${i + 1}">${captionHtml(caption)}</p>`);
+    if (caption) html.push(`<p class="cap" id="${p}cap${i + 1}">${captionHtml(caption)}</p>`);
   });
 
   const js: string[] = [];
@@ -436,9 +436,9 @@ export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: 
     if (!timed) return;
     const start = timed.start;
     const end = timed.end;
-    if (html.some((h) => h.includes(`id="${p}c${i + 1}"`))) {
-      js.push(`appear('#${p}c${i + 1}', ${r1(start)}, 'rise');`);
-      if (i + 1 < scene.steps.length) js.push(`hide('#${p}c${i + 1}', ${r1(end - 0.4)});`);
+    if (html.some((h) => h.includes(`id="${p}cap${i + 1}"`))) {
+      js.push(`appear('#${p}cap${i + 1}', ${r1(start)}, 'rise');`);
+      if (i + 1 < scene.steps.length) js.push(`hide('#${p}cap${i + 1}', ${r1(end - 0.4)});`);
     }
     const actions = step.do.map(parseAction).filter((a): a is BoardAction => Boolean(a));
     const lengths = actions.map((a) => {

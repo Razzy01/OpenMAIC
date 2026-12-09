@@ -648,7 +648,7 @@ describe('maths board', () => {
     expect(parts.html).toContain('<div class="bd-pin" id="s2-pin"');
     expect(parts.html).toContain('<div class="bd-row" id="s2-r2" data-from="s2-r1"');
     // A step with no caption of its own shows what is said.
-    expect(parts.html).toContain(`<p class="cap" id="s2-c2">${scene2.steps[1].say}</p>`);
+    expect(parts.html).toContain(`<p class="cap" id="s2-cap2">${scene2.steps[1].say}</p>`);
     expect(parts.html).toContain('<span class="ctex" data-tex="\\teal{(x-1)}"></span> <b>zero</b>');
     expect(parts.js).toContain("write('#s2-r1'");
     expect(parts.js).toContain("strike('#s2-r1 .wk-b'");
