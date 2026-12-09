@@ -1,0 +1,22 @@
+[resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
+Model deepseek:deepseek-flash; image review on; thinking default; results in eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T09-19-40
+== partial-fractions
+  script
+  voice
+  draw
+  check round 1
+  check round 2
+  check round 3
+  look round 1
+  done
+  script: 6 scenes, 18 steps, 198s, kind maths
+  draw scene 6 attempt 1: steps.0.do: Too big: expected array to have <=6 items
+  draw scene 6 attempt 2: these ids are ours, choose others: c1, c2, c3
+  draw scene 6 attempt 3: steps.0.do: Too big: expected array to have <=6 items
+  check 1: 6 errors, 0 warnings (by scene: 0/0/0/0/1/5)
+  check 2: 2 errors, 0 warnings (by scene: 0/0/0/0/0/2)
+  check 3: 0 errors, 0 warnings (by scene: 0/0/0/0/0/0)
+  look scene 1: steps.2.do: Too big: expected array to have <=6 items
+  after look 1: 1 errors, 0 warnings
+  0 errors, 0 warnings, 18 calls, 779s
+Tokens: 73569 input, 150512 output. Report: eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T09-19-40/report.md
