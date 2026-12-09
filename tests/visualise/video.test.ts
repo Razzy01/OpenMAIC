@@ -593,15 +593,26 @@ describe('maths board', () => {
     expect(text).toMatch(/rows never written: r3/);
   });
 
-  it('catches broken LaTeX, rows that carry nothing down, and LaTeX loose in a caption', () => {
+  it('catches broken LaTeX, a "from" that names nothing, and LaTeX loose in a caption', () => {
     const bad = structuredClone(BOARD);
     bad.rows[1].tex = '6 = 3A + \\frac{1}{';
-    bad.rows[2].tex = '6 = 3A \\Rightarrow A = 2';
+    bad.rows[2].from = 'r9';
     bad.steps[0].caption = 'Put \\frac{1}{2} here';
     const text = problemsOf(bad).join('\n');
     expect(text).toMatch(/row r2: the LaTeX does not read/);
-    expect(text).toMatch(/row r3 comes from r2 but no tagged piece carries over/);
+    expect(text).toMatch(/row r3 has "from": "r9", which must be "pin" or a row above it/);
     expect(text).toMatch(/step 1 caption has LaTeX outside \$/);
+  });
+
+  it('writes a row plainly when nothing carries down, and lets a row come from the pin', () => {
+    const loose = structuredClone(BOARD);
+    loose.rows[2].tex = '6 = 3A \\Rightarrow A = 2';
+    loose.steps[2].do = ['write r3'];
+    expect(problemsOf(loose)).toEqual([]);
+    expect(compileBoard(loose, scene2).html).toContain('<div class="bd-row" id="s2-r3" data-tex');
+    const fromPin = structuredClone(BOARD);
+    fromPin.rows[0].from = 'pin';
+    expect(problemsOf(fromPin)).toEqual([]);
   });
 
   it('builds graphs one part at a time and checks every part is shown', () => {

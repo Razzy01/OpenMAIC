@@ -193,21 +193,34 @@ function drawGraph(sel, spec) {
   svg.push('</svg>');
   host.innerHTML = svg.join('');
 
-  // Notes are HTML so they can hold typeset maths; placed beside their point.
+  // Notes are HTML so they can hold typeset maths; placed beside their point,
+  // then moved down (or up) out of the way of a note placed before them.
+  var placed = [];
+  function overlaps(a, b) { return a.left < b.left + b.w + 8 && b.left < a.left + a.w + 8 && a.top < b.top + b.h + 6 && b.top < a.top + a.h + 6; }
   (spec.notes || []).forEach(function (o) {
     if (!o.id || !o.at) throw new Error('every note needs an id and at: [x, y]');
     var el = document.createElement('div');
     el.id = o.id;
     el.style.cssText = 'position:absolute;white-space:nowrap;color:' + color(o.color, ink) + ';font:600 30px Inter, sans-serif;';
-    if (o.tex) { el.style.fontSize = '40px'; katex.render(String(o.tex), el, { throwOnError: false, output: 'html' }); }
+    if (o.tex) {
+      el.style.fontSize = '40px';
+      var opts = typeof texOptions === 'function' ? texOptions() : { throwOnError: false, output: 'html' };
+      katex.render(String(o.tex), el, opts);
+    }
     else el.textContent = String(o.text || '');
     host.appendChild(el);
     var px = X(o.at[0]), py = Y(o.at[1]), w = el.offsetWidth, h = el.offsetHeight, gap = 18;
     var place = o.place || 'above-right';
     var left = place.indexOf('left') >= 0 ? px - w - gap : place.indexOf('right') >= 0 ? px + gap : px - w / 2;
     var top = place.indexOf('above') >= 0 ? py - h - gap : place.indexOf('below') >= 0 ? py + gap : py - h / 2;
-    el.style.left = Math.round(left) + 'px';
-    el.style.top = Math.round(top) + 'px';
+    var box = { left: left, top: top, w: w, h: h };
+    var down = place.indexOf('above') < 0;
+    for (var tries = 0; tries < 6 && placed.some(function (b) { return overlaps(box, b); }); tries++) {
+      box.top += (down ? 1 : -1) * (h * 0.6 + 6);
+    }
+    placed.push(box);
+    el.style.left = Math.round(box.left) + 'px';
+    el.style.top = Math.round(box.top) + 'px';
   });
 }
 `;

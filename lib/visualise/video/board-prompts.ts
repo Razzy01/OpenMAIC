@@ -17,9 +17,10 @@ const BOARD_CONTRACT = `THE BOARD (1920 x 1080, dark navy; we draw it):
 - A graph scene has "graph" instead of rows: the pin then sits top-left as the curve's equation, and the graph fills the right of the board.
 
 MATHS is LaTeX inside JSON strings, so every backslash is written twice: "\\\\frac{A}{x-1}".
-- Colour carries meaning, the same in every scene: \\\\teal{...} and \\\\yellow{...} mark the two things in the colour key of the brief, every time they appear (pin, rows, captions, graph notes). \\\\coral{...} only for what becomes zero, cancels, or is the value just found. Everything else stays white.
+- Colour carries meaning, the same in every scene: \\\\teal{...} and \\\\yellow{...} mark the two things in the colour key of the brief, every time they appear (pin, rows, captions, graph guides and notes). A colour belongs to one thing: colour that thing itself, never what it is multiplied by or sits next to, and give it the same colour in every row, caption and scene. \\\\coral{...} only for what becomes zero, cancels, or is the value just found. Everything else stays white.
+- Close every brace: each \\\\teal{, \\\\yellow{, \\\\coral{ and \\\\frac{..}{..} ends with its own } inside the same tag.
 - [[name:LaTeX]] tags a piece of a row or of the pin (name: letters and digits; tags never nest; a tag may hold \\\\teal{...}). Tag every piece a move points at. In a row with "from", tag the pieces that carry down from that row with the same names: they fly down into place, so the student sees where each one came from.
-- "from" names the row this one is worked from (usually the one above).
+- "from" (optional) names the row this one is worked from, or "pin". Give it only when tagged pieces carry down; a row with no carried piece is simply written.
 
 CAPTIONS: plain words; **word** shows in yellow; maths between $ signs, e.g. "For the $A$ term, $\\\\teal{(x-1)}$ cancels, leaving $\\\\yellow{(x+2)}$." One sentence, or two short ones (at most 26 words).
 

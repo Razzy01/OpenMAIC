@@ -190,6 +190,23 @@ function graphParts(graph: Graph | undefined) {
   return parts;
 }
 
+/**
+ * The line a row's tagged pieces fly down from: the row (or the pin) its
+ * "from" names, when they share at least one tag. Otherwise the row is just
+ * written, so a loose "from" never fails a board.
+ */
+function carriedFrom(board: Board, row: Board['rows'][number]): { id: string; tex: string } | undefined {
+  if (!row.from) return undefined;
+  const at = board.rows.indexOf(row);
+  const source =
+    row.from === 'pin'
+      ? board.pin !== undefined ? { id: 'pin', tex: board.pin } : undefined
+      : board.rows.slice(0, Math.max(0, at)).find((r) => r.id === row.from);
+  if (!source) return undefined;
+  const shared = texTags(row.tex).some((tag) => texTags(source.tex).includes(tag));
+  return shared ? { id: source.id, tex: source.tex } : undefined;
+}
+
 /** Everything wrong with a board, each written so the model can act on it. */
 export function boardProblems(board: Board, scene: TimedScene): string[] {
   const problems: string[] = [];
@@ -209,7 +226,7 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
   const reserved = ids.filter((id) => /^(pin|axes|rows|graph|c\d+)$/.test(id));
   if (reserved.length) problems.push(`these ids are ours, choose others: ${reserved.join(', ')}`);
 
-  // The maths reads, and each row that comes from another carries a piece of it.
+  // The maths reads; "from" names the pin or a row above.
   if (board.pin) {
     const p = texProblem(board.pin);
     if (p) problems.push(`pin: ${p}`);
@@ -218,16 +235,9 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
   board.rows.forEach((row, i) => {
     const p = texProblem(row.tex);
     if (p) problems.push(`row ${row.id}: ${p}`);
-    if (!row.from) return;
-    const source = board.rows.slice(0, i).find((r) => r.id === row.from);
-    if (!source) {
-      problems.push(`row ${row.id} has "from": "${row.from}", which must be a row above it`);
-      return;
-    }
-    if (!texTags(row.tex).some((tag) => texTags(source.tex).includes(tag))) {
-      problems.push(
-        `row ${row.id} comes from ${row.from} but no tagged piece carries over: tag what moves down with the same [[name:...]] in both rows`,
-      );
+    if (!row.from || row.from === 'pin') return;
+    if (!board.rows.slice(0, i).some((r) => r.id === row.from)) {
+      problems.push(`row ${row.id} has "from": "${row.from}", which must be "pin" or a row above it`);
     }
   });
   board.graph?.notes.forEach((n) => {
@@ -301,7 +311,10 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
         if (!row || piece) problems.push(`${at}: write takes a row id (the whole row)`);
         else if (written.has(target)) problems.push(`${at}: ${target} is written twice`);
         else {
-          if (row.from && !written.has(row.from)) problems.push(`${at}: ${target} comes from ${row.from}, so write ${row.from} first`);
+          const source = carriedFrom(board, row);
+          if (source && source.id !== 'pin' && !written.has(source.id)) {
+            problems.push(`${at}: ${target} comes from ${source.id}, so write ${source.id} first`);
+          }
           written.add(target);
         }
         continue;
@@ -332,7 +345,7 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
   for (const key of revealed) {
     const [rowId, piece] = key.split('.');
     const row = rows.get(rowId);
-    const source = row?.from ? rows.get(row.from) : undefined;
+    const source = row ? carriedFrom(board, row) : undefined;
     if (source && texTags(source.tex).includes(piece)) {
       problems.push(`${key} carries down from ${source.id}, so it arrives with the row; reveal only a new piece`);
     }
@@ -385,7 +398,8 @@ export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: 
   if (board.rows.length) {
     html.push(`<div class="bd-rows${board.pin ? '' : ' bd-rows-full'}" id="${p}rows">`);
     for (const row of board.rows) {
-      const from = row.from ? ` data-from="${p}${row.from}"` : '';
+      const source = carriedFrom(board, row);
+      const from = source ? ` data-from="${p}${source.id}"` : '';
       html.push(`  <div class="bd-row" id="${p}${row.id}"${from} data-tex="${escapeHtml(row.tex)}"></div>`);
     }
     html.push('</div>');
@@ -413,6 +427,10 @@ export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: 
   for (const a of later) js.push(`holdBack('#${p}${a.target} .wk-${a.piece}');`);
 
   const sel = (a: BoardAction) => `#${p}${a.target}${a.piece ? ` .wk-${a.piece}` : ''}`;
+  const carries = (id: string) => {
+    const row = rows.get(id);
+    return Boolean(row && carriedFrom(board, row));
+  };
   board.steps.forEach((step, i) => {
     const timed = scene.steps[i];
     if (!timed) return;
@@ -424,7 +442,7 @@ export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: 
     }
     const actions = step.do.map(parseAction).filter((a): a is BoardAction => Boolean(a));
     const lengths = actions.map((a) => {
-      if (a.verb === 'write') return rows.get(a.target)?.from ? LENGTH.transform : LENGTH.write;
+      if (a.verb === 'write') return carries(a.target) ? LENGTH.transform : LENGTH.write;
       if (a.verb === 'show') return LENGTH[parts.get(a.target) ?? 'note'];
       return LENGTH[a.verb];
     });
@@ -438,7 +456,7 @@ export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: 
       const s = `'${sel(a)}'`;
       switch (a.verb) {
         case 'write':
-          js.push(rows.get(a.target)?.from ? `transform(${s}, ${at});` : `write(${s}, ${at});`);
+          js.push(carries(a.target) ? `transform(${s}, ${at});` : `write(${s}, ${at});`);
           break;
         case 'reveal':
           js.push(`reveal(${s}, ${at});`);

@@ -74,7 +74,7 @@ export const DEFAULT_VIDEO_LIMITS: VideoLimits = {
   checkRounds: 3,
   lookRounds: 1,
   modelCalls: 30,
-  timeMs: 8 * 60_000,
+  timeMs: 15 * 60_000, // made in the background; thinking models need the room
 };
 
 export interface VideoResult {
