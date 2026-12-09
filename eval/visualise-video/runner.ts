@@ -13,6 +13,8 @@
  *                          provider is not configured in the model settings (e.g.
  *                          DEEPSEEK_API_KEY with --env-file=.env.local); the key itself
  *                          never goes on the command line
+ *   EVAL_VISUALISE_BASE_URL an OpenAI-compatible address for the provider, e.g.
+ *                          https://integrate.api.nvidia.com/v1 with openai:<model id>
  *   EVAL_VISUALISE_LOOK=0  skip the image review even when the model can see images
  *   EVAL_VISUALISE_THINKING=off  turn the model's thinking off (on: the model's default)
  *
@@ -44,7 +46,11 @@ async function main() {
   const modelString = process.env.EVAL_VISUALISE_MODEL;
   if (!modelString) throw new Error('Set EVAL_VISUALISE_MODEL, e.g. deepseek:deepseek-chat');
   const keyEnv = process.env.EVAL_VISUALISE_KEY_ENV;
-  const resolved = await resolveModel({ modelString, apiKey: keyEnv ? process.env[keyEnv] : undefined });
+  const resolved = await resolveModel({
+    modelString,
+    apiKey: keyEnv ? process.env[keyEnv] : undefined,
+    baseUrl: process.env.EVAL_VISUALISE_BASE_URL || undefined,
+  });
   const { model, serverManaged } = resolved;
   const thinkingOff = process.env.EVAL_VISUALISE_THINKING === 'off';
   const thinkingConfig = thinkingOff ? { enabled: false } : resolved.thinkingConfig;
