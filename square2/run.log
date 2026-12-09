@@ -1,0 +1,7 @@
+[resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
+Model deepseek:deepseek-flash; image review on; thinking default; results in eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T10-32-04
+== completing-the-square
+  script
+[2026-12-09T10:32:04.817Z] [WARN] [LLM Provider Fetch] LLM provider answered HTTP 402: {"error":{"message":"Insufficient Balance (request_id: 23663b14-e1a6-40e7-96a5-0f4d5f8dd460)","type":"insufficient_balance_error","param":null,"code":"insufficient_balance_error"}}
+  FAILED: Payment Required
+Tokens: 0 input, 0 output. Report: eval/visualise-video/results/deepseek-deepseek-flash/2026-12-09T10-32-04/report.md
