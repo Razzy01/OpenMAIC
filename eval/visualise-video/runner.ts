@@ -27,7 +27,7 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-import { callLLM } from '@/lib/ai/llm';
+import { streamLLM } from '@/lib/ai/llm';
 import { createCliChecker, LOCAL_ASSETS } from '@/lib/visualise/video/cli-checker';
 import { generateVideo, type LookModel } from '@/lib/visualise/video/generate';
 import { buildPage } from '@/lib/visualise/video/page';
@@ -65,19 +65,19 @@ async function main() {
     usage.output += u?.outputTokens ?? 0;
   };
 
+  // Replies are streamed: a long script or board can take minutes, and some
+  // gateways (NVIDIA's free endpoints) cut off a request that sends nothing for
+  // five minutes.
   const callModel = async (system: string, prompt: string) => {
-    const reply = await callLLM(
-      { model, system, prompt, maxOutputTokens },
-      'visualise',
-      undefined,
-      thinkingConfig,
-      { serverManaged },
-    );
-    count(reply.usage);
-    return reply.text;
+    const reply = streamLLM({ model, system, prompt, maxOutputTokens }, 'visualise', thinkingConfig, {
+      enabled: serverManaged,
+    });
+    const text = await reply.text;
+    count(await reply.totalUsage);
+    return text;
   };
   const lookModel: LookModel = async (system, prompt, images) => {
-    const reply = await callLLM(
+    const reply = streamLLM(
       {
         model,
         system,
@@ -93,12 +93,12 @@ async function main() {
         ],
       },
       'visualise',
-      undefined,
       thinkingConfig,
-      { serverManaged },
+      { enabled: serverManaged },
     );
-    count(reply.usage);
-    return reply.text;
+    const text = await reply.text;
+    count(await reply.totalUsage);
+    return text;
   };
 
   const require = createRequire(path.join(process.cwd(), 'package.json'));
