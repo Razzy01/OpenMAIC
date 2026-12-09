@@ -1,0 +1,160 @@
+{
+  "title": "Completing the Square: Turning Point",
+  "idea": "Completing the square rewrites x² + 6x + 5 as (x + 3)² − 4, so its lowest point is read directly as (−3, −4).",
+  "kind": "maths",
+  "colors": {
+    "teal": "the square (x + 3)²",
+    "yellow": "the constant balance (−9 + 5, then −4)"
+  },
+  "scenes": [
+    {
+      "title": "Start with the quadratic",
+      "picture": "A blank board with the equation x² + 6x + 5 centred in black; below it an empty working line.",
+      "steps": [
+        {
+          "say": "We start with the quadratic expression x squared plus six x plus five.",
+          "show": "Line 1 (given): x² + 6x + 5. The whole expression is new on the board."
+        },
+        {
+          "say": "Half of six is three, and three squared is nine; add and subtract nine to keep the value unchanged.",
+          "show": "Line 2: x² + 6x + 9 − 9 + 5, because half of 6 is 3 and 3² = 9. x² + 6x + 5 carries down; the new +9 and −9 are added in yellow, while 6x stays teal."
+        }
+      ]
+    },
+    {
+      "title": "Build the square",
+      "picture": "Zoom to the expression split as x² + 6x + 9 − 9 + 5; the three square-making terms x² + 6x + 9 are grouped in a teal bracket, and the constants −9 + 5 are grouped in yellow.",
+      "steps": [
+        {
+          "say": "The first three terms form the square x plus three all squared.",
+          "show": "Line 3: (x + 3)² − 9 + 5. x² + 6x + 9 is replaced by (x + 3)² in teal; −9 + 5 carries down in yellow."
+        },
+        {
+          "say": "Combine minus nine and plus five to get minus four, so the completed square is x plus three squared minus four.",
+          "show": "Line 4: (x + 3)² − 4. (x + 3)² carries down in teal; −9 + 5 combine to −4 in yellow."
+        },
+        {
+          "say": "For the graph y equals x plus three squared minus four, the squared part is never negative.",
+          "show": "Graph fact: y = (x + 3)² − 4, so (x + 3)² is always zero or positive. The completed square carries down; the inequality is new."
+        }
+      ]
+    },
+    {
+      "title": "Read the turning point",
+      "picture": "The completed square y = (x + 3)² − 4 is centred, with a coordinate pair (−3, −4) in a box to the right; space below for the check.",
+      "steps": [
+        {
+          "say": "It is smallest when x equals minus three, where it becomes zero; then y equals minus four.",
+          "show": "At x = −3: (x + 3)² = 0, so y = 0 − 4 = −4. x = −3 makes the teal square zero; −4 carries down."
+        },
+        {
+          "say": "So the turning point is at minus three, minus four, and because the square opens upwards, it is the lowest point.",
+          "show": "Turning point: (−3, −4), a minimum. The coordinates come from x = −3 and y = −4; minimum is new because the square opens upwards."
+        },
+        {
+          "say": "Check by expanding: x plus three squared is x squared plus six x plus nine, and subtracting four returns the original.",
+          "show": "Check: (x + 3)² − 4 = x² + 6x + 9 − 4 = x² + 6x + 5. Expand the teal square, keep the yellow −4, then combine 9 − 4."
+        },
+        {
+          "say": "Completing the square rewrites the quadratic so the turning point is read directly as minus three, minus four.",
+          "show": "Idea: y = (x + 3)² − 4 has turning point (−3, −4). The completed square and the turning point are shown together."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Start with the quadratic",
+        "picture": "A blank board with the equation x² + 6x + 5 centred in black; below it an empty working line.",
+        "start": 0,
+        "end": 18.5,
+        "steps": [
+          {
+            "n": 1,
+            "say": "We start with the quadratic expression x squared plus six x plus five.",
+            "show": "Line 1 (given): x² + 6x + 5. The whole expression is new on the board.",
+            "start": 0.6,
+            "end": 8.3
+          },
+          {
+            "n": 2,
+            "say": "Half of six is three, and three squared is nine; add and subtract nine to keep the value unchanged.",
+            "show": "Line 2: x² + 6x + 9 − 9 + 5, because half of 6 is 3 and 3² = 9. x² + 6x + 5 carries down; the new +9 and −9 are added in yellow, while 6x stays teal.",
+            "start": 8.3,
+            "end": 18.5
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Build the square",
+        "picture": "Zoom to the expression split as x² + 6x + 9 − 9 + 5; the three square-making terms x² + 6x + 9 are grouped in a teal bracket, and the constants −9 + 5 are grouped in yellow.",
+        "start": 18.5,
+        "end": 47.1,
+        "steps": [
+          {
+            "n": 3,
+            "say": "The first three terms form the square x plus three all squared.",
+            "show": "Line 3: (x + 3)² − 9 + 5. x² + 6x + 9 is replaced by (x + 3)² in teal; −9 + 5 carries down in yellow.",
+            "start": 19.3,
+            "end": 26.5
+          },
+          {
+            "n": 4,
+            "say": "Combine minus nine and plus five to get minus four, so the completed square is x plus three squared minus four.",
+            "show": "Line 4: (x + 3)² − 4. (x + 3)² carries down in teal; −9 + 5 combine to −4 in yellow.",
+            "start": 26.5,
+            "end": 37.7
+          },
+          {
+            "n": 5,
+            "say": "For the graph y equals x plus three squared minus four, the squared part is never negative.",
+            "show": "Graph fact: y = (x + 3)² − 4, so (x + 3)² is always zero or positive. The completed square carries down; the inequality is new.",
+            "start": 37.7,
+            "end": 47.1
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Read the turning point",
+        "picture": "The completed square y = (x + 3)² − 4 is centred, with a coordinate pair (−3, −4) in a box to the right; space below for the check.",
+        "start": 47.1,
+        "end": 90.8,
+        "steps": [
+          {
+            "n": 6,
+            "say": "It is smallest when x equals minus three, where it becomes zero; then y equals minus four.",
+            "show": "At x = −3: (x + 3)² = 0, so y = 0 − 4 = −4. x = −3 makes the teal square zero; −4 carries down.",
+            "start": 47.9,
+            "end": 57.2
+          },
+          {
+            "n": 7,
+            "say": "So the turning point is at minus three, minus four, and because the square opens upwards, it is the lowest point.",
+            "show": "Turning point: (−3, −4), a minimum. The coordinates come from x = −3 and y = −4; minimum is new because the square opens upwards.",
+            "start": 57.2,
+            "end": 68.4
+          },
+          {
+            "n": 8,
+            "say": "Check by expanding: x plus three squared is x squared plus six x plus nine, and subtracting four returns the original.",
+            "show": "Check: (x + 3)² − 4 = x² + 6x + 9 − 4 = x² + 6x + 5. Expand the teal square, keep the yellow −4, then combine 9 − 4.",
+            "start": 68.4,
+            "end": 79.5
+          },
+          {
+            "n": 9,
+            "say": "Completing the square rewrites the quadratic so the turning point is read directly as minus three, minus four.",
+            "show": "Idea: y = (x + 3)² − 4 has turning point (−3, −4). The completed square and the turning point are shown together.",
+            "start": 79.5,
+            "end": 89.3
+          }
+        ]
+      }
+    ],
+    "total": 91
+  }
+}

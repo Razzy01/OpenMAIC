@@ -1,0 +1,16 @@
+[
+  {
+    "severity": "info",
+    "code": "system_font_will_alias",
+    "message": "Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.",
+    "selector": "[data-composition-id]",
+    "time": 0,
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "raw": "{\"code\":\"system_font_will_alias\",\"severity\":\"info\",\"message\":\"Font family will be substituted at render time: 'times new roman' → EB Garamond. The renderer maps these to bundled fonts for cross-platform consistency. Use the target font name directly for consistent preview and render results.\",\"selector\":\"[data-composition-id]\",\"dataAttributes\":{},\"sourceFile\":\"/tmp/visualise-LZmG0w/index.html\",\"bbox\":{\"x\":0,\"y\":0,\"width\":0,\"height\":0},\"time\":0}"
+  }
+]
