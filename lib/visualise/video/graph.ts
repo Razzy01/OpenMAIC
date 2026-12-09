@@ -214,6 +214,10 @@ function drawGraph(sel, spec) {
     var left = place.indexOf('left') >= 0 ? px - w - gap : place.indexOf('right') >= 0 ? px + gap : px - w / 2;
     var top = place.indexOf('above') >= 0 ? py - h - gap : place.indexOf('below') >= 0 ? py + gap : py - h / 2;
     var box = { left: left, top: top, w: w, h: h };
+    // Keep the axis lines clear: a note that would sit across one moves to the side its point is on.
+    var yAxisInside = xr[0] < 0 && xr[1] > 0, xAxisInside = yr[0] < 0 && yr[1] > 0;
+    if (yAxisInside && box.left < ax + 6 && box.left + w > ax - 6) box.left = px >= ax ? ax + 12 : ax - w - 12;
+    if (xAxisInside && box.top < ay + 6 && box.top + h > ay - 6) box.top = py <= ay ? ay - h - 12 : ay + 12;
     var down = place.indexOf('above') < 0;
     for (var tries = 0; tries < 6 && placed.some(function (b) { return overlaps(box, b); }); tries++) {
       box.top += (down ? 1 : -1) * (h * 0.6 + 6);
