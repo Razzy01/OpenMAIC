@@ -61,6 +61,11 @@ The student must be able to follow every move without a pen in hand.
   becoming 0 before it is dropped.
 - **Check the answer** when it is quick: put the parts back together, or test one
   value.
+- **When the maths is about a curve, draw it.** If the topic mentions a graph,
+  curve, parabola, line, turning point, asymptote, gradient or where something
+  crosses an axis, the last scene builds that graph and marks on it what the
+  working found (the turning point, the crossings), even when the brief doesn't
+  ask for a graph. The working says where the point is; the graph shows why.
 - **A graph is built, not shown.** Axes first; then the lines it can't cross
   (asymptotes); then the key points one at a time with their values (crossings,
   turning points); and only then the curve is traced through them, with the
