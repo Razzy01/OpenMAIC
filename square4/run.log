@@ -1,0 +1,9 @@
+[resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
+Model openai:z-ai/glm-5.3-flash; image review off; thinking default; results in eval/visualise-video/results/openai-z-ai-glm-5.3-flash/2026-12-09T14-35-08
+== completing-the-square
+  script
+[2026-12-09T14:40:10.758Z] [WARN] [LLM Provider Fetch] LLM provider answered HTTP 504: 
+[2026-12-09T14:45:14.871Z] [WARN] [LLM Provider Fetch] LLM provider answered HTTP 504: 
+[2026-12-09T14:50:20.997Z] [WARN] [LLM Provider Fetch] LLM provider answered HTTP 504: 
+  FAILED: Failed after 3 attempts. Last error: Gateway Timeout
+Tokens: 0 input, 0 output. Report: eval/visualise-video/results/openai-z-ai-glm-5.3-flash/2026-12-09T14-35-08/report.md
