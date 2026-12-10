@@ -46,6 +46,12 @@ fi
 
 pnpm install
 
+# ffmpeg renders Visualise videos (hyperframes render); a rebuild would otherwise lose it.
+if ! command -v ffmpeg >/dev/null; then
+  sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg \
+    || echo "NOTE: could not install ffmpeg; video renders will fail until it is installed."
+fi
+
 if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
   echo
   echo "NOTE: DEEPSEEK_API_KEY is not set. Add it as a Codespaces secret"
