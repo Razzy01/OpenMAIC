@@ -1,0 +1,15 @@
+[2026-12-10T12:01:52.873Z] [ERROR] [ModelConfig] Deprecated provider settings detected: QWEN_API_KEY. Provider configuration comes from openmaic.yml or Model Settings. Migration: https://github.com/THU-MAIC/OpenMAIC/blob/main/packages/docs/content/docs/configuration.mdx#migrating-from-the-legacy-configuration
+[resolve-model] A request named its own model or key. This is deprecated: configure models in the model settings or openmaic.yml.
+Model qwen:qwen3.7-plus; image review on; thinking default; results in eval/visualise-video/results/qwen-qwen3.7-plus/2026-12-10T12-01-53
+== completing-the-square
+  script
+  voice
+  draw
+  check round 1
+  look round 1
+  done
+  script: 2 scenes, 8 steps, 96s, kind maths
+  check 1: 0 errors, 0 warnings (by scene: 0/0)
+  after look 1: 0 errors, 0 warnings
+  0 errors, 0 warnings, 5 calls, 471s
+Tokens: 28949 input, 33933 output. Report: eval/visualise-video/results/qwen-qwen3.7-plus/2026-12-10T12-01-53/report.md

@@ -1,0 +1,134 @@
+{
+  "title": "Completing the Square for Turning Points",
+  "idea": "Completing the square rewrites a quadratic into vertex form, revealing the coordinates of the turning point directly.",
+  "kind": "maths",
+  "colors": {
+    "teal": "the squared bracket (x + 3) squared",
+    "yellow": "the subtracted constant minus four"
+  },
+  "scenes": [
+    {
+      "title": "Completing the Square",
+      "picture": "A blank coordinate grid with axes labeled x and y. The equation is written at the top.",
+      "steps": [
+        {
+          "say": "To find the turning point, we rewrite the equation by completing the square. We start with x squared plus six x plus five.",
+          "show": "The equation y equals x squared plus six x plus five is written at the top. The x squared and six x terms are highlighted in teal."
+        },
+        {
+          "say": "We take half of the coefficient of x, which is six, giving us three. We put this inside a bracket with x.",
+          "show": "The six is halved to three. The expression open bracket x plus three close bracket squared is written in teal below the original equation."
+        },
+        {
+          "say": "Expanding x plus three squared gives x squared plus six x plus nine, but our original equation only has a constant of five.",
+          "show": "The expansion open bracket x plus three close bracket squared equals x squared plus six x plus nine is shown. The plus nine is highlighted in yellow."
+        },
+        {
+          "say": "To correct this, we subtract the extra four, so x squared plus six x plus five equals x plus three squared minus four.",
+          "show": "The final completed square form y equals open bracket x plus three close bracket squared minus four is written. The minus four is highlighted in yellow."
+        }
+      ]
+    },
+    {
+      "title": "The Turning Point",
+      "picture": "The completed parabola is drawn on the grid. The turning point is not yet marked.",
+      "steps": [
+        {
+          "say": "Let's look at the graph of y equals x squared plus six x plus five. It is a parabola opening upwards.",
+          "show": "The parabola y equals x squared plus six x plus five is drawn on the coordinate grid, passing through points like zero comma five and minus one comma zero."
+        },
+        {
+          "say": "From our completed square form, the turning point is the lowest point on the curve, which we know is at x equals minus three.",
+          "show": "A vertical dashed line is drawn at x equals minus three. The parabola is drawn passing through this line."
+        },
+        {
+          "say": "At x equals minus three, the value of y is minus four, which marks the vertex of the parabola.",
+          "show": "A horizontal dashed line is drawn at y equals minus four. The intersection of the two dashed lines is marked with a dot."
+        },
+        {
+          "say": "So the turning point of the parabola is the coordinates minus three, minus four, representing the minimum value of the function.",
+          "show": "The point open bracket minus three comma minus four close bracket is clearly labeled on the graph. The text Turning point minus three comma minus four appears next to it."
+        }
+      ]
+    }
+  ],
+  "timed": {
+    "scenes": [
+      {
+        "n": 1,
+        "title": "Completing the Square",
+        "picture": "A blank coordinate grid with axes labeled x and y. The equation is written at the top.",
+        "start": 0,
+        "end": 48.2,
+        "steps": [
+          {
+            "n": 1,
+            "say": "To find the turning point, we rewrite the equation by completing the square. We start with x squared plus six x plus five.",
+            "show": "The equation y equals x squared plus six x plus five is written at the top. The x squared and six x terms are highlighted in teal.",
+            "start": 0.6,
+            "end": 12.6
+          },
+          {
+            "n": 2,
+            "say": "We take half of the coefficient of x, which is six, giving us three. We put this inside a bracket with x.",
+            "show": "The six is halved to three. The expression open bracket x plus three close bracket squared is written in teal below the original equation.",
+            "start": 12.6,
+            "end": 24.2
+          },
+          {
+            "n": 3,
+            "say": "Expanding x plus three squared gives x squared plus six x plus nine, but our original equation only has a constant of five.",
+            "show": "The expansion open bracket x plus three close bracket squared equals x squared plus six x plus nine is shown. The plus nine is highlighted in yellow.",
+            "start": 24.2,
+            "end": 36.2
+          },
+          {
+            "n": 4,
+            "say": "To correct this, we subtract the extra four, so x squared plus six x plus five equals x plus three squared minus four.",
+            "show": "The final completed square form y equals open bracket x plus three close bracket squared minus four is written. The minus four is highlighted in yellow.",
+            "start": 36.2,
+            "end": 48.2
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "The Turning Point",
+        "picture": "The completed parabola is drawn on the grid. The turning point is not yet marked.",
+        "start": 48.2,
+        "end": 95.4,
+        "steps": [
+          {
+            "n": 5,
+            "say": "Let's look at the graph of y equals x squared plus six x plus five. It is a parabola opening upwards.",
+            "show": "The parabola y equals x squared plus six x plus five is drawn on the coordinate grid, passing through points like zero comma five and minus one comma zero.",
+            "start": 49,
+            "end": 60.1
+          },
+          {
+            "n": 6,
+            "say": "From our completed square form, the turning point is the lowest point on the curve, which we know is at x equals minus three.",
+            "show": "A vertical dashed line is drawn at x equals minus three. The parabola is drawn passing through this line.",
+            "start": 60.1,
+            "end": 72.5
+          },
+          {
+            "n": 7,
+            "say": "At x equals minus three, the value of y is minus four, which marks the vertex of the parabola.",
+            "show": "A horizontal dashed line is drawn at y equals minus four. The intersection of the two dashed lines is marked with a dot.",
+            "start": 72.5,
+            "end": 82.8
+          },
+          {
+            "n": 8,
+            "say": "So the turning point of the parabola is the coordinates minus three, minus four, representing the minimum value of the function.",
+            "show": "The point open bracket minus three comma minus four close bracket is clearly labeled on the graph. The text Turning point minus three comma minus four appears next to it.",
+            "start": 82.8,
+            "end": 93.9
+          }
+        ]
+      }
+    ],
+    "total": 96
+  }
+}
