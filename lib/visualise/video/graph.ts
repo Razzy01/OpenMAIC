@@ -102,6 +102,8 @@ function drawGraph(sel, spec) {
   var host = document.querySelector(sel);
   if (!host) throw new Error('there is no element ' + sel + ' in the html');
   var id = host.id;
+  // Its labels sit on its own lines on purpose: the label audit skips graphs.
+  if (host.setAttribute) host.setAttribute('data-graph', '');
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   function range(r, name) {
     if (!r || r.length !== 2 || !(Number(r[0]) < Number(r[1]))) throw new Error(name + ' must be [smallest, largest]');

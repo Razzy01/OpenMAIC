@@ -11,7 +11,7 @@ import { compileExpression, EXPR_JS, GRAPH_JS } from '@/lib/visualise/video/grap
 import { BOARD_PALETTE, buildPage, CLASSROOM_ASSETS, PALETTE, type SceneParts } from '@/lib/visualise/video/page';
 import { newLines, timeScript, validateScript, type VideoScript } from '@/lib/visualise/video/script';
 import { parseVisualiseSkill } from '@/lib/visualise/video/skill';
-import { staticProblems, syntaxProblem } from '@/lib/visualise/video/static-check';
+import { prefixIds, staticProblems, syntaxProblem } from '@/lib/visualise/video/static-check';
 import { prepTex, texMacros, texTags } from '@/lib/visualise/video/work';
 
 const SKILL = parseVisualiseSkill(readFileSync(path.join(process.cwd(), 'skills/visualise/SKILL.md'), 'utf8'));
@@ -453,6 +453,58 @@ describe('frame and layout checks', () => {
     expect(findings[0].severity).toBe('error');
     expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(/s2-product-left/);
     expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([]);
+  });
+
+  it('reports a label lying on a line as an error at its moment, for its scene', () => {
+    const findings = parseFindings(
+      JSON.stringify({
+        runtime: {
+          findings: [
+            {
+              code: 'console_warning',
+              severity: 'warning',
+              selector: '[data-composition-id]',
+              message: 'label_overlap at 48s: the label "Shaft" (#s2-label-shaft) lies across the polyline #s2-arrow around x 1052, y 504. Move the label.',
+            },
+          ],
+        },
+      }),
+    );
+    expect(findings[0]).toMatchObject({ code: 'label_overlap', severity: 'error', time: 48 });
+    expect(findings[0].message).toMatch(/^the label "Shaft"/);
+    expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(/label_overlap: the label "Shaft"/);
+    expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([]);
+  });
+
+  it('runs the label audit only in check builds, and skips graphs', () => {
+    const plain = buildPage(timed, [scene(1), scene(2)], { topic: 'Motor', assets: CLASSROOM_ASSETS });
+    expect(plain).not.toContain('labelAudit');
+    const checked = buildPage(timed, [scene(1), scene(2)], {
+      topic: 'Motor',
+      assets: CLASSROOM_ASSETS,
+      audit: [{ t: 2, n: 1 }],
+    });
+    const inline = checked.match(/<script>\n([\s\S]*?)<\/script>/)![1];
+    expect(inline).toContain('labelAudit([{"t":2,"n":1}]);');
+    expect(inline).toContain("closest('[data-graph]')");
+    expect(() => new Script(inline)).not.toThrow();
+  });
+
+  it('gives ids the scene prefix they are missing, with every reference', () => {
+    const fixed = prefixIds(
+      {
+        css: '#coil { stroke: #fff; } #coil-b {}',
+        html: '<div id="s2"><svg><path id="coil" marker-end="url(#tip)"/><marker id="tip"/></svg><span id="s2-ok"></span></div>',
+        js: "appear('#coil', S[0]); draw('#s2 #coil', S[1]); document.getElementById('tip');",
+      },
+      2,
+    );
+    expect(fixed.html).toContain('id="s2-scene"');
+    expect(fixed.html).toContain('id="s2-coil"');
+    expect(fixed.html).toContain('url(#s2-tip)');
+    expect(fixed.html).toContain('id="s2-ok"');
+    expect(fixed.css).toBe('#s2-coil { stroke: #fff; } #coil-b {}');
+    expect(fixed.js).toBe("appear('#s2-coil', S[0]); draw('#s2-scene #s2-coil', S[1]); document.getElementById('s2-tip');");
   });
 
   it('builds a page with the graph helper inside', () => {

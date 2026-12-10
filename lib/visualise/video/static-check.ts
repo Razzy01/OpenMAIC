@@ -230,3 +230,32 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
   }
   return problems;
 }
+
+const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Gives every id the scene prefix it is missing (s2-), with every reference to it,
+ * so a scene is never redrawn just for a name. An id that is the bare prefix
+ * ("s2") becomes "s2-scene".
+ */
+export function prefixIds(parts: SceneParts, n: number): SceneParts {
+  const prefix = `s${n}-`;
+  const ids = [...new Set([...parts.html.matchAll(/\bid="([^"\s]+)"/g)].map((m) => m[1]))].filter(
+    // A name that reads as a colour (#fff) is left for the check to report.
+    (id) => !id.startsWith(prefix) && !/^[0-9a-f]{3,8}$/i.test(id),
+  );
+  let { css, html, js } = parts;
+  for (const id of ids) {
+    const renamed = id === `s${n}` ? `${prefix}scene` : `${prefix}${id}`;
+    const e = escapeRe(id);
+    html = html
+      .replace(new RegExp(`\\b(id|for|data-from)="${e}"`, 'g'), `$1="${renamed}"`)
+      .replace(new RegExp(`(href="|url\\(\\s*)#${e}(?![\\w-])`, 'g'), `$1#${renamed}`);
+    const selector = new RegExp(`#${e}(?![\\w-])`, 'g');
+    css = css.replace(selector, `#${renamed}`);
+    js = js
+      .replace(selector, `#${renamed}`)
+      .replace(new RegExp(`getElementById\\(\\s*(['"\`])${e}\\1\\s*\\)`, 'g'), `getElementById($1${renamed}$1)`);
+  }
+  return { css, html, js };
+}

@@ -71,7 +71,9 @@ Reply with the corrected JSON only.`;
 /** The contract with our skeleton. Kept in code: the page builder depends on it. */
 const DRAW_CONTRACT = `THE SCENE BOX: your scene is a <section> we already made, 1920 x 1080, absolutely positioned. Our skeleton draws the heading in the top-left (y 40..170) and fades scenes in and out; you draw nothing above y 190. Keep all your content inside x 100..1820, y 200..1000.
 
-IDS: every id and class you create starts with the scene prefix we give you (for example s2-membrane), so scenes never clash.
+IDS: every id and class you create starts with the scene prefix we give you (for example s2-membrane), so scenes never clash. The prefix alone is not an id: a wrapper is s2-scene, never s2.
+
+LABELS: a label never lies across a line, an outline or another label. Before writing coordinates, plan where each label goes: in clear space beside its part, or outside the drawing with a short leader line to it. Our check finds every label that touches a stroke.
 
 THE LOOK (Studyzi): ground ${PALETTE.ground}; ink ${PALETTE.ink} for text and outlines; teal ${PALETTE.teal} as the subject's main fill (never for text; teal text uses ${PALETTE.tealText}); focus colour ${PALETTE.coral} for the ONE thing in focus at each step (text or arrow; ${PALETTE.coralFill} for filled shapes); yellow ${PALETTE.yellow} for light or highlights; soft ${PALETTE.soft} for regions. Text that has passed out of focus turns ${PALETTE.dim}. Font "Inter" 400/700. Lines 3-4px.
 

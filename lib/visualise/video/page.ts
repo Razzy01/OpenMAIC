@@ -89,10 +89,133 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
+/**
+ * The label audit, for check builds only (never in a rendered video). HyperFrames'
+ * own layout check compares boxes; it can't see a label lying across a thin line,
+ * the commonest flaw in a drawn diagram. At each time given, it seeks the timeline,
+ * finds every visible label in the scene on screen, and warns (console.warn, which
+ * \`hyperframes check\` reports) when a label sits on a stroke or on another label.
+ */
+export const LABEL_AUDIT_JS = String.raw`
+function labelAudit(points) {
+  var root = document.getElementById('root').getBoundingClientRect();
+  var k = 1920 / (root.width || 1920);
+  function cx(v) { return Math.round((v - root.left) * k); }
+  function cy(v) { return Math.round((v - root.top) * k); }
+  function seen(el, section) {
+    var o = 1;
+    for (var e = el; e && e !== section.parentNode; e = e.parentNode) {
+      if (e.nodeType !== 1) continue;
+      var s = getComputedStyle(e);
+      if (s.display === 'none' || s.visibility === 'hidden') return 0;
+      o *= parseFloat(s.opacity);
+    }
+    return o;
+  }
+  function owner(el, section) {
+    for (var e = el; e && e !== section; e = e.parentNode) if (e.id) return e.id;
+    return '';
+  }
+  function words(t) { t = t.replace(/\s+/g, ' ').trim(); return t.length > 40 ? t.slice(0, 40) + '…' : t; }
+  function shrink(b) {
+    var dy = b.height * 0.22, dx = Math.min(6, b.width * 0.1);
+    return { left: b.left + dx, right: b.right - dx, top: b.top + dy, bottom: b.bottom - dy };
+  }
+  var told = {};
+  points.forEach(function (p) {
+    tl.seek(p.t, false);
+    var section = document.getElementById('scene-' + p.n);
+    if (!section) return;
+    var labels = [];
+    section.querySelectorAll('text').forEach(function (el) {
+      if (el.closest('[data-graph]') || !el.textContent.trim() || seen(el, section) < 0.15) return;
+      labels.push({ id: owner(el, section), text: words(el.textContent), box: el.getBoundingClientRect() });
+    });
+    section.querySelectorAll('[data-tex]').forEach(function (el) {
+      if (el.closest('[data-graph]') || seen(el, section) < 0.15) return;
+      var inner = el.querySelector('.katex') || el;
+      labels.push({ id: owner(el, section), text: words(el.getAttribute('data-tex')), box: inner.getBoundingClientRect() });
+    });
+    var walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+    var done = new Map();
+    for (var node = walker.nextNode(); node; node = walker.nextNode()) {
+      var el = node.parentNode;
+      if (!node.textContent.trim() || el.closest('svg') || el.closest('[data-tex]') || el.closest('[data-graph]')) continue;
+      if (seen(el, section) < 0.15) continue;
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var b = range.getBoundingClientRect();
+      if (!b.width || !b.height) continue;
+      var prev = done.get(el);
+      if (prev) {
+        prev.box = { left: Math.min(prev.box.left, b.left), right: Math.max(prev.box.right, b.right), top: Math.min(prev.box.top, b.top), bottom: Math.max(prev.box.bottom, b.bottom) };
+        prev.text = words(prev.text + ' ' + node.textContent);
+      } else {
+        var item = { id: owner(el, section), text: words(node.textContent), box: b };
+        done.set(el, item);
+        labels.push(item);
+      }
+    }
+    var strokes = [];
+    section.querySelectorAll('line, path, polyline, polygon, rect, circle, ellipse').forEach(function (el) {
+      if (el.closest('[data-graph]') || el.closest('defs') || el.closest('marker') || el.closest('clipPath')) return;
+      var s = getComputedStyle(el);
+      if (!s.stroke || s.stroke === 'none' || !(parseFloat(s.strokeWidth) > 0) || seen(el, section) < 0.15) return;
+      if (typeof el.getTotalLength !== 'function' || !el.getScreenCTM()) return;
+      strokes.push(el);
+    });
+    var warned = 0;
+    function warn(key, message) {
+      if (told[key] || warned >= 8) return;
+      told[key] = 1;
+      warned++;
+      console.warn('label_overlap at ' + p.t + 's: ' + message);
+    }
+    labels.forEach(function (a, i) {
+      var box = shrink(a.box);
+      if (box.right <= box.left || box.bottom <= box.top) return;
+      var name = '"' + a.text + '"' + (a.id ? ' (#' + a.id + ')' : '');
+      strokes.forEach(function (el) {
+        var len = el.getTotalLength(), ctm = el.getScreenCTM(), svg = el.ownerSVGElement;
+        if (!len || !svg) return;
+        var step = Math.max(3, len / 400), hits = 0, hx = 0, hy = 0;
+        for (var d = 0; d <= len; d += step) {
+          var q = el.getPointAtLength(d), pt = svg.createSVGPoint();
+          pt.x = q.x; pt.y = q.y;
+          pt = pt.matrixTransform(ctm);
+          if (pt.x > box.left && pt.x < box.right && pt.y > box.top && pt.y < box.bottom) { hits++; hx = pt.x; hy = pt.y; }
+        }
+        if (hits < 2) return;
+        var lineId = owner(el, section);
+        var what = lineId && lineId !== a.id ? 'the ' + el.tagName + ' #' + lineId : 'a ' + el.tagName + ' line';
+        warn(a.text + '|' + (lineId || el.tagName), 'the label ' + name + ' lies across ' + what + ' around x ' + cx(hx) + ', y ' + cy(hy) + '. Move the label into clear space next to its part (a short leader line can point to it), or move the line.');
+      });
+      labels.slice(i + 1).forEach(function (b) {
+        var other = shrink(b.box);
+        var w = Math.min(box.right, other.right) - Math.max(box.left, other.left);
+        var h = Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top);
+        if (w <= 0 || h <= 0) return;
+        var least = Math.min((box.right - box.left) * (box.bottom - box.top), (other.right - other.left) * (other.bottom - other.top));
+        if (w * h < 0.15 * least) return;
+        warn(a.text + '|' + b.text, 'the labels ' + name + ' and "' + b.text + '"' + (b.id ? ' (#' + b.id + ')' : '') + ' overlap around x ' + cx(Math.max(box.left, other.left)) + ', y ' + cy(Math.max(box.top, other.top)) + '. Move one into clear space.');
+      });
+    });
+  });
+  tl.seek(0, false);
+}
+`;
+
 export function buildPage(
   timed: TimedScript,
   drawn: SceneParts[],
-  options: { topic: string; language?: string; assets: PageAssets; theme?: PageTheme },
+  options: {
+    topic: string;
+    language?: string;
+    assets: PageAssets;
+    theme?: PageTheme;
+    /** Check builds only: run the label audit at these moments (the end of each step). */
+    audit?: { t: number; n: number }[];
+  },
 ): string {
   const { assets } = options;
   const board = options.theme === 'board';
@@ -245,7 +368,9 @@ ${sceneSwitches}
 ${sceneJs}
     tl.set({}, {}, ${timed.total});
     window.__timelines["main"] = tl;
+${options.audit?.length ? `    labelAudit(${JSON.stringify(options.audit)});` : ''}
   }
+${options.audit?.length ? LABEL_AUDIT_JS : ''}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
 </script>
 </body>

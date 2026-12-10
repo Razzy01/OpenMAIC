@@ -87,6 +87,15 @@ The student must be able to follow every move without a pen in hand.
   its step, then the picture holds still.
 - **Shapes read as what they are.** A membrane looks like a membrane, a protein
   like a protein.
+- **The picture is built as it is explained.** The opening picture holds only
+  what the first step needs; each step adds or changes the part it talks about (a
+  current dot travelling round the circuit, a force arrow growing from the wire,
+  the coil turning), so the student watches the whole thing assemble rather than
+  read labels on a finished drawing.
+- **Motion is drawn as it really happens.** A movement arrow follows the real
+  path: a coil turning on an axle that lies in the picture turns *over* (shown
+  end-on as a circle round the axle, or as an ellipse around it), never as an arc
+  swept across its top as if it spun flat on the page.
 - **Graphs are exact.** A graph is plotted from its formula or data with the
   ready-made graph, never sketched: the curve, the turning point and the crossings
   sit exactly where the maths puts them. The important points are marked and

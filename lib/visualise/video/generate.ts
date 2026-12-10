@@ -27,7 +27,7 @@ import {
 } from './prompts';
 import { timeScript, validateScript, type TimedScene, type TimedScript, type VideoScript } from './script';
 import type { VisualiseSkill } from './skill';
-import { staticProblems, syntaxProblem } from './static-check';
+import { prefixIds, staticProblems, syntaxProblem } from './static-check';
 
 export interface VideoChecker {
   /** Where pages built for this checker load KaTeX and GSAP from. */
@@ -144,7 +144,7 @@ function blocksFormat(skill: VisualiseSkill, script: VideoScript, timed: TimedSc
     read(reply, i) {
       let parts: SceneParts;
       try {
-        parts = parseBlocks(reply);
+        parts = prefixIds(parseBlocks(reply), timed.scenes[i].n);
       } catch (error) {
         const reason = error instanceof Error ? error.message : String(error);
         return { problems: [`${reason} (reply of ${reply.length} characters); reply with exactly the three fenced blocks`] };
@@ -274,12 +274,15 @@ export async function generateVideo(
   const sources = drawings.map((d) => d.source);
 
   // 4. Check, send each scene only its own problems, keep the best version.
-  const page = (parts: SceneParts[], assets: PageAssets) =>
-    buildPage(timed, parts, { topic: script!.title, language: request.language, assets, theme: format.theme });
+  const page = (parts: SceneParts[], assets: PageAssets, audit?: { t: number; n: number }[]) =>
+    buildPage(timed, parts, { topic: script!.title, language: request.language, assets, theme: format.theme, audit });
   // HyperFrames' findings plus frames that went blank, both at every step end.
   const times = stepEnds(timed);
+  // Drawn diagrams also get the label audit (the board lays out its own labels).
+  const scenesAt = timed.scenes.flatMap((scene) => scene.steps.map(() => scene.n));
+  const audit = format.theme === 'paper' ? times.map((t, i) => ({ t, n: scenesAt[i] })) : undefined;
   const inspect = async (parts: SceneParts[]) => {
-    const html = page(parts, deps.checker.assets);
+    const html = page(parts, deps.checker.assets, audit);
     const [findings, shares] = await Promise.all([
       deps.checker.check(html, times),
       deps.checker.frames?.(html, times).catch((error: unknown) => {
