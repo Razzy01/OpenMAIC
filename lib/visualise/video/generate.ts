@@ -6,7 +6,7 @@
  * the local CLI or the render service, and tests can drive it with canned
  * replies.
  */
-import type { CallModel } from '../generate';
+import type { CallModel, CallOptions } from '../generate';
 import { VisualiseGenerationError } from '../generate';
 import { extractJson } from '../validate';
 import { boardProblems, compileBoard, parseBoard } from './board';
@@ -41,7 +41,12 @@ export interface VideoChecker {
 }
 
 /** A model call with images, for models that can see them. */
-export type LookModel = (system: string, prompt: string, images: Uint8Array[]) => Promise<string>;
+export type LookModel = (
+  system: string,
+  prompt: string,
+  images: Uint8Array[],
+  options?: CallOptions,
+) => Promise<string>;
 
 export type VideoStage = 'script' | 'voice' | 'draw' | 'check' | 'look' | 'done';
 
@@ -197,9 +202,19 @@ export async function generateVideo(
   const budget = new Budget(limits, deps.signal);
   const log: string[] = [];
   const progress = deps.onProgress ?? (() => {});
+  // A model that thinks too long can spend its whole reply thinking and answer
+  // nothing. Then ask again at once with little thinking, and keep it little for
+  // the rest of the job: the same model will do it again.
+  let lean = false;
+  const leanOptions = (): CallOptions | undefined => (lean ? { lessThinking: true } : undefined);
   const ask = async (system: string, prompt: string) => {
     budget.take();
-    return deps.callModel(system, prompt);
+    const reply = await deps.callModel(system, prompt, leanOptions());
+    if (reply.trim() || lean || !budget.open) return reply;
+    lean = true;
+    log.push('empty reply (the thinking used the whole reply): asking again with less thinking');
+    budget.take();
+    return deps.callModel(system, prompt, leanOptions());
   };
 
   // 1. Script, with its own repair loop.
@@ -342,6 +357,7 @@ export async function generateVideo(
             drawSystem,
             `${brief(i)}\n\nYour current answer:\n${lookedSources[i]}\n\n${format.look}`,
             images,
+            leanOptions(),
           );
           const { drawing, problems: found } = format.read(reply, i);
           if (!drawing) throw new Error(found.join('; '));

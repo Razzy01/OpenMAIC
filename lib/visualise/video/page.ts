@@ -171,6 +171,44 @@ function labelAudit(points) {
       warned++;
       console.warn('label_overlap at ' + p.t + 's: ' + message);
     }
+    // Flowing dots must run along something drawn (a wire, a vessel, a stem),
+    // never through empty space beside it.
+    section.querySelectorAll('[data-flow]').forEach(function (host) {
+      var dot = host.querySelector('circle');
+      if (!dot || seen(dot, section) < 0.15 || !host.getScreenCTM()) return;
+      var pts;
+      try { pts = JSON.parse(host.getAttribute('data-flow')); } catch (e) { return; }
+      if (!pts || pts.length < 2) return;
+      var svg = host.ownerSVGElement || host, hctm = host.getScreenCTM();
+      var samples = 0, off = 0, ox = 0, oy = 0;
+      for (var i = 1; i < pts.length; i++) {
+        var ax = pts[i - 1][0], ay = pts[i - 1][1], bx = pts[i][0], by = pts[i][1];
+        var n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / 14));
+        for (var j = 0; j < n; j++) {
+          var sp = svg.createSVGPoint();
+          sp.x = ax + (bx - ax) * j / n; sp.y = ay + (by - ay) * j / n;
+          sp = sp.matrixTransform(hctm);
+          samples++;
+          var near = strokes.some(function (el) {
+            if (typeof el.isPointInStroke !== 'function') return false;
+            var inv = el.getScreenCTM().inverse();
+            return [[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].some(function (d) {
+              var q = svg.createSVGPoint();
+              q.x = sp.x + d[0]; q.y = sp.y + d[1];
+              return el.isPointInStroke(q.matrixTransform(inv));
+            });
+          });
+          if (!near) { if (!off) { ox = sp.x; oy = sp.y; } off++; }
+        }
+      }
+      if (samples && off / samples > 0.2) {
+        var flowId = host.id ? '#' + host.id : 'a flow';
+        if (told['flow|' + flowId] || warned >= 8) return;
+        told['flow|' + flowId] = 1;
+        warned++;
+        console.warn('flow_off_path at ' + p.t + 's: the dots of ' + flowId + ' run where nothing is drawn for ' + Math.round(100 * off / samples) + '% of their path, first around x ' + cx(ox) + ', y ' + cy(oy) + '. Give flow() the points of the wire or vessel it follows, exactly on that line.');
+      }
+    });
     labels.forEach(function (a, i) {
       var box = shrink(a.box);
       if (box.right <= box.left || box.bottom <= box.top) return;
@@ -340,7 +378,8 @@ ${WORK_SETUP_JS}
   function flow(sel, points, t, dur, color) {
     var host = document.querySelector(sel);
     if (!host || !points || points.length < 2) return;
-    host.setAttribute('data-flow', '');
+    // The path is kept on the group so the check can see where the dots run.
+    host.setAttribute('data-flow', JSON.stringify(points));
     var cum = [0];
     for (var i = 1; i < points.length; i++) {
       cum.push(cum[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));

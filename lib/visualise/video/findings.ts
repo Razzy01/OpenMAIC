@@ -61,9 +61,10 @@ export function parseFindings(raw: string): Finding[] {
       const severity = String(v.severity ?? v.level ?? 'error').toLowerCase();
       const time = Number(v.time ?? v.at);
       const hint = v.fixHint ?? v.fix;
-      // Our label audit speaks through console warnings: a label on a line is an error.
-      const audit = message.match(/^label_overlap at ([\d.]+)s: ([\s\S]*)$/);
-      const code = audit ? 'label_overlap' : String(v.code ?? v.rule ?? '');
+      // Our audit speaks through console warnings: a label on a line, or a flow
+      // running through empty space, is an error.
+      const audit = message.match(/^(label_overlap|flow_off_path) at ([\d.]+)s: ([\s\S]*)$/);
+      const code = audit ? audit[1] : String(v.code ?? v.rule ?? '');
       // An animation aimed at an element that isn't there: the part never shows.
       const missingTarget = /target .* not found/i.test(message);
       list.push({
@@ -71,10 +72,10 @@ export function parseFindings(raw: string): Finding[] {
           ? 'error'
           : RAISED[code] ?? (missingTarget || !(severity === 'warning' || severity === 'info') ? 'error' : severity),
         code,
-        message: audit ? audit[2] : message,
+        message: audit ? audit[3] : message,
         // The audit's message names the moment; the warning itself is logged at load.
         selector: audit ? undefined : typeof v.selector === 'string' ? v.selector : undefined,
-        time: audit ? Number(audit[1]) : Number.isFinite(time) ? time : undefined,
+        time: audit ? Number(audit[2]) : Number.isFinite(time) ? time : undefined,
         fixHint: typeof hint === 'string' ? hint : undefined,
         text: typeof v.text === 'string' ? v.text : undefined,
         box: readBox(v.bbox ?? v.rect),
@@ -139,6 +140,7 @@ export function sceneFindings(findings: Finding[], scene: TimedScene, parts: Sce
 
 export const FIX_HINTS = `How to fix:
 - label_overlap: a label lies across a line or another label at that moment. Move the label into clear space beside its part, never over a stroke; if space is tight, put it outside the drawing with a short leader line to the part, or dim/hide a label from an earlier step first.
+- flow_off_path: the moving dots of a flow() run through empty space. Give flow() the exact corner points of the wire, vessel or stem they travel along (the same coordinates as the drawn line), in order.
 - content_overlap: two blocks share the same spot at that moment (often an equation placed where an earlier one still shows). Move one to free space, or hide() the earlier one before the new one appears. For labels: move one of the two labels to free space (keep it next to its part, with a leader line), or dim/remove the label from an earlier step before the new one arrives. Never shrink text below 28px.
 - canvas_overflow / container_overflow: text runs off the canvas and is cut. Pull the element inside x 100..1820, y 200..1000, give a long equation data-maxw, or split it over two lines.
 - console_warning "GSAP target ... not found": a move names an element that doesn't exist (a typo, or a part never added to the html). Add the element or fix the name.

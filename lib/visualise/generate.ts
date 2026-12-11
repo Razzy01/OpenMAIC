@@ -14,7 +14,13 @@ import {
 import type { Storyboard } from './storyboard';
 import { extractJson, validateStoryboard } from './validate';
 
-export type CallModel = (system: string, prompt: string) => Promise<string>;
+/** Options for one model call. lessThinking: the model's thinking used up the
+ * whole reply last time, so think little (or not at all) and answer. */
+export interface CallOptions {
+  lessThinking?: boolean;
+}
+
+export type CallModel = (system: string, prompt: string, options?: CallOptions) => Promise<string>;
 
 export interface VisualisationResult {
   storyboard: Storyboard;

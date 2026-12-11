@@ -213,6 +213,35 @@ describe('generateVideo', () => {
     expect(result.modelCalls).toBe(5);
   });
 
+  it('asks again with less thinking when a reply comes back empty, and keeps it less', async () => {
+    const calls: { prompt: string; lean: boolean }[] = [];
+    let emptied = false;
+    const result = await generateVideo(
+      { topic: 'Partial fractions' },
+      {
+        skill: SKILL,
+        checker: fakeChecker([[]]),
+        callModel: async (_system, prompt, options) => {
+          calls.push({ prompt, lean: Boolean(options?.lessThinking) });
+          // The first scene's first answer is all thinking: nothing comes back.
+          if (prompt.includes('DRAW SCENE 1') && !emptied) {
+            emptied = true;
+            return '';
+          }
+          if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
+          if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
+          return JSON.stringify(DIAGRAM);
+        },
+      },
+      limits,
+    );
+    expect(result.errors).toBe(0);
+    const scene1 = calls.filter((c) => c.prompt.includes('DRAW SCENE 1'));
+    expect(scene1.map((c) => c.lean)).toEqual([false, true]);
+    expect(calls[0].lean).toBe(false);
+    expect(result.log.some((line) => line.startsWith('empty reply'))).toBe(true);
+  });
+
   it('never swaps in a fix with broken code, and keeps the best checked version', async () => {
     const checker = fakeChecker([[overlap], [overlap, overlap]]);
     const result = await generateVideo(
@@ -474,6 +503,25 @@ describe('frame and layout checks', () => {
     expect(findings[0].message).toMatch(/^the label "Shaft"/);
     expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(/label_overlap: the label "Shaft"/);
     expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([]);
+  });
+
+  it('reports flowing dots off their line as an error at its moment', () => {
+    const findings = parseFindings(
+      JSON.stringify({
+        runtime: {
+          findings: [
+            {
+              code: 'console_warning',
+              severity: 'warning',
+              selector: '[data-composition-id]',
+              message: 'flow_off_path at 22s: the dots of #s1-current run where nothing is drawn for 40% of their path.',
+            },
+          ],
+        },
+      }),
+    );
+    expect(findings[0]).toMatchObject({ code: 'flow_off_path', severity: 'error', time: 22 });
+    expect(findings[0].message).toMatch(/^the dots of #s1-current/);
   });
 
   it('runs the label audit only in check builds, and skips graphs', () => {

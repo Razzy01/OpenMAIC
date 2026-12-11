@@ -30,6 +30,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 
 import { streamLLM } from '@/lib/ai/llm';
+import type { CallOptions } from '@/lib/visualise/generate';
 import { createCliChecker, LOCAL_ASSETS } from '@/lib/visualise/video/cli-checker';
 import { DEFAULT_VIDEO_LIMITS, generateVideo, type LookModel } from '@/lib/visualise/video/generate';
 import { buildPage } from '@/lib/visualise/video/page';
@@ -72,20 +73,30 @@ async function main() {
   // Replies are streamed: a long script or board can take minutes, and some
   // gateways (NVIDIA's free endpoints) cut off a request that sends nothing for
   // five minutes.
-  const callModel = async (system: string, prompt: string) => {
-    const reply = streamLLM({ model, system, prompt, maxOutputTokens }, 'visualise', thinkingConfig, {
-      enabled: serverManaged,
-    });
+  // lessThinking: the model's thinking used up a whole reply; answer without it.
+  const callSettings = (options?: CallOptions) =>
+    options?.lessThinking
+      ? { thinking: { enabled: false }, maxOutputTokens: 12_000 }
+      : { thinking: thinkingConfig, maxOutputTokens };
+  const callModel = async (system: string, prompt: string, options?: CallOptions) => {
+    const settings = callSettings(options);
+    const reply = streamLLM(
+      { model, system, prompt, maxOutputTokens: settings.maxOutputTokens },
+      'visualise',
+      settings.thinking,
+      { enabled: serverManaged },
+    );
     const text = await reply.text;
     count(await reply.totalUsage);
     return text;
   };
-  const lookModel: LookModel = async (system, prompt, images) => {
+  const lookModel: LookModel = async (system, prompt, images, options) => {
+    const settings = callSettings(options);
     const reply = streamLLM(
       {
         model,
         system,
-        maxOutputTokens,
+        maxOutputTokens: settings.maxOutputTokens,
         messages: [
           {
             role: 'user',
@@ -97,7 +108,7 @@ async function main() {
         ],
       },
       'visualise',
-      thinkingConfig,
+      settings.thinking,
       { enabled: serverManaged },
     );
     const text = await reply.text;
