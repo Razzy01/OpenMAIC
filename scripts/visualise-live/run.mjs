@@ -66,7 +66,7 @@ const isVisual = (scene) =>
 
 async function playScene(page, label, seconds) {
   const overlayPlay = page.locator('div[class*="z-[102]"] div.pointer-events-auto').first();
-  if (await overlayPlay.isVisible().catch(() => false)) await overlayPlay.click();
+  if (await overlayPlay.isVisible().catch(() => false)) await overlayPlay.dispatchEvent('click');
   for (let s = 0; s <= seconds; s += 5) {
     await shot(page, `${label}-${String(s).padStart(3, '0')}s`);
     await sleep(5000);
