@@ -371,17 +371,31 @@ async function generateVisualiseContent(
 }
 
 /**
- * The teacher's lines of a Visualise video, in order, as speech actions: the
- * video's own script is the narration, so no model writes it a second time.
- * Empty when the config carries no steps.
+ * A Visualise scene's actions, step by step: a `widget_setState` that tells the
+ * page which stretch of its timeline to play (`{ visualise: { step, start, end } }`),
+ * then the teacher's line for it. The video's own script is the narration, so
+ * no model writes it a second time. Empty when the config carries no steps.
  */
-export function visualiseSpeechActions(widgetConfig: WidgetConfigBase | undefined): Action[] {
+export function visualiseActions(widgetConfig: WidgetConfigBase | undefined): Action[] {
   const steps = Array.isArray(widgetConfig?.steps) ? widgetConfig.steps : [];
-  return steps.flatMap((step): Action[] => {
-    const say = (step as { say?: unknown } | null)?.say;
-    return typeof say === 'string' && say.trim()
-      ? [{ id: `action_${nanoid(8)}`, type: 'speech', text: say.trim() }]
-      : [];
+  return steps.flatMap((raw, i): Action[] => {
+    const step = (raw ?? {}) as { say?: unknown; start?: unknown; end?: unknown; n?: unknown };
+    if (typeof step.say !== 'string' || !step.say.trim()) return [];
+    const timed = typeof step.start === 'number' && typeof step.end === 'number' && step.end > step.start;
+    return [
+      ...(timed
+        ? [
+            {
+              id: `action_${nanoid(8)}`,
+              type: 'widget_setState' as const,
+              state: {
+                visualise: { step: typeof step.n === 'number' ? step.n : i + 1, start: step.start, end: step.end },
+              },
+            },
+          ]
+        : []),
+      { id: `action_${nanoid(8)}`, type: 'speech' as const, text: step.say.trim() },
+    ];
   });
 }
 
@@ -1919,8 +1933,8 @@ export async function generateSceneActions(
   }
 
   if (outline.type === 'interactive' && 'html' in content && content.widgetType === 'visualise') {
-    const speech = visualiseSpeechActions(content.widgetConfig);
-    if (speech.length > 0) return speech;
+    const actions = visualiseActions(content.widgetConfig);
+    if (actions.length > 0) return actions;
   }
 
   if (outline.type === 'interactive' && 'html' in content) {

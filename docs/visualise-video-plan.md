@@ -156,6 +156,12 @@ and the render is repeatable.
 
 ## 7. Building it, in stages
 
+Progress (11 Dec 2026): stages 0–3 are built. Stage 2's pages run without a
+page CSP for now (refused instead if they could reach the network; see the
+render service README). Stage 3 is off unless `OPENMAIC_VISUALISE_ENABLED` is
+set and a render service is configured; with it off, a planned Visualise scene
+becomes a diagram.
+
 | Stage | What | Done when |
 |---|---|---|
 | 0. Test round 2 | Test script gets scenes, the maths board, clearer fix messages and (for image models) snapshot review. Rerun photosynthesis + partial fractions with DeepSeek | Clean last frames, or a clear list of what still fails |

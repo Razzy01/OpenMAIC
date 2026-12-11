@@ -14,7 +14,7 @@ export {
   generateWidgetContent,
   PBLGenerationError,
   resolveImageIds,
-  visualiseSpeechActions,
+  visualiseActions,
 } from './scene-generator.js';
 export type {
   SceneActionsOptions,

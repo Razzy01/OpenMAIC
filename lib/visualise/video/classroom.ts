@@ -15,6 +15,7 @@ import { getRenderServiceUrl } from '@/lib/server/render-service';
 
 import type { CallModel } from '../generate';
 import { generateVideo, type VideoChecker, type VideoResult } from './generate';
+import { classroomPage } from './classroom-page';
 import type { VideoRequest } from './prompts';
 import { renderServiceChecker } from './service-checker';
 import { loadVisualiseSkill } from './skill';
@@ -93,7 +94,7 @@ export function createClassroomVisualise(options: ClassroomVisualiseOptions): Vi
       if (result.errors > 0) {
         options.log?.warn(`Visualise "${outline.title}" kept with ${result.errors} checker error(s)`);
       }
-      return { html: result.html, widgetConfig: visualiseWidgetConfig(result) };
+      return { html: classroomPage(result.html), widgetConfig: visualiseWidgetConfig(result) };
     } catch (error) {
       options.log?.warn(
         `Visualise "${outline.title}" failed: ${error instanceof Error ? error.message : String(error)}`,

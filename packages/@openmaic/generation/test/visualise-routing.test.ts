@@ -6,7 +6,7 @@ import {
   buildOutlinePrompt,
   generateSceneActions,
   generateSceneContent,
-  visualiseSpeechActions,
+  visualiseActions,
 } from '@openmaic/generation';
 import type {
   AICallFn,
@@ -69,17 +69,20 @@ describe('visualise scenes', () => {
     expect(failures).toEqual(['prompt-unavailable', 'invalid-model-output']);
   });
 
-  test("the video's own lines become the scene's speech, with no model call", async () => {
+  test("each step plays its stretch of the video while the teacher says its line, with no model call", async () => {
     const actions = await generateSceneActions(
       visualiseOutline(),
       { html: PAGE, widgetType: 'visualise', widgetConfig: CONFIG },
       noModel,
     );
-    expect(actions.map((a) => [a.type, 'text' in a ? a.text : ''])).toEqual([
-      ['speech', 'Here is the coil.'],
-      ['speech', 'Current flows, and it turns.'],
+    expect(actions.map((a) => ('text' in a ? a.text : 'state' in a ? a.state : a.type))).toEqual([
+      { visualise: { step: 1, start: 0, end: 5 } },
+      'Here is the coil.',
+      { visualise: { step: 3, start: 6, end: 12 } },
+      'Current flows, and it turns.',
     ]);
-    expect(visualiseSpeechActions(undefined)).toEqual([]);
+    expect(actions.map((a) => a.type)).toEqual(['widget_setState', 'speech', 'widget_setState', 'speech']);
+    expect(visualiseActions(undefined)).toEqual([]);
   });
 
   test('a host that cannot make videos gets a diagram instead', () => {
