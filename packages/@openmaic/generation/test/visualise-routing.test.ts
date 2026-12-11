@@ -1,4 +1,5 @@
 import { describe, expect, test, vi } from 'vitest';
+import type { WidgetConfigBase } from '@openmaic/dsl';
 
 import {
   applyOutlineFallbacks,
@@ -32,7 +33,7 @@ function visualiseOutline(): SceneOutline {
 }
 
 const PAGE = '<!doctype html><html><body><div data-composition-id="main"></div></body></html>';
-const CONFIG = {
+const CONFIG: WidgetConfigBase = {
   type: 'visualise',
   duration: 12,
   steps: [
