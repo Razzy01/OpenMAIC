@@ -19,6 +19,8 @@
  *                          endpoints can be slow
  *   EVAL_VISUALISE_LOOK=0  skip the image review even when the model can see images
  *   EVAL_VISUALISE_THINKING=off  turn the model's thinking off (on: the model's default)
+ *   EVAL_VISUALISE_CHECKER=service  check on the render service at RENDER_SERVICE_URL
+ *                          (as production does) instead of the local CLI
  *
  * Usage:
  *   EVAL_VISUALISE_MODEL=<provider:model> pnpm eval:visualise-video [topic ...]
@@ -32,6 +34,7 @@ import path from 'node:path';
 import { streamLLM } from '@/lib/ai/llm';
 import type { CallOptions } from '@/lib/visualise/generate';
 import { createCliChecker, LOCAL_ASSETS } from '@/lib/visualise/video/cli-checker';
+import { renderServiceChecker } from '@/lib/visualise/video/service-checker';
 import { DEFAULT_VIDEO_LIMITS, generateVideo, type LookModel } from '@/lib/visualise/video/generate';
 import { buildPage } from '@/lib/visualise/video/page';
 import { loadVisualiseSkill } from '@/lib/visualise/video/skill';
@@ -116,6 +119,14 @@ async function main() {
     return text;
   };
 
+  // Production checks on the render service; development keeps every check's folder.
+  const checkerFor = (dir: string) => {
+    if (process.env.EVAL_VISUALISE_CHECKER !== 'service') return createCliChecker({ keepIn: path.join(dir, 'checks') });
+    const service = renderServiceChecker('visualise-eval');
+    if (!service) throw new Error('EVAL_VISUALISE_CHECKER=service needs RENDER_SERVICE_URL');
+    return service;
+  };
+
   const require = createRequire(path.join(process.cwd(), 'package.json'));
   const katexDist = path.dirname(require.resolve('katex/dist/katex.min.js'));
   const summary: string[] = [
@@ -140,7 +151,7 @@ async function main() {
         skill,
         callModel,
         lookModel: canSee ? lookModel : undefined,
-        checker: createCliChecker({ keepIn: path.join(dir, 'checks') }),
+        checker: checkerFor(dir),
         onProgress: (stage, detail) => console.log(`  ${stage}${detail ? ` ${detail}` : ''}`),
       }, limits);
       const seconds = Math.round((Date.now() - started) / 1000);

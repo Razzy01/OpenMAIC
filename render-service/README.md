@@ -23,6 +23,8 @@ poll, then download. Job ids are opaque.
 | `POST /owner-bound/render`                | multipart: `project` (the ZIP) + `fps`, `quality`, `format` fields → `202 { jobId }` |
 | `POST /preview`                           | JSON: persisted `scene`, stage context, and viewport → synchronous PNG               |
 | `POST /interactive-runtime-check`         | Same JSON envelope as preview, for one interactive scene → runtime errors            |
+| `POST /visualise/check`                   | JSON `{ version: 1, html, seconds }`: one generated Visualise page → `{ report }`    |
+| `POST /visualise/snapshot`                | Same JSON → `{ images }`, one base64 PNG per second asked for                        |
 | `GET /owner-bound/render/:jobId`          | status/progress plus actual capture, worker, profile, and runtime metrics            |
 | `GET /owner-bound/render/:jobId/download` | stream the MP4 (or `302` to a presigned URL) once `succeeded`                        |
 | `DELETE /owner-bound/render/:jobId`       | cancel a queued/running job                                                          |
@@ -30,6 +32,25 @@ poll, then download. Job ids are opaque.
 
 `status` is one of `queued | running | succeeded | failed | cancelled`;
 `progress` is `0..1`.
+
+### Visualise checks
+
+The app's explainer-video generator (Visualise) checks every page it draws
+before it is shown to a student: `POST /visualise/check` runs the pinned
+`hyperframes check --json` on the page (layout, motion, contrast and the page's
+own label and flow audits) at the moments given, and `POST /visualise/snapshot`
+returns still frames for an image model to review. They run the same CLI
+version as the app's development checks, so both report the same findings.
+
+The page is model-written and therefore untrusted. It gets the render CSP (no
+network, no forms), runs in a fresh scratch folder with only KaTeX and GSAP
+beside it, and the CLI runs with a minimal environment (`CI=1`, the browser
+path, nothing else from the service's environment). Admission is shared with
+`/preview` (`429` with the same reasons); execution has its own slots
+(`RENDER_VISUALISE_MAX_CONCURRENCY`, default 1), and a request waits for a slot
+within its deadline (`RENDER_VISUALISE_TIMEOUT_MS`, default 4 minutes) rather
+than failing at once. Bodies are capped by `RENDER_VISUALISE_MAX_JSON_BYTES`
+(default 4 MB). Like previews, they are unavailable in resource mode (`503`).
 
 ### Video job ownership
 

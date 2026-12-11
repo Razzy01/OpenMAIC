@@ -2,8 +2,8 @@
  * A VideoChecker that runs the HyperFrames CLI on this machine: each page is
  * written to a fresh temporary folder with KaTeX and GSAP copied beside it (no
  * network), then `hyperframes check` / `snapshot` run there. Used by the eval
- * runner and development; production moves these two calls to the render
- * service (stage 2) behind the same interface.
+ * runner and development; production runs the same two calls on the render
+ * service (service-checker.ts) behind the same interface.
  */
 import 'server-only';
 import { execFile } from 'node:child_process';
@@ -14,18 +14,14 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 import { parseFindings } from './findings';
-import { inkShare } from './frames';
 import type { VideoChecker } from './generate';
-import type { PageAssets } from './page';
+import { LOCAL_ASSETS } from './page';
+import { pngInkShare } from './png-ink';
+
+export { LOCAL_ASSETS };
 
 const run = promisify(execFile);
 const CLI_TIMEOUT_MS = 300_000;
-
-export const LOCAL_ASSETS: PageAssets = {
-  katexCss: 'assets/katex/katex.min.css',
-  katexJs: 'assets/katex/katex.min.js',
-  gsapJs: 'assets/gsap.min.js',
-};
 
 async function preparePage(html: string): Promise<string> {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'visualise-'));
@@ -113,10 +109,4 @@ export function createCliChecker(options: CliCheckerOptions = {}): VideoChecker 
       await finish(dir, label);
     }
   }
-}
-
-async function pngInkShare(png: Uint8Array): Promise<number> {
-  const { default: sharp } = await import('sharp');
-  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  return inkShare({ width: info.width, height: info.height, channels: info.channels, data });
 }

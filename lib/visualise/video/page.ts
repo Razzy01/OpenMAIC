@@ -75,6 +75,16 @@ export interface PageAssets {
   gsapJs: string;
 }
 
+/**
+ * Copies beside the page, in its own folder: how a check runs it, both with the
+ * CLI here (cli-checker) and on the render service (service-checker).
+ */
+export const LOCAL_ASSETS: PageAssets = {
+  katexCss: 'assets/katex/katex.min.css',
+  katexJs: 'assets/katex/katex.min.js',
+  gsapJs: 'assets/gsap.min.js',
+};
+
 /** The deployment-hosted copies (see scripts/sync-interactive-assets.mjs). */
 export const CLASSROOM_ASSETS: PageAssets = {
   katexCss: '/vendor/interactive/katex@0.16.38/dist/katex.min.css',
