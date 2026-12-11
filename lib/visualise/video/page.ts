@@ -373,7 +373,7 @@ ${WORK_SETUP_JS}
         last = cum[w];
       }
       frames.push({ attr: { cx: p0[0], cy: p0[1] }, duration: Math.max(0.001, (s0 - last) / speed), ease: 'none' });
-      var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      var dot = document.createElementNS(host.namespaceURI, 'circle');
       dot.setAttribute('r', '7');
       dot.setAttribute('cx', p0[0]);
       dot.setAttribute('cy', p0[1]);
