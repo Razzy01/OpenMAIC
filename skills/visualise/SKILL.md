@@ -92,10 +92,29 @@ The student must be able to follow every move without a pen in hand.
   current dot travelling round the circuit, a force arrow growing from the wire,
   the coil turning), so the student watches the whole thing assemble rather than
   read labels on a finished drawing.
-- **Motion is drawn as it really happens.** A movement arrow follows the real
-  path: a coil turning on an axle that lies in the picture turns *over* (shown
-  end-on as a circle round the axle, or as an ellipse around it), never as an arc
-  swept across its top as if it spun flat on the page.
+- **Motion is drawn as it really happens.** What moves in life moves on screen:
+  the coil actually turns (turn), the current streams round the whole circuit
+  (flow) and keeps flowing once it starts, blood keeps moving along the vessel.
+  A movement arrow follows the real path: a coil on an axle that lies in the
+  picture turns *over*, never as an arc swept across its top as if it spun flat
+  on the page.
+- **Depth gets a second view.** When something turns or moves into or out of
+  the page, add a small flat view beside the main picture that shows it plainly:
+  a motor's coil end-on (⊗ current into the page, ⊙ out of it), a cross-section
+  of a vessel, a plan of a lever.
+- **Every direction obeys its rule.** Before drawing an arrow for a force, a
+  current, a field, a flow or a movement, work out its direction from the rule
+  that decides it: Fleming's left-hand rule for a motor, the right-hand grip
+  rule round a wire, gravity always down, conventional current from + to −,
+  blood away from the heart in arteries, water from high to low water
+  potential, electrons from anode to cathode outside the cell. A wrong arrow
+  teaches the wrong physics, however good it looks.
+- **Show the rule when it is the lesson.** If the student must learn the rule
+  (Fleming's left-hand rule, the right-hand grip rule), draw it small beside the
+  picture and build it one part at a time (first finger: field; second finger:
+  current; thumb: motion) before the arrow it decides appears.
+- **Clear the path first.** Before a part turns or something flows, hide or
+  move the labels and arrows in the space it will sweep through.
 - **Graphs are exact.** A graph is plotted from its formula or data with the
   ready-made graph, never sketched: the curve, the turning point and the crossings
   sit exactly where the maths puts them. The important points are marked and

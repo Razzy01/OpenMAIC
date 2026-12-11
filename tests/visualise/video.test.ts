@@ -511,7 +511,9 @@ describe('frame and layout checks', () => {
     const html = buildPage(timed, [scene(1), scene(2)], { topic: 'Graphs', assets: CLASSROOM_ASSETS });
     const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
     expect(inline).toContain('function graph(sel, spec)');
-    expect(inline).toMatch(/camera, graph, write, transform, strike, mark, trace, pulse\);/);
+    expect(inline).toMatch(/camera, graph, write, transform, strike, mark, trace, pulse, turn, flow\);/);
+    expect(inline).toContain('function turn(sel, t, dur, by, about, how)');
+    expect(inline).toContain('function flow(sel, points, t, dur, color)');
     expect(() => new Script(inline)).not.toThrow();
   });
 });

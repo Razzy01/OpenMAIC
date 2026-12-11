@@ -83,7 +83,7 @@ export const CLASSROOM_ASSETS: PageAssets = {
 };
 
 /** The names the model's js may use; anything else is ours. */
-export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph', 'write', 'transform', 'strike', 'mark', 'trace', 'pulse'];
+export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph', 'write', 'transform', 'strike', 'mark', 'trace', 'pulse', 'turn', 'flow'];
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -118,7 +118,7 @@ function labelAudit(points) {
   }
   function words(t) { t = t.replace(/\s+/g, ' ').trim(); return t.length > 40 ? t.slice(0, 40) + '…' : t; }
   function shrink(b) {
-    var dy = b.height * 0.22, dx = Math.min(6, b.width * 0.1);
+    var dy = b.height * 0.12, dx = Math.min(6, b.width * 0.1);
     return { left: b.left + dx, right: b.right - dx, top: b.top + dy, bottom: b.bottom - dy };
   }
   var told = {};
@@ -158,7 +158,7 @@ function labelAudit(points) {
     }
     var strokes = [];
     section.querySelectorAll('line, path, polyline, polygon, rect, circle, ellipse').forEach(function (el) {
-      if (el.closest('[data-graph]') || el.closest('defs') || el.closest('marker') || el.closest('clipPath')) return;
+      if (el.closest('[data-graph]') || el.closest('[data-flow]') || el.closest('defs') || el.closest('marker') || el.closest('clipPath')) return;
       var s = getComputedStyle(el);
       if (!s.stroke || s.stroke === 'none' || !(parseFloat(s.strokeWidth) > 0) || seen(el, section) < 0.15) return;
       if (typeof el.getTotalLength !== 'function' || !el.getScreenCTM()) return;
@@ -185,7 +185,7 @@ function labelAudit(points) {
           pt = pt.matrixTransform(ctm);
           if (pt.x > box.left && pt.x < box.right && pt.y > box.top && pt.y < box.bottom) { hits++; hx = pt.x; hy = pt.y; }
         }
-        if (hits < 2) return;
+        if (!hits) return;
         var lineId = owner(el, section);
         var what = lineId && lineId !== a.id ? 'the ' + el.tagName + ' #' + lineId : 'a ' + el.tagName + ' line';
         warn(a.text + '|' + (lineId || el.tagName), 'the label ' + name + ' lies across ' + what + ' around x ' + cx(hx) + ', y ' + cy(hy) + '. Move the label into clear space next to its part (a short leader line can point to it), or move the line.');
@@ -325,6 +325,66 @@ ${WORK_SETUP_JS}
   function hide(sel, t) { tl.to(sel, { opacity: 0, duration: 0.4, ease: 'power3.in' }, t); }
   function camera(sel, t, to) {
     tl.to(sel, Object.assign({ duration: 1.2, ease: 'power2.inOut', transformOrigin: '0 0' }, to), t);
+  }
+  // A part turns about a point given in SVG coordinates (a coil on its axle, a
+  // lever on its pivot). Positive degrees turn clockwise as seen; turns in a row
+  // add up. 'steady' keeps an even speed, for a part that keeps spinning.
+  function turn(sel, t, dur, by, about, how) {
+    var c = about || [960, 540];
+    tl.to(sel, { rotation: '+=' + by, svgOrigin: c[0] + ' ' + c[1], duration: dur || 2,
+      ease: how === 'steady' ? 'none' : 'power1.inOut' }, t);
+  }
+  // A stream of dots moving along a path for dur seconds: current round a
+  // circuit, blood along a vessel, water up a stem. A path whose last point is
+  // its first is a loop. The dots are made here, inside the empty <g> sel.
+  function flow(sel, points, t, dur, color) {
+    var host = document.querySelector(sel);
+    if (!host || !points || points.length < 2) return;
+    host.setAttribute('data-flow', '');
+    var cum = [0];
+    for (var i = 1; i < points.length; i++) {
+      cum.push(cum[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+    }
+    var total = cum[cum.length - 1];
+    if (!total) return;
+    var speed = 150, loop = total / speed;
+    var count = Math.max(3, Math.min(40, Math.round(total / 70)));
+    var fill = COLORS[color] || color || COLORS.coral;
+    function at(s) {
+      var j = 1;
+      while (j < cum.length - 1 && cum[j] < s) j++;
+      var u = (s - cum[j - 1]) / ((cum[j] - cum[j - 1]) || 1);
+      return [points[j - 1][0] + (points[j][0] - points[j - 1][0]) * u, points[j - 1][1] + (points[j][1] - points[j - 1][1]) * u];
+    }
+    var repeat = Math.max(0, Math.ceil(dur / loop) - 1);
+    for (var k = 0; k < count; k++) {
+      var s0 = total * k / count, p0 = at(s0), frames = [], last = s0;
+      // From this dot's start to the end of the path, back to the start (a jump
+      // on an open path), then on to where it began: one loop.
+      for (var v = 1; v < points.length; v++) {
+        if (cum[v] <= s0) continue;
+        frames.push({ attr: { cx: points[v][0], cy: points[v][1] }, duration: (cum[v] - last) / speed, ease: 'none' });
+        last = cum[v];
+      }
+      frames.push({ attr: { cx: points[0][0], cy: points[0][1] }, duration: 0, ease: 'none' });
+      last = 0;
+      for (var w = 1; w < points.length && cum[w] < s0; w++) {
+        frames.push({ attr: { cx: points[w][0], cy: points[w][1] }, duration: (cum[w] - last) / speed, ease: 'none' });
+        last = cum[w];
+      }
+      frames.push({ attr: { cx: p0[0], cy: p0[1] }, duration: Math.max(0.001, (s0 - last) / speed), ease: 'none' });
+      var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('r', '7');
+      dot.setAttribute('cx', p0[0]);
+      dot.setAttribute('cy', p0[1]);
+      dot.setAttribute('fill', fill);
+      dot.setAttribute('stroke', COLORS.ground);
+      dot.setAttribute('stroke-width', '2');
+      host.appendChild(dot);
+      tl.fromTo(dot, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power1.out' }, t);
+      tl.to(dot, { keyframes: frames, repeat: repeat }, t);
+      tl.to(dot, { opacity: 0, duration: 0.4, ease: 'power1.in' }, t + dur - 0.4);
+    }
   }
 
   // Graphs: the model describes them, this code plots every point.

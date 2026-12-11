@@ -73,7 +73,9 @@ const DRAW_CONTRACT = `THE SCENE BOX: your scene is a <section> we already made,
 
 IDS: every id and class you create starts with the scene prefix we give you (for example s2-membrane), so scenes never clash. The prefix alone is not an id: a wrapper is s2-scene, never s2.
 
-LABELS: a label never lies across a line, an outline or another label. Before writing coordinates, plan where each label goes: in clear space beside its part, or outside the drawing with a short leader line to it. Our check finds every label that touches a stroke.
+LABELS: a label never lies across a line, an outline or another label. Before writing coordinates, plan where each label goes: in clear space beside its part, or outside the drawing with a short leader line to it. Our check finds every label that touches a stroke. A leader line starts a few pixels clear of its label's text, never inside it. Before a part moves (turns, flows), hide the labels that sit in its path.
+
+DIRECTIONS: every arrow that shows a direction (a force, a current, a field, a flow, a movement, a turn) follows the rule that decides it. Work each one out before writing its coordinates, in a js comment, for example: // Fleming's left-hand rule: field to the right, current into the page on the left side, so the force there is DOWN. When the student must learn that rule, show it small beside the picture, built one part at a time.
 
 THE LOOK (Studyzi): ground ${PALETTE.ground}; ink ${PALETTE.ink} for text and outlines; teal ${PALETTE.teal} as the subject's main fill (never for text; teal text uses ${PALETTE.tealText}); focus colour ${PALETTE.coral} for the ONE thing in focus at each step (text or arrow; ${PALETTE.coralFill} for filled shapes); yellow ${PALETTE.yellow} for light or highlights; soft ${PALETTE.soft} for regions. Text that has passed out of focus turns ${PALETTE.dim}. Font "Inter" 400/700. Lines 3-4px.
 
@@ -114,12 +116,14 @@ MOTION: you animate ONLY with these ready-made moves (they are built correctly f
 - dim(sel, t)                  an element already shown fades to half strength (its focus has passed).
 - focus(sel, t)                brings a dimmed element back to full strength.
 - hide(sel, t)                 removes an element already shown (to make room).
+- turn(sel, t, dur, by, about, how)  an SVG <g> (or shape) turns by \`by\` degrees about the point about = [x, y] in SVG coordinates: a coil on its axle, a lever on its pivot, a gear. Positive is clockwise as seen, negative anticlockwise; turns in a row add up. how = 'steady' for an even speed (a part that keeps spinning; chain turns of 180 to spin on). Put everything that turns with the part inside the <g>; what keeps its own direction (a field, a force that always points up) stays outside. Never appear(..., 'pop') or camera() the <g> you turn.
+- flow(sel, points, t, dur, color)  a stream of dots moves along the path [[x, y], ...] from t for dur seconds, for anything that flows: current round a circuit, blood along a vessel, water up a stem. sel is an EMPTY <g> in your svg (for example <g id="s2-current"></g>); we make the dots. The order of the points is the direction (conventional current from + round to -); a path whose last point equals its first is a loop. Let it keep flowing to the end of the scene once it starts.
 - camera(sel, t, {scale, x, y}) moves/zooms a wrapper <g> or <div> holding the drawing (1.2 s), for "zoom into the part that matters".
 - write(sel, t), transform(sel, t), strike(sel, t), mark(sel, t)   worked maths (above).
 - trace(sel, t, dur)           a graph curve is drawn by a moving pen (dur 2-4). Counts as its first appearance.
 Elements not passed to appear()/draw() are visible for the whole scene: that is the opening picture.
 Do not write any other animation code: no gsap, no tl, no loops, no Math.random, Date, timers, fetch or requestAnimationFrame. No CSS transforms on elements you camera(). No external images, fonts or <script> tags.
-CODE: your js runs inside our function; don't redeclare S, T0, T1, graph or the move names (appear, draw, travel, dim, focus, hide, camera, write, transform, strike, mark, trace).
+CODE: your js runs inside our function; don't redeclare S, T0, T1, graph or the move names (appear, draw, travel, turn, flow, dim, focus, hide, camera, write, transform, strike, mark, trace).
 
 Reply with exactly three fenced blocks in this order and nothing else:
 \`\`\`css
@@ -164,7 +168,7 @@ export const showBlocks = (parts: SceneParts) =>
   `\`\`\`css\n${parts.css}\`\`\`\n\`\`\`html\n${parts.html}\`\`\`\n\`\`\`js\n${parts.js}\`\`\``;
 
 export const LOOK_INSTRUCTIONS =
-  'The images are this scene at the end of each step, in order. Look at them as a strict art director: overlapping or crowded labels, text over lines or shapes, things off the edge, a drawing too small or sitting in a corner, maths too small to read, something that does not read as what it is. Fix every problem you see; keep the timing. If nothing needs fixing, reply with the same three blocks.';
+  'The images are this scene at the end of each step, in order. Look at them as a strict art director: overlapping or crowded labels, text over lines or shapes, things off the edge, a drawing too small or sitting in a corner, maths too small to read, something that does not read as what it is, an arrow pointing the wrong way for the rule that decides it, a part that should move standing still. Fix every problem you see; keep the timing. If nothing needs fixing, reply with the same three blocks.';
 
 /** Reads the three fenced blocks from a drawing reply. */
 export function parseBlocks(reply: string): SceneParts {

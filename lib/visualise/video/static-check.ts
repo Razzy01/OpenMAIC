@@ -145,7 +145,7 @@ function missingTargets(parts: SceneParts, htmlIds: string[]): string[] {
   for (const line of texElements(parts.html)) for (const tag of texTags(line.tex)) classes.add(`wk-${tag}`);
   for (const m of parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)) ids.add(`${m[2]}-pen`);
   const missing = new Set<string>();
-  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera|write|transform|strike|mark|trace|pulse)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
+  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera|write|transform|strike|mark|trace|pulse|turn|flow)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
     const selector = m[2];
     if (selector.includes('${')) continue;
     for (const [token] of selector.matchAll(/[#.][\w-]+/g)) {
@@ -219,7 +219,7 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
   problems.push(...missingTargets(parts, ids));
   problems.push(...mathsProblems(parts));
   if (/\b(gsap|tl)\s*\./.test(parts.js)) {
-    problems.push('use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera, write, transform, strike, mark, trace); no gsap or tl calls');
+    problems.push('use only the ready-made moves (appear, draw, travel, turn, flow, dim, focus, hide, camera, write, transform, strike, mark, trace); no gsap or tl calls');
   }
   const firsts = [...parts.js.matchAll(/\b(?:appear|draw|write|transform|trace)\(\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
   const twice = [...new Set(firsts.filter((sel, i) => firsts.indexOf(sel) !== i))];
