@@ -562,6 +562,7 @@ async function prepareOutline(
       videoAspectRatios: formatOutlineAspectRatios(videoAspectRatios),
       teacherContext,
       userProfile: userProfileText,
+      visualiseEnabled: isVisualiseConfigured(),
     });
   }
 

@@ -166,7 +166,9 @@ Interactive 3D scenes using Three.js for immersive learning experiences.
 | Force/motion problems | simulation + game | Simulate physics, gamify the challenge |
 | 3D structures/models | visualization3d | Immersive 3D exploration |
 | Molecular/anatomical models | visualization3d | Spatial understanding in 3D |
-| Solar system/astronomy | visualization3d | Scale and orbit visualization |
+| Solar system/astronomy | visualization3d | Scale and orbit visualization |{{#if visualiseEnabled}}
+{{snippet:visualise-instructions}}
+{{/if}}
 
 ## Widget Distribution Guidelines
 

@@ -82,15 +82,12 @@ jobs:
               apiKey: ${QWEN_API_KEY}
               baseUrl: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
               models: [qwen4-max]
-            qwen-tts:
-              preset: qwen-tts
-              apiKey: ${QWEN_API_KEY}
-              baseUrl: https://dashscope-intl.aliyuncs.com/api/v1
           slots:
             llm:
               model: qwen:qwen4-max
               thinking: { enabled: false }
-            tts: qwen-tts
+            # Qwen's free voice quota is used up: no narration audio in this run.
+            tts: null
           EOF
 
       - name: Build the app

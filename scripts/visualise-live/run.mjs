@@ -78,8 +78,12 @@ async function main() {
   const browser = await chromium.launch();
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
+    locale: 'en-US',
+    extraHTTPHeaders: { 'Accept-Language': 'en-US,en;q=0.9' },
     recordVideo: { dir: join(OUT, 'video'), size: { width: 1440, height: 900 } },
   });
+  // The checks read English text: pin the app's language, whatever the runner's.
+  await context.addCookies([{ name: 'locale', value: 'en-US', url: BASE }]);
   const page = await context.newPage();
   const consoleLines = [];
   page.on('console', (message) => {
