@@ -34,7 +34,10 @@ afterEach(() => {
 });
 
 const PAGE =
-  '<!doctype html><html lang="en"><head><meta charset="utf-8" /></head><body>' +
+  '<!doctype html><html lang="en"><head><meta charset="utf-8" />' +
+  '<link rel="stylesheet" href="assets/katex/katex.min.css" />' +
+  '<script src="assets/katex/katex.min.js"></script>' +
+  '<script src="assets/gsap.min.js"></script></head><body>' +
   '<div id="root" data-composition-id="main" data-duration="10"></div></body></html>';
 
 function makeApp(checker: VisualiseChecker, options: Partial<AppDeps> = {}) {
@@ -139,17 +142,17 @@ describe('POST /visualise/check and /visualise/snapshot', () => {
 });
 
 describe('CliVisualiseChecker', () => {
-  it('runs the CLI on the hardened page with KaTeX and GSAP beside it, then removes the folder', async () => {
+  it('runs the CLI on the hardened page with KaTeX and GSAP inside it, then removes the folder', async () => {
     const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'visualise-test-'));
     let seenDir = '';
     let page = '';
-    let assets: string[] = [];
+    let files: string[] = [];
     const checker = new CliVisualiseChecker({
       tmpDir,
       runCli: async (args, cwd) => {
         seenDir = cwd;
         page = await readFile(path.join(cwd, 'index.html'), 'utf8');
-        assets = (await readdir(path.join(cwd, 'assets'))).sort();
+        files = (await readdir(cwd)).sort();
         expect(args).toEqual(['check', '--json', '--at', '1,2']);
         return 'note\n{"ok":false,"runtime":{"findings":[]}}';
       },
@@ -158,7 +161,14 @@ describe('CliVisualiseChecker', () => {
     expect(report).toEqual({ ok: false, runtime: { findings: [] } });
     expect(page).toContain(UNTRUSTED_HTML_CSP_MARKER);
     expect(page).toContain("connect-src 'none'");
-    expect(assets).toEqual(['gsap.min.js', 'katex']);
+    // Nothing is loaded from anywhere: the libraries are in the page, KaTeX's fonts as data URLs.
+    expect(files).toEqual(['index.html']);
+    expect(page).not.toMatch(/assets\//);
+    expect(page).not.toContain("'self'");
+    expect(page.length).toBeGreaterThan(100_000);
+    expect(page).toContain('gsap');
+    expect(page).toContain('katex');
+    expect(page).toContain('data:font/woff2;base64,');
     expect(existsSync(seenDir)).toBe(false);
   });
 

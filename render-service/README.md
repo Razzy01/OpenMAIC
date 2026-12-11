@@ -42,9 +42,10 @@ own label and flow audits) at the moments given, and `POST /visualise/snapshot`
 returns still frames for an image model to review. They run the same CLI
 version as the app's development checks, so both report the same findings.
 
-The page is model-written and therefore untrusted. It gets the render CSP (no
-network, no forms), runs in a fresh scratch folder with only KaTeX and GSAP
-beside it, and the CLI runs with a minimal environment (`CI=1`, the browser
+The page is model-written and therefore untrusted. KaTeX (with its fonts) and
+GSAP are written into the page itself, so it loads nothing from anywhere and
+gets the strict untrusted-HTML CSP (no network, no forms, no frames). It runs
+in a fresh scratch folder, and the CLI runs with a minimal environment (`CI=1`, the browser
 path, nothing else from the service's environment). Admission is shared with
 `/preview` (`429` with the same reasons); execution has its own slots
 (`RENDER_VISUALISE_MAX_CONCURRENCY`, default 1), and a request waits for a slot

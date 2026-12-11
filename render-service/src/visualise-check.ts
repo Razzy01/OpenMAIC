@@ -4,19 +4,21 @@
  * motion, contrast and its own label audit) or for still frames at given
  * seconds, which an image model reviews.
  *
- * The page is model-written, so it is untrusted: it gets the render CSP (no
- * network, no forms, no frames beyond its own folder), runs in a fresh scratch
- * folder with only KaTeX and GSAP beside it, and the CLI runs with a minimal
+ * The page is model-written, so it is untrusted. KaTeX (with its fonts) and
+ * GSAP are written into the page itself, so it needs no file at all and gets
+ * the strictest policy: nothing loads from anywhere, no network, no forms, no
+ * frames. It runs in a fresh scratch folder, and the CLI runs with a minimal
  * environment. This is the same pinned CLI the app's eval runner uses, so a
  * check here reports exactly what a check in development reports.
  */
 import { execFile } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
-import { resolveKatexDistDirectory } from './preview-katex.js';
-import { injectUntrustedHtmlCsp, UNTRUSTED_RENDER_CSP } from './untrusted-html-csp.js';
+import { katexPreviewStylesheet, resolveKatexDistDirectory } from './preview-katex.js';
+import { injectUntrustedHtmlCsp, UNTRUSTED_HTML_CSP } from './untrusted-html-csp.js';
 
 export interface VisualiseRequest {
   /** The whole page, as the generator built it (assets under `assets/`). */
@@ -92,6 +94,29 @@ function cliEnvironment(): NodeJS.ProcessEnv {
   return env;
 }
 
+let libraries: { katexCss: string; katexJs: string; gsapJs: string } | undefined;
+
+/** Library text safe inside an inline <script>. */
+const inlineScript = (code: string) => `<script>${code.replace(/<\/script/gi, '<\\/script')}</script>`;
+
+/**
+ * The page with its three library references (assets/katex/katex.min.css,
+ * assets/katex/katex.min.js, assets/gsap.min.js) replaced by the libraries
+ * themselves, KaTeX's fonts inlined as data URLs.
+ */
+export function inlineLibraries(html: string): string {
+  libraries ??= {
+    katexCss: katexPreviewStylesheet(),
+    katexJs: readFileSync(path.join(resolveKatexDistDirectory(), 'katex.min.js'), 'utf8'),
+    gsapJs: readFileSync(require.resolve('gsap/dist/gsap.min.js'), 'utf8'),
+  };
+  const lib = libraries;
+  return html
+    .replace(/<link\b[^>]*href=["']assets\/katex\/katex\.min\.css["'][^>]*>/gi, () => `<style>${lib.katexCss}</style>`)
+    .replace(/<script\b[^>]*src=["']assets\/katex\/katex\.min\.js["'][^>]*>\s*<\/script>/gi, () => inlineScript(lib.katexJs))
+    .replace(/<script\b[^>]*src=["']assets\/gsap\.min\.js["'][^>]*>\s*<\/script>/gi, () => inlineScript(lib.gsapJs));
+}
+
 export interface CliVisualiseCheckerOptions {
   /** Where scratch folders go; defaults to the OS temp dir. */
   tmpDir?: string;
@@ -161,15 +186,13 @@ export class CliVisualiseChecker implements VisualiseChecker {
     });
   }
 
-  /** A fresh folder holding the hardened page and its two libraries; removed afterwards. */
+  /** A fresh folder holding only the hardened, self-contained page; removed afterwards. */
   private async inFolder<T>(request: VisualiseRequest, work: (dir: string) => Promise<T>): Promise<T> {
     await mkdir(this.tmpDir, { recursive: true });
     const dir = await mkdtemp(path.join(this.tmpDir, 'visualise-'));
     try {
-      await mkdir(path.join(dir, 'assets'), { recursive: true });
-      await cp(resolveKatexDistDirectory(), path.join(dir, 'assets', 'katex'), { recursive: true });
-      await cp(require.resolve('gsap/dist/gsap.min.js'), path.join(dir, 'assets', 'gsap.min.js'));
-      await writeFile(path.join(dir, 'index.html'), injectUntrustedHtmlCsp(request.html, UNTRUSTED_RENDER_CSP));
+      const page = injectUntrustedHtmlCsp(inlineLibraries(request.html), UNTRUSTED_HTML_CSP);
+      await writeFile(path.join(dir, 'index.html'), page);
       request.signal.throwIfAborted();
       return await work(dir);
     } finally {
