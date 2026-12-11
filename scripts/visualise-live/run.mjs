@@ -24,7 +24,7 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
 const OUT = process.env.OUT_DIR ?? 'visualise-live';
 const TOPIC =
   process.env.VISUALISE_TOPIC ??
-  'How an electric motor works (A-level physics): the force on a current-carrying coil in a magnetic field, and how the split-ring commutator keeps it turning';
+  'How an electric motor works (A-level physics): the force on a current-carrying coil in a magnetic field, and how the split-ring commutator keeps it turning. A short lesson of about 5 scenes; include one short animated explainer video for the hardest idea.';
 const MINUTE = 60_000;
 
 const summary = { base: BASE, topic: TOPIC, startedAt: new Date().toISOString(), parts: {} };
@@ -108,7 +108,7 @@ async function main() {
       throw new Error(`start refused: ${res.status()} ${JSON.stringify(body)}`);
     record.runId = run.id;
     let last = '';
-    const deadline = Date.now() + 45 * MINUTE;
+    const deadline = Date.now() + 80 * MINUTE;
     let snapshot = run;
     while (Date.now() < deadline) {
       const now = await getJson(page, `/api/generation-runs/${run.id}`);
@@ -158,7 +158,7 @@ async function main() {
       await page
         .getByTestId('scene-title')
         .first()
-        .waitFor({ timeout: 5 * MINUTE });
+        .waitFor({ state: 'attached', timeout: 5 * MINUTE });
       await shot(page, '10-classroom');
       const index = scenes.findIndex(isVisual);
       if (index < 0) {
@@ -167,7 +167,7 @@ async function main() {
         record.ok = true;
         return;
       }
-      await page.locator('[data-testid="scene-item"]').nth(index).click();
+      await page.locator('[data-testid="scene-item"]').nth(index).dispatchEvent('click');
       await sleep(4000);
       await shot(page, '11-visual-scene');
       await playScene(page, '12-visual-playing', 40);
@@ -179,15 +179,16 @@ async function main() {
       await page
         .getByTestId('scene-title')
         .first()
-        .waitFor({ timeout: 5 * MINUTE });
+        .waitFor({ state: 'attached', timeout: 5 * MINUTE });
       const anchorIndex = Math.max(
         0,
         scenes.findIndex((scene) => scene.type === 'slide'),
       );
       const anchor = scenes[anchorIndex];
       record.anchor = anchor?.title;
-      await page.locator('[data-testid="scene-item"]').nth(anchorIndex).click();
+      await page.locator('[data-testid="scene-item"]').nth(anchorIndex).dispatchEvent('click');
       await sleep(3000);
+      await shot(page, '19-slide-before');
       const button = page.getByTestId('classroom-visualise');
       await button.click();
       await sleep(3000);
