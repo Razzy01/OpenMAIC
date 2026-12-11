@@ -78,6 +78,8 @@ export interface WidgetOutline {
     details?: string;
   }>;
   challengeType?: string;
+  /** Visualise: what the student should see happen, in plain words. */
+  picture?: string;
   [key: string]: unknown;
 }
 

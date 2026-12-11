@@ -58,6 +58,7 @@ import {
   type WorkspaceStepContext,
 } from './context';
 import { resolveVideoStepModel } from './video';
+import { isVisualiseConfigured } from '@/lib/visualise/video/classroom';
 
 const MAX_STREAM_RETRIES = 2;
 // Hard ceiling on the accumulated stream buffer. Legitimate outline JSON is
@@ -542,6 +543,7 @@ async function prepareOutline(
     ...(videoAspectRatios ? { videoAspectRatios } : {}),
     researchContext,
     teacherContext,
+    visualiseEnabled: isVisualiseConfigured(),
   });
 
   if (taskEngineMode || interactiveMode) {

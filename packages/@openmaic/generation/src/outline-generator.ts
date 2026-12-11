@@ -35,6 +35,8 @@ export interface OutlinePromptContext {
   videoAspectRatios?: readonly string[];
   researchContext?: string;
   teacherContext?: string;
+  /** The host can make Visualise videos; the planner may then choose one. */
+  visualiseEnabled?: boolean;
 }
 
 export interface OutlineGenerationOptions extends Omit<
@@ -46,6 +48,8 @@ export interface OutlineGenerationOptions extends Omit<
 
 export interface OutlineFallbackOptions {
   allowProceduralSkill?: boolean;
+  /** The host can make Visualise videos; otherwise such an outline becomes a diagram. */
+  allowVisualise?: boolean;
   logger?: GenerationLogger;
 }
 
@@ -114,6 +118,7 @@ export function buildOutlinePrompt(
     videoAspectRatios: formatOutlineAspectRatios(context.videoAspectRatios),
     researchContext: context.researchContext || 'None',
     teacherContext: context.teacherContext || '',
+    visualiseEnabled: context.visualiseEnabled ?? false,
   });
 
   if (!prompts) {
@@ -225,6 +230,19 @@ export function applyOutlineFallbacks(
       `Procedural-skill outline "${outline.title}" is not enabled, falling back to diagram`,
     );
     return sanitizeProceduralSkillOutline(outline);
+  }
+
+  if (outline.widgetType === 'visualise' && !options.allowVisualise) {
+    logger.warn(`Visualise outline "${outline.title}" is not enabled, falling back to diagram`);
+    const picture = outline.widgetOutline?.picture;
+    return {
+      ...outline,
+      widgetType: 'diagram',
+      widgetOutline: { diagramType: 'flowchart' },
+      description: [outline.description, typeof picture === 'string' ? picture : '']
+        .filter(Boolean)
+        .join(' '),
+    };
   }
 
   if (outline.type === 'interactive' && !outline.interactiveConfig && !hasWidgetConfig) {

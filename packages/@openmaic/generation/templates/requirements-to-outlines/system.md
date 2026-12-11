@@ -163,6 +163,9 @@ When generating an interactive scene, you MUST select the appropriate widget typ
 | Programming concepts, algorithms | `code` | `language` |
 | Practice activities, gamified assessment | `game` | `gameType`, `challenge` |
 | Biological/geometric structures, 3D models | `visualization3d` | `visualizationType`, `objects` |
+{{#if visualiseEnabled}}
+{{snippet:visualise-instructions}}
+{{/if}}
 
 **widgetOutline Format by Type:**
 

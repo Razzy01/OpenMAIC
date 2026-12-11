@@ -15,6 +15,7 @@ import type {
   PPTShapeElement,
   QuizQuestion,
   SlideBackground,
+  WidgetConfigBase,
   WidgetType,
 } from '@openmaic/dsl';
 import { isWidgetType, normalizeElement, safeKatexOptions } from '@openmaic/dsl';
@@ -88,6 +89,21 @@ export interface SceneContentFailure {
   message?: string;
 }
 
+/** A finished Visualise video: the HyperFrames page and its config (steps, timings). */
+export interface VisualiseVideo {
+  html: string;
+  widgetConfig: WidgetConfigBase;
+}
+
+/**
+ * Makes the Visualise video for one outline. The host supplies it (it needs the
+ * host's models, voice and check service); null when the video could not be made.
+ */
+export type VisualiseGenerator = (
+  outline: SceneOutline,
+  languageDirective?: string,
+) => Promise<VisualiseVideo | null>;
+
 export interface SceneContentOptions {
   assignedImages?: PdfImage[];
   imageMapping?: ImageMapping;
@@ -110,6 +126,8 @@ export interface SceneContentOptions {
   /** Original course request/profile, used by PBL v2 for explicit learner-level signals. */
   userRequirements?: UserRequirements;
   allowProceduralSkill?: boolean;
+  /** Makes Visualise videos; without it a `visualise` outline yields no content. */
+  generateVisualise?: VisualiseGenerator;
   /**
    * Natural-language edit instruction for whole-slide regeneration (MAIC Editor
    * agent `regenerate_scene`). When set, the slide content prompt switches to
@@ -281,6 +299,10 @@ export async function generateSceneContent(
       };
     }
 
+    if (outline.widgetType === 'visualise') {
+      return generateVisualiseContent(outline, languageDirective, options);
+    }
+
     // Route to widget generation (handles all 5 types)
     return generateWidgetContent(outline, aiCall, languageDirective, {
       allowProceduralSkill,
@@ -321,6 +343,46 @@ export async function generateSceneContent(
     default:
       return null;
   }
+}
+
+/** A Visualise scene: the host makes the video; the package only places it. */
+async function generateVisualiseContent(
+  outline: SceneOutline,
+  languageDirective: string | undefined,
+  options: SceneContentOptions,
+): Promise<GeneratedInteractiveContent | null> {
+  const log = options.logger ?? noopGenerationLogger;
+  if (!options.generateVisualise) {
+    log.warn(`Visualise widget "${outline.title}" has no video generator`);
+    options.onFailure?.({ code: 'prompt-unavailable' });
+    return null;
+  }
+  const video = await options.generateVisualise(outline, languageDirective);
+  if (!video || !video.html.trim()) {
+    log.error(`Failed to make the Visualise video for: ${outline.title}`);
+    options.onFailure?.({ code: 'invalid-model-output' });
+    return null;
+  }
+  return {
+    html: video.html,
+    widgetType: 'visualise',
+    widgetConfig: { ...video.widgetConfig, type: 'visualise' },
+  };
+}
+
+/**
+ * The teacher's lines of a Visualise video, in order, as speech actions: the
+ * video's own script is the narration, so no model writes it a second time.
+ * Empty when the config carries no steps.
+ */
+export function visualiseSpeechActions(widgetConfig: WidgetConfigBase | undefined): Action[] {
+  const steps = Array.isArray(widgetConfig?.steps) ? widgetConfig.steps : [];
+  return steps.flatMap((step): Action[] => {
+    const say = (step as { say?: unknown } | null)?.say;
+    return typeof say === 'string' && say.trim()
+      ? [{ id: `action_${nanoid(8)}`, type: 'speech', text: say.trim() }]
+      : [];
+  });
 }
 
 /**
@@ -1854,6 +1916,11 @@ export async function generateSceneActions(
     }
 
     return generateDefaultQuizActions(outline);
+  }
+
+  if (outline.type === 'interactive' && 'html' in content && content.widgetType === 'visualise') {
+    const speech = visualiseSpeechActions(content.widgetConfig);
+    if (speech.length > 0) return speech;
   }
 
   if (outline.type === 'interactive' && 'html' in content) {
