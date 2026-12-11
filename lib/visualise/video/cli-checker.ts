@@ -29,7 +29,10 @@ async function preparePage(html: string): Promise<string> {
   const katexDist = path.dirname(require.resolve('katex/dist/katex.min.js'));
   await mkdir(path.join(dir, 'assets'), { recursive: true });
   await cp(katexDist, path.join(dir, 'assets/katex'), { recursive: true });
-  await cp(path.join(process.cwd(), 'public/vendor/gsap.min.js'), path.join(dir, 'assets/gsap.min.js'));
+  await cp(
+    path.join(process.cwd(), 'public/vendor/gsap.min.js'),
+    path.join(dir, 'assets/gsap.min.js'),
+  );
   await writeFile(path.join(dir, 'index.html'), html);
   return dir;
 }
@@ -73,7 +76,10 @@ export function createCliChecker(options: CliCheckerOptions = {}): VideoChecker 
     if (options.keepIn) {
       const target = path.join(options.keepIn, `${String(++count).padStart(2, '0')}-${label}`);
       await mkdir(options.keepIn, { recursive: true });
-      await cp(dir, target, { recursive: true, filter: (src) => !src.includes(`${path.sep}assets`) });
+      await cp(dir, target, {
+        recursive: true,
+        filter: (src) => !src.includes(`${path.sep}assets`),
+      });
     }
     await rm(dir, { recursive: true, force: true });
   };
@@ -102,8 +108,19 @@ export function createCliChecker(options: CliCheckerOptions = {}): VideoChecker 
   async function shoot(html: string, seconds: number[], label: string): Promise<Uint8Array[]> {
     const dir = await preparePage(html);
     try {
-      await hyperframes(dir, ['snapshot', '--at', seconds.join(','), '--no-end', '--describe', 'false', '-o', 'shots']);
-      const files = (await readdir(path.join(dir, 'shots'))).filter((f) => f.endsWith('.png')).sort();
+      await hyperframes(dir, [
+        'snapshot',
+        '--at',
+        seconds.join(','),
+        '--no-end',
+        '--describe',
+        'false',
+        '-o',
+        'shots',
+      ]);
+      const files = (await readdir(path.join(dir, 'shots')))
+        .filter((f) => f.endsWith('.png'))
+        .sort();
       return await Promise.all(files.map((f) => readFile(path.join(dir, 'shots', f))));
     } finally {
       await finish(dir, label);

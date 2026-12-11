@@ -57,7 +57,11 @@ export function scriptUserPrompt(request: VideoRequest): string {
     .join('\n');
 }
 
-export function scriptRepairPrompt(request: VideoRequest, reply: string, problems: string[]): string {
+export function scriptRepairPrompt(
+  request: VideoRequest,
+  reply: string,
+  problems: string[],
+): string {
   return `${scriptUserPrompt(request)}
 
 Your previous reply:
@@ -142,7 +146,12 @@ ${skill.drawing}
 ${DRAW_CONTRACT}`;
 }
 
-export function sceneBrief(script: VideoScript, timed: TimedScript, scene: TimedScene, request: VideoRequest): string {
+export function sceneBrief(
+  script: VideoScript,
+  timed: TimedScript,
+  scene: TimedScene,
+  request: VideoRequest,
+): string {
   const others = timed.scenes
     .filter((s) => s.n !== scene.n)
     .map((s) => `  Scene ${s.n} "${s.title}": ${s.picture}`)

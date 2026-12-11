@@ -667,7 +667,8 @@ export function createApp(deps: AppDeps): Hono {
   // Visualise: the explainer-video generator's checks. Same admission as
   // previews (fast-fail when too many are in flight), its own deadline and
   // execution slots (a check of a whole video takes far longer than a preview).
-  const visualiseChecker = deps.visualiseChecker ?? new CliVisualiseChecker({ tmpDir: config.tmpDir });
+  const visualiseChecker =
+    deps.visualiseChecker ?? new CliVisualiseChecker({ tmpDir: config.tmpDir });
   const visualiseExecutionGate =
     deps.visualiseExecutionGate ?? new Semaphore(config.visualiseMaxConcurrency);
   const visualiseDeadlineMs = deps.visualiseDeadlineMs ?? config.visualiseDeadlineMs;

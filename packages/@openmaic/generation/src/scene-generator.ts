@@ -381,7 +381,8 @@ export function visualiseActions(widgetConfig: WidgetConfigBase | undefined): Ac
   return steps.flatMap((raw, i): Action[] => {
     const step = (raw ?? {}) as { say?: unknown; start?: unknown; end?: unknown; n?: unknown };
     if (typeof step.say !== 'string' || !step.say.trim()) return [];
-    const timed = typeof step.start === 'number' && typeof step.end === 'number' && step.end > step.start;
+    const timed =
+      typeof step.start === 'number' && typeof step.end === 'number' && step.end > step.start;
     return [
       ...(timed
         ? [
@@ -389,7 +390,11 @@ export function visualiseActions(widgetConfig: WidgetConfigBase | undefined): Ac
               id: `action_${nanoid(8)}`,
               type: 'widget_setState' as const,
               state: {
-                visualise: { step: typeof step.n === 'number' ? step.n : i + 1, start: step.start, end: step.end },
+                visualise: {
+                  step: typeof step.n === 'number' ? step.n : i + 1,
+                  start: step.start,
+                  end: step.end,
+                },
               },
             },
           ]

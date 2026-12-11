@@ -70,7 +70,10 @@ export function parseFindings(raw: string): Finding[] {
       list.push({
         severity: audit
           ? 'error'
-          : RAISED[code] ?? (missingTarget || !(severity === 'warning' || severity === 'info') ? 'error' : severity),
+          : (RAISED[code] ??
+            (missingTarget || !(severity === 'warning' || severity === 'info')
+              ? 'error'
+              : severity)),
         code,
         message: audit ? audit[3] : message,
         // The audit's message names the moment; the warning itself is logged at load.
@@ -116,13 +119,17 @@ export function sceneFindings(findings: Finding[], scene: TimedScene, parts: Sce
   }
   const lines = [...groups.values()].map((group) => {
     const f = group[0];
-    const ids = [...new Set(group.flatMap((g) => g.raw.match(/#s\d+-[\w-]+/g) ?? []).map((s) => s.slice(1)))];
+    const ids = [
+      ...new Set(group.flatMap((g) => g.raw.match(/#s\d+-[\w-]+/g) ?? []).map((s) => s.slice(1))),
+    ];
     const named = ids.map((id) => {
       const text = elementText(parts.html, id);
       return text ? `${id} ("${text}")` : id;
     });
     const texts = [...new Set(group.map((g) => g.text).filter(Boolean))].slice(0, 12);
-    const boxes = group.map((g) => g.box).filter((b): b is NonNullable<Finding['box']> => Boolean(b));
+    const boxes = group
+      .map((g) => g.box)
+      .filter((b): b is NonNullable<Finding['box']> => Boolean(b));
     const area = boxes.length
       ? ` Around x ${Math.round(Math.min(...boxes.map((b) => b.x)))}..${Math.round(Math.max(...boxes.map((b) => b.x + b.width)))}, y ${Math.round(Math.min(...boxes.map((b) => b.y)))}..${Math.round(Math.max(...boxes.map((b) => b.y + b.height)))}.`
       : '';

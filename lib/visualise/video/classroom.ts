@@ -32,7 +32,10 @@ export function isVisualiseConfigured(): boolean {
 /** The concept and what the student should picture, from the scene's outline. */
 export function videoRequestFor(outline: SceneOutline, language?: string): VideoRequest {
   const widget = outline.widgetOutline ?? {};
-  const concept = typeof widget.concept === 'string' && widget.concept.trim() ? widget.concept.trim() : outline.title;
+  const concept =
+    typeof widget.concept === 'string' && widget.concept.trim()
+      ? widget.concept.trim()
+      : outline.title;
   const picture = typeof widget.picture === 'string' ? widget.picture.trim() : '';
   const context = [
     outline.description,
@@ -61,7 +64,13 @@ export function visualiseWidgetConfig(result: VideoResult) {
       end: scene.end,
     })),
     steps: result.timed.scenes.flatMap((scene) =>
-      scene.steps.map((step) => ({ n: step.n, scene: scene.n, say: step.say, start: step.start, end: step.end })),
+      scene.steps.map((step) => ({
+        n: step.n,
+        scene: scene.n,
+        say: step.say,
+        start: step.start,
+        end: step.end,
+      })),
     ),
     /** Problems the checker still found; the video is kept, as every frame plays. */
     errors: result.errors,
@@ -79,7 +88,9 @@ export interface ClassroomVisualiseOptions {
 }
 
 /** The scene-content step's video maker; null when Visualise is not available. */
-export function createClassroomVisualise(options: ClassroomVisualiseOptions): VisualiseGenerator | null {
+export function createClassroomVisualise(
+  options: ClassroomVisualiseOptions,
+): VisualiseGenerator | null {
   const checker = options.checker ?? renderServiceChecker('visualise-classroom', options.signal);
   if (!checker) return null;
   return async (outline) => {
@@ -89,10 +100,13 @@ export function createClassroomVisualise(options: ClassroomVisualiseOptions): Vi
         callModel: options.callModel,
         checker,
         signal: options.signal,
-        onProgress: (stage, detail) => options.log?.info(`Visualise "${outline.title}": ${stage}${detail ? ` ${detail}` : ''}`),
+        onProgress: (stage, detail) =>
+          options.log?.info(`Visualise "${outline.title}": ${stage}${detail ? ` ${detail}` : ''}`),
       });
       if (result.errors > 0) {
-        options.log?.warn(`Visualise "${outline.title}" kept with ${result.errors} checker error(s)`);
+        options.log?.warn(
+          `Visualise "${outline.title}" kept with ${result.errors} checker error(s)`,
+        );
       }
       return { html: classroomPage(result.html), widgetConfig: visualiseWidgetConfig(result) };
     } catch (error) {

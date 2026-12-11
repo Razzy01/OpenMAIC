@@ -45,20 +45,28 @@ const CONFIG: WidgetConfigBase = {
 
 describe('visualise scenes', () => {
   test('the host makes the video; the package places it as a visualise widget', async () => {
-    const generateVisualise = vi.fn<VisualiseGenerator>(async () => ({ html: PAGE, widgetConfig: CONFIG }));
+    const generateVisualise = vi.fn<VisualiseGenerator>(async () => ({
+      html: PAGE,
+      widgetConfig: CONFIG,
+    }));
     const content = (await generateSceneContent(visualiseOutline(), noModel, {
       generateVisualise,
       languageDirective: 'Speak English.',
     })) as GeneratedInteractiveContent | null;
 
     expect(content).toEqual({ html: PAGE, widgetType: 'visualise', widgetConfig: CONFIG });
-    expect(generateVisualise).toHaveBeenCalledWith(expect.objectContaining({ widgetType: 'visualise' }), 'Speak English.');
+    expect(generateVisualise).toHaveBeenCalledWith(
+      expect.objectContaining({ widgetType: 'visualise' }),
+      'Speak English.',
+    );
   });
 
   test('without a video generator, or when the video fails, there is no content', async () => {
     const failures: string[] = [];
     await expect(
-      generateSceneContent(visualiseOutline(), noModel, { onFailure: (f) => failures.push(f.code) }),
+      generateSceneContent(visualiseOutline(), noModel, {
+        onFailure: (f) => failures.push(f.code),
+      }),
     ).resolves.toBeNull();
     await expect(
       generateSceneContent(visualiseOutline(), noModel, {
@@ -69,7 +77,7 @@ describe('visualise scenes', () => {
     expect(failures).toEqual(['prompt-unavailable', 'invalid-model-output']);
   });
 
-  test("each step plays its stretch of the video while the teacher says its line, with no model call", async () => {
+  test('each step plays its stretch of the video while the teacher says its line, with no model call', async () => {
     const actions = await generateSceneActions(
       visualiseOutline(),
       { html: PAGE, widgetType: 'visualise', widgetConfig: CONFIG },
@@ -81,7 +89,12 @@ describe('visualise scenes', () => {
       { visualise: { step: 3, start: 6, end: 12 } },
       'Current flows, and it turns.',
     ]);
-    expect(actions.map((a) => a.type)).toEqual(['widget_setState', 'speech', 'widget_setState', 'speech']);
+    expect(actions.map((a) => a.type)).toEqual([
+      'widget_setState',
+      'speech',
+      'widget_setState',
+      'speech',
+    ]);
     expect(visualiseActions(undefined)).toEqual([]);
   });
 
@@ -89,12 +102,18 @@ describe('visualise scenes', () => {
     const fallback = applyOutlineFallbacks(visualiseOutline(), true);
     expect(fallback.widgetType).toBe('diagram');
     expect(fallback.description).toContain('the coil turning half a turn at a time');
-    expect(applyOutlineFallbacks(visualiseOutline(), true, { allowVisualise: true }).widgetType).toBe('visualise');
+    expect(
+      applyOutlineFallbacks(visualiseOutline(), true, { allowVisualise: true }).widgetType,
+    ).toBe('visualise');
   });
 
   test('the planner hears about visualise only when the host can make it', () => {
-    const requirements = { requirement: 'Teach DC motors' } as Parameters<typeof buildOutlinePrompt>[0];
+    const requirements = { requirement: 'Teach DC motors' } as Parameters<
+      typeof buildOutlinePrompt
+    >[0];
     expect(buildOutlinePrompt(requirements).system).not.toContain('`visualise`');
-    expect(buildOutlinePrompt(requirements, { visualiseEnabled: true }).system).toContain('`visualise`');
+    expect(buildOutlinePrompt(requirements, { visualiseEnabled: true }).system).toContain(
+      '`visualise`',
+    );
   });
 });

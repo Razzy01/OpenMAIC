@@ -93,7 +93,27 @@ export const CLASSROOM_ASSETS: PageAssets = {
 };
 
 /** The names the model's js may use; anything else is ours. */
-export const SCENE_PARAMS = ['S', 'T0', 'T1', 'appear', 'draw', 'travel', 'dim', 'focus', 'hide', 'camera', 'graph', 'write', 'transform', 'strike', 'mark', 'trace', 'pulse', 'turn', 'flow'];
+export const SCENE_PARAMS = [
+  'S',
+  'T0',
+  'T1',
+  'appear',
+  'draw',
+  'travel',
+  'dim',
+  'focus',
+  'hide',
+  'camera',
+  'graph',
+  'write',
+  'transform',
+  'strike',
+  'mark',
+  'trace',
+  'pulse',
+  'turn',
+  'flow',
+];
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

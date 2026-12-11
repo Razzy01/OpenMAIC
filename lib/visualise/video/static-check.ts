@@ -33,13 +33,17 @@ function graphProblems(parts: SceneParts, prefix: string, htmlIds: string[]): st
   const hosts = [...parts.js.matchAll(/\bgraph\s*\(\s*(['"`])#([\w-]+)\1/g)].map((m) => m[2]);
   const missing = hosts.filter((id) => !htmlIds.includes(id));
   if (missing.length) {
-    problems.push(`graph() draws into an empty box from the html, but there is no element with id ${missing.join(', ')}`);
+    problems.push(
+      `graph() draws into an empty box from the html, but there is no element with id ${missing.join(', ')}`,
+    );
   }
   for (const formula of graphFormulas(parts.js)) {
     try {
       compileExpression(formula);
     } catch (error) {
-      problems.push(`${error instanceof Error ? error.message : String(error)}; write it in x with + - * / ^, brackets and sin cos tan sqrt abs ln log exp`);
+      problems.push(
+        `${error instanceof Error ? error.message : String(error)}; write it in x with + - * / ^, brackets and sin cos tan sqrt abs ln log exp`,
+      );
     }
   }
   // In a js string a single backslash is eaten: '\frac12' arrives as a form feed and "rac12".
@@ -53,12 +57,18 @@ function graphProblems(parts: SceneParts, prefix: string, htmlIds: string[]): st
   }
   const partIds = [...parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
   const foreign = partIds.filter((id) => !id.startsWith(prefix));
-  if (foreign.length) problems.push(`graph part ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
+  if (foreign.length)
+    problems.push(`graph part ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
   return problems;
 }
 
 const decode = (text: string) =>
-  text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
 
 interface TexElement {
   id: string;
@@ -88,7 +98,8 @@ function mathsProblems(parts: SceneParts): string[] {
     const label = line.id ? `#${line.id}` : `data-tex="${line.tex.slice(0, 40)}"`;
     const opens = (line.tex.match(/\[\[[A-Za-z]\w*:/g) ?? []).length;
     const closes = (line.tex.match(/\]\]/g) ?? []).length;
-    if (opens !== closes) problems.push(`${label}: every [[name: ...]] tag needs its closing ]] (and tags never nest)`);
+    if (opens !== closes)
+      problems.push(`${label}: every [[name: ...]] tag needs its closing ]] (and tags never nest)`);
     try {
       katex.renderToString(prepTex(line.tex), {
         throwOnError: true,
@@ -97,12 +108,16 @@ function mathsProblems(parts: SceneParts): string[] {
         strict: (code: string) => (code === 'htmlExtension' ? 'ignore' : 'warn'),
       });
     } catch (error) {
-      problems.push(`${label}: the LaTeX does not read: ${error instanceof Error ? error.message.slice(0, 160) : String(error)}`);
+      problems.push(
+        `${label}: the LaTeX does not read: ${error instanceof Error ? error.message.slice(0, 160) : String(error)}`,
+      );
     }
     if (line.from) {
       const source = seen.get(line.from);
       if (!source) {
-        problems.push(`${label} has data-from="${line.from}", which must be the id of a line above it in the html`);
+        problems.push(
+          `${label} has data-from="${line.from}", which must be the id of a line above it in the html`,
+        );
       } else {
         const carried = texTags(line.tex).filter((tag) => texTags(source.tex).includes(tag));
         if (!carried.length) {
@@ -120,10 +135,14 @@ function mathsProblems(parts: SceneParts): string[] {
     const line = byId.get(m[3]);
     if (!line) continue;
     if (m[1] === 'transform' && !line.from) {
-      problems.push(`transform('#${m[3]}') needs data-from on that line (the line it comes from); use write() for a first line`);
+      problems.push(
+        `transform('#${m[3]}') needs data-from on that line (the line it comes from); use write() for a first line`,
+      );
     }
     if (m[1] === 'write' && line.from) {
-      problems.push(`#${m[3]} comes from #${line.from}: use transform('#${m[3]}', t) so its pieces move down`);
+      problems.push(
+        `#${m[3]} comes from #${line.from}: use transform('#${m[3]}', t) so its pieces move down`,
+      );
     }
   }
   return problems;
@@ -140,12 +159,17 @@ function missingTargets(parts: SceneParts, htmlIds: string[]): string[] {
   for (const m of parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)) ids.add(m[2]);
   for (const m of parts.js.matchAll(/\bgraph\s*\(\s*(['"`])#([\w-]+)\1/g)) ids.add(`${m[2]}-axes`);
   const classes = new Set(
-    [...parts.html.matchAll(/\bclass=(["'])([^"']+)\1/g)].flatMap((m) => m[2].split(/\s+/).filter(Boolean)),
+    [...parts.html.matchAll(/\bclass=(["'])([^"']+)\1/g)].flatMap((m) =>
+      m[2].split(/\s+/).filter(Boolean),
+    ),
   );
-  for (const line of texElements(parts.html)) for (const tag of texTags(line.tex)) classes.add(`wk-${tag}`);
+  for (const line of texElements(parts.html))
+    for (const tag of texTags(line.tex)) classes.add(`wk-${tag}`);
   for (const m of parts.js.matchAll(/\bid\s*:\s*(['"`])([^'"`]+)\1/g)) ids.add(`${m[2]}-pen`);
   const missing = new Set<string>();
-  for (const m of parts.js.matchAll(/\b(?:appear|draw|travel|dim|focus|hide|camera|write|transform|strike|mark|trace|pulse|turn|flow)\s*\(\s*(['"`])([^'"`]+)\1/g)) {
+  for (const m of parts.js.matchAll(
+    /\b(?:appear|draw|travel|dim|focus|hide|camera|write|transform|strike|mark|trace|pulse|turn|flow)\s*\(\s*(['"`])([^'"`]+)\1/g,
+  )) {
     const selector = m[2];
     if (selector.includes('${')) continue;
     for (const [token] of selector.matchAll(/[#.][\w-]+/g)) {
@@ -165,35 +189,52 @@ function missingTargets(parts: SceneParts, htmlIds: string[]): string[] {
 const FORBIDDEN =
   /repeat\s*:\s*-1|Math\.random|Date\.now|new\s+Date|setTimeout|setInterval|requestAnimationFrame|\bfetch\s*\(|XMLHttpRequest|import\s*\(/;
 
-export function staticProblems(script: VideoScript, scene: TimedScene, parts: SceneParts): string[] {
+export function staticProblems(
+  script: VideoScript,
+  scene: TimedScene,
+  parts: SceneParts,
+): string[] {
   const problems: string[] = [];
   const syntax = syntaxProblem(parts.js);
   if (syntax) problems.push(syntax);
   if (/<\/script/i.test(parts.js) || /<script/i.test(parts.html)) {
     problems.push('no <script> tags: html is markup only, and all animation goes in the js block');
   }
-  if (/<(img|iframe|link|object|embed)\b/i.test(parts.html) || /@import|url\(\s*['"]?https?:/i.test(parts.css)) {
+  if (
+    /<(img|iframe|link|object|embed)\b/i.test(parts.html) ||
+    /@import|url\(\s*['"]?https?:/i.test(parts.css)
+  ) {
     problems.push('no external images, frames, stylesheets or fonts; draw with SVG and HTML');
   }
 
   const prefix = `s${scene.n}-`;
   const ids = [...parts.html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   const foreign = ids.filter((id) => !id.startsWith(prefix));
-  if (foreign.length) problems.push(`ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
+  if (foreign.length)
+    problems.push(`ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
 
   // Working written as loose equations loses the motion between lines.
   const texCount = (parts.html.match(/\sdata-tex=/g) ?? []).length;
-  if (script.kind === 'maths' && texCount >= 2 && !/class=(["'])[^"']*\bwork\b/.test(parts.html) && !/\bgraph\s*\(/.test(parts.js)) {
+  if (
+    script.kind === 'maths' &&
+    texCount >= 2 &&
+    !/class=(["'])[^"']*\bwork\b/.test(parts.html) &&
+    !/\bgraph\s*\(/.test(parts.js)
+  ) {
     problems.push(
       'this scene works maths line by line: put the lines in a <div class="work"> box (one <div class="line"> each, data-from and [[tags]]) and reveal them with write()/transform()',
     );
   }
   if (script.kind === 'maths' && !/data-tex=/.test(parts.html)) {
-    problems.push('this is a maths scene: write every equation as an element with data-tex="LaTeX" and no text inside');
+    problems.push(
+      'this is a maths scene: write every equation as an element with data-tex="LaTeX" and no text inside',
+    );
   }
   const plainFraction = parts.html.match(/>[^<]*\b\d*[a-z]?\s*\)?\s*\/\s*\(?[a-z0-9]/i);
   if (script.kind === 'maths' && plainFraction) {
-    problems.push(`a fraction is written as plain text ("${plainFraction[0].slice(1, 40)}"); use data-tex`);
+    problems.push(
+      `a fraction is written as plain text ("${plainFraction[0].slice(1, 40)}"); use data-tex`,
+    );
   }
 
   if (FORBIDDEN.test(parts.js)) {
@@ -203,14 +244,22 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
   }
   // Elements made by script escape HyperFrames' layout audit (overlaps go
   // unreported) and break its contract that every timed element is in the HTML.
-  if (/createElement(NS)?\s*\(|\.innerHTML\b|\.outerHTML\b|insertAdjacent(HTML|Element|Text)|\.(append|appendChild|prepend|insertBefore|replaceChildren)\s*\(|\.textContent\s*=|\.innerText\s*=/.test(parts.js)) {
+  if (
+    /createElement(NS)?\s*\(|\.innerHTML\b|\.outerHTML\b|insertAdjacent(HTML|Element|Text)|\.(append|appendChild|prepend|insertBefore|replaceChildren)\s*\(|\.textContent\s*=|\.innerText\s*=/.test(
+      parts.js,
+    )
+  ) {
     problems.push(
       'the js makes or changes elements (createElement, innerHTML, textContent, appendChild...); write every element, with its text, in the html block; the js only animates',
     );
   }
   // Our moves animate opacity: an element hidden another way never shows up.
   const hiddenStyle = /display\s*:\s*none|visibility\s*:\s*hidden/i;
-  if (hiddenStyle.test(parts.html) || hiddenStyle.test(parts.css) || /<[^>]*\shidden(\s|=|>|\/)/.test(parts.html)) {
+  if (
+    hiddenStyle.test(parts.html) ||
+    hiddenStyle.test(parts.css) ||
+    /<[^>]*\shidden(\s|=|>|\/)/.test(parts.html)
+  ) {
     problems.push(
       'never hide elements with display:none, visibility:hidden or the hidden attribute; they would never show. Every element is already invisible until its appear() or draw(), so just leave it visible in the html',
     );
@@ -219,9 +268,13 @@ export function staticProblems(script: VideoScript, scene: TimedScene, parts: Sc
   problems.push(...missingTargets(parts, ids));
   problems.push(...mathsProblems(parts));
   if (/\b(gsap|tl)\s*\./.test(parts.js)) {
-    problems.push('use only the ready-made moves (appear, draw, travel, turn, flow, dim, focus, hide, camera, write, transform, strike, mark, trace); no gsap or tl calls');
+    problems.push(
+      'use only the ready-made moves (appear, draw, travel, turn, flow, dim, focus, hide, camera, write, transform, strike, mark, trace); no gsap or tl calls',
+    );
   }
-  const firsts = [...parts.js.matchAll(/\b(?:appear|draw|write|transform|trace)\(\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
+  const firsts = [
+    ...parts.js.matchAll(/\b(?:appear|draw|write|transform|trace)\(\s*(['"`])([^'"`]+)\1/g),
+  ].map((m) => m[2]);
   const twice = [...new Set(firsts.filter((sel, i) => firsts.indexOf(sel) !== i))];
   if (twice.length) {
     problems.push(
@@ -255,7 +308,10 @@ export function prefixIds(parts: SceneParts, n: number): SceneParts {
     css = css.replace(selector, `#${renamed}`);
     js = js
       .replace(selector, `#${renamed}`)
-      .replace(new RegExp(`getElementById\\(\\s*(['"\`])${e}\\1\\s*\\)`, 'g'), `getElementById($1${renamed}$1)`);
+      .replace(
+        new RegExp(`getElementById\\(\\s*(['"\`])${e}\\1\\s*\\)`, 'g'),
+        `getElementById($1${renamed}$1)`,
+      );
   }
   return { css, html, js };
 }

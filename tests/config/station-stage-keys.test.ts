@@ -23,11 +23,14 @@ const interactionRoute: UserStageRoute = { model: 'minimax-m2.7' };
  *   user-level override for it.
  * - material-chapters: source extraction uses the independent material.chapters
  *   slot, outside the course-generation stations.
+ * - visualise: explainer videos use their own `visualise` slot (shown in the
+ *   model settings), which falls back to the main language model.
  */
 const STAGES_WITHOUT_A_STATION = [
   'conversation-title',
   'maic-agent-driver',
   'material-chapters',
+  'visualise',
 ] as const;
 
 /** 模拟 UI 写入：互动站点覆盖时整组键一起落同一个路由。 */

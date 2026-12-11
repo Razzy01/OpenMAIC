@@ -2,12 +2,18 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 
-import { createServiceChecker, RenderServiceCheckError } from '@/lib/visualise/video/service-checker';
+import {
+  createServiceChecker,
+  RenderServiceCheckError,
+} from '@/lib/visualise/video/service-checker';
 
 const PAGE = '<!doctype html><html><body><div data-composition-id="main"></div></body></html>';
 
 function reply(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json' },
+  });
 }
 
 describe('render service checker', () => {
@@ -40,7 +46,11 @@ describe('render service checker', () => {
     });
     const findings = await checker.check(PAGE, [2, 4]);
     expect(calls).toEqual([
-      { url: 'http://render-service:9000/visualise/check', body: { version: 1, html: PAGE, seconds: [2, 4] }, client: 'user-1' },
+      {
+        url: 'http://render-service:9000/visualise/check',
+        body: { version: 1, html: PAGE, seconds: [2, 4] },
+        client: 'user-1',
+      },
     ]);
     expect(findings[0]).toMatchObject({ code: 'label_overlap', severity: 'error', time: 4 });
     expect(checker.assets.gsapJs).toBe('assets/gsap.min.js');
@@ -50,7 +60,10 @@ describe('render service checker', () => {
     const png = new Uint8Array([137, 80, 78, 71]);
     const checker = createServiceChecker({
       url: 'http://render-service:9000',
-      fetch: async () => reply(200, { images: [Buffer.from(png).toString('base64'), Buffer.from(png).toString('base64')] }),
+      fetch: async () =>
+        reply(200, {
+          images: [Buffer.from(png).toString('base64'), Buffer.from(png).toString('base64')],
+        }),
     });
     const images = await checker.snapshot(PAGE, [1, 2]);
     expect(images.map((i) => [...i])).toEqual([[...png], [...png]]);
@@ -67,7 +80,9 @@ describe('render service checker', () => {
       },
       fetch: async () => {
         calls++;
-        return calls < 3 ? reply(429, { error: 'busy', reason: 'capacity_busy' }) : reply(200, { report: {} });
+        return calls < 3
+          ? reply(429, { error: 'busy', reason: 'capacity_busy' })
+          : reply(200, { report: {} });
       },
     });
     await busy.check(PAGE, [1]);
@@ -85,7 +100,10 @@ describe('render service checker', () => {
     const checker = createServiceChecker({
       url: 'http://render-service:9000',
       fetch: async () =>
-        reply(422, { code: 'network_reach', error: 'the page holds a network API (fetch(); a Visualise page loads nothing' }),
+        reply(422, {
+          code: 'network_reach',
+          error: 'the page holds a network API (fetch(); a Visualise page loads nothing',
+        }),
     });
     const findings = await checker.check(PAGE, [1]);
     expect(findings).toHaveLength(1);

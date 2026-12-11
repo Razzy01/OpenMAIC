@@ -1,7 +1,16 @@
 'use client';
 
 import type { LucideIcon } from 'lucide-react';
-import { Atom, Box, Clapperboard, CodeXml, FlaskConical, Gamepad2, ListChecks, Workflow } from 'lucide-react';
+import {
+  Atom,
+  Box,
+  Clapperboard,
+  CodeXml,
+  FlaskConical,
+  Gamepad2,
+  ListChecks,
+  Workflow,
+} from 'lucide-react';
 import type { WidgetType } from '@openmaic/dsl';
 import type { InteractiveCoverData } from '@/lib/utils/course-cover';
 

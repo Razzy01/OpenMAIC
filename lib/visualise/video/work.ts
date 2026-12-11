@@ -203,4 +203,7 @@ export const texTags = (tex: string) => [...tex.matchAll(/\[\[([A-Za-z]\w*):/g)]
 
 /** data-tex as the page will typeset it. */
 export const prepTex = (tex: string) =>
-  tex.replace(/\[\[([A-Za-z]\w*):([\s\S]*?)\]\]/g, (_m, name: string, body: string) => `\\htmlClass{wk-${name}}{${body}}`);
+  tex.replace(
+    /\[\[([A-Za-z]\w*):([\s\S]*?)\]\]/g,
+    (_m, name: string, body: string) => `\\htmlClass{wk-${name}}{${body}}`,
+  );

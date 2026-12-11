@@ -61,10 +61,19 @@ const NETWORK_REACH: [RegExp, string][] = [
   [/(?:src|href|srcset|action|poster|data|xlink:href)\s*=\s*["']?\s*\/\//i, 'a web address'],
   [/url\(\s*["']?\s*\/\//i, 'a web address'],
   [/@import\b/i, 'a CSS import'],
-  [/\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\b|\bRTCPeerConnection\b/, 'a network API'],
+  [
+    /\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\b|\bRTCPeerConnection\b/,
+    'a network API',
+  ],
   [/\bimport\s*\(|\bimportScripts\b|\bWorker\s*\(|\bserviceWorker\b/, 'loading code'],
-  [/\beval\s*\(|\bFunction\s*\(|\b(?:globalThis|window|self|top|parent)\s*\[/, 'code built from text'],
-  [/\bwindow\.open\b|\blocation\s*(?:=|\.\s*(?:href|assign|replace)\b)|\bdocument\.(?:write|domain|cookie)\b/, 'navigation'],
+  [
+    /\beval\s*\(|\bFunction\s*\(|\b(?:globalThis|window|self|top|parent)\s*\[/,
+    'code built from text',
+  ],
+  [
+    /\bwindow\.open\b|\blocation\s*(?:=|\.\s*(?:href|assign|replace)\b)|\bdocument\.(?:write|domain|cookie)\b/,
+    'navigation',
+  ],
   [/<\s*(?:iframe|frame|object|embed|form|base|portal)\b/i, 'a frame, form or base tag'],
   [/<\s*meta\b[^>]*http-equiv/i, 'a meta http-equiv tag'],
 ];
@@ -74,13 +83,16 @@ export function networkReach(html: string): string | undefined {
   const text = html.replace(NAMESPACE, '');
   for (const [pattern, what] of NETWORK_REACH) {
     const hit = pattern.exec(text);
-    if (hit) return `the page holds ${what} (${hit[0].trim().slice(0, 40)}); a Visualise page loads nothing and talks to nothing`;
+    if (hit)
+      return `the page holds ${what} (${hit[0].trim().slice(0, 40)}); a Visualise page loads nothing and talks to nothing`;
   }
   return undefined;
 }
 
 /** A request body, or the reason it is unusable. */
-export function parseVisualisePayload(value: unknown): { html: string; seconds: number[] } | string {
+export function parseVisualisePayload(
+  value: unknown,
+): { html: string; seconds: number[] } | string {
   if (!value || typeof value !== 'object') return 'Expected a JSON object';
   const body = value as Record<string, unknown>;
   if (body.version !== 1) return 'Unsupported visualise payload version';
@@ -93,7 +105,11 @@ export function parseVisualisePayload(value: unknown): { html: string; seconds: 
   if (!Array.isArray(seconds) || seconds.length > VISUALISE_MAX_SECONDS) {
     return `seconds must list up to ${VISUALISE_MAX_SECONDS} moments`;
   }
-  if (!seconds.every((s) => typeof s === 'number' && Number.isFinite(s) && s >= 0 && s <= VISUALISE_MAX_TIME)) {
+  if (
+    !seconds.every(
+      (s) => typeof s === 'number' && Number.isFinite(s) && s >= 0 && s <= VISUALISE_MAX_TIME,
+    )
+  ) {
     return `every second must be a number from 0 to ${VISUALISE_MAX_TIME}`;
   }
   return { html: body.html, seconds: seconds as number[] };
@@ -103,7 +119,11 @@ const require = createRequire(import.meta.url);
 
 /** The pinned CLI's entry, run with this Node (never npx, never a newer CLI). */
 function cliEntry(): string {
-  return path.join(path.dirname(require.resolve('hyperframes/package.json')), 'bin', 'hyperframes.mjs');
+  return path.join(
+    path.dirname(require.resolve('hyperframes/package.json')),
+    'bin',
+    'hyperframes.mjs',
+  );
 }
 
 /** Only what the CLI needs: no app secrets reach a process that runs untrusted pages. */
@@ -134,7 +154,12 @@ export interface CliVisualiseCheckerOptions {
   runCli?: (args: string[], cwd: string, signal: AbortSignal, timeoutMs: number) => Promise<string>;
 }
 
-function defaultRunCli(args: string[], cwd: string, signal: AbortSignal, timeoutMs: number): Promise<string> {
+function defaultRunCli(
+  args: string[],
+  cwd: string,
+  signal: AbortSignal,
+  timeoutMs: number,
+): Promise<string> {
   return new Promise((resolve, reject) => {
     execFile(
       process.execPath,
@@ -179,25 +204,42 @@ export class CliVisualiseChecker implements VisualiseChecker {
   }
 
   async snapshot(request: VisualiseRequest): Promise<Uint8Array[]> {
-    if (!request.seconds.length) throw new VisualiseRequestError('a snapshot needs at least one moment');
+    if (!request.seconds.length)
+      throw new VisualiseRequestError('a snapshot needs at least one moment');
     return this.inFolder(request, async (dir) => {
       await this.runCli(
-        ['snapshot', '--at', request.seconds.join(','), '--no-end', '--describe', 'false', '-o', 'shots'],
+        [
+          'snapshot',
+          '--at',
+          request.seconds.join(','),
+          '--no-end',
+          '--describe',
+          'false',
+          '-o',
+          'shots',
+        ],
         dir,
         request.signal,
         request.deadlineMs,
       );
       const shots = path.join(dir, 'shots');
-      const files = (await readdir(shots).catch(() => [] as string[])).filter((f) => f.endsWith('.png')).sort();
+      const files = (await readdir(shots).catch(() => [] as string[]))
+        .filter((f) => f.endsWith('.png'))
+        .sort();
       if (files.length !== request.seconds.length) {
-        throw new VisualiseCheckError(`hyperframes snapshot made ${files.length} of ${request.seconds.length} frames`);
+        throw new VisualiseCheckError(
+          `hyperframes snapshot made ${files.length} of ${request.seconds.length} frames`,
+        );
       }
       return Promise.all(files.map((f) => readFile(path.join(shots, f))));
     });
   }
 
   /** A fresh folder holding the page and its two libraries; removed afterwards. */
-  private async inFolder<T>(request: VisualiseRequest, work: (dir: string) => Promise<T>): Promise<T> {
+  private async inFolder<T>(
+    request: VisualiseRequest,
+    work: (dir: string) => Promise<T>,
+  ): Promise<T> {
     // The route refuses such pages; checked again so no caller can skip it.
     const reach = networkReach(request.html);
     if (reach) throw new VisualiseNetworkReachError(reach);

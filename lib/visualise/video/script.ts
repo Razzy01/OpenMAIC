@@ -33,7 +33,10 @@ export const videoScriptSchema = z.object({
   kind: z.enum(['diagram', 'maths']),
   /** Worked maths: what teal and yellow mark in every scene, e.g. "(x-1)" and "(x+2)". */
   colors: z
-    .object({ teal: z.string().trim().max(80).optional(), yellow: z.string().trim().max(80).optional() })
+    .object({
+      teal: z.string().trim().max(80).optional(),
+      yellow: z.string().trim().max(80).optional(),
+    })
     .optional(),
   scenes: z.array(sceneSchema).min(2).max(6),
 });
@@ -74,7 +77,9 @@ export const newLines = (show: string) =>
   show.split(/;|\bthen\b/i).filter((part) => /=/.test(part) && !/\blet\b/i.test(part)).length;
 export const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
-export type ScriptValidation = { ok: true; script: VideoScript } | { ok: false; problems: string[] };
+export type ScriptValidation =
+  | { ok: true; script: VideoScript }
+  | { ok: false; problems: string[] };
 
 export function validateScript(raw: unknown): ScriptValidation {
   const parsed = videoScriptSchema.safeParse(raw);
@@ -91,15 +96,21 @@ export function validateScript(raw: unknown): ScriptValidation {
   const limits = LIMITS[script.kind];
   const steps = script.scenes.flatMap((scene) => scene.steps);
   if (script.scenes.length < limits.scenes[0] || script.scenes.length > limits.scenes[1]) {
-    problems.push(`there are ${script.scenes.length} scenes; a ${script.kind} video has ${limits.scenes[0]} to ${limits.scenes[1]}`);
+    problems.push(
+      `there are ${script.scenes.length} scenes; a ${script.kind} video has ${limits.scenes[0]} to ${limits.scenes[1]}`,
+    );
   }
   script.scenes.forEach((scene, i) => {
     if (scene.steps.length > limits.stepsPerScene[1]) {
-      problems.push(`scene ${i + 1} has ${scene.steps.length} steps; at most ${limits.stepsPerScene[1]} per scene`);
+      problems.push(
+        `scene ${i + 1} has ${scene.steps.length} steps; at most ${limits.stepsPerScene[1]} per scene`,
+      );
     }
   });
   if (steps.length < limits.steps[0] || steps.length > limits.steps[1]) {
-    problems.push(`there are ${steps.length} steps; a ${script.kind} video has ${limits.steps[0]} to ${limits.steps[1]} in all`);
+    problems.push(
+      `there are ${steps.length} steps; a ${script.kind} video has ${limits.steps[0]} to ${limits.steps[1]} in all`,
+    );
   }
   steps.forEach((step, i) => {
     if (SYMBOLS.test(step.say)) {
@@ -109,7 +120,10 @@ export function validateScript(raw: unknown): ScriptValidation {
     // The prompt asks for 12-24 words; only a clearly long line is sent back.
     // Maths read aloud is wordy ("x squared minus five x"), so it gets more room.
     const most = script.kind === 'maths' ? 40 : 34;
-    if (words > most) problems.push(`step ${i + 1} "say" has ${words} words; keep it to about 24 (split it over two steps if needed)`);
+    if (words > most)
+      problems.push(
+        `step ${i + 1} "say" has ${words} words; keep it to about 24 (split it over two steps if needed)`,
+      );
     if (script.kind === 'maths' && newLines(step.show) > 2) {
       problems.push(
         `step ${i + 1} shows more than two new lines of working ("${step.show.slice(0, 80)}"); split it over more steps`,

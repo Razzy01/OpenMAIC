@@ -27,7 +27,10 @@ export function inkShare(image: RawImage): number {
   for (let y = top; y < height; y += 2) {
     for (let x = 0; x < width; x += 2) {
       const i = (y * width + x) * channels;
-      const diff = Math.abs(data[i] - ground[0]) + Math.abs(data[i + 1] - ground[1]) + Math.abs(data[i + 2] - ground[2]);
+      const diff =
+        Math.abs(data[i] - ground[0]) +
+        Math.abs(data[i + 1] - ground[1]) +
+        Math.abs(data[i + 2] - ground[2]);
       if (diff > 36) inked++;
       seen++;
     }
@@ -42,7 +45,9 @@ const DROP = 0.35;
 
 /** The times to look at: the end of every step, when its picture is complete. */
 export const stepEnds = (timed: TimedScript) =>
-  timed.scenes.flatMap((scene) => scene.steps.map((s) => Math.round(Math.max(s.start + 0.2, s.end - 0.4) * 10) / 10));
+  timed.scenes.flatMap((scene) =>
+    scene.steps.map((s) => Math.round(Math.max(s.start + 0.2, s.end - 0.4) * 10) / 10),
+  );
 
 /** Findings for frames that went blank; `shares[i]` is the ink at `stepEnds(timed)[i]`. */
 export function emptyFrameFindings(timed: TimedScript, shares: number[]): Finding[] {
@@ -57,11 +62,19 @@ export function emptyFrameFindings(timed: TimedScript, shares: number[]): Findin
       if (share === undefined) continue;
       const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
       let message = '';
-      if (share < EMPTY) message = `The frame at the end of step ${step.n} is almost empty (${pct(share)} of the drawing area is drawn).`;
+      if (share < EMPTY)
+        message = `The frame at the end of step ${step.n} is almost empty (${pct(share)} of the drawing area is drawn).`;
       else if (fullest > 0.02 && share < fullest * DROP) {
         message = `At the end of step ${step.n} the scene shows much less than earlier (${pct(share)} of the drawing area, down from ${pct(fullest)}): parts meant to be on screen are invisible.`;
       }
-      if (message) findings.push({ severity: 'error', code: 'frame_mostly_empty', message, time, raw: JSON.stringify({ code: 'frame_mostly_empty', time, scene: scene.n }) });
+      if (message)
+        findings.push({
+          severity: 'error',
+          code: 'frame_mostly_empty',
+          message,
+          time,
+          raw: JSON.stringify({ code: 'frame_mostly_empty', time, scene: scene.n }),
+        });
       fullest = Math.max(fullest, share);
     }
   }

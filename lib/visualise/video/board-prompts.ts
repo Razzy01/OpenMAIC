@@ -69,7 +69,12 @@ ${skill.board}
 ${BOARD_CONTRACT}`;
 }
 
-export function boardBrief(script: VideoScript, timed: TimedScript, scene: TimedScene, request: VideoRequest): string {
+export function boardBrief(
+  script: VideoScript,
+  timed: TimedScript,
+  scene: TimedScene,
+  request: VideoRequest,
+): string {
   const others = timed.scenes
     .filter((s) => s.n !== scene.n)
     .map((s) => `  Scene ${s.n} "${s.title}": ${s.picture}`)

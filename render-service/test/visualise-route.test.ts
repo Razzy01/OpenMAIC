@@ -67,7 +67,9 @@ function post(path: string, body: unknown, identity = 'visualise-user') {
   });
 }
 
-const fakeChecker = (overrides: Partial<VisualiseChecker> = {}): VisualiseChecker & { seen: VisualiseRequest[] } => {
+const fakeChecker = (
+  overrides: Partial<VisualiseChecker> = {},
+): VisualiseChecker & { seen: VisualiseRequest[] } => {
   const seen: VisualiseRequest[] = [];
   return {
     seen,
@@ -86,7 +88,9 @@ const fakeChecker = (overrides: Partial<VisualiseChecker> = {}): VisualiseChecke
 describe('POST /visualise/check and /visualise/snapshot', () => {
   it('returns the check report for the page and moments asked for', async () => {
     const checker = fakeChecker();
-    const res = await makeApp(checker).request(post('/visualise/check', { version: 1, html: PAGE, seconds: [1.5, 4] }));
+    const res = await makeApp(checker).request(
+      post('/visualise/check', { version: 1, html: PAGE, seconds: [1.5, 4] }),
+    );
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ report: { ok: true, runtime: { findings: [] } } });
     expect(checker.seen[0].html).toBe(PAGE);
@@ -95,7 +99,9 @@ describe('POST /visualise/check and /visualise/snapshot', () => {
   });
 
   it('returns one base64 PNG per moment for a snapshot', async () => {
-    const res = await makeApp(fakeChecker()).request(post('/visualise/snapshot', { version: 1, html: PAGE, seconds: [2, 3] }));
+    const res = await makeApp(fakeChecker()).request(
+      post('/visualise/snapshot', { version: 1, html: PAGE, seconds: [2, 3] }),
+    );
     expect(res.status).toBe(200);
     const { images } = (await res.json()) as { images: string[] };
     expect(images.map((i) => [...Buffer.from(i, 'base64')])).toEqual([[2], [3]]);
@@ -112,7 +118,10 @@ describe('POST /visualise/check and /visualise/snapshot', () => {
       const res = await app.request(post('/visualise/check', body));
       expect(res.status).toBe(400);
     }
-    expect(parseVisualisePayload({ version: 1, html: PAGE, seconds: [] })).toEqual({ html: PAGE, seconds: [] });
+    expect(parseVisualisePayload({ version: 1, html: PAGE, seconds: [] })).toEqual({
+      html: PAGE,
+      seconds: [],
+    });
   });
 
   it('refuses, before running it, a page that could reach the network', async () => {
@@ -130,7 +139,9 @@ describe('POST /visualise/check and /visualise/snapshot', () => {
       '<iframe srcdoc="hi"></iframe>',
       '<meta http-equiv="refresh" content="0">',
     ]) {
-      const res = await app.request(post('/visualise/check', { version: 1, html: withBody(extra), seconds: [1] }));
+      const res = await app.request(
+        post('/visualise/check', { version: 1, html: withBody(extra), seconds: [1] }),
+      );
       expect(res.status, extra).toBe(422);
       const body = (await res.json()) as { code: string; error: string };
       expect(body.code).toBe('network_reach');
@@ -187,7 +198,12 @@ describe('CliVisualiseChecker', () => {
         return 'note\n{"ok":false,"runtime":{"findings":[]}}';
       },
     });
-    const report = await checker.check({ html: PAGE, seconds: [1, 2], signal: new AbortController().signal, deadlineMs: 1000 });
+    const report = await checker.check({
+      html: PAGE,
+      seconds: [1, 2],
+      signal: new AbortController().signal,
+      deadlineMs: 1000,
+    });
     expect(report).toEqual({ ok: false, runtime: { findings: [] } });
     expect(page).toBe(PAGE);
     expect(assets).toEqual(['gsap.min.js', 'katex']);
@@ -204,11 +220,16 @@ describe('CliVisualiseChecker', () => {
     };
     const checker = new CliVisualiseChecker({ tmpDir, runCli });
     const signal = new AbortController().signal;
-    const frames = await checker.snapshot({ html: PAGE, seconds: [1, 2], signal, deadlineMs: 1000 });
+    const frames = await checker.snapshot({
+      html: PAGE,
+      seconds: [1, 2],
+      signal,
+      deadlineMs: 1000,
+    });
     expect(frames.map((f) => [...f])).toEqual([[1], [2]]);
-    await expect(checker.snapshot({ html: PAGE, seconds: [1, 2, 3], signal, deadlineMs: 1000 })).rejects.toThrow(
-      /2 of 3 frames/,
-    );
+    await expect(
+      checker.snapshot({ html: PAGE, seconds: [1, 2, 3], signal, deadlineMs: 1000 }),
+    ).rejects.toThrow(/2 of 3 frames/);
   });
 
   it('will not run a page that could reach the network, whoever calls it', async () => {
@@ -216,7 +237,12 @@ describe('CliVisualiseChecker', () => {
     const checker = new CliVisualiseChecker({ runCli });
     const signal = new AbortController().signal;
     await expect(
-      checker.check({ html: withBody('<script>fetch("/x")</script>'), seconds: [1], signal, deadlineMs: 1000 }),
+      checker.check({
+        html: withBody('<script>fetch("/x")</script>'),
+        seconds: [1],
+        signal,
+        deadlineMs: 1000,
+      }),
     ).rejects.toThrow(/network API/);
     expect(runCli).not.toHaveBeenCalled();
   });

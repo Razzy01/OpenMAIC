@@ -1,3 +1,4 @@
+import { safeKatexOptions } from '@openmaic/dsl';
 import katex from 'katex';
 
 /** Studyzi palette, shared by the KaTeX colour macros and the composition CSS. */
@@ -42,14 +43,16 @@ export function normaliseVisualLatex(source: string): string {
  * off, so `\href`, `\includegraphics` and friends cannot reach the page.
  */
 export function renderVisualLatex(source: string, displayMode = true): string {
-  return katex.renderToString(normaliseVisualLatex(source), {
-    displayMode,
-    throwOnError: true,
-    output: 'html',
-    trust: false,
-    strict: 'ignore',
-    maxSize: 20,
-    maxExpand: 200,
-    macros: { ...VISUAL_KATEX_MACROS },
-  });
+  return katex.renderToString(
+    normaliseVisualLatex(source),
+    safeKatexOptions({
+      displayMode,
+      throwOnError: true,
+      output: 'html' as const,
+      strict: 'ignore' as const,
+      maxSize: 20,
+      maxExpand: 200,
+      macros: { ...VISUAL_KATEX_MACROS },
+    }),
+  );
 }

@@ -8,13 +8,26 @@ import { parseFindings, sceneFindings, type Finding } from '@/lib/visualise/vide
 import { emptyFrameFindings, inkShare, stepEnds } from '@/lib/visualise/video/frames';
 import { generateVideo, type VideoChecker, type VideoLimits } from '@/lib/visualise/video/generate';
 import { compileExpression, EXPR_JS, GRAPH_JS } from '@/lib/visualise/video/graph';
-import { BOARD_PALETTE, buildPage, CLASSROOM_ASSETS, PALETTE, type SceneParts } from '@/lib/visualise/video/page';
-import { newLines, timeScript, validateScript, type VideoScript } from '@/lib/visualise/video/script';
+import {
+  BOARD_PALETTE,
+  buildPage,
+  CLASSROOM_ASSETS,
+  PALETTE,
+  type SceneParts,
+} from '@/lib/visualise/video/page';
+import {
+  newLines,
+  timeScript,
+  validateScript,
+  type VideoScript,
+} from '@/lib/visualise/video/script';
 import { parseVisualiseSkill } from '@/lib/visualise/video/skill';
 import { prefixIds, staticProblems, syntaxProblem } from '@/lib/visualise/video/static-check';
 import { prepTex, texMacros, texTags } from '@/lib/visualise/video/work';
 
-const SKILL = parseVisualiseSkill(readFileSync(path.join(process.cwd(), 'skills/visualise/SKILL.md'), 'utf8'));
+const SKILL = parseVisualiseSkill(
+  readFileSync(path.join(process.cwd(), 'skills/visualise/SKILL.md'), 'utf8'),
+);
 
 const SCRIPT: VideoScript = {
   title: 'Partial fractions',
@@ -25,7 +38,10 @@ const SCRIPT: VideoScript = {
       title: 'Set up the identity',
       picture: 'The fraction on the left, two unknown fractions on the right.',
       steps: [
-        { say: 'We want to split this fraction into two simpler fractions with the same bottoms.', show: 'the fraction' },
+        {
+          say: 'We want to split this fraction into two simpler fractions with the same bottoms.',
+          show: 'the fraction',
+        },
         { say: 'We write it as A over x minus one plus B over x plus two.', show: 'the identity' },
         { say: 'This is an identity, so it is true for every value of x.', show: 'identity sign' },
       ],
@@ -34,7 +50,10 @@ const SCRIPT: VideoScript = {
       title: 'Find A and B',
       picture: 'The identity multiplied out.',
       steps: [
-        { say: 'Multiply both sides by the bottom to clear every fraction at once.', show: 'multiplied out' },
+        {
+          say: 'Multiply both sides by the bottom to clear every fraction at once.',
+          show: 'multiplied out',
+        },
         { say: 'Put x equal to one: the B term vanishes and A is two.', show: 'A = 2' },
         { say: 'Put x equal to minus two: the A term vanishes and B is three.', show: 'B = 3' },
       ],
@@ -59,7 +78,9 @@ describe('visualise skill', () => {
   });
 
   it('names a missing section', () => {
-    expect(() => parseVisualiseSkill('---\nname: x\n---\n## Script\nrules')).toThrow(/Planning|planning/);
+    expect(() => parseVisualiseSkill('---\nname: x\n---\n## Script\nrules')).toThrow(
+      /Planning|planning/,
+    );
   });
 });
 
@@ -69,7 +90,10 @@ describe('video script', () => {
     const estimated = timeScript(SCRIPT);
     const measured = timeScript(SCRIPT, [10, 10, 10, 10, 10, 10]);
     expect(measured.total).toBeGreaterThan(estimated.total);
-    expect(measured.scenes[0].steps[1].start - measured.scenes[0].steps[0].start).toBeCloseTo(11.2, 1);
+    expect(measured.scenes[0].steps[1].start - measured.scenes[0].steps[0].start).toBeCloseTo(
+      11.2,
+      1,
+    );
     // Scenes follow each other with no gap.
     expect(measured.scenes[0].end).toBe(measured.scenes[1].start);
   });
@@ -92,7 +116,10 @@ describe('page and static checks', () => {
   const timed = timeScript(SCRIPT);
 
   it('builds a page whose script parses and loads no CDN', () => {
-    const html = buildPage(timed, [scene(1), scene(2)], { topic: 'Partial fractions', assets: CLASSROOM_ASSETS });
+    const html = buildPage(timed, [scene(1), scene(2)], {
+      topic: 'Partial fractions',
+      assets: CLASSROOM_ASSETS,
+    });
     expect(html).toContain('/vendor/gsap.min.js');
     expect(html).not.toMatch(/cdn\.|https?:\/\//);
     expect(html).toContain('data-duration="' + timed.total + '"');
@@ -102,7 +129,9 @@ describe('page and static checks', () => {
 
   it('lets a scene reuse our names but reports broken code with its line', () => {
     expect(syntaxProblem('const S = 1;\nappear("#s1-a", S, "fade");')).toBe('');
-    expect(syntaxProblem("appear('#s1-a', S[0]);\nappear('#s1-b', S[1] 'fade');")).toMatch(/line 2: appear\('#s1-b'/);
+    expect(syntaxProblem("appear('#s1-a', S[0]);\nappear('#s1-b', S[1] 'fade');")).toMatch(
+      /line 2: appear\('#s1-b'/,
+    );
   });
 
   it('catches foreign ids, raw gsap, scripts and repeated first appearances', () => {
@@ -123,15 +152,25 @@ describe('page and static checks', () => {
   it('sends each scene only its own findings, naming the element', () => {
     const raw = JSON.stringify({
       findings: [
-        { code: 'content_overlap', severity: 'error', message: 'Two text blocks overlap', selector: '#s2-eq', time: 30 },
+        {
+          code: 'content_overlap',
+          severity: 'error',
+          message: 'Two text blocks overlap',
+          selector: '#s2-eq',
+          time: 30,
+        },
         { code: 'composition_file_too_large', severity: 'warning', message: 'big file' },
         { code: 'contrast_aa_failure', severity: 'warning', message: 'low contrast', time: 2 },
       ],
     });
     const findings = parseFindings(raw);
     expect(findings.map((f) => f.code)).toEqual(['content_overlap', 'contrast_aa_failure']);
-    expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(/s2-eq \("\\frac\{A\}\{x-1\}"\)/);
-    expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([expect.stringMatching(/contrast/)]);
+    expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(
+      /s2-eq \("\\frac\{A\}\{x-1\}"\)/,
+    );
+    expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([
+      expect.stringMatching(/contrast/),
+    ]);
   });
 
   it('groups findings on the pieces of an equation into one, with the text and where it is', () => {
@@ -144,7 +183,9 @@ describe('page and static checks', () => {
       text,
       bbox: { x, y: 341, width: 40, height: 91 },
     });
-    const findings = parseFindings(JSON.stringify([piece('y', 340), piece('=', 402), piece('5', 847)]));
+    const findings = parseFindings(
+      JSON.stringify([piece('y', 340), piece('=', 402), piece('5', 847)]),
+    );
     const lines = sceneFindings(findings, timed.scenes[0], scene(1));
     expect(lines).toHaveLength(1);
     expect(lines[0]).toContain('Text: "y" "=" "5".');
@@ -155,7 +196,14 @@ describe('page and static checks', () => {
 describe('generateVideo', () => {
   // Blocks are how diagrams are drawn; worked maths goes on the board (tested below).
   const DIAGRAM: VideoScript = { ...SCRIPT, kind: 'diagram' };
-  const limits: VideoLimits = { scriptAttempts: 3, drawAttempts: 3, checkRounds: 3, lookRounds: 1, modelCalls: 20, timeMs: 60_000 };
+  const limits: VideoLimits = {
+    scriptAttempts: 3,
+    drawAttempts: 3,
+    checkRounds: 3,
+    lookRounds: 1,
+    modelCalls: 20,
+    timeMs: 60_000,
+  };
   const overlap: Finding = {
     severity: 'error',
     code: 'content_overlap',
@@ -184,7 +232,13 @@ describe('generateVideo', () => {
     bad.scenes[0].steps[0].say = 'We split \\frac{1}{2}.';
     const fixed = { ...scene(2), css: '#s2-eq { position: absolute; left: 900px; top: 600px; }' };
     const prompts: string[] = [];
-    const replies = [JSON.stringify(bad), JSON.stringify(DIAGRAM), blocks(scene(1)), blocks(scene(2)), blocks(fixed)];
+    const replies = [
+      JSON.stringify(bad),
+      JSON.stringify(DIAGRAM),
+      blocks(scene(1)),
+      blocks(scene(2)),
+      blocks(fixed),
+    ];
     const checker = fakeChecker([[overlap], []]);
     const result = await generateVideo(
       { topic: 'Partial fractions', level: 'A-level maths' },
@@ -194,7 +248,8 @@ describe('generateVideo', () => {
         callModel: async (_system, prompt) => {
           prompts.push(prompt);
           // Scenes are drawn in parallel: answer each by the scene it asks for.
-          if (prompt.includes('DRAW SCENE 2') && prompt.includes('HyperFrames check found')) return blocks(fixed);
+          if (prompt.includes('DRAW SCENE 2') && prompt.includes('HyperFrames check found'))
+            return blocks(fixed);
           if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
           if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
           return replies.shift()!;
@@ -204,12 +259,18 @@ describe('generateVideo', () => {
       limits,
     );
     expect(prompts[1]).toMatch(/Problems:\n- step 1 "say"/);
-    expect(prompts.some((p) => p.includes('HyperFrames check found') && p.includes('DRAW SCENE 2'))).toBe(true);
-    expect(prompts.some((p) => p.includes('HyperFrames check found') && p.includes('DRAW SCENE 1'))).toBe(false);
+    expect(
+      prompts.some((p) => p.includes('HyperFrames check found') && p.includes('DRAW SCENE 2')),
+    ).toBe(true);
+    expect(
+      prompts.some((p) => p.includes('HyperFrames check found') && p.includes('DRAW SCENE 1')),
+    ).toBe(false);
     expect(result.errors).toBe(0);
     expect(result.drawn[1].css).toContain('left: 900px');
     expect(result.html).toContain('/vendor/gsap.min.js');
-    expect(result.timed.scenes[0].steps[1].start - result.timed.scenes[0].steps[0].start).toBeCloseTo(6.2, 1);
+    expect(
+      result.timed.scenes[0].steps[1].start - result.timed.scenes[0].steps[0].start,
+    ).toBeCloseTo(6.2, 1);
     expect(result.modelCalls).toBe(5);
   });
 
@@ -250,7 +311,8 @@ describe('generateVideo', () => {
         skill: SKILL,
         checker,
         callModel: async (_system, prompt) => {
-          if (prompt.includes('HyperFrames check found')) return blocks({ ...scene(2), js: 'appear(' });
+          if (prompt.includes('HyperFrames check found'))
+            return blocks({ ...scene(2), js: 'appear(' });
           if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
           if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
           return JSON.stringify(DIAGRAM);
@@ -287,7 +349,11 @@ describe('generateVideo', () => {
         },
         lookModel: async (_system, prompt, images) => {
           looked.push(images.length);
-          return blocks(prompt.includes('DRAW SCENE 1') ? { ...scene(1), css: '#s1-eq { left: 1px; }' } : scene(2));
+          return blocks(
+            prompt.includes('DRAW SCENE 1')
+              ? { ...scene(1), css: '#s1-eq { left: 1px; }' }
+              : scene(2),
+          );
         },
       },
       limits,
@@ -311,7 +377,9 @@ describe('generateVideo', () => {
       },
       // Round 1: scene 2's last step goes blank; after the fix it is fine.
       async frames() {
-        return round++ === 0 ? [0.1, 0.12, 0.15, 0.1, 0.12, 0.01] : [0.1, 0.12, 0.15, 0.1, 0.12, 0.14];
+        return round++ === 0
+          ? [0.1, 0.12, 0.15, 0.1, 0.12, 0.01]
+          : [0.1, 0.12, 0.15, 0.1, 0.12, 0.14];
       },
     };
     const fixed = { ...scene(2), css: '#s2-eq { position: absolute; left: 700px; top: 500px; }' };
@@ -321,7 +389,8 @@ describe('generateVideo', () => {
         skill: SKILL,
         checker,
         callModel: async (_system, prompt) => {
-          if (prompt.includes('DRAW SCENE 2') && prompt.includes('[error] frame_mostly_empty')) return blocks(fixed);
+          if (prompt.includes('DRAW SCENE 2') && prompt.includes('[error] frame_mostly_empty'))
+            return blocks(fixed);
           if (prompt.includes('DRAW SCENE 1')) return blocks(scene(1));
           if (prompt.includes('DRAW SCENE 2')) return blocks(scene(2));
           return JSON.stringify(DIAGRAM);
@@ -388,9 +457,14 @@ describe('graph helper', () => {
     // Plot area: x 76..960 for -7..2, y 684..30 for -5..8.
     const X = 76 + (4 / 9) * 884;
     const Y = 684 - (1 / 13) * 654;
-    expect(host.innerHTML).toContain(`id="s2-vertex" cx="${Math.round(X * 10) / 10}" cy="${Math.round(Y * 10) / 10}"`);
+    expect(host.innerHTML).toContain(
+      `id="s2-vertex" cx="${Math.round(X * 10) / 10}" cy="${Math.round(Y * 10) / 10}"`,
+    );
     const d = host.innerHTML.match(/id="s2-curve" d="([^"]+)"/)![1];
-    const points = [...d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const points = [...d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)].map((m) => [
+      Number(m[1]),
+      Number(m[2]),
+    ]);
     const lowest = points.reduce((a, b) => (b[1] > a[1] ? b : a));
     expect(lowest[0]).toBeCloseTo(X, -1);
     expect(lowest[1]).toBeCloseTo(Y, 0);
@@ -406,7 +480,18 @@ describe('frame and layout checks', () => {
 
   it('treats text cut off at the canvas edge as an error', () => {
     const [finding] = parseFindings(
-      JSON.stringify({ layout: { findings: [{ code: 'canvas_overflow', severity: 'info', message: 'Text extends outside', time: timed.scenes[1].start + 1 }] } }),
+      JSON.stringify({
+        layout: {
+          findings: [
+            {
+              code: 'canvas_overflow',
+              severity: 'info',
+              message: 'Text extends outside',
+              time: timed.scenes[1].start + 1,
+            },
+          ],
+        },
+      }),
     );
     expect(finding.severity).toBe('error');
     expect(sceneFindings([finding], timed.scenes[1], scene(2))[0]).toMatch(/canvas_overflow/);
@@ -459,13 +544,13 @@ describe('frame and layout checks', () => {
   it('names animated elements that are not in the scene', () => {
     const problems = staticProblems(SCRIPT, timed.scenes[1], {
       css: '',
-      html: "<div id=\"s2-eq\" data-tex=\"x\"></div><span id='s2-note' class=\"s2-lbl big\">note</span><div id=\"s2-graph\"></div>",
+      html: '<div id="s2-eq" data-tex="x"></div><span id=\'s2-note\' class="s2-lbl big">note</span><div id="s2-graph"></div>',
       js: [
         "graph('#s2-graph', { x: [0, 1], y: [0, 1], curves: [{ id: 's2-curve', f: 'x' }] });",
         "appear('#s2-graph-axes', S[0]); draw('#s2-curve', S[0]);",
         "appear('#s2-eq, #s2-note', S[0]); dim('.s2-lbl', S[1]);",
         "appear('#s2-product-left', S[1]); hide('#s2-eq .s2-gone', S[1]);",
-        "for (const i of [1]) focus(`#s2-p${i}`, S[1]);",
+        'for (const i of [1]) focus(`#s2-p${i}`, S[1]);',
       ].join('\n'),
     });
     const line = problems.find((p) => p.startsWith('these are animated'));
@@ -476,7 +561,16 @@ describe('frame and layout checks', () => {
   it('treats a GSAP target that is not found as an error for its scene', () => {
     const findings = parseFindings(
       JSON.stringify({
-        runtime: { findings: [{ code: 'console_warning', severity: 'warning', message: 'GSAP target #s2-product-left not found.', time: 0 }] },
+        runtime: {
+          findings: [
+            {
+              code: 'console_warning',
+              severity: 'warning',
+              message: 'GSAP target #s2-product-left not found.',
+              time: 0,
+            },
+          ],
+        },
       }),
     );
     expect(findings[0].severity).toBe('error');
@@ -493,7 +587,8 @@ describe('frame and layout checks', () => {
               code: 'console_warning',
               severity: 'warning',
               selector: '[data-composition-id]',
-              message: 'label_overlap at 48s: the label "Shaft" (#s2-label-shaft) lies across the polyline #s2-arrow around x 1052, y 504. Move the label.',
+              message:
+                'label_overlap at 48s: the label "Shaft" (#s2-label-shaft) lies across the polyline #s2-arrow around x 1052, y 504. Move the label.',
             },
           ],
         },
@@ -501,7 +596,9 @@ describe('frame and layout checks', () => {
     );
     expect(findings[0]).toMatchObject({ code: 'label_overlap', severity: 'error', time: 48 });
     expect(findings[0].message).toMatch(/^the label "Shaft"/);
-    expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(/label_overlap: the label "Shaft"/);
+    expect(sceneFindings(findings, timed.scenes[1], scene(2))[0]).toMatch(
+      /label_overlap: the label "Shaft"/,
+    );
     expect(sceneFindings(findings, timed.scenes[0], scene(1))).toEqual([]);
   });
 
@@ -514,7 +611,8 @@ describe('frame and layout checks', () => {
               code: 'console_warning',
               severity: 'warning',
               selector: '[data-composition-id]',
-              message: 'flow_off_path at 22s: the dots of #s1-current run where nothing is drawn for 40% of their path.',
+              message:
+                'flow_off_path at 22s: the dots of #s1-current run where nothing is drawn for 40% of their path.',
             },
           ],
         },
@@ -525,7 +623,10 @@ describe('frame and layout checks', () => {
   });
 
   it('runs the label audit only in check builds, and skips graphs', () => {
-    const plain = buildPage(timed, [scene(1), scene(2)], { topic: 'Motor', assets: CLASSROOM_ASSETS });
+    const plain = buildPage(timed, [scene(1), scene(2)], {
+      topic: 'Motor',
+      assets: CLASSROOM_ASSETS,
+    });
     expect(plain).not.toContain('labelAudit');
     const checked = buildPage(timed, [scene(1), scene(2)], {
       topic: 'Motor',
@@ -552,14 +653,21 @@ describe('frame and layout checks', () => {
     expect(fixed.html).toContain('url(#s2-tip)');
     expect(fixed.html).toContain('id="s2-ok"');
     expect(fixed.css).toBe('#s2-coil { stroke: #fff; } #coil-b {}');
-    expect(fixed.js).toBe("appear('#s2-coil', S[0]); draw('#s2-scene #s2-coil', S[1]); document.getElementById('s2-tip');");
+    expect(fixed.js).toBe(
+      "appear('#s2-coil', S[0]); draw('#s2-scene #s2-coil', S[1]); document.getElementById('s2-tip');",
+    );
   });
 
   it('builds a page with the graph helper inside', () => {
-    const html = buildPage(timed, [scene(1), scene(2)], { topic: 'Graphs', assets: CLASSROOM_ASSETS });
+    const html = buildPage(timed, [scene(1), scene(2)], {
+      topic: 'Graphs',
+      assets: CLASSROOM_ASSETS,
+    });
     const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
     expect(inline).toContain('function graph(sel, spec)');
-    expect(inline).toMatch(/camera, graph, write, transform, strike, mark, trace, pulse, turn, flow\);/);
+    expect(inline).toMatch(
+      /camera, graph, write, transform, strike, mark, trace, pulse, turn, flow\);/,
+    );
     expect(inline).toContain('function turn(sel, t, dur, by, about, how)');
     expect(inline).toContain('function flow(sel, points, t, dur, color)');
     expect(() => new Script(inline)).not.toThrow();
@@ -575,11 +683,14 @@ describe('worked maths', () => {
     '<div class="line" id="s2-l3" data-from="s2-l2" data-tex="[[n:6]] = [[a:3A]]"></div>',
     '</div>',
   ].join('\n');
-  const JS = "write('#s2-l1', S[0]);\ntransform('#s2-l2', S[1]);\ntransform('#s2-l3', S[2]);\nstrike('#s2-l2 .wk-b', S[2] + 2);\nmark('#s2-l3', S[2] + 3);";
+  const JS =
+    "write('#s2-l1', S[0]);\ntransform('#s2-l2', S[1]);\ntransform('#s2-l3', S[2]);\nstrike('#s2-l2 .wk-b', S[2] + 2);\nmark('#s2-l3', S[2] + 3);";
 
   it('turns tags into classes KaTeX keeps', () => {
     expect(texTags('[[n:5x+1]] = [[a2:A]](x+2)')).toEqual(['n', 'a2']);
-    expect(prepTex('[[n:5x+1]] = [[a:\\frac{A}{2}]]')).toBe('\\htmlClass{wk-n}{5x+1} = \\htmlClass{wk-a}{\\frac{A}{2}}');
+    expect(prepTex('[[n:5x+1]] = [[a:\\frac{A}{2}]]')).toBe(
+      '\\htmlClass{wk-n}{5x+1} = \\htmlClass{wk-a}{\\frac{A}{2}}',
+    );
   });
 
   it('accepts lines of working that carry their pieces down', () => {
@@ -595,7 +706,8 @@ describe('worked maths', () => {
       '<div class="line" id="s2-l4" data-tex="A = 2"></div>',
       '</div>',
     ].join('\n');
-    const js = "write('#s2-l1', S[0]); write('#s2-l3', S[1]); transform('#s2-l4', S[2]); strike('#s2-l1 .wk-q', S[2]);";
+    const js =
+      "write('#s2-l1', S[0]); write('#s2-l3', S[1]); transform('#s2-l4', S[2]); strike('#s2-l1 .wk-q', S[2]);";
     const text = staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js }).join('\n');
     expect(text).toMatch(/#s2-l1: the LaTeX does not read/);
     expect(text).toMatch(/#s2-l2: every \[\[name: \.\.\.\]\] tag needs its closing/);
@@ -607,9 +719,19 @@ describe('worked maths', () => {
   });
 
   it('builds a page with the worked-maths moves, the work box and the pen', () => {
-    const html = buildPage(timed, [scene(1), { css: '', html: LINES, js: JS }], { topic: 'Partial fractions', assets: CLASSROOM_ASSETS });
+    const html = buildPage(timed, [scene(1), { css: '', html: LINES, js: JS }], {
+      topic: 'Partial fractions',
+      assets: CLASSROOM_ASSETS,
+    });
     const inline = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
-    for (const name of ['function write(', 'function transform(', 'function strike(', 'function mark(', 'function trace(', 'work-roll']) {
+    for (const name of [
+      'function write(',
+      'function transform(',
+      'function strike(',
+      'function mark(',
+      'function trace(',
+      'work-roll',
+    ]) {
       expect(inline).toContain(name);
     }
     expect(inline).toContain("ctx.command === '\\\\htmlClass'");
@@ -623,24 +745,35 @@ describe('worked maths', () => {
     expect(validateScript(long).ok).toBe(true);
     const checked = validateScript({ ...long, kind: 'diagram' });
     expect(checked.ok).toBe(false);
-    if (!checked.ok) expect(checked.problems.join('\n')).toMatch(/4 scenes; a diagram video has 2 to 3/);
+    if (!checked.ok)
+      expect(checked.problems.join('\n')).toMatch(/4 scenes; a diagram video has 2 to 3/);
   });
 
   it('catches LaTeX backslashes that a js string would eat', () => {
     const html = '<div id="s2-graph"></div>';
-    const bad = "graph('#s2-graph', { x: [0, 1], y: [0, 1], notes: [{ id: 's2-n', at: [0, 0], tex: '(0,\\,-\\frac12)' }] });";
-    const good = "graph('#s2-graph', { x: [0, 1], y: [0, 1], notes: [{ id: 's2-n', at: [0, 0], tex: '(0,\\\\,-\\\\frac12)' }] });";
-    expect(staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js: bad }).join('\n')).toMatch(/backslash must be written twice/);
-    expect(staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js: good }).join('\n')).not.toMatch(/backslash/);
+    const bad =
+      "graph('#s2-graph', { x: [0, 1], y: [0, 1], notes: [{ id: 's2-n', at: [0, 0], tex: '(0,\\,-\\frac12)' }] });";
+    const good =
+      "graph('#s2-graph', { x: [0, 1], y: [0, 1], notes: [{ id: 's2-n', at: [0, 0], tex: '(0,\\\\,-\\\\frac12)' }] });";
+    expect(staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js: bad }).join('\n')).toMatch(
+      /backslash must be written twice/,
+    );
+    expect(
+      staticProblems(SCRIPT, timed.scenes[1], { css: '', html, js: good }).join('\n'),
+    ).not.toMatch(/backslash/);
   });
 
   it('sends back a maths step that writes several lines, and loose working outside a work box', () => {
     expect(newLines('The line becomes 6 = 3A + 0; then 6 = 3A; then A = 2.')).toBe(3);
-    expect(newLines("Write 'Let x = 1:' below; then substitute: 5(1) + 1 = A(1 + 2) + B(0).")).toBe(1);
+    expect(newLines("Write 'Let x = 1:' below; then substitute: 5(1) + 1 = A(1 + 2) + B(0).")).toBe(
+      1,
+    );
     const crammed = structuredClone(SCRIPT);
     crammed.scenes[1].steps[1].show = '6 = 3A + 0; then 6 = 3A; then A = 2';
     const checked = validateScript(crammed);
-    expect(!checked.ok && checked.problems.join('\n')).toMatch(/step 5 shows more than two new lines/);
+    expect(!checked.ok && checked.problems.join('\n')).toMatch(
+      /step 5 shows more than two new lines/,
+    );
     const loose = staticProblems(SCRIPT, timed.scenes[1], {
       css: '',
       html: '<div id="s2-a" data-tex="x+1"></div><div id="s2-b" data-tex="x=2"></div>',
@@ -675,7 +808,9 @@ describe('maths board', () => {
   it('accepts a good board and puts back backslashes JSON ate', () => {
     expect(problemsOf(BOARD)).toEqual([]);
     // "\frac" written with one backslash arrives as a form feed and "rac".
-    const parsed = parseBoard('{"pin": "\\frac{1}{2}", "rows": [], "steps": [{"caption": "x", "do": []}]}');
+    const parsed = parseBoard(
+      '{"pin": "\\frac{1}{2}", "rows": [], "steps": [{"caption": "x", "do": []}]}',
+    );
     expect(parsed.ok && parsed.board.pin).toBe('\\frac{1}{2}');
   });
 
@@ -746,7 +881,11 @@ describe('maths board', () => {
   });
 
   it('lays the board out on fixed places and times each move inside its step', () => {
-    const parts = compileBoard(BOARD, scene2, scene2.steps.map((s) => s.say));
+    const parts = compileBoard(
+      BOARD,
+      scene2,
+      scene2.steps.map((s) => s.say),
+    );
     expect(parts.html).toContain('<div class="bd-pin" id="s2-pin"');
     expect(parts.html).toContain('<div class="bd-row" id="s2-r2" data-from="s2-r1"');
     // A step with no caption of its own shows what is said.
@@ -775,11 +914,15 @@ describe('maths board', () => {
 
   it('builds a dark board page whose script parses, with the colour macros', () => {
     const parts = compileBoard(BOARD, scene2);
-    const html = buildPage(timed, [compileBoard({ ...BOARD, steps: BOARD.steps }, timed.scenes[0]), parts], {
-      topic: 'Partial fractions',
-      assets: CLASSROOM_ASSETS,
-      theme: 'board',
-    });
+    const html = buildPage(
+      timed,
+      [compileBoard({ ...BOARD, steps: BOARD.steps }, timed.scenes[0]), parts],
+      {
+        topic: 'Partial fractions',
+        assets: CLASSROOM_ASSETS,
+        theme: 'board',
+      },
+    );
     expect(html).toContain('<div id="root" class="board"');
     expect(html).toContain(BOARD_PALETTE.ground);
     expect(html).not.toContain('class="topic"');
@@ -787,7 +930,9 @@ describe('maths board', () => {
     expect(inline).toContain("'\\\\teal': '\\\\textcolor{#' + COLORS.tealText");
     expect(inline).toContain('function pulse(');
     expect(() => new Script(inline)).not.toThrow();
-    expect(texMacros({ tealText: '#12B8A1', yellow: '#F5D65B', coral: '#EE4623' })['\\teal']).toBe('\\textcolor{##12B8A1}{#1}');
+    expect(texMacros({ tealText: '#12B8A1', yellow: '#F5D65B', coral: '#EE4623' })['\\teal']).toBe(
+      '\\textcolor{##12B8A1}{#1}',
+    );
   });
 
   it('draws a maths video on the board, and sends a board back with its problems', async () => {
@@ -813,15 +958,29 @@ describe('maths board', () => {
             }
             return JSON.stringify(BOARD);
           }
-          return JSON.stringify({ ...SCRIPT, colors: { teal: 'the factor (x-1)', yellow: 'the factor (x+2)' } });
+          return JSON.stringify({
+            ...SCRIPT,
+            colors: { teal: 'the factor (x-1)', yellow: 'the factor (x+2)' },
+          });
         },
       },
-      { scriptAttempts: 3, drawAttempts: 3, checkRounds: 1, lookRounds: 0, modelCalls: 20, timeMs: 60_000 },
+      {
+        scriptAttempts: 3,
+        drawAttempts: 3,
+        checkRounds: 1,
+        lookRounds: 0,
+        modelCalls: 20,
+        timeMs: 60_000,
+      },
     );
     expect(result.theme).toBe('board');
     expect(result.html).toContain('class="board"');
     expect(result.drawn[1].html).toContain('id="s2-r3"');
-    expect(prompts.some((p) => p.includes('LAY OUT SCENE 2') && /Problems:\n- "steps" has 2 entries/.test(p))).toBe(true);
+    expect(
+      prompts.some(
+        (p) => p.includes('LAY OUT SCENE 2') && /Problems:\n- "steps" has 2 entries/.test(p),
+      ),
+    ).toBe(true);
     expect(prompts.some((p) => p.includes('\\teal marks the factor (x-1)'))).toBe(true);
   });
 });

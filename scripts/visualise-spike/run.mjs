@@ -106,15 +106,20 @@ function scriptProblems(script) {
   const scenes = script.scenes ?? [];
   if (scenes.length < 2 || scenes.length > 3) problems.push('there must be 2 or 3 scenes');
   const steps = scenes.flatMap((s) => s.steps ?? []);
-  if (steps.length < 6 || steps.length > 10) problems.push(`there are ${steps.length} steps; use 6 to 10`);
+  if (steps.length < 6 || steps.length > 10)
+    problems.push(`there are ${steps.length} steps; use 6 to 10`);
   scenes.forEach((s, i) => {
-    if (!s.steps || s.steps.length < 2 || s.steps.length > 4) problems.push(`scene ${i + 1} must have 2 to 4 steps`);
+    if (!s.steps || s.steps.length < 2 || s.steps.length > 4)
+      problems.push(`scene ${i + 1} must have 2 to 4 steps`);
   });
   steps.forEach((st, i) => {
-    if (/[\\^_{}$]/.test(st.say)) problems.push(`step ${i + 1} "say" has symbols; write them as words`);
-    if (words(st.say) > 28) problems.push(`step ${i + 1} "say" is ${words(st.say)} words; at most 24`);
+    if (/[\\^_{}$]/.test(st.say))
+      problems.push(`step ${i + 1} "say" has symbols; write them as words`);
+    if (words(st.say) > 28)
+      problems.push(`step ${i + 1} "say" is ${words(st.say)} words; at most 24`);
   });
-  if (!['diagram', 'maths'].includes(script.kind)) problems.push('"kind" must be "diagram" or "maths"');
+  if (!['diagram', 'maths'].includes(script.kind))
+    problems.push('"kind" must be "diagram" or "maths"');
   return problems;
 }
 
@@ -192,7 +197,10 @@ function sceneBrief(script, timed, scene) {
     .map((s) => `  Scene ${s.n} "${s.title}": ${s.picture}`)
     .join('\n');
   const steps = scene.steps
-    .map((s, i) => `Step ${s.n}  S[${i}] = ${s.start}s (until ${s.end}s)\n  says: ${s.say}\n  shows: ${s.show}`)
+    .map(
+      (s, i) =>
+        `Step ${s.n}  S[${i}] = ${s.start}s (until ${s.end}s)\n  says: ${s.say}\n  shows: ${s.show}`,
+    )
     .join('\n');
   return `Film: ${script.title}. The one idea: ${script.idea}. Kind: ${script.kind}.
 The other scenes, for context only (do not draw them):
@@ -218,7 +226,9 @@ function blocks(reply) {
 /** A syntax error in a scene's js, with the line it is on, or ''. */
 function syntaxProblem(js) {
   try {
-    new vm.Script(`(function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {\n{\n${js}\n}\n})`);
+    new vm.Script(
+      `(function (S, T0, T1, appear, draw, travel, dim, focus, hide, camera) {\n{\n${js}\n}\n})`,
+    );
     return '';
   } catch (error) {
     const line = Number((error.stack || '').match(/:(\d+)\n/)?.[1]) - 2;
@@ -235,23 +245,41 @@ function staticProblems(script, scene, parts) {
   const prefix = `s${scene.n}-`;
   const ids = [...parts.html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   const foreign = ids.filter((id) => !id.startsWith(prefix));
-  if (foreign.length) problems.push(`ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
+  if (foreign.length)
+    problems.push(`ids must start with ${prefix}: ${foreign.slice(0, 6).join(', ')}`);
   if (script.kind === 'maths' && !/data-tex=/.test(parts.html)) {
-    problems.push('this is a maths scene: write every equation as an element with data-tex="LaTeX" and no text inside');
+    problems.push(
+      'this is a maths scene: write every equation as an element with data-tex="LaTeX" and no text inside',
+    );
   }
   const plainFraction = parts.html.match(/>[^<]*\b\d*[a-z]?\s*\)?\s*\/\s*\(?[a-z0-9]/i);
   if (script.kind === 'maths' && plainFraction) {
-    problems.push(`a fraction is written as plain text ("${plainFraction[0].slice(1, 40)}"); use data-tex`);
+    problems.push(
+      `a fraction is written as plain text ("${plainFraction[0].slice(1, 40)}"); use data-tex`,
+    );
   }
-  if (/repeat\s*:\s*-1|Math\.random|Date\.now|setTimeout|setInterval|requestAnimationFrame/.test(parts.js)) {
-    problems.push('the animation uses something forbidden (repeat:-1, Math.random, Date, timers or requestAnimationFrame)');
+  if (
+    /repeat\s*:\s*-1|Math\.random|Date\.now|setTimeout|setInterval|requestAnimationFrame/.test(
+      parts.js,
+    )
+  ) {
+    problems.push(
+      'the animation uses something forbidden (repeat:-1, Math.random, Date, timers or requestAnimationFrame)',
+    );
   }
   if (/\b(gsap|tl)\s*\./.test(parts.js)) {
-    problems.push('use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera); no gsap or tl calls');
+    problems.push(
+      'use only the ready-made moves (appear, draw, travel, dim, focus, hide, camera); no gsap or tl calls',
+    );
   }
-  const firsts = [...parts.js.matchAll(/\b(?:appear|draw)\(\s*(['"`])([^'"`]+)\1/g)].map((m) => m[2]);
+  const firsts = [...parts.js.matchAll(/\b(?:appear|draw)\(\s*(['"`])([^'"`]+)\1/g)].map(
+    (m) => m[2],
+  );
   const twice = [...new Set(firsts.filter((s, i) => firsts.indexOf(s) !== i))];
-  if (twice.length) problems.push(`appear()/draw() is called more than once for: ${twice.join(', ')}; an element appears only once (use focus/dim after that)`);
+  if (twice.length)
+    problems.push(
+      `appear()/draw() is called more than once for: ${twice.join(', ')}; an element appears only once (use focus/dim after that)`,
+    );
   return problems;
 }
 
@@ -280,7 +308,9 @@ ${drawn[i].js}
       const last = i === timed.scenes.length - 1;
       return [
         i === 0 ? '' : `  appear('#scene-${s.n}, #title-${s.n}', ${r1(s.start + 0.2)}, 'fade');`,
-        last ? '' : `  tl.to('#scene-${s.n}, #title-${s.n}', { opacity: 0, duration: 0.5, ease: 'power3.in' }, ${r1(s.end - 0.5)});`,
+        last
+          ? ''
+          : `  tl.to('#scene-${s.n}, #title-${s.n}', { opacity: 0, duration: 0.5, ease: 'power3.in' }, ${r1(s.end - 0.5)});`,
       ].join('\n');
     })
     .join('\n');
@@ -389,7 +419,12 @@ function parseFindings(raw) {
     if (v && typeof v === 'object') {
       const message = v.message ?? v.msg;
       if (typeof message === 'string' && (v.code || v.rule || v.severity || v.level)) {
-        list.push({ ...v, severity: String(v.severity ?? v.level ?? 'error').toLowerCase(), code: v.code ?? v.rule ?? '', message });
+        list.push({
+          ...v,
+          severity: String(v.severity ?? v.level ?? 'error').toLowerCase(),
+          code: v.code ?? v.rule ?? '',
+          message,
+        });
         return;
       }
       Object.values(v).forEach(walk);
@@ -431,8 +466,12 @@ function sceneFindings(findings, scene, parts) {
     return !text.match(/#s\d-/) && Number.isFinite(t) && t >= scene.start && t < scene.end;
   });
   const lines = mine.map((f) => {
-    const ids = [...new Set((JSON.stringify(f).match(/#s\d-[\w-]+/g) ?? []).map((s) => s.slice(1)))];
-    const named = ids.map((id) => `${id}${elementText(parts.html, id) ? ` ("${elementText(parts.html, id)}")` : ''}`);
+    const ids = [
+      ...new Set((JSON.stringify(f).match(/#s\d-[\w-]+/g) ?? []).map((s) => s.slice(1))),
+    ];
+    const named = ids.map(
+      (id) => `${id}${elementText(parts.html, id) ? ` ("${elementText(parts.html, id)}")` : ''}`,
+    );
     const when = f.time ?? f.at;
     const hint = f.fixHint ?? f.fix;
     const fix = typeof hint === 'string' ? ` Fix: ${hint}` : '';
@@ -450,11 +489,26 @@ const FIX_HINTS = `How to fix:
 // ── 4. Look (image models) ──────────────────────────────────────────────────
 
 async function snapshot(dir, times, out) {
-  await run('npx', ['--yes', 'hyperframes', 'snapshot', '--at', times.join(','), '--no-end', '--describe', 'false', '-o', out], {
-    cwd: dir,
-    maxBuffer: 32 * 1024 * 1024,
-    timeout: 300_000,
-  });
+  await run(
+    'npx',
+    [
+      '--yes',
+      'hyperframes',
+      'snapshot',
+      '--at',
+      times.join(','),
+      '--no-end',
+      '--describe',
+      'false',
+      '-o',
+      out,
+    ],
+    {
+      cwd: dir,
+      maxBuffer: 32 * 1024 * 1024,
+      timeout: 300_000,
+    },
+  );
   return (await fs.readdir(path.join(dir, out))).filter((f) => f.endsWith('.png')).sort();
 }
 
@@ -464,7 +518,9 @@ async function lookAndFix(dir, script, timed, scene, parts) {
   const images = await Promise.all(
     files.map(async (f) => ({
       type: 'image_url',
-      image_url: { url: `data:image/png;base64,${(await fs.readFile(path.join(dir, `look-${scene.n}`, f))).toString('base64')}` },
+      image_url: {
+        url: `data:image/png;base64,${(await fs.readFile(path.join(dir, `look-${scene.n}`, f))).toString('base64')}`,
+      },
     })),
   );
   if (!KEY) return parts;
@@ -525,7 +581,9 @@ async function makeTopic(slug) {
   }
   const timed = timeScript(script);
   await fs.writeFile(path.join(dir, 'script.json'), JSON.stringify({ ...script, timed }, null, 2));
-  log.push(`script: ${timed.scenes.length} scenes, ${timed.scenes.reduce((n, s) => n + s.steps.length, 0)} steps, ${timed.total}s, kind ${script.kind}`);
+  log.push(
+    `script: ${timed.scenes.length} scenes, ${timed.scenes.reduce((n, s) => n + s.steps.length, 0)} steps, ${timed.total}s, kind ${script.kind}`,
+  );
 
   // 2. Draw every scene (in parallel), with static checks.
   async function draw(scene, extra = '') {
@@ -556,16 +614,22 @@ async function makeTopic(slug) {
       path.join(dir, `check-${round}.txt`),
       perScene.map((lines, i) => `## scene ${i + 1}\n${lines.join('\n')}`).join('\n\n'),
     );
-    log.push(`round ${round}: ${errors} errors, ${warnings} warnings (by scene: ${perScene.map((l) => l.length).join('/')})`);
+    log.push(
+      `round ${round}: ${errors} errors, ${warnings} warnings (by scene: ${perScene.map((l) => l.length).join('/')})`,
+    );
     if (perScene.every((l) => l.length === 0) || round === MAX_ROUNDS) break;
     await Promise.all(
       timed.scenes.map(async (scene, i) => {
         if (!perScene[i].length) return;
         const reply = await chat(
           DRAW_SYSTEM,
-          `${sceneBrief(script, timed, scene)}\n\nYour current blocks:\n\`\`\`css\n${drawn[i].css}\`\`\`\n\`\`\`html\n${drawn[i].html}\`\`\`\n\`\`\`js\n${drawn[i].js}\`\`\`\n\nHyperFrames check found these problems in this scene:\n${perScene[i]
+          `${sceneBrief(script, timed, scene)}\n\nYour current blocks:\n\`\`\`css\n${drawn[i].css}\`\`\`\n\`\`\`html\n${drawn[i].html}\`\`\`\n\`\`\`js\n${drawn[i].js}\`\`\`\n\nHyperFrames check found these problems in this scene:\n${perScene[
+            i
+          ]
             .slice(0, 20)
-            .join('\n')}\n\n${FIX_HINTS}\n\nKeep the same drawing and timing; fix every problem. Reply with the three corrected blocks.`,
+            .join(
+              '\n',
+            )}\n\n${FIX_HINTS}\n\nKeep the same drawing and timing; fix every problem. Reply with the three corrected blocks.`,
         );
         try {
           const next = blocks(reply);
@@ -592,7 +656,9 @@ async function makeTopic(slug) {
   }
 
   // 5. Snapshots at the end of every step.
-  const at = timed.scenes.flatMap((s) => s.steps.map((st) => Math.max(st.start + 0.2, st.end - 0.4).toFixed(1)));
+  const at = timed.scenes.flatMap((s) =>
+    s.steps.map((st) => Math.max(st.start + 0.2, st.end - 0.4).toFixed(1)),
+  );
   try {
     await snapshot(dir, at, 'shots');
     log.push(`snapshots at ${at.join(',')}`);
@@ -619,5 +685,7 @@ if (!process.env.SPIKE_NO_MAIN) {
       console.error(`\n== ${slug} failed: ${error.stack || error.message}`);
     }
   }
-  console.log(`\nmodel ${MODEL}${VISION ? ' (vision review on)' : ''}: ${usage.calls} calls, ${usage.input} input tokens, ${usage.output} output tokens`);
+  console.log(
+    `\nmodel ${MODEL}${VISION ? ' (vision review on)' : ''}: ${usage.calls} calls, ${usage.input} input tokens, ${usage.output} output tokens`,
+  );
 }

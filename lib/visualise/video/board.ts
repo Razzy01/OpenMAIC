@@ -24,11 +24,22 @@ import { prepTex, texMacros, texTags } from './work';
 export const BOARD_ROWS = 5;
 const CAPTION_WORDS = 30;
 
-const name = z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/, 'an id is letters and digits, starting with a letter');
+const name = z
+  .string()
+  .regex(/^[A-Za-z][A-Za-z0-9]*$/, 'an id is letters and digits, starting with a letter');
 const pair = z.tuple([z.number(), z.number()]);
 const color = z.enum(['teal', 'coral', 'ink', 'yellow']).optional();
 const place = z
-  .enum(['above', 'below', 'left', 'right', 'above-right', 'above-left', 'below-right', 'below-left'])
+  .enum([
+    'above',
+    'below',
+    'left',
+    'right',
+    'above-right',
+    'above-left',
+    'below-right',
+    'below-left',
+  ])
   .optional();
 
 const graphSchema = z.object({
@@ -51,7 +62,10 @@ const graphSchema = z.object({
     )
     .max(4)
     .default([]),
-  dots: z.array(z.object({ id: name, at: pair, color })).max(8).default([]),
+  dots: z
+    .array(z.object({ id: name, at: pair, color }))
+    .max(8)
+    .default([]),
   guides: z
     .array(
       z.object({
@@ -67,7 +81,14 @@ const graphSchema = z.object({
     .default([]),
   notes: z
     .array(
-      z.object({ id: name, at: pair, tex: z.string().max(120).optional(), text: z.string().max(60).optional(), place, color }),
+      z.object({
+        id: name,
+        at: pair,
+        tex: z.string().max(120).optional(),
+        text: z.string().max(60).optional(),
+        place,
+        color,
+      }),
     )
     .max(10)
     .default([]),
@@ -126,13 +147,22 @@ const restoreBackslashes = (text: string, keepNewlines = false) =>
 function restoreAll(raw: unknown): unknown {
   if (!raw || typeof raw !== 'object') return raw;
   const b = raw as Record<string, unknown>;
-  const fix = (v: unknown, keep = false) => (typeof v === 'string' ? restoreBackslashes(v, keep) : v);
+  const fix = (v: unknown, keep = false) =>
+    typeof v === 'string' ? restoreBackslashes(v, keep) : v;
   if ('pin' in b) b.pin = fix(b.pin);
-  if (Array.isArray(b.rows)) for (const r of b.rows) if (r && typeof r === 'object') (r as Record<string, unknown>).tex = fix((r as Record<string, unknown>).tex);
+  if (Array.isArray(b.rows))
+    for (const r of b.rows)
+      if (r && typeof r === 'object')
+        (r as Record<string, unknown>).tex = fix((r as Record<string, unknown>).tex);
   const notes = (b.graph as Record<string, unknown> | undefined)?.notes;
-  if (Array.isArray(notes)) for (const n of notes) if (n && typeof n === 'object' && 'tex' in n) (n as Record<string, unknown>).tex = fix((n as Record<string, unknown>).tex);
+  if (Array.isArray(notes))
+    for (const n of notes)
+      if (n && typeof n === 'object' && 'tex' in n)
+        (n as Record<string, unknown>).tex = fix((n as Record<string, unknown>).tex);
   if (Array.isArray(b.steps)) {
-    for (const s of b.steps) if (s && typeof s === 'object' && 'caption' in s) (s as Record<string, unknown>).caption = fix((s as Record<string, unknown>).caption, true);
+    for (const s of b.steps)
+      if (s && typeof s === 'object' && 'caption' in s)
+        (s as Record<string, unknown>).caption = fix((s as Record<string, unknown>).caption, true);
   }
   return raw;
 }
@@ -145,13 +175,20 @@ export function parseBoard(reply: string): BoardParse {
   try {
     raw = extractJson(reply);
   } catch (error) {
-    return { ok: false, problems: [`the reply was not one JSON object (${error instanceof Error ? error.message : String(error)})`] };
+    return {
+      ok: false,
+      problems: [
+        `the reply was not one JSON object (${error instanceof Error ? error.message : String(error)})`,
+      ],
+    };
   }
   const parsed = boardSchema.safeParse(restoreAll(raw));
   if (!parsed.success) {
     return {
       ok: false,
-      problems: parsed.error.issues.slice(0, 12).map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`),
+      problems: parsed.error.issues
+        .slice(0, 12)
+        .map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`),
     };
   }
   return { ok: true, board: parsed.data };
@@ -195,12 +232,17 @@ function graphParts(graph: Graph | undefined) {
  * "from" names, when they share at least one tag. Otherwise the row is just
  * written, so a loose "from" never fails a board.
  */
-function carriedFrom(board: Board, row: Board['rows'][number]): { id: string; tex: string } | undefined {
+function carriedFrom(
+  board: Board,
+  row: Board['rows'][number],
+): { id: string; tex: string } | undefined {
   if (!row.from) return undefined;
   const at = board.rows.indexOf(row);
   const source =
     row.from === 'pin'
-      ? board.pin !== undefined ? { id: 'pin', tex: board.pin } : undefined
+      ? board.pin !== undefined
+        ? { id: 'pin', tex: board.pin }
+        : undefined
       : board.rows.slice(0, Math.max(0, at)).find((r) => r.id === row.from);
   if (!source) return undefined;
   const shared = texTags(row.tex).some((tag) => texTags(source.tex).includes(tag));
@@ -211,18 +253,24 @@ function carriedFrom(board: Board, row: Board['rows'][number]): { id: string; te
 export function boardProblems(board: Board, scene: TimedScene): string[] {
   const problems: string[] = [];
   if (board.steps.length !== scene.steps.length) {
-    problems.push(`"steps" has ${board.steps.length} entries; this scene has ${scene.steps.length} steps, one entry each, in order`);
+    problems.push(
+      `"steps" has ${board.steps.length} entries; this scene has ${scene.steps.length} steps, one entry each, in order`,
+    );
   }
   if (board.graph && board.rows.length) {
-    problems.push('a scene has rows of working or a graph, not both: put the curve\'s equation in "pin" and leave "rows" empty');
+    problems.push(
+      'a scene has rows of working or a graph, not both: put the curve\'s equation in "pin" and leave "rows" empty',
+    );
   }
-  if (!board.graph && !board.rows.length) problems.push('the board is empty: give it rows of working (or a graph)');
+  if (!board.graph && !board.rows.length)
+    problems.push('the board is empty: give it rows of working (or a graph)');
 
   // Ids: unique, and never our own names.
   const parts = graphParts(board.graph);
   const ids = [...board.rows.map((r) => r.id), ...[...parts.keys()].filter((id) => id !== 'axes')];
   const twice = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
-  if (twice.length) problems.push(`ids must be different: ${twice.join(', ')} is used more than once`);
+  if (twice.length)
+    problems.push(`ids must be different: ${twice.join(', ')} is used more than once`);
   const reserved = ids.filter((id) => /^(pin|axes|rows|graph|cap\d+)$/.test(id));
   if (reserved.length) problems.push(`these ids are ours, choose others: ${reserved.join(', ')}`);
 
@@ -237,7 +285,9 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
     if (p) problems.push(`row ${row.id}: ${p}`);
     if (!row.from || row.from === 'pin') return;
     if (!board.rows.slice(0, i).some((r) => r.id === row.from)) {
-      problems.push(`row ${row.id} has "from": "${row.from}", which must be "pin" or a row above it`);
+      problems.push(
+        `row ${row.id} has "from": "${row.from}", which must be "pin" or a row above it`,
+      );
     }
   });
   board.graph?.notes.forEach((n) => {
@@ -249,26 +299,38 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
   });
   if (board.graph) {
     const g = board.graph;
-    if (!(g.x[0] < g.x[1]) || !(g.y[0] < g.y[1])) problems.push('graph x and y are [smallest, largest]');
+    if (!(g.x[0] < g.x[1]) || !(g.y[0] < g.y[1]))
+      problems.push('graph x and y are [smallest, largest]');
     for (const c of g.curves) {
-      if (!c.f && !(c.points && c.points.length > 1)) problems.push(`curve ${c.id} needs f (a formula in x) or points`);
+      if (!c.f && !(c.points && c.points.length > 1))
+        problems.push(`curve ${c.id} needs f (a formula in x) or points`);
       if (c.f) {
         try {
           compileExpression(c.f);
         } catch (error) {
-          problems.push(`curve ${c.id}: ${error instanceof Error ? error.message : String(error)}; write it in x with + - * / ^, brackets and sin cos tan sqrt abs ln log exp`);
+          problems.push(
+            `curve ${c.id}: ${error instanceof Error ? error.message : String(error)}; write it in x with + - * / ^, brackets and sin cos tan sqrt abs ln log exp`,
+          );
         }
       }
     }
-    for (const guide of g.guides) if (guide.x === undefined && guide.y === undefined) problems.push(`guide ${guide.id} needs x or y`);
+    for (const guide of g.guides)
+      if (guide.x === undefined && guide.y === undefined)
+        problems.push(`guide ${guide.id} needs x or y`);
   }
 
   // Captions: short, and maths only inside $...$.
   board.steps.forEach((step, i) => {
     const caption = step.caption ?? '';
-    const words = caption.replace(/\$[^$]*\$/g, ' m ').trim().split(/\s+/).filter(Boolean).length;
-    if (words > CAPTION_WORDS) problems.push(`step ${i + 1} caption has ${words} words; at most ${CAPTION_WORDS}`);
-    if ((caption.match(/\$/g) ?? []).length % 2) problems.push(`step ${i + 1} caption has an unclosed $`);
+    const words = caption
+      .replace(/\$[^$]*\$/g, ' m ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+    if (words > CAPTION_WORDS)
+      problems.push(`step ${i + 1} caption has ${words} words; at most ${CAPTION_WORDS}`);
+    if ((caption.match(/\$/g) ?? []).length % 2)
+      problems.push(`step ${i + 1} caption has an unclosed $`);
     if (/\\[A-Za-z]/.test(caption.replace(/\$[^$]*\$/g, ''))) {
       problems.push(`step ${i + 1} caption has LaTeX outside $...$: put maths between $ signs`);
     }
@@ -287,7 +349,9 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
       const action = parseAction(text);
       const at = `step ${i + 1} "${text}"`;
       if (!action) {
-        problems.push(`${at}: a move is "verb target", verb one of ${VERBS.join(', ')}; target a row id, row.piece, pin, pin.piece or a graph part id`);
+        problems.push(
+          `${at}: a move is "verb target", verb one of ${VERBS.join(', ')}; target a row id, row.piece, pin, pin.piece or a graph part id`,
+        );
         continue;
       }
       const { verb, target, piece } = action;
@@ -305,7 +369,8 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
       if (piece) {
         const tex = row?.tex ?? (isPin ? board.pin : undefined);
         if (!tex) problems.push(`${at}: only rows and the pin have pieces`);
-        else if (!texTags(tex).includes(piece)) problems.push(`${at}: ${target} has no piece tagged [[${piece}:...]]`);
+        else if (!texTags(tex).includes(piece))
+          problems.push(`${at}: ${target} has no piece tagged [[${piece}:...]]`);
       }
       if (verb === 'write') {
         if (!row || piece) problems.push(`${at}: write takes a row id (the whole row)`);
@@ -320,14 +385,16 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
         continue;
       }
       if (verb === 'show') {
-        if (!part) problems.push(`${at}: show is for graph parts (axes, curves, dots, guides, notes)`);
+        if (!part)
+          problems.push(`${at}: show is for graph parts (axes, curves, dots, guides, notes)`);
         else if (shown.has(target)) problems.push(`${at}: ${target} is shown twice`);
         else shown.add(target);
         continue;
       }
       if (verb === 'reveal') {
         if (!row || !piece) problems.push(`${at}: reveal takes row.piece`);
-        else if (!written.has(target)) problems.push(`${at}: write ${target} before revealing a piece of it`);
+        else if (!written.has(target))
+          problems.push(`${at}: write ${target} before revealing a piece of it`);
         else revealed.add(`${target}.${piece}`);
         continue;
       }
@@ -338,16 +405,24 @@ export function boardProblems(board: Board, scene: TimedScene): string[] {
     }
   });
   const unwritten = board.rows.filter((r) => !written.has(r.id)).map((r) => r.id);
-  if (unwritten.length) problems.push(`rows never written: ${unwritten.join(', ')}; every row is written by one step ("write ${unwritten[0]}")`);
+  if (unwritten.length)
+    problems.push(
+      `rows never written: ${unwritten.join(', ')}; every row is written by one step ("write ${unwritten[0]}")`,
+    );
   const unshown = [...parts.keys()].filter((id) => !shown.has(id));
-  if (unshown.length) problems.push(`graph parts never shown: ${unshown.join(', ')}; build the graph one part at a time with "show ..."`);
+  if (unshown.length)
+    problems.push(
+      `graph parts never shown: ${unshown.join(', ')}; build the graph one part at a time with "show ..."`,
+    );
   // A revealed piece waits hidden while its row is written: it can't also fly down.
   for (const key of revealed) {
     const [rowId, piece] = key.split('.');
     const row = rows.get(rowId);
     const source = row ? carriedFrom(board, row) : undefined;
     if (source && texTags(source.tex).includes(piece)) {
-      problems.push(`${key} carries down from ${source.id}, so it arrives with the row; reveal only a new piece`);
+      problems.push(
+        `${key} carries down from ${source.id}, so it arrives with the row; reveal only a new piece`,
+      );
     }
   }
   return problems;
@@ -387,20 +462,28 @@ const LENGTH: Record<string, number> = {
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 /** The board as the scene's html and js, drawn with the page's ready-made moves. */
-export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: string[] = []): SceneParts {
+export function compileBoard(
+  board: Board,
+  scene: TimedScene,
+  fallbackCaptions: string[] = [],
+): SceneParts {
   const p = `s${scene.n}-`;
   const rows = new Map(board.rows.map((r) => [r.id, r]));
   const parts = graphParts(board.graph);
   const html: string[] = [];
   if (board.pin) {
-    html.push(`<div class="bd-pin${board.graph ? ' bd-pin-left' : ''}" id="${p}pin" data-tex="${escapeHtml(board.pin)}"></div>`);
+    html.push(
+      `<div class="bd-pin${board.graph ? ' bd-pin-left' : ''}" id="${p}pin" data-tex="${escapeHtml(board.pin)}"></div>`,
+    );
   }
   if (board.rows.length) {
     html.push(`<div class="bd-rows${board.pin ? '' : ' bd-rows-full'}" id="${p}rows">`);
     for (const row of board.rows) {
       const source = carriedFrom(board, row);
       const from = source ? ` data-from="${p}${source.id}"` : '';
-      html.push(`  <div class="bd-row" id="${p}${row.id}"${from} data-tex="${escapeHtml(row.tex)}"></div>`);
+      html.push(
+        `  <div class="bd-row" id="${p}${row.id}"${from} data-tex="${escapeHtml(row.tex)}"></div>`,
+      );
     }
     html.push('</div>');
   }
@@ -423,7 +506,9 @@ export function compileBoard(board: Board, scene: TimedScene, fallbackCaptions: 
     js.push(`graph('#${p}graph', ${JSON.stringify(prefixed)});`);
   }
   // Pieces that are revealed later are hidden from the start.
-  const later = board.steps.flatMap((s) => s.do.map(parseAction)).filter((a): a is BoardAction => a?.verb === 'reveal');
+  const later = board.steps
+    .flatMap((s) => s.do.map(parseAction))
+    .filter((a): a is BoardAction => a?.verb === 'reveal');
   for (const a of later) js.push(`holdBack('#${p}${a.target} .wk-${a.piece}');`);
 
   const sel = (a: BoardAction) => `#${p}${a.target}${a.piece ? ` .wk-${a.piece}` : ''}`;
