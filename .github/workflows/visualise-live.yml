@@ -1,7 +1,8 @@
 name: Visualise live run
 
 # One real run through the classroom with Visualise switched on: a real model
-# and voice (DeepSeek, from the DEEPSEEK_API_KEY repository secret), the
+# and voice (Qwen on Alibaba's international endpoint, from the QWEN_API_KEY
+# repository secret; Qwen and DeepSeek are the testing models), the
 # render service, and a browser that generates a classroom, plays its
 # Visualise scene and taps "Visualise this slide" (scripts/visualise-live).
 #
@@ -47,10 +48,10 @@ jobs:
     steps:
       - name: Check the model key is set
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
         run: |
-          if [ -z "$DEEPSEEK_API_KEY" ]; then
-            echo "::error::Add the DEEPSEEK_API_KEY repository secret first."
+          if [ -z "$QWEN_API_KEY" ]; then
+            echo "::error::Add the QWEN_API_KEY repository secret first."
             exit 1
           fi
 
@@ -76,18 +77,18 @@ jobs:
         run: |
           cat > openmaic.yml <<'EOF'
           providers:
-            deepseek:
-              preset: deepseek
-              apiKey: ${DEEPSEEK_API_KEY}
-              baseUrl: https://api.deepseek.com/v1
-              models: [deepseek-flash, deepseek-v4-pro]
-            deepseek-tts:
-              preset: deepseek-tts
-              apiKey: ${DEEPSEEK_API_KEY}
-              baseUrl: https://api.deepseek.com/v1
+            qwen:
+              preset: qwen
+              apiKey: ${QWEN_API_KEY}
+              baseUrl: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+              models: [qwen4-max]
+            qwen-tts:
+              preset: qwen-tts
+              apiKey: ${QWEN_API_KEY}
+              baseUrl: https://dashscope-intl.aliyuncs.com/api/v1
           slots:
-            llm: deepseek:deepseek-flash
-            tts: deepseek-tts
+            llm: qwen:qwen4-max
+            tts: qwen-tts
           EOF
 
       - name: Build the app
@@ -107,7 +108,7 @@ jobs:
 
       - name: Start the app
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
           OPENMAIC_VISUALISE_ENABLED: 'true'
           RENDER_SERVICE_URL: http://localhost:9000
         run: |
@@ -129,11 +130,11 @@ jobs:
         run: |
           if [ -f "$OUT_DIR/summary.md" ]; then cat "$OUT_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
           # The key never reaches the logs; scrub it anyway before upload.
-          if [ -n "$DEEPSEEK_API_KEY" ]; then
-            grep -rl -- "$DEEPSEEK_API_KEY" "$OUT_DIR" 2>/dev/null | xargs -r sed -i "s|$DEEPSEEK_API_KEY|[key]|g"
+          if [ -n "$QWEN_API_KEY" ]; then
+            grep -rl -- "$QWEN_API_KEY" "$OUT_DIR" 2>/dev/null | xargs -r sed -i "s|$QWEN_API_KEY|[key]|g"
           fi
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
 
       - uses: actions/upload-artifact@v7
         if: always()
