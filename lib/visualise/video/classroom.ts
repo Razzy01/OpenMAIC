@@ -7,6 +7,7 @@
  */
 import 'server-only';
 
+import type { WidgetConfigBase } from '@openmaic/dsl';
 import { visualiseActions, type VisualiseGenerator } from '@openmaic/generation';
 
 import type { SceneOutline } from '@/lib/types/generation';
@@ -132,7 +133,7 @@ export async function makeVisualiseScene(
   if (!generate) return null;
   const video = await generate(outline);
   if (!video?.html) return null;
-  const widgetConfig = { ...video.widgetConfig, type: 'visualise' as const };
+  const widgetConfig: WidgetConfigBase = { ...video.widgetConfig, type: 'visualise' };
   return {
     title:
       typeof widgetConfig.title === 'string' && widgetConfig.title.trim()
