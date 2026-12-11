@@ -5,9 +5,9 @@ import path from 'node:path';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { PreviewGate } from '../src/preview-gate.js';
 import { Semaphore } from '../src/semaphore.js';
-import { UNTRUSTED_HTML_CSP_MARKER } from '../src/untrusted-html-csp.js';
 import {
   CliVisualiseChecker,
+  networkReach,
   parseVisualisePayload,
   type VisualiseChecker,
   type VisualiseRequest,
@@ -38,7 +38,11 @@ const PAGE =
   '<link rel="stylesheet" href="assets/katex/katex.min.css" />' +
   '<script src="assets/katex/katex.min.js"></script>' +
   '<script src="assets/gsap.min.js"></script></head><body>' +
-  '<div id="root" data-composition-id="main" data-duration="10"></div></body></html>';
+  '<div id="root" data-composition-id="main" data-duration="10">' +
+  '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg></div></body></html>';
+
+/** PAGE with `extra` placed inside its body. */
+const withBody = (extra: string) => PAGE.replace('</body>', `${extra}</body>`);
 
 function makeApp(checker: VisualiseChecker, options: Partial<AppDeps> = {}) {
   const jobs = createMemoryJobStore();
@@ -111,6 +115,32 @@ describe('POST /visualise/check and /visualise/snapshot', () => {
     expect(parseVisualisePayload({ version: 1, html: PAGE, seconds: [] })).toEqual({ html: PAGE, seconds: [] });
   });
 
+  it('refuses, before running it, a page that could reach the network', async () => {
+    const checker = fakeChecker();
+    const app = makeApp(checker);
+    for (const extra of [
+      '<script>fetch("/x")</script>',
+      '<img src="https://evil.example/p.png">',
+      '<img src="//evil.example/p.png">',
+      '<style>.a{background:url(//evil.example/a.png)}</style>',
+      '<style>@import "x.css";</style>',
+      '<script>new WebSocket("ws://x")</script>',
+      '<script>window["fe"+"tch"]("/x")</script>',
+      '<script>location.href = "/x"</script>',
+      '<iframe srcdoc="hi"></iframe>',
+      '<meta http-equiv="refresh" content="0">',
+    ]) {
+      const res = await app.request(post('/visualise/check', { version: 1, html: withBody(extra), seconds: [1] }));
+      expect(res.status, extra).toBe(422);
+      const body = (await res.json()) as { code: string; error: string };
+      expect(body.code).toBe('network_reach');
+      expect(body.error).toMatch(/^the page holds /);
+    }
+    expect(checker.seen).toEqual([]);
+    // SVG namespaces are names, not addresses.
+    expect(networkReach(PAGE)).toBeUndefined();
+  });
+
   it('refuses a body over the size limit before reading it', async () => {
     const checker = fakeChecker();
     const res = await makeApp(checker, { visualiseMaxJsonBytes: 100 }).request(
@@ -142,33 +172,25 @@ describe('POST /visualise/check and /visualise/snapshot', () => {
 });
 
 describe('CliVisualiseChecker', () => {
-  it('runs the CLI on the hardened page with KaTeX and GSAP inside it, then removes the folder', async () => {
+  it('runs the CLI on the page with KaTeX and GSAP beside it, then removes the folder', async () => {
     const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'visualise-test-'));
     let seenDir = '';
     let page = '';
-    let files: string[] = [];
+    let assets: string[] = [];
     const checker = new CliVisualiseChecker({
       tmpDir,
       runCli: async (args, cwd) => {
         seenDir = cwd;
         page = await readFile(path.join(cwd, 'index.html'), 'utf8');
-        files = (await readdir(cwd)).sort();
+        assets = (await readdir(path.join(cwd, 'assets'))).sort();
         expect(args).toEqual(['check', '--json', '--at', '1,2']);
         return 'note\n{"ok":false,"runtime":{"findings":[]}}';
       },
     });
     const report = await checker.check({ html: PAGE, seconds: [1, 2], signal: new AbortController().signal, deadlineMs: 1000 });
     expect(report).toEqual({ ok: false, runtime: { findings: [] } });
-    expect(page).toContain(UNTRUSTED_HTML_CSP_MARKER);
-    expect(page).toContain("connect-src 'none'");
-    // Nothing is loaded from anywhere: the libraries are in the page, KaTeX's fonts as data URLs.
-    expect(files).toEqual(['index.html']);
-    expect(page).not.toMatch(/assets\//);
-    expect(page).not.toContain("'self'");
-    expect(page.length).toBeGreaterThan(100_000);
-    expect(page).toContain('gsap');
-    expect(page).toContain('katex');
-    expect(page).toContain('data:font/woff2;base64,');
+    expect(page).toBe(PAGE);
+    expect(assets).toEqual(['gsap.min.js', 'katex']);
     expect(existsSync(seenDir)).toBe(false);
   });
 
@@ -187,5 +209,15 @@ describe('CliVisualiseChecker', () => {
     await expect(checker.snapshot({ html: PAGE, seconds: [1, 2, 3], signal, deadlineMs: 1000 })).rejects.toThrow(
       /2 of 3 frames/,
     );
+  });
+
+  it('will not run a page that could reach the network, whoever calls it', async () => {
+    const runCli = vi.fn(async () => '{}');
+    const checker = new CliVisualiseChecker({ runCli });
+    const signal = new AbortController().signal;
+    await expect(
+      checker.check({ html: withBody('<script>fetch("/x")</script>'), seconds: [1], signal, deadlineMs: 1000 }),
+    ).rejects.toThrow(/network API/);
+    expect(runCli).not.toHaveBeenCalled();
   });
 });

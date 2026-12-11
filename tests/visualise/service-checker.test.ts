@@ -81,6 +81,18 @@ describe('render service checker', () => {
     await expect(broken.check(PAGE, [1])).rejects.toThrow(/504.*deadline/);
   });
 
+  it('turns a page refused for reaching the network into an error the model fixes', async () => {
+    const checker = createServiceChecker({
+      url: 'http://render-service:9000',
+      fetch: async () =>
+        reply(422, { code: 'network_reach', error: 'the page holds a network API (fetch(); a Visualise page loads nothing' }),
+    });
+    const findings = await checker.check(PAGE, [1]);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ severity: 'error', code: 'network_reach' });
+    expect(findings[0].message).toMatch(/network API.*Remove it/);
+  });
+
   it('refuses a snapshot reply with the wrong number of frames', async () => {
     const checker = createServiceChecker({
       url: 'http://render-service:9000',

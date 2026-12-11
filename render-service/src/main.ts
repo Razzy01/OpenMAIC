@@ -50,7 +50,9 @@ import { Semaphore } from './semaphore.js';
 import {
   CliVisualiseChecker,
   parseVisualisePayload,
+  VisualiseNetworkReachError,
   VisualiseRequestError,
+  networkReach,
   type VisualiseChecker,
 } from './visualise-check.js';
 import {
@@ -715,6 +717,9 @@ export function createApp(deps: AppDeps): Hono {
       );
       const payload = parseVisualisePayload(value);
       if (typeof payload === 'string') throw new BadRequestError(payload);
+      // A page that could reach the network never runs; the generator gets the reason to fix.
+      const reach = networkReach(payload.html);
+      if (reach) throw new VisualiseNetworkReachError(reach);
       // Waits for a slot within the deadline: the generator would rather wait than fail.
       return await visualiseExecutionGate.run(async () => {
         const deadlineMs = Math.ceil(expiresAt - performance.now());
@@ -728,6 +733,9 @@ export function createApp(deps: AppDeps): Hono {
       }, signal);
     } catch (error) {
       if (error instanceof UploadTooLargeError) return c.json({ error: error.message }, 413);
+      if (error instanceof VisualiseNetworkReachError) {
+        return c.json({ error: error.message, code: 'network_reach' }, 422);
+      }
       if (error instanceof BadRequestError || error instanceof VisualiseRequestError) {
         return c.json({ error: error.message }, 400);
       }

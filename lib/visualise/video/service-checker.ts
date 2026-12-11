@@ -43,6 +43,9 @@ export function createServiceChecker(options: ServiceCheckerOptions): VideoCheck
   const attempts = options.attempts ?? 6;
   const wait = options.wait ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
+  /** The service refused the page because it could reach the network: the model must fix it. */
+  class NetworkReach extends Error {}
+
   async function post(path: string, html: string, seconds: number[]): Promise<Record<string, unknown>> {
     const body = JSON.stringify({ version: 1, html, seconds });
     for (let attempt = 1; ; attempt++) {
@@ -64,6 +67,7 @@ export function createServiceChecker(options: ServiceCheckerOptions): VideoCheck
         continue;
       }
       const reason = typeof json.error === 'string' ? json.error : response.statusText;
+      if (response.status === 422 && json.code === 'network_reach') throw new NetworkReach(reason);
       throw new RenderServiceCheckError(`render service ${path} failed (${response.status}): ${reason}`, response.status);
     }
   }
@@ -79,7 +83,14 @@ export function createServiceChecker(options: ServiceCheckerOptions): VideoCheck
   return {
     assets: LOCAL_ASSETS,
     async check(html, seconds) {
-      const { report } = await post('/visualise/check', html, seconds ?? []);
+      let report: unknown;
+      try {
+        ({ report } = await post('/visualise/check', html, seconds ?? []));
+      } catch (error) {
+        if (!(error instanceof NetworkReach)) throw error;
+        const message = `${error.message}. Remove it: the page draws everything itself and uses only the ready-made moves.`;
+        return [{ severity: 'error', code: 'network_reach', message, raw: JSON.stringify({ code: 'network_reach', message }) }];
+      }
       if (!report || typeof report !== 'object') {
         throw new RenderServiceCheckError('render service /visualise/check returned no report');
       }

@@ -4,21 +4,24 @@
  * motion, contrast and its own label audit) or for still frames at given
  * seconds, which an image model reviews.
  *
- * The page is model-written, so it is untrusted. KaTeX (with its fonts) and
- * GSAP are written into the page itself, so it needs no file at all and gets
- * the strictest policy: nothing loads from anywhere, no network, no forms, no
- * frames. It runs in a fresh scratch folder, and the CLI runs with a minimal
- * environment. This is the same pinned CLI the app's eval runner uses, so a
+ * The page is model-written, so it is untrusted. A page that could reach the
+ * network at all (a web address, a network API, a frame, a form) is refused
+ * before it runs. It runs in a fresh scratch folder with only KaTeX and GSAP
+ * beside it, and the CLI runs with a minimal environment.
+ *
+ * Unlike /preview, the page gets no Content-Security-Policy: under the CLI's
+ * own page loading the policy stops GSAP from running, so every check saw a
+ * frozen video. Until that is understood, the refusal above, the minimal
+ * environment and the service being reachable only from the app's private
+ * network stand in for it. This is the same pinned CLI the app's eval runner uses, so a
  * check here reports exactly what a check in development reports.
  */
 import { execFile } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
-import { katexPreviewStylesheet, resolveKatexDistDirectory } from './preview-katex.js';
-import { injectUntrustedHtmlCsp, UNTRUSTED_HTML_CSP } from './untrusted-html-csp.js';
+import { resolveKatexDistDirectory } from './preview-katex.js';
 
 export interface VisualiseRequest {
   /** The whole page, as the generator built it (assets under `assets/`). */
@@ -40,11 +43,41 @@ export interface VisualiseChecker {
 /** Thrown for a request the checker cannot serve as asked (→ HTTP 400). */
 export class VisualiseRequestError extends Error {}
 
+/** Thrown for a page that could reach the network (→ HTTP 422, code network_reach). */
+export class VisualiseNetworkReachError extends Error {}
+
 /** Thrown when the CLI produced no usable output (→ HTTP 500). */
 export class VisualiseCheckError extends Error {}
 
 export const VISUALISE_MAX_SECONDS = 60;
 export const VISUALISE_MAX_TIME = 600;
+
+/** XML namespaces are names, not addresses: the only http text a page may hold. */
+const NAMESPACE = /https?:\/\/www\.w3\.org\/[\w./#-]*/gi;
+
+/** Each way a page could reach beyond its folder, with what to tell the generator. */
+const NETWORK_REACH: [RegExp, string][] = [
+  [/\b(?:https?|wss?|ftp|file|blob|javascript):/i, 'a web address'],
+  [/(?:src|href|srcset|action|poster|data|xlink:href)\s*=\s*["']?\s*\/\//i, 'a web address'],
+  [/url\(\s*["']?\s*\/\//i, 'a web address'],
+  [/@import\b/i, 'a CSS import'],
+  [/\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\b|\bRTCPeerConnection\b/, 'a network API'],
+  [/\bimport\s*\(|\bimportScripts\b|\bWorker\s*\(|\bserviceWorker\b/, 'loading code'],
+  [/\beval\s*\(|\bFunction\s*\(|\b(?:globalThis|window|self|top|parent)\s*\[/, 'code built from text'],
+  [/\bwindow\.open\b|\blocation\s*(?:=|\.\s*(?:href|assign|replace)\b)|\bdocument\.(?:write|domain|cookie)\b/, 'navigation'],
+  [/<\s*(?:iframe|frame|object|embed|form|base|portal)\b/i, 'a frame, form or base tag'],
+  [/<\s*meta\b[^>]*http-equiv/i, 'a meta http-equiv tag'],
+];
+
+/** Why the page could reach the network, or undefined when it cannot as written. */
+export function networkReach(html: string): string | undefined {
+  const text = html.replace(NAMESPACE, '');
+  for (const [pattern, what] of NETWORK_REACH) {
+    const hit = pattern.exec(text);
+    if (hit) return `the page holds ${what} (${hit[0].trim().slice(0, 40)}); a Visualise page loads nothing and talks to nothing`;
+  }
+  return undefined;
+}
 
 /** A request body, or the reason it is unusable. */
 export function parseVisualisePayload(value: unknown): { html: string; seconds: number[] } | string {
@@ -92,29 +125,6 @@ function cliEnvironment(): NodeJS.ProcessEnv {
     env.HYPERFRAMES_BROWSER_PATH = env.PRODUCER_HEADLESS_SHELL_PATH;
   }
   return env;
-}
-
-let libraries: { katexCss: string; katexJs: string; gsapJs: string } | undefined;
-
-/** Library text safe inside an inline <script>. */
-const inlineScript = (code: string) => `<script>${code.replace(/<\/script/gi, '<\\/script')}</script>`;
-
-/**
- * The page with its three library references (assets/katex/katex.min.css,
- * assets/katex/katex.min.js, assets/gsap.min.js) replaced by the libraries
- * themselves, KaTeX's fonts inlined as data URLs.
- */
-export function inlineLibraries(html: string): string {
-  libraries ??= {
-    katexCss: katexPreviewStylesheet(),
-    katexJs: readFileSync(path.join(resolveKatexDistDirectory(), 'katex.min.js'), 'utf8'),
-    gsapJs: readFileSync(require.resolve('gsap/dist/gsap.min.js'), 'utf8'),
-  };
-  const lib = libraries;
-  return html
-    .replace(/<link\b[^>]*href=["']assets\/katex\/katex\.min\.css["'][^>]*>/gi, () => `<style>${lib.katexCss}</style>`)
-    .replace(/<script\b[^>]*src=["']assets\/katex\/katex\.min\.js["'][^>]*>\s*<\/script>/gi, () => inlineScript(lib.katexJs))
-    .replace(/<script\b[^>]*src=["']assets\/gsap\.min\.js["'][^>]*>\s*<\/script>/gi, () => inlineScript(lib.gsapJs));
 }
 
 export interface CliVisualiseCheckerOptions {
@@ -186,13 +196,18 @@ export class CliVisualiseChecker implements VisualiseChecker {
     });
   }
 
-  /** A fresh folder holding only the hardened, self-contained page; removed afterwards. */
+  /** A fresh folder holding the page and its two libraries; removed afterwards. */
   private async inFolder<T>(request: VisualiseRequest, work: (dir: string) => Promise<T>): Promise<T> {
+    // The route refuses such pages; checked again so no caller can skip it.
+    const reach = networkReach(request.html);
+    if (reach) throw new VisualiseNetworkReachError(reach);
     await mkdir(this.tmpDir, { recursive: true });
     const dir = await mkdtemp(path.join(this.tmpDir, 'visualise-'));
     try {
-      const page = injectUntrustedHtmlCsp(inlineLibraries(request.html), UNTRUSTED_HTML_CSP);
-      await writeFile(path.join(dir, 'index.html'), page);
+      await mkdir(path.join(dir, 'assets'), { recursive: true });
+      await cp(resolveKatexDistDirectory(), path.join(dir, 'assets', 'katex'), { recursive: true });
+      await cp(require.resolve('gsap/dist/gsap.min.js'), path.join(dir, 'assets', 'gsap.min.js'));
+      await writeFile(path.join(dir, 'index.html'), request.html);
       request.signal.throwIfAborted();
       return await work(dir);
     } finally {
