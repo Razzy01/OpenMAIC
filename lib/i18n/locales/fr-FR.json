@@ -3763,6 +3763,15 @@
     "restart": "Recommencer",
     "mute": "Couper le son du tuteur",
     "unmute": "Remettre le son du tuteur",
-    "stepOf": "Étape {{current}} sur {{total}}"
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "sceneStarted": "Création de ton visuel… environ 2 min",
+    "sceneStartedHint": "Continue la leçon. Il apparaîtra juste après cette diapositive.",
+    "sceneMaking": "Création du visuel…",
+    "sceneBusy": "Deux visuels sont déjà en cours. Réessaie quand l’un d’eux sera prêt.",
+    "sceneReady": "Ton visuel sur « {{topic}} » est prêt",
+    "sceneFailed": "Impossible de créer ton visuel sur « {{topic}} »",
+    "watchNow": "Regarder",
+    "later": "Plus tard",
+    "tryAgain": "Réessayer"
   }
 }

@@ -3763,6 +3763,15 @@
     "restart": "最初から",
     "mute": "チューターをミュート",
     "unmute": "チューターのミュート解除",
-    "stepOf": "ステップ {{current}} / {{total}}"
+    "stepOf": "ステップ {{current}} / {{total}}",
+    "sceneStarted": "ビジュアルを作成中…約2分",
+    "sceneStartedHint": "授業を続けてください。このスライドのすぐ後に表示されます。",
+    "sceneMaking": "ビジュアルを作成中…",
+    "sceneBusy": "すでに2つのビジュアルを作成中です。どちらかが完成してからもう一度お試しください。",
+    "sceneReady": "「{{topic}}」のビジュアルができました",
+    "sceneFailed": "「{{topic}}」のビジュアルを作成できませんでした",
+    "watchNow": "今すぐ見る",
+    "later": "あとで",
+    "tryAgain": "再試行"
   }
 }

@@ -36,6 +36,18 @@ vi.mock('@/lib/visualise/lesson-generate', () => ({
     call: (system: string, prompt: string) => Promise<string>,
   ) => call('system', 'prompt'),
 }));
+// Videos are switched on here; making one only needs to reach the model.
+vi.mock('@/lib/visualise/video/classroom', async (original) => ({
+  ...(await original<typeof import('@/lib/visualise/video/classroom')>()),
+  isVisualiseConfigured: () => true,
+  makeVisualiseScene: async (
+    _outline: unknown,
+    options: { callModel: (system: string, prompt: string) => Promise<string> },
+  ) => {
+    await options.callModel('system', 'prompt');
+    return null;
+  },
+}));
 vi.mock('@/lib/chat/pi/director-loop', () => ({
   runPiDirectorLoop: async () => {
     mocks.upstream();
@@ -286,6 +298,17 @@ const ROUTES: RouteCase[] = [
     invoke: async () =>
       (await import('@/app/api/visualise/explain/route')).POST(
         request('/api/visualise/explain', { lessonTitle: 'Partial fractions', said: 'Split it.' }),
+      ),
+  },
+  {
+    path: 'visualise/scenes',
+    invoke: async () =>
+      (await import('@/app/api/visualise/scenes/route')).POST(
+        request('/api/visualise/scenes', {
+          stageId: 'stage-1',
+          sceneId: 'scene-1',
+          title: 'Partial fractions',
+        }),
       ),
   },
   {

@@ -3763,6 +3763,15 @@
     "restart": "重新開始",
     "mute": "靜音導師",
     "unmute": "取消靜音",
-    "stepOf": "第 {{current}} / {{total}} 步"
+    "stepOf": "第 {{current}} / {{total}} 步",
+    "sceneStarted": "正在製作你的動畫講解…約 2 分鐘",
+    "sceneStartedHint": "繼續上課吧，它會出現在這張投影片之後。",
+    "sceneMaking": "正在製作動畫講解…",
+    "sceneBusy": "已有兩個動畫講解正在製作，請等其中一個完成後再試。",
+    "sceneReady": "「{{topic}}」的動畫講解已完成",
+    "sceneFailed": "無法製作「{{topic}}」的動畫講解",
+    "watchNow": "立即觀看",
+    "later": "稍後",
+    "tryAgain": "重試"
   }
 }

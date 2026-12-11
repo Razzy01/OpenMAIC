@@ -23,7 +23,7 @@ const CueUserParams = Type.Object({
   visualiseTopic: Type.Optional(
     Type.String({
       description:
-        'Optional. Set it when the learner seems stuck on an idea that a short animated step-by-step video would explain better than more words (a graph, a geometric picture, a process or a multi-step method in maths or science). A few words naming exactly that idea, e.g. "partial fractions with repeated factors" or "how a catalyst lowers activation energy". The learner gets a "Show me visually" choice that makes the video. Omit it otherwise.',
+        'Optional. Set it when the learner asks to see an idea (for example "show me this visually", "can I see a picture of it", "draw it for me"), or seems stuck on an idea that a short animated step-by-step video would explain better than more words (a graph, a geometric picture, a process or a multi-step method in maths or science). A few words naming exactly that idea, e.g. "partial fractions with repeated factors" or "how a catalyst lowers activation energy". The learner gets a "Show me visually" choice that makes the video and adds it to the classroom after the current slide. Omit it otherwise.',
     }),
   ),
 });

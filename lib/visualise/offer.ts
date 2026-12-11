@@ -2,11 +2,12 @@
  * The teacher's "Show me visually" offer.
  *
  * When the classroom director hands the turn back with `cue_user` and the
- * student seems stuck on an idea a picture would explain, it may name a
- * `visualiseTopic`. That travels to the classroom as one more reply chip, so it
+ * student asks to see an idea, or seems stuck on one a picture would explain,
+ * it may name a `visualiseTopic`. That travels to the classroom as one more reply chip, so it
  * reuses the existing cue_user event, buffer and persistence unchanged: the chip
  * label carries a marker the UI recognises, shows as "Show me visually", and
- * opens the Visualise player instead of sending a message.
+ * instead of sending a message makes a video scene after the current slide
+ * (the step-by-step board where videos are not switched on).
  *
  * Every consumer bounds a chip label to 60 characters, so the topic is cut to
  * fit after the marker.

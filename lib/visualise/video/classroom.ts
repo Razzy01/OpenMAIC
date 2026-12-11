@@ -7,7 +7,7 @@
  */
 import 'server-only';
 
-import type { VisualiseGenerator } from '@openmaic/generation';
+import { visualiseActions, type VisualiseGenerator } from '@openmaic/generation';
 
 import type { SceneOutline } from '@/lib/types/generation';
 
@@ -17,6 +17,7 @@ import type { CallModel } from '../generate';
 import { generateVideo, type VideoChecker, type VideoResult } from './generate';
 import { classroomPage } from './classroom-page';
 import type { VideoRequest } from './prompts';
+import type { VisualiseSceneBody } from './scene-jobs';
 import { renderServiceChecker } from './service-checker';
 import { loadVisualiseSkill } from './skill';
 
@@ -115,5 +116,35 @@ export function createClassroomVisualise(
       );
       return null;
     }
+  };
+}
+
+/**
+ * A finished video scene for "Visualise this slide": the page, its steps and
+ * the teacher's lines, ready for the classroom to place after the slide.
+ * Null when the video could not be made (the reason is logged).
+ */
+export async function makeVisualiseScene(
+  outline: SceneOutline,
+  options: ClassroomVisualiseOptions,
+): Promise<VisualiseSceneBody | null> {
+  const generate = createClassroomVisualise(options);
+  if (!generate) return null;
+  const video = await generate(outline);
+  if (!video?.html) return null;
+  const widgetConfig = { ...video.widgetConfig, type: 'visualise' as const };
+  return {
+    title:
+      typeof widgetConfig.title === 'string' && widgetConfig.title.trim()
+        ? widgetConfig.title.trim()
+        : outline.title,
+    content: {
+      type: 'interactive',
+      url: '',
+      html: video.html,
+      widgetType: 'visualise',
+      widgetConfig,
+    },
+    actions: visualiseActions(widgetConfig),
   };
 }

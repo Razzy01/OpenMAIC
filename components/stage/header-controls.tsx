@@ -49,6 +49,12 @@ import { cn } from '@/lib/utils';
 import type { StageMode } from '@/lib/types/stage';
 import { ClassroomModeSwitch } from '@/components/workbench/ClassroomModeSwitch';
 import { VisualiseDialog } from '@/components/visualise/visualise-dialog';
+import {
+  canVisualiseScene,
+  useStartVisualiseScene,
+  useVisualiseJobFor,
+  VisualiseSceneJobs,
+} from '@/components/visualise/visualise-scene-jobs';
 
 interface ExportMenuItemProps {
   readonly icon: ReactNode;
@@ -154,6 +160,18 @@ export function HeaderControls({
     (s) => s.scenes.find((scene) => scene.id === s.currentSceneId)?.title,
   );
   const currentSceneId = useStageStore((s) => s.currentSceneId);
+  const currentScene = useStageStore((s) =>
+    s.currentSceneId ? s.getSceneById(s.currentSceneId) : null,
+  );
+  const startVisualiseScene = useStartVisualiseScene();
+  // "Visualise this slide": a video scene placed after the slide when videos
+  // are switched on, otherwise the step-by-step board.
+  const makingVisual = useVisualiseJobFor(currentSceneId);
+  const openVisualise = async () => {
+    if (canVisualiseScene(currentScene) && (await startVisualiseScene(currentScene))) return;
+    setVisualiseMounted(true);
+    setVisualiseOpen(true);
+  };
 
   // Export plumbing — uses the stage / media task stores to check
   // readiness, then hands off to the export hooks. Available in both
@@ -538,12 +556,10 @@ export function HeaderControls({
       <button
         type="button"
         data-testid="classroom-visualise"
-        onClick={() => {
-          setVisualiseMounted(true);
-          setVisualiseOpen(true);
-        }}
-        title={t('visualise.buttonHint')}
-        aria-label={t('visualise.button')}
+        onClick={() => void openVisualise()}
+        disabled={!!makingVisual}
+        title={makingVisual ? t('visualise.sceneMaking') : t('visualise.buttonHint')}
+        aria-label={makingVisual ? t('visualise.sceneMaking') : t('visualise.button')}
         className={cn(
           'inline-flex shrink-0 items-center gap-1.5 rounded-lg border text-[13px] font-semibold transition-colors',
           'border-teal-500/50 text-teal-700 dark:text-teal-300 bg-white/70 dark:bg-gray-800/60',
@@ -551,9 +567,16 @@ export function HeaderControls({
           compact ? 'h-8 px-2 sm:px-2.5' : 'h-9 px-2 sm:px-3',
         )}
       >
-        <Eye className="size-4 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline whitespace-nowrap">{t('visualise.button')}</span>
+        {makingVisual ? (
+          <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+        ) : (
+          <Eye className="size-4 shrink-0" aria-hidden="true" />
+        )}
+        <span className="hidden sm:inline whitespace-nowrap">
+          {makingVisual ? t('visualise.sceneMaking') : t('visualise.button')}
+        </span>
       </button>
+      <VisualiseSceneJobs />
       {makeOwnCourseHref ? (
         <Link
           href={makeOwnCourseHref}

@@ -3763,6 +3763,15 @@
     "restart": "Start again",
     "mute": "Mute the tutor",
     "unmute": "Unmute the tutor",
-    "stepOf": "Step {{current}} of {{total}}"
+    "stepOf": "Step {{current}} of {{total}}",
+    "sceneStarted": "Making your visual… about 2 min",
+    "sceneStartedHint": "Carry on with the lesson. It will appear right after this slide.",
+    "sceneMaking": "Making your visual…",
+    "sceneBusy": "Two visuals are already being made. Try again when one is ready.",
+    "sceneReady": "Your visual for “{{topic}}” is ready",
+    "sceneFailed": "Couldn’t make your visual for “{{topic}}”",
+    "watchNow": "Watch now",
+    "later": "Later",
+    "tryAgain": "Try again"
   }
 }

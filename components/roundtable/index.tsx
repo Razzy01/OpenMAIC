@@ -37,6 +37,10 @@ import { useAudioRecorder } from '@/lib/hooks/use-audio-recorder';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useStageStore } from '@/lib/store';
 import { VisualiseDialog } from '@/components/visualise/visualise-dialog';
+import {
+  canVisualiseScene,
+  useStartVisualiseScene,
+} from '@/components/visualise/visualise-scene-jobs';
 import { parseVisualiseOffer } from '@/lib/visualise/offer';
 import { toast } from 'sonner';
 import { useSettingsStore, PLAYBACK_SPEEDS } from '@/lib/store/settings';
@@ -258,6 +262,14 @@ export function Roundtable({
   const currentSceneTitle = useStageStore(
     (s) => s.scenes.find((scene) => scene.id === s.currentSceneId)?.title,
   );
+  const startVisualiseScene = useStartVisualiseScene();
+  // A video scene after the current slide when videos are switched on, else the board.
+  const showVisually = async (topic: string) => {
+    const { currentSceneId, getSceneById } = useStageStore.getState();
+    const scene = currentSceneId ? getSceneById(currentSceneId) : null;
+    if (canVisualiseScene(scene) && (await startVisualiseScene(scene, topic))) return;
+    setVisualiseOffer({ topic, key: Date.now() });
+  };
   const [inputValue, setInputValue] = useState('');
   const [userMessage, setUserMessage] = useState<string | null>(null);
   const nonPresentationInputRef = useRef<HTMLTextAreaElement>(null);
@@ -466,7 +478,7 @@ export function Roundtable({
   const handleQuickReply = (label: string) => {
     const offerTopic = parseVisualiseOffer(label);
     if (offerTopic) {
-      setVisualiseOffer({ topic: offerTopic, key: Date.now() });
+      void showVisually(offerTopic);
       return;
     }
     if (isSendCooldownRef.current || canSendMessage?.() === false) return;

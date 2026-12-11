@@ -3763,6 +3763,15 @@
     "restart": "Học lại",
     "mute": "Tắt tiếng gia sư",
     "unmute": "Bật tiếng gia sư",
-    "stepOf": "Bước {{current}}/{{total}}"
+    "stepOf": "Bước {{current}}/{{total}}",
+    "sceneStarted": "Đang tạo hình minh họa… khoảng 2 phút",
+    "sceneStartedHint": "Cứ tiếp tục bài học. Nó sẽ xuất hiện ngay sau trang chiếu này.",
+    "sceneMaking": "Đang tạo hình minh họa…",
+    "sceneBusy": "Đang tạo hai hình minh họa rồi. Hãy thử lại khi có một cái xong.",
+    "sceneReady": "Hình minh họa về “{{topic}}” đã sẵn sàng",
+    "sceneFailed": "Không thể tạo hình minh họa về “{{topic}}”",
+    "watchNow": "Xem ngay",
+    "later": "Để sau",
+    "tryAgain": "Thử lại"
   }
 }

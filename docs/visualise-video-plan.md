@@ -156,11 +156,16 @@ and the render is repeatable.
 
 ## 7. Building it, in stages
 
-Progress (11 Dec 2026): stages 0–3 are built. Stage 2's pages run without a
+Progress (11 Dec 2026): stages 0–5 are built. Stage 2's pages run without a
 page CSP for now (refused instead if they could reach the network; see the
 render service README). Stage 3 is off unless `OPENMAIC_VISUALISE_ENABLED` is
 set and a render service is configured; with it off, a planned Visualise scene
-becomes a diagram.
+becomes a diagram. Stage 4 plays the video a step at a time with the
+teacher's voice. Stage 5: "Visualise this slide" (classroom header) and the
+teacher's "Show me visually" chip make the video as a background job on the
+app server; the classroom places it after the slide when it is ready, also
+after the student comes back. Jobs live in the app server's memory (one
+server today); a restart loses those in flight. Credits come in stage 6.
 
 | Stage | What | Done when |
 |---|---|---|

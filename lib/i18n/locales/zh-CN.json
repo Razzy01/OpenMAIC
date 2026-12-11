@@ -3763,6 +3763,15 @@
     "restart": "重新开始",
     "mute": "静音导师",
     "unmute": "取消静音",
-    "stepOf": "第 {{current}} / {{total}} 步"
+    "stepOf": "第 {{current}} / {{total}} 步",
+    "sceneStarted": "正在制作你的动画讲解…约 2 分钟",
+    "sceneStartedHint": "继续上课吧，它会出现在这张幻灯片之后。",
+    "sceneMaking": "正在制作动画讲解…",
+    "sceneBusy": "已有两个动画讲解正在制作，请等其中一个完成后再试。",
+    "sceneReady": "“{{topic}}”的动画讲解已完成",
+    "sceneFailed": "无法制作“{{topic}}”的动画讲解",
+    "watchNow": "立即观看",
+    "later": "稍后",
+    "tryAgain": "重试"
   }
 }

@@ -3763,6 +3763,15 @@
     "restart": "Von vorn",
     "mute": "Tutor stummschalten",
     "unmute": "Tutor einschalten",
-    "stepOf": "Schritt {{current}} von {{total}}"
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "sceneStarted": "Dein Visual wird erstellt … etwa 2 Min.",
+    "sceneStartedHint": "Mach mit der Lektion weiter. Es erscheint direkt nach dieser Folie.",
+    "sceneMaking": "Visual wird erstellt …",
+    "sceneBusy": "Es werden bereits zwei Visuals erstellt. Versuche es erneut, sobald eines fertig ist.",
+    "sceneReady": "Dein Visual zu „{{topic}}“ ist fertig",
+    "sceneFailed": "Dein Visual zu „{{topic}}“ konnte nicht erstellt werden",
+    "watchNow": "Jetzt ansehen",
+    "later": "Später",
+    "tryAgain": "Erneut versuchen"
   }
 }

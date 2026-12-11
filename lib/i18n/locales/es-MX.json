@@ -3763,6 +3763,15 @@
     "restart": "Empezar de nuevo",
     "mute": "Silenciar al tutor",
     "unmute": "Activar al tutor",
-    "stepOf": "Paso {{current}} de {{total}}"
+    "stepOf": "Paso {{current}} de {{total}}",
+    "sceneStarted": "Creando tu visual… unos 2 min",
+    "sceneStartedHint": "Sigue con la clase. Aparecerá justo después de esta diapositiva.",
+    "sceneMaking": "Creando tu visual…",
+    "sceneBusy": "Ya se están creando dos visuales. Inténtalo de nuevo cuando uno esté listo.",
+    "sceneReady": "Tu visual sobre «{{topic}}» está listo",
+    "sceneFailed": "No se pudo crear tu visual sobre «{{topic}}»",
+    "watchNow": "Ver ahora",
+    "later": "Más tarde",
+    "tryAgain": "Reintentar"
   }
 }

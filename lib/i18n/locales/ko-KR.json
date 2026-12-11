@@ -3763,6 +3763,15 @@
     "restart": "처음부터",
     "mute": "튜터 음소거",
     "unmute": "튜터 음소거 해제",
-    "stepOf": "{{total}}단계 중 {{current}}단계"
+    "stepOf": "{{total}}단계 중 {{current}}단계",
+    "sceneStarted": "시각 자료를 만드는 중… 약 2분",
+    "sceneStartedHint": "수업을 계속하세요. 이 슬라이드 바로 다음에 나타납니다.",
+    "sceneMaking": "시각 자료를 만드는 중…",
+    "sceneBusy": "이미 시각 자료 두 개를 만들고 있습니다. 하나가 완성되면 다시 시도하세요.",
+    "sceneReady": "“{{topic}}” 시각 자료가 준비되었습니다",
+    "sceneFailed": "“{{topic}}” 시각 자료를 만들지 못했습니다",
+    "watchNow": "지금 보기",
+    "later": "나중에",
+    "tryAgain": "다시 시도"
   }
 }
