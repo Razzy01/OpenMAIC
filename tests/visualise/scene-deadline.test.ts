@@ -1,8 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import {
-  STEP_DEADLINES_MS,
-  sceneContentDeadlineMs,
-} from '@/lib/server/generation/run/deadline';
+import { STEP_DEADLINES_MS, sceneContentDeadlineMs } from '@/lib/server/generation/run/deadline';
 
 describe('scene content budget', () => {
   test('a Visualise video scene gets its longer budget', () => {
@@ -14,7 +11,12 @@ describe('scene content budget', () => {
   });
 
   test('every other scene keeps the plain budget', () => {
-    for (const outline of [undefined, {}, { widgetType: 'simulation' }, { widgetType: 'diagram' }]) {
+    for (const outline of [
+      undefined,
+      {},
+      { widgetType: 'simulation' },
+      { widgetType: 'diagram' },
+    ]) {
       expect(sceneContentDeadlineMs(outline)).toBe(STEP_DEADLINES_MS.sceneContent);
     }
   });

@@ -515,24 +515,24 @@ async function executeClaimedRun(
           sceneContentDeadlineMs(outlines[sceneIndex]),
           contentSignal,
           (callSignal) =>
-          services.sceneContent(
-            owner,
-            {
-              outline: outlines[sceneIndex]!,
-              ...materialImages(),
-              agents: agents().agents.agents,
-              languageDirective,
-              // The first scene is generated with the session's requirements;
-              // the classroom generates the rest with the task-engine flag only.
-              requirements:
-                sceneIndex === 0
-                  ? runRequirements(input, research?.webSearch === true)
-                  : taskEngineMode
-                    ? ({ taskEngineMode: true } as UserRequirements)
-                    : undefined,
-            },
-            { log, signal: callSignal },
-          ),
+            services.sceneContent(
+              owner,
+              {
+                outline: outlines[sceneIndex]!,
+                ...materialImages(),
+                agents: agents().agents.agents,
+                languageDirective,
+                // The first scene is generated with the session's requirements;
+                // the classroom generates the rest with the task-engine flag only.
+                requirements:
+                  sceneIndex === 0
+                    ? runRequirements(input, research?.webSearch === true)
+                    : taskEngineMode
+                      ? ({ taskEngineMode: true } as UserRequirements)
+                      : undefined,
+              },
+              { log, signal: callSignal },
+            ),
         ),
       retryOptions(stepId, sceneIndex, 500, contentSignal),
     );
