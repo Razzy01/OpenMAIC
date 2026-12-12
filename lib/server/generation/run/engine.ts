@@ -123,7 +123,7 @@ import {
   withRouteRetry,
   type RouteRetryOptions,
 } from './retry';
-import { STEP_DEADLINES_MS, withDeadline } from './deadline';
+import { STEP_DEADLINES_MS, sceneContentDeadlineMs, withDeadline } from './deadline';
 import { runFailureCode, type RunFailureCode } from './failure-code';
 import { reportCommittedRunEvents } from './hook-events';
 import type { RunMaterialImage, RunStepServices } from './services';
@@ -510,7 +510,11 @@ async function executeClaimedRun(
     const research = output<ResearchOutput>('research');
     return withRouteRetry(
       () =>
-        withDeadline(stepId, STEP_DEADLINES_MS.sceneContent, contentSignal, (callSignal) =>
+        withDeadline(
+          stepId,
+          sceneContentDeadlineMs(outlines[sceneIndex]),
+          contentSignal,
+          (callSignal) =>
           services.sceneContent(
             owner,
             {
