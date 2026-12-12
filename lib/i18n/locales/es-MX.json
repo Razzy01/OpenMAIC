@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Reconocimiento de capítulos",
           "desc": "Identifica capítulos y secciones en documentos largos."
+        },
+        "visualise": {
+          "name": "Visualizar",
+          "desc": "Planea los videos explicativos animados que piden los estudiantes."
         }
       },
       "source": {
@@ -3722,5 +3726,52 @@
     "me": "Yo",
     "listening": "Escuchando",
     "whiteboardTitle": "Pizarrón de la clase"
+  },
+  "visualise": {
+    "button": "Visualizar",
+    "buttonHint": "Que el tutor lo explique paso a paso en el pizarrón",
+    "title": "Visualiza un concepto",
+    "description": "Haz una pregunta o escribe un tema. Tu tutor lo resuelve en el pizarrón paso a paso, en voz alta, y te espera después de cada paso.",
+    "topicLabel": "Tema o pregunta",
+    "topicPlaceholder": "p. ej. resuelve x² + 6x + 5 = 0, fracciones parciales, cómo funciona un catalizador",
+    "generate": "Generar",
+    "generating": "Tu tutor está preparando la lección…",
+    "generatingHint": "Suele tardar menos de un minuto.",
+    "failed": "No se pudo preparar esta lección. Prueba a redactarla de otra forma.",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "replay": "Repetir",
+    "newTopic": "Otro tema",
+    "offer": "Muéstramelo visualmente",
+    "myVideos": "Mis videos",
+    "savedHint": "Guardado en Mis videos",
+    "homeTitle": "Visualiza cualquier tema",
+    "noVideos": "Los videos que creas se guardan aquí en este dispositivo.",
+    "stepCount": "{{count}} pasos",
+    "delete": "Eliminar",
+    "start": "Empezar lección",
+    "next": "Siguiente paso",
+    "again": "Repítelo",
+    "lost": "Aquí me perdí",
+    "explaining": "Buscando otra forma…",
+    "lostFailed": "No se pudo explicar de nuevo. Inténtalo otra vez.",
+    "anotherWay": "Otra forma de verlo",
+    "showMe": "Muéstrame",
+    "yourTurn": "Tu turno",
+    "thinkFirst": "Piénsalo un momento y luego toca Muéstrame.",
+    "lessonDone": "Lección terminada",
+    "restart": "Empezar de nuevo",
+    "mute": "Silenciar al tutor",
+    "unmute": "Activar al tutor",
+    "stepOf": "Paso {{current}} de {{total}}",
+    "sceneStarted": "Creando tu visual… unos 2 min",
+    "sceneStartedHint": "Sigue con la clase. Aparecerá justo después de esta diapositiva.",
+    "sceneMaking": "Creando tu visual…",
+    "sceneBusy": "Ya se están creando dos visuales. Inténtalo de nuevo cuando uno esté listo.",
+    "sceneReady": "Tu visual sobre «{{topic}}» está listo",
+    "sceneFailed": "No se pudo crear tu visual sobre «{{topic}}»",
+    "watchNow": "Ver ahora",
+    "later": "Más tarde",
+    "tryAgain": "Reintentar"
   }
 }

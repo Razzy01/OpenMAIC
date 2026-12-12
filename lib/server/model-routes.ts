@@ -136,6 +136,7 @@ export const LLM_STAGES = [
   'maic-agent-driver',
   'conversation-title',
   'material-chapters',
+  'visualise',
 ] as const;
 
 export type LlmStage = (typeof LLM_STAGES)[number];

@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Kapitelerkennung",
           "desc": "Erkennt Kapitel und Abschnitte in langen Dokumenten."
+        },
+        "visualise": {
+          "name": "Visualisieren",
+          "desc": "Plant die schrittweisen Erklärvideos, die Lernende anfordern."
         }
       },
       "source": {
@@ -3722,5 +3726,52 @@
     "me": "Ich",
     "listening": "Hört zu",
     "whiteboardTitle": "Unterrichtstafel"
+  },
+  "visualise": {
+    "button": "Visualisieren",
+    "buttonHint": "Lass es dir vom Tutor Schritt für Schritt an der Tafel erklären",
+    "title": "Ein Konzept visualisieren",
+    "description": "Stell eine Frage oder nenne ein Thema. Dein Tutor rechnet es Schritt für Schritt laut an der Tafel vor und wartet nach jedem Schritt auf dich.",
+    "topicLabel": "Thema oder Frage",
+    "topicPlaceholder": "z. B. löse x² + 6x + 5 = 0, Partialbruchzerlegung, wie ein Katalysator wirkt",
+    "generate": "Erstellen",
+    "generating": "Dein Tutor bereitet die Lektion vor…",
+    "generatingHint": "Das dauert meist weniger als eine Minute.",
+    "failed": "Diese Lektion konnte nicht erstellt werden. Formuliere es anders.",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "replay": "Nochmal",
+    "newTopic": "Anderes Thema",
+    "offer": "Zeig es mir visuell",
+    "myVideos": "Meine Videos",
+    "savedHint": "In „Meine Videos“ gespeichert",
+    "homeTitle": "Beliebiges Thema visualisieren",
+    "noVideos": "Deine Videos werden hier auf diesem Gerät gespeichert.",
+    "stepCount": "{{count}} Schritte",
+    "delete": "Löschen",
+    "start": "Lektion starten",
+    "next": "Nächster Schritt",
+    "again": "Nochmal sagen",
+    "lost": "Hier komme ich nicht mit",
+    "explaining": "Suche einen anderen Weg…",
+    "lostFailed": "Konnte es nicht nochmal erklären. Versuch es erneut.",
+    "anotherWay": "Anders betrachtet",
+    "showMe": "Zeig es mir",
+    "yourTurn": "Du bist dran",
+    "thinkFirst": "Denk kurz nach und tippe dann auf Zeig es mir.",
+    "lessonDone": "Lektion abgeschlossen",
+    "restart": "Von vorn",
+    "mute": "Tutor stummschalten",
+    "unmute": "Tutor einschalten",
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "sceneStarted": "Dein Visual wird erstellt … etwa 2 Min.",
+    "sceneStartedHint": "Mach mit der Lektion weiter. Es erscheint direkt nach dieser Folie.",
+    "sceneMaking": "Visual wird erstellt …",
+    "sceneBusy": "Es werden bereits zwei Visuals erstellt. Versuche es erneut, sobald eines fertig ist.",
+    "sceneReady": "Dein Visual zu „{{topic}}“ ist fertig",
+    "sceneFailed": "Dein Visual zu „{{topic}}“ konnte nicht erstellt werden",
+    "watchNow": "Jetzt ansehen",
+    "later": "Später",
+    "tryAgain": "Erneut versuchen"
   }
 }

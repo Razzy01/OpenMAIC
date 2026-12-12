@@ -100,6 +100,10 @@ const DEVICE_DEXIE_USERS = new Set([
   'lib/video-export-app/observe-export-changes.ts',
   // Type-only: the undo history's key type.
   'lib/store/snapshot.ts',
+  // "My videos": visualisations a student made, kept on this device to rewatch
+  // without another model call. Its own database, no durable tables; a video
+  // made in a classroom is stored with the classroom on the server instead.
+  'lib/visualise/library.ts',
 ]);
 
 const DURABLE_TABLES = [

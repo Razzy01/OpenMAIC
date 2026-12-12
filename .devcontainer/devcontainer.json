@@ -23,6 +23,13 @@
     }
   },
 
+  // An SSH server, so `gh codespace ssh` can run commands here from another machine.
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  },
+
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {

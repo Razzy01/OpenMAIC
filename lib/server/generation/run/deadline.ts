@@ -18,11 +18,24 @@ export const STEP_DEADLINES_MS = {
   agentProfiles: 120_000,
   /** Per attempt. */
   sceneContent: 300_000,
+  /**
+   * Per attempt, for a Visualise video scene: its script, drawing and check
+   * rounds take several model calls and render-service checks (5 to 7 minutes
+   * in live runs), so the plain scene budget restarted it again and again.
+   */
+  visualiseSceneContent: 900_000,
   /** Per attempt. */
   sceneActions: 60_000,
   /** Per clip attempt (POST /api/generate/tts). */
   narrationClip: 30_000,
 } as const;
+
+/** The budget of one scene-content attempt for this outline. */
+export function sceneContentDeadlineMs(outline: { widgetType?: string } | undefined): number {
+  return outline?.widgetType === 'visualise'
+    ? STEP_DEADLINES_MS.visualiseSceneContent
+    : STEP_DEADLINES_MS.sceneContent;
+}
 
 /** A step ran out of its budget. A gateway timeout to the retries: retried. */
 export class StepTimeoutError extends Error {

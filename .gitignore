@@ -80,6 +80,7 @@ next-env.d.ts
 eval/whiteboard-shapes/results/
 eval/whiteboard-layout/results/
 eval/outline-language/results/
+eval/visualise-video/results/
 eval/orchestration/results/
 eval/orchestration/results-answering/
 eval/orchestration/results-answer-content/

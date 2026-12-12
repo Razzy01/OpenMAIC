@@ -12,6 +12,8 @@
  *   POST   /owner-bound/render                 multipart: project(zip) + fps/quality/format → 202 { jobId }
  *   POST   /preview                            JSON: scene + stage + viewport → PNG
  *   POST   /interactive-runtime-check          JSON: interactive scene + stage + viewport → errors
+ *   POST   /visualise/check                    JSON: generated Visualise page + seconds → check report
+ *   POST   /visualise/snapshot                 JSON: generated Visualise page + seconds → PNGs (base64)
  *   GET    /owner-bound/render/:jobId          → { status, progress, currentStage, done, ... }
  *   GET    /owner-bound/render/:jobId/download → stream MP4 (or 302 to a presigned URL)
  *   DELETE /owner-bound/render/:jobId          → cancel
@@ -45,6 +47,14 @@ import { InvalidProjectError, unzipProject as defaultUnzipProject } from './unzi
 import { hardenProjectDirectory } from './project-html-hardening.js';
 import { capBodyStream } from './capped-stream.js';
 import { Semaphore } from './semaphore.js';
+import {
+  CliVisualiseChecker,
+  parseVisualisePayload,
+  VisualiseNetworkReachError,
+  VisualiseRequestError,
+  networkReach,
+  type VisualiseChecker,
+} from './visualise-check.js';
 import {
   EMPTY_PREVIEW_IMAGE_MESSAGE,
   classifyPreviewFailure,
@@ -136,6 +146,14 @@ export interface AppDeps {
   runtimeVersions?: RuntimeVersions;
   /** The systemd resource executor fences video renders only; previews are disabled. */
   resourceMode?: boolean;
+  /** Runs Visualise checks and snapshots; injectable for focused route tests. */
+  visualiseChecker?: VisualiseChecker;
+  /** Visualise execution capacity, separate from previews and video renders. */
+  visualiseExecutionGate?: Semaphore;
+  /** Visualise wall-clock deadline, injectable for focused route tests. */
+  visualiseDeadlineMs?: number;
+  /** Visualise JSON byte ceiling, injectable for focused route tests. */
+  visualiseMaxJsonBytes?: number;
 }
 
 interface PreviewPayload {
@@ -638,6 +656,95 @@ export function createApp(deps: AppDeps): Hono {
       previewFailures.set(c.req.raw, classifyPreviewFailure(error));
       return c.json(
         { error: error instanceof Error ? error.message : 'Preview rendering failed' },
+        500,
+      );
+    } finally {
+      clearTimeout(deadline);
+      release();
+    }
+  });
+
+  // Visualise: the explainer-video generator's checks. Same admission as
+  // previews (fast-fail when too many are in flight), its own deadline and
+  // execution slots (a check of a whole video takes far longer than a preview).
+  const visualiseChecker =
+    deps.visualiseChecker ?? new CliVisualiseChecker({ tmpDir: config.tmpDir });
+  const visualiseExecutionGate =
+    deps.visualiseExecutionGate ?? new Semaphore(config.visualiseMaxConcurrency);
+  const visualiseDeadlineMs = deps.visualiseDeadlineMs ?? config.visualiseDeadlineMs;
+  const visualiseMaxJsonBytes = deps.visualiseMaxJsonBytes ?? config.visualiseMaxJsonBytes;
+  app.on('POST', ['/visualise/check', '/visualise/snapshot'], async (c) => {
+    if (deps.resourceMode) {
+      return c.json(
+        {
+          error: 'Visualise checks are unavailable while per-task resource budgets are enabled',
+          reason: 'resource_mode_unsupported',
+        },
+        503,
+      );
+    }
+    const declared = Number(c.req.header('content-length') ?? '0');
+    if (Number.isFinite(declared) && declared > visualiseMaxJsonBytes) {
+      return c.json({ error: 'Upload too large' }, 413);
+    }
+    const identity = c.req.header(ADMISSION_IDENTITY_HEADER)?.trim() || 'anonymous';
+    let release: () => void;
+    try {
+      release = previewGate.acquire(identity);
+    } catch (error) {
+      if (error instanceof PreviewRejectedError) {
+        onEvent({
+          event: 'render_admission_rejected',
+          route: c.req.path,
+          reason: (error as Error & { reason?: string }).reason ?? 'unspecified',
+          status: 429,
+        });
+        return c.json(rejectionBody(error), 429);
+      }
+      throw error;
+    }
+    const deadlineAbort = new AbortController();
+    const expiresAt = performance.now() + visualiseDeadlineMs;
+    const deadline = setTimeout(
+      () => deadlineAbort.abort(new PreviewTimeoutError('Visualise check exceeded the deadline')),
+      visualiseDeadlineMs,
+    );
+    deadline.unref?.();
+    const signal = AbortSignal.any([c.req.raw.signal, deadlineAbort.signal]);
+    try {
+      const value = await extractionGate.run(
+        () => readPreviewPayload(c, signal, visualiseMaxJsonBytes),
+        signal,
+      );
+      const payload = parseVisualisePayload(value);
+      if (typeof payload === 'string') throw new BadRequestError(payload);
+      // A page that could reach the network never runs; the generator gets the reason to fix.
+      const reach = networkReach(payload.html);
+      if (reach) throw new VisualiseNetworkReachError(reach);
+      // Waits for a slot within the deadline: the generator would rather wait than fail.
+      return await visualiseExecutionGate.run(async () => {
+        const deadlineMs = Math.ceil(expiresAt - performance.now());
+        if (deadlineMs <= 0) throw new PreviewTimeoutError('Visualise check exceeded the deadline');
+        const request = { ...payload, signal, deadlineMs };
+        if (c.req.path === '/visualise/check') {
+          return c.json({ report: await visualiseChecker.check(request) });
+        }
+        const images = await visualiseChecker.snapshot(request);
+        return c.json({ images: images.map((png) => Buffer.from(png).toString('base64')) });
+      }, signal);
+    } catch (error) {
+      if (error instanceof UploadTooLargeError) return c.json({ error: error.message }, 413);
+      if (error instanceof VisualiseNetworkReachError) {
+        return c.json({ error: error.message, code: 'network_reach' }, 422);
+      }
+      if (error instanceof BadRequestError || error instanceof VisualiseRequestError) {
+        return c.json({ error: error.message }, 400);
+      }
+      if (error instanceof PreviewTimeoutError || deadlineAbort.signal.aborted) {
+        return c.json({ error: 'Visualise check exceeded the deadline' }, 504);
+      }
+      return c.json(
+        { error: error instanceof Error ? error.message : 'Visualise check failed' },
         500,
       );
     } finally {

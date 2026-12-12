@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "章节识别",
           "desc": "识别长资料中的章和节。"
+        },
+        "visualise": {
+          "name": "可视化",
+          "desc": "规划学生请求的分步动画讲解。"
         }
       },
       "source": {
@@ -3722,5 +3726,52 @@
     "me": "我",
     "listening": "旁听中",
     "whiteboardTitle": "课堂白板"
+  },
+  "visualise": {
+    "button": "可视化",
+    "buttonHint": "让导师在黑板上一步步讲解",
+    "title": "可视化一个概念",
+    "description": "提出问题或输入主题。导师会在黑板上一步一步、边说边写地讲解，并在每一步后等你。",
+    "topicLabel": "主题或问题",
+    "topicPlaceholder": "例如：解 x² + 6x + 5 = 0、部分分式、催化剂如何起作用",
+    "generate": "生成",
+    "generating": "导师正在准备课程…",
+    "generatingHint": "通常不到一分钟。",
+    "failed": "无法准备这节课。请换个说法试试。",
+    "play": "播放",
+    "pause": "暂停",
+    "replay": "重播",
+    "newTopic": "换个主题",
+    "offer": "用动画讲给我看",
+    "myVideos": "我的视频",
+    "savedHint": "已保存到我的视频",
+    "homeTitle": "可视化任何主题",
+    "noVideos": "你生成的视频会保存在这台设备上。",
+    "stepCount": "{{count}} 步",
+    "delete": "删除",
+    "start": "开始上课",
+    "next": "下一步",
+    "again": "再说一遍",
+    "lost": "这里没听懂",
+    "explaining": "正在换个讲法…",
+    "lostFailed": "无法重新讲解。请再试一次。",
+    "anotherWay": "换个角度看",
+    "showMe": "给我看",
+    "yourTurn": "轮到你了",
+    "thinkFirst": "先想一想，再点“给我看”。",
+    "lessonDone": "课程完成",
+    "restart": "重新开始",
+    "mute": "静音导师",
+    "unmute": "取消静音",
+    "stepOf": "第 {{current}} / {{total}} 步",
+    "sceneStarted": "正在制作你的动画讲解…约 2 分钟",
+    "sceneStartedHint": "继续上课吧，它会出现在这张幻灯片之后。",
+    "sceneMaking": "正在制作动画讲解…",
+    "sceneBusy": "已有两个动画讲解正在制作，请等其中一个完成后再试。",
+    "sceneReady": "“{{topic}}”的动画讲解已完成",
+    "sceneFailed": "无法制作“{{topic}}”的动画讲解",
+    "watchNow": "立即观看",
+    "later": "稍后",
+    "tryAgain": "重试"
   }
 }

@@ -47,6 +47,19 @@ const ALLOWLIST: Record<string, { kind: 'render-calls' | 'reviewed'; reason: str
     kind: 'render-calls',
     reason: 'imported inline formulas',
   },
+  'lib/visualise/latex.ts': { kind: 'render-calls', reason: 'Visualise storyboard formulas' },
+  'lib/visualise/video/board.ts': {
+    kind: 'reviewed',
+    reason:
+      'only asks KaTeX whether a model-written formula parses (the output is discarded); the ' +
+      'video page typesets it in its own sandboxed frame, where \\htmlClass tags its parts',
+  },
+  'lib/visualise/video/static-check.ts': {
+    kind: 'reviewed',
+    reason:
+      'the same parse-only check as video/board.ts, run on each formula before the page is ' +
+      'checked; nothing it renders is kept',
+  },
   'lib/markdown/safe-math-plugin.ts': {
     kind: 'reviewed',
     reason:

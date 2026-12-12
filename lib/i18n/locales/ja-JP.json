@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "章構成の認識",
           "desc": "長い資料の章と節を認識します。"
+        },
+        "visualise": {
+          "name": "可視化",
+          "desc": "学習者が求めるステップごとのアニメーション解説を計画します。"
         }
       },
       "source": {
@@ -3722,5 +3726,52 @@
     "me": "自分",
     "listening": "聴講中",
     "whiteboardTitle": "授業ホワイトボード"
+  },
+  "visualise": {
+    "button": "可視化",
+    "buttonHint": "チューターが黒板で一歩ずつ説明します",
+    "title": "概念を可視化",
+    "description": "質問やトピックを入力してください。チューターが黒板で一歩ずつ声に出して解き、各ステップの後であなたを待ちます。",
+    "topicLabel": "トピックまたは質問",
+    "topicPlaceholder": "例：x² + 6x + 5 = 0 を解く、部分分数分解、触媒のしくみ",
+    "generate": "生成",
+    "generating": "チューターが授業を準備しています…",
+    "generatingHint": "通常は1分以内で完了します。",
+    "failed": "この授業を準備できませんでした。言い方を変えてみてください。",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "もう一度",
+    "newTopic": "別のトピック",
+    "offer": "図解で見せて",
+    "myVideos": "マイ動画",
+    "savedHint": "マイ動画に保存しました",
+    "homeTitle": "どんなトピックでも可視化",
+    "noVideos": "作成した動画はこの端末に保存されます。",
+    "stepCount": "{{count}} ステップ",
+    "delete": "削除",
+    "start": "授業を始める",
+    "next": "次のステップ",
+    "again": "もう一度言って",
+    "lost": "ここが分からない",
+    "explaining": "別の説明を考えています…",
+    "lostFailed": "もう一度説明できませんでした。再度お試しください。",
+    "anotherWay": "別の見方",
+    "showMe": "答えを見る",
+    "yourTurn": "あなたの番",
+    "thinkFirst": "少し考えてから「答えを見る」をタップしてください。",
+    "lessonDone": "授業完了",
+    "restart": "最初から",
+    "mute": "チューターをミュート",
+    "unmute": "チューターのミュート解除",
+    "stepOf": "ステップ {{current}} / {{total}}",
+    "sceneStarted": "ビジュアルを作成中…約2分",
+    "sceneStartedHint": "授業を続けてください。このスライドのすぐ後に表示されます。",
+    "sceneMaking": "ビジュアルを作成中…",
+    "sceneBusy": "すでに2つのビジュアルを作成中です。どちらかが完成してからもう一度お試しください。",
+    "sceneReady": "「{{topic}}」のビジュアルができました",
+    "sceneFailed": "「{{topic}}」のビジュアルを作成できませんでした",
+    "watchNow": "今すぐ見る",
+    "later": "あとで",
+    "tryAgain": "再試行"
   }
 }

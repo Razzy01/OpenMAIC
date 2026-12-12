@@ -112,6 +112,7 @@ import {
   getSlideElementTypeLabel,
 } from '@/components/canvas/slide-element-pick-overlay';
 import { shouldClearDraftElementReference } from '@/components/chat/element-reference-receipt';
+import { VISUALISE_PLAYBACK } from '@/lib/visualise/bridge';
 
 /** The pause before the end state, the same as between two pages on autoplay. */
 const COURSE_END_GAP_MS = 1500;
@@ -880,6 +881,10 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
           beforeSpeech: pauseInteractiveMedia,
           onModeChange: (mode) => {
             setEngineMode(mode);
+            // A Visualise scene's drawing pauses and plays with the lecture.
+            useWidgetIframeStore.getState().getSendMessage(sceneIdForWidget)?.(VISUALISE_PLAYBACK, {
+              mode,
+            });
           },
           onProgress: (snapshot) => {
             // Identity guard: a superseded engine (scene switch during an

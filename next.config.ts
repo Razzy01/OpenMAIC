@@ -90,6 +90,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // KaTeX fonts for Visualise videos, which play in a sandboxed frame
+        // with an opaque origin: a cross-origin font load needs this header.
+        source: '/vendor/video-export/fonts/:path*',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           // X-Frame-Options only supports SAMEORIGIN (no allow-list),

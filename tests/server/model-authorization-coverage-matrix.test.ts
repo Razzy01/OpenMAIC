@@ -22,6 +22,32 @@ vi.mock('@/lib/ai/llm', () => ({
     return { text: '{"score":1,"comment":"OK"}' };
   },
 }));
+// The Visualise routes validate what the model writes; here only the model call matters.
+vi.mock('@/lib/visualise/lesson-generate', () => ({
+  generateLesson: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => {
+    await call('system', 'prompt');
+    return { lesson: { title: 'T', steps: [] }, attempts: 1 };
+  },
+  explainStep: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => call('system', 'prompt'),
+}));
+// Videos are switched on here; making one only needs to reach the model.
+vi.mock('@/lib/visualise/video/classroom', async (original) => ({
+  ...(await original<typeof import('@/lib/visualise/video/classroom')>()),
+  isVisualiseConfigured: () => true,
+  makeVisualiseScene: async (
+    _outline: unknown,
+    options: { callModel: (system: string, prompt: string) => Promise<string> },
+  ) => {
+    await options.callModel('system', 'prompt');
+    return null;
+  },
+}));
 vi.mock('@/lib/chat/pi/director-loop', () => ({
   runPiDirectorLoop: async () => {
     mocks.upstream();
@@ -258,6 +284,31 @@ const ROUTES: RouteCase[] = [
     invoke: async () =>
       (await import('@/app/api/quiz-grade/route')).POST(
         request('/api/quiz-grade', { question: 'Q', userAnswer: 'A', points: 1 }),
+      ),
+  },
+  {
+    path: 'visualise',
+    invoke: async () =>
+      (await import('@/app/api/visualise/route')).POST(
+        request('/api/visualise', { topic: 'Partial fractions' }),
+      ),
+  },
+  {
+    path: 'visualise/explain',
+    invoke: async () =>
+      (await import('@/app/api/visualise/explain/route')).POST(
+        request('/api/visualise/explain', { lessonTitle: 'Partial fractions', said: 'Split it.' }),
+      ),
+  },
+  {
+    path: 'visualise/scenes',
+    invoke: async () =>
+      (await import('@/app/api/visualise/scenes/route')).POST(
+        request('/api/visualise/scenes', {
+          stageId: 'stage-1',
+          sceneId: 'scene-1',
+          title: 'Partial fractions',
+        }),
       ),
   },
   {

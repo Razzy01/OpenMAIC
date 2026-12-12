@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Chapter recognition",
           "desc": "Identifies chapters and sections in long documents."
+        },
+        "visualise": {
+          "name": "Visualise",
+          "desc": "Plans the step-by-step animated explainers students ask for."
         }
       },
       "source": {
@@ -3722,5 +3726,52 @@
     "me": "Me",
     "listening": "Listening",
     "whiteboardTitle": "Classroom whiteboard"
+  },
+  "visualise": {
+    "button": "Visualise",
+    "buttonHint": "Have the tutor explain it step by step on the board",
+    "title": "Visualise a concept",
+    "description": "Ask a question or name a topic. Your tutor works through it on the board one step at a time, out loud, and waits for you after each step.",
+    "topicLabel": "Topic or question",
+    "topicPlaceholder": "e.g. solve x² + 6x + 5 = 0, partial fractions, how a catalyst works",
+    "generate": "Generate",
+    "generating": "Your tutor is preparing the lesson…",
+    "generatingHint": "This usually takes under a minute.",
+    "failed": "Couldn't prepare this lesson. Try rewording it.",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "newTopic": "Try another topic",
+    "offer": "Show me visually",
+    "myVideos": "My videos",
+    "savedHint": "Saved to My videos",
+    "homeTitle": "Visualise any topic",
+    "noVideos": "Videos you make are kept here on this device.",
+    "stepCount": "{{count}} steps",
+    "delete": "Delete",
+    "start": "Start lesson",
+    "next": "Next step",
+    "again": "Say that again",
+    "lost": "I'm lost here",
+    "explaining": "Finding another way…",
+    "lostFailed": "Couldn't explain that again. Try once more.",
+    "anotherWay": "Another way to see it",
+    "showMe": "Show me",
+    "yourTurn": "Your turn",
+    "thinkFirst": "Have a think, then tap Show me.",
+    "lessonDone": "Lesson complete",
+    "restart": "Start again",
+    "mute": "Mute the tutor",
+    "unmute": "Unmute the tutor",
+    "stepOf": "Step {{current}} of {{total}}",
+    "sceneStarted": "Making your visual… about 2 min",
+    "sceneStartedHint": "Carry on with the lesson. It will appear right after this slide.",
+    "sceneMaking": "Making your visual…",
+    "sceneBusy": "Two visuals are already being made. Try again when one is ready.",
+    "sceneReady": "Your visual for “{{topic}}” is ready",
+    "sceneFailed": "Couldn’t make your visual for “{{topic}}”",
+    "watchNow": "Watch now",
+    "later": "Later",
+    "tryAgain": "Try again"
   }
 }

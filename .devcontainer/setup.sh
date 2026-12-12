@@ -46,6 +46,14 @@ fi
 
 pnpm install
 
+# Visualise videos need ffmpeg, and the headless Chrome that HyperFrames uses for
+# checks, screenshots and renders needs these system libraries; a rebuild loses both.
+sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+  ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 \
+  libatspi2.0-0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 \
+  libcairo2 libasound2 \
+  || echo "NOTE: could not install ffmpeg/Chrome libraries; video checks and renders will fail."
+
 if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
   echo
   echo "NOTE: DEEPSEEK_API_KEY is not set. Add it as a Codespaces secret"

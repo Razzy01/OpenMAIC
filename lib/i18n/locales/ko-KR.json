@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "챕터 인식",
           "desc": "긴 문서의 장과 절을 식별합니다."
+        },
+        "visualise": {
+          "name": "시각화",
+          "desc": "학생이 요청한 단계별 애니메이션 설명을 계획합니다."
         }
       },
       "source": {
@@ -3722,5 +3726,52 @@
     "me": "나",
     "listening": "청강 중",
     "whiteboardTitle": "수업 화이트보드"
+  },
+  "visualise": {
+    "button": "시각화",
+    "buttonHint": "튜터가 칠판에서 한 단계씩 설명해 줘요",
+    "title": "개념 시각화",
+    "description": "질문이나 주제를 입력하세요. 튜터가 칠판에서 한 단계씩 소리 내어 풀고, 단계마다 기다려 줍니다.",
+    "topicLabel": "주제 또는 질문",
+    "topicPlaceholder": "예: x² + 6x + 5 = 0 풀기, 부분분수, 촉매의 작용",
+    "generate": "생성",
+    "generating": "튜터가 수업을 준비하고 있어요…",
+    "generatingHint": "보통 1분 이내에 끝납니다.",
+    "failed": "이 수업을 준비하지 못했어요. 다르게 표현해 보세요.",
+    "play": "재생",
+    "pause": "일시정지",
+    "replay": "다시 보기",
+    "newTopic": "다른 주제",
+    "offer": "시각적으로 보여줘",
+    "myVideos": "내 동영상",
+    "savedHint": "내 동영상에 저장됨",
+    "homeTitle": "어떤 주제든 시각화",
+    "noVideos": "만든 동영상은 이 기기에 저장됩니다.",
+    "stepCount": "{{count}}단계",
+    "delete": "삭제",
+    "start": "수업 시작",
+    "next": "다음 단계",
+    "again": "다시 말해 줘",
+    "lost": "여기서 모르겠어",
+    "explaining": "다른 방법을 찾는 중…",
+    "lostFailed": "다시 설명하지 못했어요. 한 번 더 시도해 주세요.",
+    "anotherWay": "다른 시각으로 보기",
+    "showMe": "보여 줘",
+    "yourTurn": "네 차례",
+    "thinkFirst": "잠깐 생각한 뒤 보여 줘를 누르세요.",
+    "lessonDone": "수업 완료",
+    "restart": "처음부터",
+    "mute": "튜터 음소거",
+    "unmute": "튜터 음소거 해제",
+    "stepOf": "{{total}}단계 중 {{current}}단계",
+    "sceneStarted": "시각 자료를 만드는 중… 약 2분",
+    "sceneStartedHint": "수업을 계속하세요. 이 슬라이드 바로 다음에 나타납니다.",
+    "sceneMaking": "시각 자료를 만드는 중…",
+    "sceneBusy": "이미 시각 자료 두 개를 만들고 있습니다. 하나가 완성되면 다시 시도하세요.",
+    "sceneReady": "“{{topic}}” 시각 자료가 준비되었습니다",
+    "sceneFailed": "“{{topic}}” 시각 자료를 만들지 못했습니다",
+    "watchNow": "지금 보기",
+    "later": "나중에",
+    "tryAgain": "다시 시도"
   }
 }

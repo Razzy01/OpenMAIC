@@ -1,0 +1,162 @@
+name: Visualise live run
+
+# One real run through the classroom with Visualise switched on: a real model
+# and voice (Qwen on Alibaba's international endpoint, from the QWEN_API_KEY
+# repository secret; Qwen and DeepSeek are the testing models), the
+# render service, and a browser that generates a classroom, plays its
+# Visualise scene and taps "Visualise this slide" (scripts/visualise-live).
+#
+# It costs model tokens, so it never runs on its own: start it by pushing a
+# branch named visualise-live/<anything>, e.g.
+#   git push origin HEAD:refs/heads/visualise-live/run-1
+# The screenshots, screen recording, logs and summary are uploaded as the
+# run's "visualise-live" artifact.
+
+on:
+  push:
+    branches: ['visualise-live/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visualise-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Visualise live run
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: openmaic
+          POSTGRES_USER: openmaic
+          POSTGRES_PASSWORD: openmaic-live
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U openmaic -d openmaic"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://openmaic:openmaic-live@localhost:5432/openmaic
+      OUT_DIR: ${{ github.workspace }}/visualise-live
+    steps:
+      - name: Check the model key is set
+        env:
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+        run: |
+          if [ -z "$QWEN_API_KEY" ]; then
+            echo "::error::Add the QWEN_API_KEY repository secret first."
+            exit 1
+          fi
+          # One tiny call: stop now, not after the build, if the model is refused.
+          code=$(curl -s -o answer.json -w '%{http_code}' \
+            https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions \
+            -H "Authorization: Bearer $QWEN_API_KEY" -H 'Content-Type: application/json' \
+            -d '{"model":"qwen3.8-max","max_tokens":5,"messages":[{"role":"user","content":"Say OK"}]}')
+          echo "qwen3.8-max answered HTTP $code"
+          if [ "$code" != "200" ]; then
+            python3 -c "import json;e=json.load(open('answer.json')).get('error') or {};print('::error::',e.get('code'),e.get('message'))" || true
+            exit 1
+          fi
+
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup-workspace
+
+      - name: Install Playwright Chromium
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if timeout -k 10 240 pnpm exec playwright install chromium; then exit 0; fi
+            echo "Playwright Chromium download attempt ${attempt} failed, retrying..."
+            sleep 5
+          done
+          exit 1
+
+      - name: Install the render service
+        working-directory: render-service
+        run: npm ci
+
+      - name: Model configuration
+        run: |
+          cat > openmaic.yml <<'EOF'
+          providers:
+            qwen:
+              preset: qwen
+              apiKey: ${QWEN_API_KEY}
+              baseUrl: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+              models: [qwen3.8-max]
+          slots:
+            llm:
+              model: qwen:qwen3.8-max
+              thinking: { enabled: false }
+            # Qwen's free voice quota is used up: no narration audio in this run.
+            tts: null
+          EOF
+
+      - name: Build the app
+        run: pnpm build
+
+      - name: Start the render service
+        working-directory: render-service
+        run: |
+          mkdir -p "$OUT_DIR"
+          # The service captures frames with a headless Chrome shell: use the
+          # one Playwright or Puppeteer already downloaded, else fetch one.
+          shell=$(find ~/.cache -type f \( -name chrome-headless-shell -o -name headless_shell \) 2>/dev/null | head -1)
+          if [ -z "$shell" ]; then
+            npx --yes @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/.cache/headless-shell"
+            shell=$(find "$HOME/.cache/headless-shell" -type f -name chrome-headless-shell | head -1)
+          fi
+          echo "headless shell: $shell"
+          export PRODUCER_HEADLESS_SHELL_PATH="$shell"
+          nohup npm start > "$OUT_DIR/render-service.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:9000/health > /dev/null; then echo "render service up"; exit 0; fi
+            sleep 2
+          done
+          tail -50 "$OUT_DIR/render-service.log"
+          exit 1
+
+      - name: Start the app
+        env:
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+          OPENMAIC_VISUALISE_ENABLED: 'true'
+          RENDER_SERVICE_URL: http://localhost:9000
+        run: |
+          nohup pnpm start > "$OUT_DIR/app.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://localhost:3000/; then echo "app up"; exit 0; fi
+            sleep 2
+          done
+          tail -80 "$OUT_DIR/app.log"
+          exit 1
+
+      - name: Live run
+        run: node scripts/visualise-live/run.mjs
+        env:
+          BASE_URL: http://localhost:3000
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f "$OUT_DIR/summary.md" ]; then cat "$OUT_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          # The key never reaches the logs; scrub it anyway before upload.
+          if [ -n "$QWEN_API_KEY" ]; then
+            grep -rl -- "$QWEN_API_KEY" "$OUT_DIR" 2>/dev/null | xargs -r sed -i "s|$QWEN_API_KEY|[key]|g"
+          fi
+        env:
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: visualise-live
+          path: visualise-live/
+          retention-days: 14

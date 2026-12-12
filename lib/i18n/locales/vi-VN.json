@@ -2336,6 +2336,10 @@
         "materialChapters": {
           "name": "Nhận diện chương",
           "desc": "Nhận diện các chương và mục trong tài liệu dài."
+        },
+        "visualise": {
+          "name": "Trực quan hóa",
+          "desc": "Lên kế hoạch cho các video giải thích hoạt hình từng bước mà học sinh yêu cầu."
         }
       },
       "source": {
@@ -3722,5 +3726,52 @@
     "me": "Tôi",
     "listening": "Đang nghe",
     "whiteboardTitle": "Bảng lớp học"
+  },
+  "visualise": {
+    "button": "Trực quan hóa",
+    "buttonHint": "Để gia sư giảng từng bước trên bảng",
+    "title": "Trực quan hóa một khái niệm",
+    "description": "Đặt câu hỏi hoặc nhập chủ đề. Gia sư sẽ giải trên bảng từng bước, đọc thành tiếng, và chờ bạn sau mỗi bước.",
+    "topicLabel": "Chủ đề hoặc câu hỏi",
+    "topicPlaceholder": "vd: giải x² + 6x + 5 = 0, phân thức từng phần, chất xúc tác hoạt động thế nào",
+    "generate": "Tạo",
+    "generating": "Gia sư đang chuẩn bị bài học…",
+    "generatingHint": "Thường mất chưa đến một phút.",
+    "failed": "Không thể chuẩn bị bài học này. Hãy thử diễn đạt lại.",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "replay": "Xem lại",
+    "newTopic": "Chủ đề khác",
+    "offer": "Cho tôi xem trực quan",
+    "myVideos": "Video của tôi",
+    "savedHint": "Đã lưu vào Video của tôi",
+    "homeTitle": "Trực quan hóa mọi chủ đề",
+    "noVideos": "Video bạn tạo được lưu tại đây trên thiết bị này.",
+    "stepCount": "{{count}} bước",
+    "delete": "Xóa",
+    "start": "Bắt đầu bài học",
+    "next": "Bước tiếp theo",
+    "again": "Nói lại",
+    "lost": "Em chưa hiểu chỗ này",
+    "explaining": "Đang tìm cách giảng khác…",
+    "lostFailed": "Không thể giảng lại. Hãy thử lần nữa.",
+    "anotherWay": "Một cách nhìn khác",
+    "showMe": "Cho xem",
+    "yourTurn": "Đến lượt bạn",
+    "thinkFirst": "Suy nghĩ một chút rồi nhấn Cho xem.",
+    "lessonDone": "Hoàn thành bài học",
+    "restart": "Học lại",
+    "mute": "Tắt tiếng gia sư",
+    "unmute": "Bật tiếng gia sư",
+    "stepOf": "Bước {{current}}/{{total}}",
+    "sceneStarted": "Đang tạo hình minh họa… khoảng 2 phút",
+    "sceneStartedHint": "Cứ tiếp tục bài học. Nó sẽ xuất hiện ngay sau trang chiếu này.",
+    "sceneMaking": "Đang tạo hình minh họa…",
+    "sceneBusy": "Đang tạo hai hình minh họa rồi. Hãy thử lại khi có một cái xong.",
+    "sceneReady": "Hình minh họa về “{{topic}}” đã sẵn sàng",
+    "sceneFailed": "Không thể tạo hình minh họa về “{{topic}}”",
+    "watchNow": "Xem ngay",
+    "later": "Để sau",
+    "tryAgain": "Thử lại"
   }
 }
