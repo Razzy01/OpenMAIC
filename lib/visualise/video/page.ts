@@ -149,7 +149,7 @@ function labelAudit(points) {
   }
   function words(t) { t = t.replace(/\s+/g, ' ').trim(); return t.length > 40 ? t.slice(0, 40) + '…' : t; }
   function shrink(b) {
-    var dy = b.height * 0.12, dx = Math.min(6, b.width * 0.1);
+    var dy = b.height * 0.12, dx = Math.min(2, b.width * 0.05);
     return { left: b.left + dx, right: b.right - dx, top: b.top + dy, bottom: b.bottom - dy };
   }
   var told = {};

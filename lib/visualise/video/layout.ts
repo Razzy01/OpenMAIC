@@ -141,9 +141,11 @@ function layoutStrokes(section, frame) {
   });
   return pts;
 }
-// A label's box, a little inside its ink, so a line just touching it is fine.
+// A label's box: its letters' width, and its height without the empty line
+// space above and below, so a pointer line ending at its side is fine but no
+// line may cross a letter.
 function layoutInset(b, dx, dy) {
-  var ix = Math.min(6, b.width * 0.1), iy = b.height * 0.14;
+  var ix = Math.min(2, b.width * 0.05), iy = b.height * 0.14;
   return { left: b.left + ix + dx, right: b.right - ix + dx, top: b.top + iy + dy, bottom: b.bottom - iy + dy };
 }
 function layoutClash(box, strokes, others, bounds) {
