@@ -94,7 +94,7 @@ export interface VideoLimits {
 export const DEFAULT_VIDEO_LIMITS: VideoLimits = {
   scriptAttempts: 3,
   drawAttempts: 3,
-  checkRounds: 3,
+  checkRounds: 4,
   lookRounds: 1,
   modelCalls: 30,
   timeMs: 15 * 60_000, // made in the background; thinking models need the room
@@ -237,6 +237,11 @@ const score = (findings: Finding[]) => ({
 });
 const better = (a: { errors: number; warnings: number }, b: { errors: number; warnings: number }) =>
   a.errors < b.errors || (a.errors === b.errors && a.warnings < b.warnings);
+/** One scene's score, from its own finding lines ("- [error] ..."). */
+const sceneScore = (lines: string[]) => ({
+  errors: lines.filter((line) => line.startsWith('- [error]')).length,
+  warnings: lines.filter((line) => line.startsWith('- [warning]')).length,
+});
 
 export async function generateVideo(
   request: VideoRequest,
@@ -367,6 +372,14 @@ export async function generateVideo(
     return [...findings, ...emptyFrameFindings(timed, shares)];
   };
   let best = { drawn: [...drawn], sources: [...sources], findings: [] as Finding[], ...score([]) };
+  // A repair can mend one scene and spoil another: keep each scene's best
+  // version on its own, so one bad fix never costs the other scenes theirs.
+  const bestScene = drawn.map((parts, i) => ({
+    parts,
+    source: sources[i],
+    errors: Infinity,
+    warnings: Infinity,
+  }));
   for (let round = 1; round <= limits.checkRounds; round++) {
     progress('check', `round ${round}`);
     const findings = await inspect(drawn);
@@ -374,6 +387,11 @@ export async function generateVideo(
     if (round === 1 || better(now, best))
       best = { drawn: [...drawn], sources: [...sources], findings, ...now };
     const perScene = timed.scenes.map((scene, i) => sceneFindings(findings, scene, drawn[i]));
+    perScene.forEach((lines, i) => {
+      const mine = sceneScore(lines);
+      if (better(mine, bestScene[i]))
+        bestScene[i] = { parts: drawn[i], source: sources[i], ...mine };
+    });
     log.push(
       `check ${round}: ${now.errors} errors, ${now.warnings} warnings (by scene: ${perScene.map((l) => l.length).join('/')})`,
     );
@@ -404,6 +422,17 @@ export async function generateVideo(
         }
       }),
     );
+  }
+
+  // The best version of each scene, put together: checked once more, and kept
+  // when it is at least as good as the best whole version.
+  if (bestScene.some((b, i) => b.parts !== best.drawn[i])) {
+    const mixed = bestScene.map((b) => b.parts);
+    const findings = await inspect(mixed);
+    const now = score(findings);
+    log.push(`best of each scene: ${now.errors} errors, ${now.warnings} warnings`);
+    if (!better(best, now))
+      best = { drawn: mixed, sources: bestScene.map((b) => b.source), findings, ...now };
   }
 
   // 5. Look (image models only): review each scene's frames and fix ugly ones.

@@ -324,6 +324,54 @@ describe('generateVideo', () => {
     expect(result.errors).toBe(1);
   });
 
+  it('keeps the best version of each scene, even when one repair round mends one and spoils another', async () => {
+    const mended = { ...scene(1), css: '#s1-eq { position: absolute; left: 901px; top: 300px; }' };
+    const spoiled = { ...scene(2), css: '#s2-eq { position: absolute; left: 50px; top: 300px; }' };
+    const on = (n: number): Finding => ({
+      severity: 'error',
+      code: 'label_overlap',
+      message: 'A label lies across a line',
+      raw: `{"selector":"#s${n}-eq"}`,
+    });
+    const pages: string[] = [];
+    // The checker judges the page it is given: scene 1 is fine once mended, and
+    // the spoiled scene 2 has two problems where the first draft had one.
+    const checker: VideoChecker = {
+      assets: CLASSROOM_ASSETS,
+      async check(html) {
+        pages.push(html);
+        return [
+          ...(html.includes('left: 901px') ? [] : [on(1)]),
+          on(2),
+          ...(html.includes('left: 50px') ? [{ ...on(2), message: 'Two labels overlap' }] : []),
+        ];
+      },
+      async snapshot(_html, seconds) {
+        return seconds.map(() => new Uint8Array([1]));
+      },
+    };
+    const result = await generateVideo(
+      { topic: 'Partial fractions' },
+      {
+        skill: SKILL,
+        checker,
+        callModel: async (_system, prompt) => {
+          const repair = prompt.includes('HyperFrames check found');
+          if (prompt.includes('DRAW SCENE 1')) return blocks(repair ? mended : scene(1));
+          if (prompt.includes('DRAW SCENE 2')) return blocks(repair ? spoiled : scene(2));
+          return JSON.stringify(DIAGRAM);
+        },
+      },
+      { ...limits, checkRounds: 2 },
+    );
+    // Round 1 and round 2 both had two errors; the mix of their best scenes has one.
+    expect(result.drawn[0].css).toContain('left: 901px');
+    expect(result.drawn[1].css).toBe(scene(2).css);
+    expect(result.errors).toBe(1);
+    expect(pages).toHaveLength(3);
+    expect(result.log.some((line) => line.startsWith('best of each scene: 1 errors'))).toBe(true);
+  });
+
   it('stops at the model-call budget', async () => {
     await expect(
       generateVideo(
