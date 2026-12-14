@@ -106,3 +106,34 @@ test('a drawing in a corner fills the frame, and a stray leftover is hidden', as
   });
   expect(result).toEqual({ grown: true, centred: true, strayHidden: true });
 });
+
+const TWO_LINES = {
+  css: `#s1-name { position: absolute; left: 1300px; top: 700px; font-size: 40px; width: 300px; }`,
+  html: `<svg id="s1-svg" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px">
+  <rect id="s1-box" x="300" y="300" width="400" height="300" fill="none" stroke="#022B42" stroke-width="5" />
+  <text id="s1-tag" x="320" y="660" font-size="36" fill="#022B42">Magnet</text>
+</svg>
+<div id="s1-name">Split-Ring<br>Commutator</div>`,
+  js: `appear('#s1-box', S[0], 'fade');\nappear('#s1-tag', S[1], 'fade');\nappear('#s1-name', S[2], 'fade');`,
+};
+
+test('a label on two lines, standing alone, is not reported as overlapping', async ({ page }) => {
+  const timed = timeScript(SCRIPT);
+  const ends = timed.scenes[0].steps.map((s) => ({ t: s.end - 0.2, n: 1 }));
+  const html = buildPage(timed, [TWO_LINES], {
+    topic: 'Layout',
+    assets: CLASSROOM_ASSETS,
+    theme: 'paper',
+    audit: ends,
+  });
+  const warnings: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'warning') warnings.push(m.text());
+  });
+  await page.goto('/');
+  await page.setContent(html, { waitUntil: 'load' });
+  await page.waitForFunction(() =>
+    Boolean((window as never as { __timelines?: { main?: unknown } }).__timelines?.main),
+  );
+  expect(warnings.filter((w) => w.includes('label_overlap'))).toEqual([]);
+});

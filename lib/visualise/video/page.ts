@@ -179,7 +179,10 @@ function labelAudit(points) {
       if (!b.width || !b.height) continue;
       var prev = done.get(el);
       if (prev) {
-        prev.box = { left: Math.min(prev.box.left, b.left), right: Math.max(prev.box.right, b.right), top: Math.min(prev.box.top, b.top), bottom: Math.max(prev.box.bottom, b.bottom) };
+        // One box round all the label's lines, with its size (shrink reads it).
+        var l = Math.min(prev.box.left, b.left), r = Math.max(prev.box.right, b.right);
+        var t = Math.min(prev.box.top, b.top), bt = Math.max(prev.box.bottom, b.bottom);
+        prev.box = { left: l, right: r, top: t, bottom: bt, width: r - l, height: bt - t };
         prev.text = words(prev.text + ' ' + node.textContent);
       } else {
         var item = { id: owner(el, section), text: words(node.textContent), box: b };
