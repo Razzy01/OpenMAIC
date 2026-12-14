@@ -124,6 +124,7 @@ import {
   type RouteRetryOptions,
 } from './retry';
 import { STEP_DEADLINES_MS, sceneContentDeadlineMs, withDeadline } from './deadline';
+import { generationRunConfig } from './config';
 import { runFailureCode, type RunFailureCode } from './failure-code';
 import { reportCommittedRunEvents } from './hook-events';
 import type { RunMaterialImage, RunStepServices } from './services';
@@ -512,7 +513,10 @@ async function executeClaimedRun(
       () =>
         withDeadline(
           stepId,
-          sceneContentDeadlineMs(outlines[sceneIndex]),
+          sceneContentDeadlineMs(
+            outlines[sceneIndex],
+            generationRunConfig().sceneContentDeadlineMs,
+          ),
           contentSignal,
           (callSignal) =>
             services.sceneContent(
