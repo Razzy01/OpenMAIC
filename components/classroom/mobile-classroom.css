@@ -839,6 +839,25 @@ body:has([data-classroom-stage][data-mobile='true']) {
 .mobile-canvas-footer button[aria-pressed='true'] {
   color: #7fe0d0;
 }
+/* "Visualise this slide": named, not an icon alone, so a student finds it. */
+.mobile-canvas-footer button.mobile-canvas-visualise {
+  width: auto;
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid #7fe0d0aa;
+  border-radius: 999px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7fe0d0;
+  background: #15122366;
+}
+.mobile-canvas-footer button.mobile-canvas-visualise:disabled {
+  opacity: 0.75;
+}
 .mobile-canvas-header span {
   flex: 1;
   min-width: 0;

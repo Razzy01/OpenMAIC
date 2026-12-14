@@ -24,6 +24,7 @@ import { useInWorkbenchPanel } from '@/lib/workbench/panel-context';
 import type { PPTElement } from '@openmaic/dsl';
 import type { WhiteboardElementReference } from '@/lib/types/chat';
 import { SlideElementPickOverlay } from '@/components/canvas/slide-element-pick-overlay';
+import { MobileVisualiseButton } from '@/components/visualise/mobile-visualise-button';
 
 interface CanvasAreaProps extends CanvasToolbarProps {
   readonly revealControlsRef?: Ref<() => void>;
@@ -378,6 +379,7 @@ export function CanvasArea({
                 <span>{mobileCourseName}</span>
               </div>
               <div className="mobile-canvas-footer">
+                <MobileVisualiseButton />
                 <button
                   type="button"
                   aria-label={t('mobileClassroom.captions')}
