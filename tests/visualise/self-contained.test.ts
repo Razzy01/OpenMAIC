@@ -26,7 +26,7 @@ describe('self-contained Visualise pages', () => {
     const fetch = vi.fn(async (url: string) => {
       const body = FILES[url];
       if (body === undefined) return new Response(null, { status: 404 });
-      return new Response(body);
+      return new Response(body as BodyInit);
     });
     vi.stubGlobal('fetch', fetch);
     const html = await selfContainedVisualisePage(page());
