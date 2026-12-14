@@ -66,7 +66,6 @@ export async function POST(req: NextRequest) {
     // A refused model answers 403 (through withRequestOwner) before anything starts.
     const { model, thinkingConfig, serverManaged, modelString } = await resolveModelFromRequest(
       req,
-      body,
       'visualise',
     );
     if (!isVisualiseConfigured()) {

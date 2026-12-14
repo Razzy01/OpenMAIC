@@ -42,7 +42,7 @@ import {
 } from '@/lib/visualise/video/generate';
 import { buildPage } from '@/lib/visualise/video/page';
 import { loadVisualiseSkill } from '@/lib/visualise/video/skill';
-import { resolveModel } from '@/lib/server/resolve-model';
+import { getModel, parseModelString } from '@/lib/ai/providers';
 import { createRunDir } from '../shared/run-dir';
 import { TOPICS } from './topics';
 
@@ -57,14 +57,18 @@ async function main() {
   const modelString = process.env.EVAL_VISUALISE_MODEL;
   if (!modelString) throw new Error('Set EVAL_VISUALISE_MODEL, e.g. deepseek:deepseek-chat');
   const keyEnv = process.env.EVAL_VISUALISE_KEY_ENV;
-  const resolved = await resolveModel({
-    modelString,
-    apiKey: keyEnv ? process.env[keyEnv] : undefined,
+  // The eval names its own model: built directly, not from the deployment's slots.
+  const { providerId, modelId } = parseModelString(modelString);
+  const resolved = getModel({
+    providerId,
+    modelId,
+    apiKey: (keyEnv ? process.env[keyEnv] : undefined) ?? '',
     baseUrl: process.env.EVAL_VISUALISE_BASE_URL || undefined,
   });
-  const { model, serverManaged } = resolved;
+  const { model } = resolved;
+  const serverManaged = false;
   const thinkingOff = process.env.EVAL_VISUALISE_THINKING === 'off';
-  const thinkingConfig = thinkingOff ? { enabled: false } : resolved.thinkingConfig;
+  const thinkingConfig = thinkingOff ? { enabled: false } : undefined;
   // Thinking spends output tokens before the blocks are written: leave room for both.
   const maxOutputTokens = thinkingOff ? 12_000 : 32_000;
   const canSee =

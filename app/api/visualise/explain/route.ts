@@ -42,7 +42,6 @@ export async function POST(req: NextRequest) {
 
     const { model, thinkingConfig, serverManaged } = await resolveModelFromRequest(
       req,
-      body,
       'visualise',
     );
 
