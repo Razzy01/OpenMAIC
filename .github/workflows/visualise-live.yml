@@ -58,8 +58,8 @@ jobs:
           code=$(curl -s -o answer.json -w '%{http_code}' \
             https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $QWEN_API_KEY" -H 'Content-Type: application/json' \
-            -d '{"model":"qwen3.8-max","max_tokens":5,"messages":[{"role":"user","content":"Say OK"}]}')
-          echo "qwen3.8-max answered HTTP $code"
+            -d '{"model":"qwen3.8-max-0902","max_tokens":5,"messages":[{"role":"user","content":"Say OK"}]}')
+          echo "qwen3.8-max-0902 answered HTTP $code"
           if [ "$code" != "200" ]; then
             python3 -c "import json;e=json.load(open('answer.json')).get('error') or {};print('::error::',e.get('code'),e.get('message'))" || true
             exit 1
@@ -91,10 +91,12 @@ jobs:
               preset: qwen
               apiKey: ${QWEN_API_KEY}
               baseUrl: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
-              models: [qwen3.8-max]
+              models: [qwen3.8-max-0902, qwen3.7-max]
           slots:
             llm:
-              model: qwen:qwen3.8-max
+              model: qwen:qwen3.8-max-0902
+              # Each Qwen model has its own free allowance: fall back when it is used up.
+              fallback: qwen:qwen3.7-max
               thinking: { enabled: false }
             # Qwen's free voice quota is used up: no narration audio in this run.
             tts: null
