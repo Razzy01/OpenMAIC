@@ -66,3 +66,43 @@ test('labels move off lines and equations fit the box around them', async ({ pag
   });
   expect(result).toEqual({ clear: true, near: true, fits: true });
 });
+
+const CORNER = {
+  css: '',
+  html: `<svg id="s1-svg" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px">
+  <rect id="s1-box" x="260" y="260" width="300" height="160" fill="none" stroke="#022B42" stroke-width="5" />
+  <text id="s1-name" x="300" y="470" font-size="36" fill="#022B42">A small part</text>
+  <polygon id="s1-stray" points="1500,250 1530,265 1500,280" fill="#D93A17" />
+</svg>`,
+  js: `appear('#s1-box', S[0], 'fade');\nappear('#s1-name', S[1], 'fade');\nappear('#s1-stray', S[2], 'fade');`,
+};
+
+test('a drawing in a corner fills the frame, and a stray leftover is hidden', async ({ page }) => {
+  const html = buildPage(timeScript(SCRIPT), [CORNER], {
+    topic: 'Layout',
+    assets: CLASSROOM_ASSETS,
+    theme: 'paper',
+  });
+  await page.goto('/');
+  await page.setContent(html, { waitUntil: 'load' });
+  await page.waitForFunction(() =>
+    Boolean((window as never as { __timelines?: { main?: unknown } }).__timelines?.main),
+  );
+
+  const result = await page.evaluate(() => {
+    const root = document.getElementById('root')!.getBoundingClientRect();
+    const k = root.width / 1920;
+    const box = document.getElementById('s1-box')!.getBoundingClientRect();
+    const name = document.getElementById('s1-name')!.getBoundingClientRect();
+    const left = (Math.min(box.left, name.left) - root.left) / k;
+    const right = (Math.max(box.right, name.right) - root.left) / k;
+    const top = (Math.min(box.top, name.top) - root.top) / k;
+    const bottom = (Math.max(box.bottom, name.bottom) - root.top) / k;
+    return {
+      grown: right - left > 300 * 1.3,
+      centred: Math.abs((left + right) / 2 - 960) < 60 && Math.abs((top + bottom) / 2 - 600) < 60,
+      strayHidden: getComputedStyle(document.getElementById('s1-stray')!).visibility === 'hidden',
+    };
+  });
+  expect(result).toEqual({ grown: true, centred: true, strayHidden: true });
+});

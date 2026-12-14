@@ -173,11 +173,102 @@ function layoutMove(item, dx, dy) {
     });
     return;
   }
-  var s = getComputedStyle(item.el), k = layoutFrame().k || 1;
+  // Screen pixels per css pixel here (the page's scale and the scene's own).
+  var s = getComputedStyle(item.el), own = item.el.getBoundingClientRect();
+  var k = item.el.offsetWidth ? own.width / item.el.offsetWidth : layoutFrame().k || 1;
   item.el.style.left = (parseFloat(s.left) || 0) + dx / k + 'px';
   item.el.style.top = (parseFloat(s.top) || 0) + dy / k + 'px';
   item.el.style.right = 'auto';
   item.el.style.bottom = 'auto';
+}
+// The parts of a scene's drawing: svg shapes and text, a graph as one part,
+// and html text, maths and boxes outside any svg.
+function layoutParts(section) {
+  var parts = [];
+  section.querySelectorAll('line, path, polyline, polygon, rect, circle, ellipse, image, text, use').forEach(function (el) {
+    if (el.closest('defs') || el.closest('marker') || el.closest('clipPath') || el.closest('[data-flow]') || el.closest('[data-graph]')) return;
+    parts.push({ el: el, text: el.tagName.toLowerCase() === 'text' });
+  });
+  section.querySelectorAll('[data-graph]').forEach(function (el) { parts.push({ el: el, text: true }); });
+  section.querySelectorAll('*').forEach(function (el) {
+    if (el.closest('svg') || el.closest('[data-graph]') || el.parentElement.closest('[data-tex]')) return;
+    if (el.hasAttribute('data-tex') || layoutOwnText(el)) { parts.push({ el: el, text: true }); return; }
+    var st = getComputedStyle(el);
+    var filled = st.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+    if ((filled || parseFloat(st.borderTopWidth) > 0) && !el.querySelector('svg')) parts.push({ el: el, text: false });
+  });
+  return parts;
+}
+function layoutPartBox(part) {
+  if (part.el.hasAttribute && part.el.hasAttribute('data-tex')) return (part.el.querySelector('.katex') || part.el).getBoundingClientRect();
+  if (!part.el.closest('svg') && part.text && !part.el.hasAttribute('data-graph')) return layoutTextBox(part.el);
+  return part.el.getBoundingClientRect();
+}
+function layoutGap(a, b) {
+  var dx = Math.max(0, Math.max(a.left, b.left) - Math.min(a.right, b.right));
+  var dy = Math.max(0, Math.max(a.top, b.top) - Math.min(a.bottom, b.bottom));
+  return Math.hypot(dx, dy);
+}
+// Each scene's drawing fills the frame: measured over all its steps, scaled
+// (up to 1.5x, or down a little if it runs off the edge) and centred in the
+// space below the title. A tiny shape with no text, far from everything else
+// at every moment it shows, is a leftover and is hidden.
+var LAYOUT_ROOM = { left: 120, right: 1800, top: 210, bottom: 990 };
+function layoutComposePass(points) {
+  var frame = layoutFrame(), k = frame.k;
+  var scenes = {};
+  points.forEach(function (p) { (scenes[p.n] = scenes[p.n] || []).push(p.t); });
+  Object.keys(scenes).forEach(function (n) {
+    var section = document.getElementById('scene-' + n);
+    if (!section) return;
+    var parts = layoutParts(section);
+    if (!parts.length) return;
+    var moments = scenes[n].map(function (t) {
+      tl.seek(t, false);
+      return parts.map(function (part) {
+        if (layoutSeen(part.el, section) < 0.15) return null;
+        var b = layoutPartBox(part);
+        return b.width || b.height ? b : null;
+      });
+    });
+    // Leftovers: small, wordless and far from every other part whenever shown.
+    var tiny = 70 * k, far = 220 * k;
+    var stray = parts.map(function (part, i) {
+      if (part.text) return false;
+      var shown = moments.filter(function (m) { return m[i]; });
+      if (!shown.length) return false;
+      return shown.every(function (m) {
+        var b = m[i];
+        if (b.width > tiny || b.height > tiny) return false;
+        return m.every(function (other, j) { return j === i || !other || layoutGap(b, other) > far; });
+      });
+    });
+    stray.forEach(function (gone, i) { if (gone) parts[i].el.style.visibility = 'hidden'; });
+    var box = null;
+    moments.forEach(function (m) {
+      m.forEach(function (b, i) {
+        if (!b || stray[i]) return;
+        box = box ? { left: Math.min(box.left, b.left), right: Math.max(box.right, b.right), top: Math.min(box.top, b.top), bottom: Math.max(box.bottom, b.bottom) }
+          : { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
+      });
+    });
+    if (!box) return;
+    // In canvas pixels.
+    var u = { left: (box.left - frame.r.left) / k, right: (box.right - frame.r.left) / k, top: (box.top - frame.r.top) / k, bottom: (box.bottom - frame.r.top) / k };
+    var w = Math.max(1, u.right - u.left), h = Math.max(1, u.bottom - u.top);
+    var roomW = LAYOUT_ROOM.right - LAYOUT_ROOM.left, roomH = LAYOUT_ROOM.bottom - LAYOUT_ROOM.top;
+    var scale = Math.min(1.5, roomW / w, roomH / h);
+    if (scale < 1) scale = Math.max(0.85, scale);
+    var cx = (u.left + u.right) / 2, cy = (u.top + u.bottom) / 2;
+    var tx = (LAYOUT_ROOM.left + LAYOUT_ROOM.right) / 2 - scale * cx;
+    var ty = (LAYOUT_ROOM.top + LAYOUT_ROOM.bottom) / 2 - scale * cy;
+    // Leave a drawing that already fills the room and sits in it alone.
+    var inside = u.left >= LAYOUT_ROOM.left - 1 && u.right <= LAYOUT_ROOM.right + 1 && u.top >= LAYOUT_ROOM.top - 1 && u.bottom <= LAYOUT_ROOM.bottom + 1;
+    if (inside && scale < 1.12 && Math.hypot((LAYOUT_ROOM.left + LAYOUT_ROOM.right) / 2 - cx, (LAYOUT_ROOM.top + LAYOUT_ROOM.bottom) / 2 - cy) < 120) return;
+    section.style.transformOrigin = '0 0';
+    section.style.transform = 'translate(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+  });
+  tl.seek(0, false);
 }
 // points: the end of every step, with its scene: [{ t, n }].
 function layoutLabelsPass(points) {

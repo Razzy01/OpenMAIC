@@ -507,7 +507,7 @@ ${board ? '' : '    layoutFit();'}
 ${sceneSwitches}
 ${sceneJs}
     tl.set({}, {}, ${timed.total});
-${layoutPoints.length ? `    layoutLabelsPass(${JSON.stringify(layoutPoints)});` : ''}
+${layoutPoints.length ? `    layoutComposePass(${JSON.stringify(layoutPoints)});\n    layoutLabelsPass(${JSON.stringify(layoutPoints)});` : ''}
     window.__timelines["main"] = tl;
 ${options.audit?.length ? `    labelAudit(${JSON.stringify(options.audit)});` : ''}
   }
