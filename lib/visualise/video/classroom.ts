@@ -18,6 +18,7 @@ import type { CallModel } from '../generate';
 import { generateVideo, type VideoChecker, type VideoResult } from './generate';
 import { classroomPage } from './classroom-page';
 import type { VideoRequest } from './prompts';
+import type { Finding } from './findings';
 import type { VisualiseSceneBody } from './scene-jobs';
 import { renderServiceChecker } from './service-checker';
 import { loadVisualiseSkill } from './skill';
@@ -89,6 +90,21 @@ export interface ClassroomVisualiseOptions {
   log?: { info(message: string): void; warn(message: string): void };
 }
 
+/** The errors a video was kept with, short enough for one log line. */
+export function keptErrors(findings: Finding[]): string {
+  const errors = findings.filter((f) => f.severity === 'error');
+  const shown = errors
+    .slice(0, 12)
+    .map(
+      (f) =>
+        `${f.code}${f.selector ? ` ${f.selector}` : ''}${f.time !== undefined ? ` @${f.time}s` : ''}: ${f.message.slice(0, 90)}`,
+    );
+  return (
+    shown.join(' | ') +
+    (errors.length > shown.length ? ` | +${errors.length - shown.length} more` : '')
+  );
+}
+
 /** The scene-content step's video maker; null when Visualise is not available. */
 export function createClassroomVisualise(
   options: ClassroomVisualiseOptions,
@@ -107,7 +123,7 @@ export function createClassroomVisualise(
       });
       if (result.errors > 0) {
         options.log?.warn(
-          `Visualise "${outline.title}" kept with ${result.errors} checker error(s)`,
+          `Visualise "${outline.title}" kept with ${result.errors} checker error(s): ${keptErrors(result.findings)}`,
         );
       }
       return { html: classroomPage(result.html), widgetConfig: visualiseWidgetConfig(result) };

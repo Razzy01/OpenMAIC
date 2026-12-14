@@ -71,6 +71,16 @@ async function playScene(page, label, seconds) {
     await shot(page, `${label}-${String(s).padStart(3, '0')}s`);
     await sleep(5000);
   }
+  // Keep the video's page itself, to see what the layout passes did.
+  for (const frame of page.frames()) {
+    const html = await frame
+      .evaluate(() => (window.__timelines ? document.documentElement.outerHTML : ''))
+      .catch(() => '');
+    if (html) {
+      await writeFile(join(OUT, `${label}.html`), html).catch(() => {});
+      break;
+    }
+  }
 }
 
 async function main() {
