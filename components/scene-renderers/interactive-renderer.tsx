@@ -1,9 +1,32 @@
 'use client';
 
-import { useId, useRef, useEffect } from 'react';
+import { useId, useRef, useEffect, useState } from 'react';
 import type { InteractiveContent } from '@/lib/types/stage';
 import { useInteractiveIframePool } from '@/lib/store/interactive-iframe-pool';
 import { visibleClientRect } from '@/lib/edit/visible-client-rect';
+import { isVisualisePage, selfContainedVisualisePage } from '@/lib/visualise/self-contained';
+
+/**
+ * The html to put in the frame. A Visualise video gets its libraries written
+ * into it first (see self-contained.ts), so it plays even where the sandboxed
+ * frame may not load the app's files; until then, undefined. Any other page as is.
+ */
+function useFrameHtml(html: string | undefined): string | undefined {
+  const video = isVisualisePage(html);
+  const [ready, setReady] = useState<{ from: string; html: string } | null>(null);
+  useEffect(() => {
+    if (!video) return;
+    let live = true;
+    void selfContainedVisualisePage(html).then((page) => {
+      if (live) setReady({ from: html, html: page });
+    });
+    return () => {
+      live = false;
+    };
+  }, [video, html]);
+  if (!video) return html;
+  return ready?.from === html ? ready.html : undefined;
+}
 
 // The mobile portal rotates with the classroom. Measure its untransformed layout
 // so the iframe and its placeholder undergo the same transform exactly once.
@@ -54,19 +77,23 @@ export function InteractiveRenderer({ content, sceneId }: InteractiveRendererPro
   const claim = useInteractiveIframePool((s) => s.claim);
   const release = useInteractiveIframePool((s) => s.release);
   const setActive = useInteractiveIframePool((s) => s.setActive);
+  const frameHtml = useFrameHtml(content.html);
+  // A video still being made self-contained mounts nothing yet.
+  const waiting = !!content.html && frameHtml === undefined;
 
   // Register / activate / claim visibility while mounted; release (keep-alive) on
   // unmount. A content change re-runs this and rebuilds the iframe — the only
   // intended reload path.
   useEffect(() => {
+    if (waiting) return;
     mount(sceneId, {
-      sourceHtml: content.html,
-      src: content.html ? undefined : content.url,
+      sourceHtml: frameHtml,
+      src: frameHtml ? undefined : content.url,
     });
     setActive(sceneId);
     claim(sceneId, owner);
     return () => release(sceneId, owner);
-  }, [sceneId, owner, content.html, content.url, mount, setActive, claim, release]);
+  }, [sceneId, owner, waiting, frameHtml, content.url, mount, setActive, claim, release]);
 
   // Track this slot's screen rect for the host. rAF loop mirrors useTrackedRect:
   // one getBoundingClientRect read resolves canvas scale, viewport offset and

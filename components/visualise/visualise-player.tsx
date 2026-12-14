@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { cn } from '@/lib/utils';
 import { VISUALISE_BRIDGE_SOURCE } from '@/lib/visualise/bridge';
+import { selfContainedVisualisePage } from '@/lib/visualise/self-contained';
 
 export interface PlayableVisualisation {
   html: string;
@@ -36,6 +37,18 @@ export function VisualisePlayer({
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  // The page with its libraries written into it, so the sandboxed frame loads nothing.
+  const [page, setPage] = useState<{ from: string; html: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void selfContainedVisualisePage(video.html).then((html) => {
+      if (live) setPage({ from: video.html, html });
+    });
+    return () => {
+      live = false;
+    };
+  }, [video.html]);
+  const frameHtml = page?.from === video.html ? page.html : null;
 
   const send = useCallback((cmd: 'play' | 'pause' | 'seek', at?: number) => {
     frameRef.current?.contentWindow?.postMessage(
@@ -63,13 +76,15 @@ export function VisualisePlayer({
   return (
     <div className="flex flex-col gap-3" data-testid="visualise-player">
       <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#022b42]">
-        <iframe
-          ref={frameRef}
-          title={video.title}
-          srcDoc={video.html}
-          sandbox="allow-scripts"
-          className="absolute inset-0 size-full border-0"
-        />
+        {frameHtml !== null ? (
+          <iframe
+            ref={frameRef}
+            title={video.title}
+            srcDoc={frameHtml}
+            sandbox="allow-scripts"
+            className="absolute inset-0 size-full border-0"
+          />
+        ) : null}
       </div>
 
       <div className="flex items-center gap-3">
