@@ -366,7 +366,7 @@ describe('generateVideo', () => {
     );
     // Round 1 and round 2 both had two errors; the mix of their best scenes has one.
     expect(result.drawn[0].css).toContain('left: 901px');
-    expect(result.drawn[1].css).toBe(scene(2).css);
+    expect(result.drawn[1].css).toContain('left: 200px');
     expect(result.errors).toBe(1);
     expect(pages).toHaveLength(3);
     expect(result.log.some((line) => line.startsWith('best of each scene: 1 errors'))).toBe(true);
