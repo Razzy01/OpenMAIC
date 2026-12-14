@@ -6,6 +6,7 @@
  * animates with the ready-made moves defined here.
  */
 import { EXPR_JS, GRAPH_JS } from './graph';
+import { LAYOUT_JS } from './layout';
 import { WORK_JS, WORK_SETUP_JS, workCss } from './work';
 import type { TimedScript } from './script';
 
@@ -288,6 +289,15 @@ export function buildPage(
   const { assets } = options;
   const board = options.theme === 'board';
   const colors = board ? BOARD_PALETTE : PALETTE;
+  // Diagrams get the layout pass at the end of every step (as the check looks).
+  const layoutPoints = board
+    ? []
+    : timed.scenes.flatMap((scene) =>
+        scene.steps.map((step) => ({
+          t: Math.round(Math.max(step.start + 0.2, step.end - 0.4) * 10) / 10,
+          n: scene.n,
+        })),
+      );
   const css = drawn.map((parts) => parts.css).join('\n');
   const headings = timed.scenes
     .map(
@@ -493,12 +503,15 @@ ${GRAPH_JS}
         row.style.fontSize = Math.max(34, Math.floor((parseFloat(getComputedStyle(row).fontSize) || 60) * k)) + 'px';
       });
     });
+${board ? '' : '    layoutFit();'}
 ${sceneSwitches}
 ${sceneJs}
     tl.set({}, {}, ${timed.total});
+${layoutPoints.length ? `    layoutLabelsPass(${JSON.stringify(layoutPoints)});` : ''}
     window.__timelines["main"] = tl;
 ${options.audit?.length ? `    labelAudit(${JSON.stringify(options.audit)});` : ''}
   }
+${board ? '' : LAYOUT_JS}
 ${options.audit?.length ? LABEL_AUDIT_JS : ''}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
 </script>

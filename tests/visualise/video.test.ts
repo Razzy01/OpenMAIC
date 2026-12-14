@@ -1032,3 +1032,34 @@ describe('maths board', () => {
     expect(prompts.some((p) => p.includes('\\teal marks the factor (x-1)'))).toBe(true);
   });
 });
+
+describe('layout pass', () => {
+  const timed = timeScript(SCRIPT);
+  const inline = (html: string) =>
+    html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+
+  it('runs on diagrams at the end of every step, and the page still parses', () => {
+    const html = buildPage(timed, [scene(1), scene(2)], {
+      topic: 'Partial fractions',
+      assets: CLASSROOM_ASSETS,
+      theme: 'paper',
+    });
+    expect(html).toContain('layoutFit();');
+    const call = html.match(/layoutLabelsPass\((\[.*?\])\);/);
+    expect(call).not.toBeNull();
+    const points = JSON.parse(call![1]) as { t: number; n: number }[];
+    expect(points).toHaveLength(timed.scenes.flatMap((s) => s.steps).length);
+    expect(new Set(points.map((p) => p.n))).toEqual(new Set([1, 2]));
+    expect(() => new Script(inline(html))).not.toThrow();
+  });
+
+  it('leaves the board to its own layout', () => {
+    const html = buildPage(timed, [scene(1), scene(2)], {
+      topic: 'Partial fractions',
+      assets: CLASSROOM_ASSETS,
+      theme: 'board',
+    });
+    expect(html).not.toContain('layoutLabelsPass(');
+    expect(html).not.toContain('layoutFit();');
+  });
+});
