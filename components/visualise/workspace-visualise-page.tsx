@@ -97,80 +97,95 @@ export function WorkspaceVisualisePage() {
   return (
     <div
       data-testid="workspace-visualise-page"
-      className="mx-auto w-full max-w-[1120px] px-4 pb-16 pt-4 sm:px-6 md:pt-10 lg:px-10"
+      className="mx-auto w-full max-w-[980px] px-5 pb-24 sm:px-8 lg:px-10"
     >
-      <header className="flex flex-col gap-1.5">
-        <h1 className="ws-page-title">{t('visualise.homeTitle')}</h1>
-        <p className="max-w-[640px] text-[14px] leading-relaxed text-[color:var(--ws-ink-mute)]">
-          {t('visualise.description')}
-        </p>
-      </header>
+      {/* The first screen is the home page's: the same centred column, the
+          same optical centring (`.ws-home-first`), the same two-beat entrance
+          and the same composer, so asking for a lesson here feels exactly
+          like asking for a classroom there. */}
+      <section className="ws-home-first relative mx-auto w-full max-w-[760px]">
+        <header className="ws-enter ws-d1 flex flex-col items-center text-center">
+          <h1 className="ws-page-title">{t('visualise.homeTitle')}</h1>
+          <p className="ws-tagline mt-3.5 max-w-[560px]">{t('visualise.description')}</p>
+        </header>
 
-      {/* The topic box: the home composer's card, so asking here feels like
-          asking anywhere else in the app. Enter sends, Shift+Enter breaks. */}
-      <form
-        className="ws-composer mt-6 flex flex-col gap-2 p-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          submit();
-        }}
-      >
-        <label className="sr-only" htmlFor="workspace-visualise-topic">
-          {t('visualise.topicLabel')}
-        </label>
-        <textarea
-          id="workspace-visualise-topic"
-          data-testid="workspace-visualise-topic"
-          value={topic}
-          onChange={(event) => setTopic(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+        <div className="ws-home-composer ws-enter ws-d2 mt-11">
+          <form
+            className="ws-composer relative"
+            onSubmit={(event) => {
               event.preventDefault();
               submit();
-            }
-          }}
-          placeholder={t('visualise.topicPlaceholder')}
-          maxLength={300}
-          rows={2}
-          disabled={loading}
-          className="min-h-[52px] w-full resize-none bg-transparent px-1.5 py-1 text-[15px] leading-relaxed text-[color:var(--ws-ink)] outline-none placeholder:text-[color:var(--ws-ink-mute)] disabled:opacity-60"
-        />
-        <div className="flex items-center justify-between gap-3">
-          <span
-            className="min-w-0 truncate px-1.5 text-[12.5px] text-[color:var(--ws-ink-mute)]"
-            aria-live="polite"
+            }}
           >
-            {loading ? t('visualise.generating') : t('visualise.generatingHint')}
-          </span>
-          <button
-            type="submit"
-            data-testid="workspace-visualise-generate"
-            disabled={!topic.trim() || loading}
-            className="ws-page-btn ws-page-btn-primary shrink-0"
-          >
-            {loading ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <ArrowUp className="size-4" aria-hidden="true" />
-            )}
-            {t('visualise.generate')}
-          </button>
+            <label className="sr-only" htmlFor="workspace-visualise-topic">
+              {t('visualise.topicLabel')}
+            </label>
+            <textarea
+              id="workspace-visualise-topic"
+              data-testid="workspace-visualise-topic"
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                  event.preventDefault();
+                  submit();
+                }
+              }}
+              placeholder={t('visualise.topicPlaceholder')}
+              maxLength={300}
+              rows={2}
+              readOnly={loading}
+              autoFocus={!initialTopic}
+              className="block max-h-[260px] w-full resize-none bg-transparent px-5 pb-2 pt-[18px] text-[14px] leading-relaxed text-[color:var(--ws-ink)] outline-none placeholder:text-[color:color-mix(in_srgb,var(--ws-ink-mute)_75%,transparent)]"
+            />
+            <div className="flex items-center gap-1 px-4 pb-3.5">
+              <span
+                className="min-w-0 flex-1 truncate px-1 text-[12.5px] text-[color:var(--ws-ink-mute)]"
+                aria-live="polite"
+              >
+                {loading ? t('visualise.generating') : t('visualise.generatingHint')}
+              </span>
+              {/* The home composer's send button, glyph for glyph. */}
+              <button
+                type="submit"
+                data-testid="workspace-visualise-generate"
+                aria-label={t('visualise.generate')}
+                title={t('visualise.generate')}
+                disabled={!topic.trim() || loading}
+                className={cn(
+                  'inline-flex size-8 shrink-0 items-center justify-center rounded-lg transition-all duration-200',
+                  topic.trim() && !loading
+                    ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25 hover:opacity-90'
+                    : 'bg-muted text-muted-foreground/40',
+                )}
+              >
+                {loading ? (
+                  <Loader2 className="size-[17px] animate-spin" aria-hidden="true" />
+                ) : (
+                  <ArrowUp className="size-[17px]" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </form>
+          {phase === 'error' ? (
+            <p role="alert" className="mt-3 px-1 text-sm text-red-600 dark:text-red-400">
+              {errorText}
+            </p>
+          ) : null}
         </div>
-      </form>
-      {phase === 'error' ? (
-        <p role="alert" className="mt-3 px-1 text-sm text-red-600 dark:text-red-400">
-          {errorText}
-        </p>
-      ) : null}
+      </section>
 
       {playing ? (
-        <section ref={boardRef} className="mt-8 flex scroll-mt-6 flex-col gap-3">
+        <section ref={boardRef} className="flex scroll-mt-6 flex-col gap-3">
           <h2 className="ws-section-title">{playing.title}</h2>
           <VisualiseViewer key={playing.id + playing.createdAt} video={playing} />
         </section>
       ) : null}
 
-      <section className="mt-10 flex flex-col gap-3" data-testid="visualise-my-videos">
+      <section
+        className={cn('flex flex-col gap-3', playing && 'mt-10')}
+        data-testid="visualise-my-videos"
+      >
         <h2 className="ws-section-title">{t('visualise.myVideos')}</h2>
         {videos === null ? (
           <Loader2
