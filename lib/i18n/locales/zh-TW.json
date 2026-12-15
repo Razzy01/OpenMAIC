@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "課堂白板"
   },
   "visualise": {
+    "navLabel": "視覺化講解",
     "button": "視覺化",
     "buttonHint": "讓導師在黑板上一步步講解",
     "title": "視覺化一個概念",
@@ -3919,7 +3920,7 @@
     "anotherWay": "換個角度看",
     "showMe": "給我看",
     "yourTurn": "輪到你了",
-    "thinkFirst": "先想一想，再點「給我看」。",
+    "thinkFirst": "輸入答案後點「檢查」，或點「給我看」。",
     "lessonDone": "課程完成",
     "restart": "重新開始",
     "mute": "靜音導師",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "無法製作「{{topic}}」的動畫講解",
     "watchNow": "立即觀看",
     "later": "稍後",
-    "tryAgain": "重試"
+    "tryAgain": "重試",
+    "answerLabel": "你的答案",
+    "answerPlaceholder": "輸入你的答案…",
+    "check": "檢查",
+    "checking": "正在檢查…",
+    "correct": "答對了！",
+    "notQuite": "還不太對。再試一次，或點「給我看」。",
+    "checkFailed": "暫時無法檢查。請再試一次，或點「給我看」。"
   }
 }

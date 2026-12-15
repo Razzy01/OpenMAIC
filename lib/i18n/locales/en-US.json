@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "Classroom whiteboard"
   },
   "visualise": {
+    "navLabel": "Visualise",
     "button": "Visualise",
     "buttonHint": "Have the tutor explain it step by step on the board",
     "title": "Visualise a concept",
@@ -3919,7 +3920,7 @@
     "anotherWay": "Another way to see it",
     "showMe": "Show me",
     "yourTurn": "Your turn",
-    "thinkFirst": "Have a think, then tap Show me.",
+    "thinkFirst": "Type your answer and tap Check, or tap Show me.",
     "lessonDone": "Lesson complete",
     "restart": "Start again",
     "mute": "Mute the tutor",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "Couldn’t make your visual for “{{topic}}”",
     "watchNow": "Watch now",
     "later": "Later",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "answerLabel": "Your answer",
+    "answerPlaceholder": "Type your answer…",
+    "check": "Check",
+    "checking": "Checking…",
+    "correct": "That's right!",
+    "notQuite": "Not quite. Have another go, or tap Show me.",
+    "checkFailed": "Couldn't check that. Try again, or tap Show me."
   }
 }

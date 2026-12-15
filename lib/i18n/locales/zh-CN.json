@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "课堂白板"
   },
   "visualise": {
+    "navLabel": "可视化讲解",
     "button": "可视化",
     "buttonHint": "让导师在黑板上一步步讲解",
     "title": "可视化一个概念",
@@ -3919,7 +3920,7 @@
     "anotherWay": "换个角度看",
     "showMe": "给我看",
     "yourTurn": "轮到你了",
-    "thinkFirst": "先想一想，再点“给我看”。",
+    "thinkFirst": "输入答案后点“检查”，或点“给我看”。",
     "lessonDone": "课程完成",
     "restart": "重新开始",
     "mute": "静音导师",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "无法制作“{{topic}}”的动画讲解",
     "watchNow": "立即观看",
     "later": "稍后",
-    "tryAgain": "重试"
+    "tryAgain": "重试",
+    "answerLabel": "你的答案",
+    "answerPlaceholder": "输入你的答案…",
+    "check": "检查",
+    "checking": "正在检查…",
+    "correct": "答对了！",
+    "notQuite": "还不太对。再试一次，或点“给我看”。",
+    "checkFailed": "暂时无法检查。请再试一次，或点“给我看”。"
   }
 }

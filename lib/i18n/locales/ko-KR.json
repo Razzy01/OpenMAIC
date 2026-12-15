@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "수업 화이트보드"
   },
   "visualise": {
+    "navLabel": "시각화 설명",
     "button": "시각화",
     "buttonHint": "튜터가 칠판에서 한 단계씩 설명해 줘요",
     "title": "개념 시각화",
@@ -3919,7 +3920,7 @@
     "anotherWay": "다른 시각으로 보기",
     "showMe": "보여 줘",
     "yourTurn": "네 차례",
-    "thinkFirst": "잠깐 생각한 뒤 보여 줘를 누르세요.",
+    "thinkFirst": "답을 입력하고 '확인'을 누르거나 '보여 줘'를 누르세요.",
     "lessonDone": "수업 완료",
     "restart": "처음부터",
     "mute": "튜터 음소거",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "“{{topic}}” 시각 자료를 만들지 못했습니다",
     "watchNow": "지금 보기",
     "later": "나중에",
-    "tryAgain": "다시 시도"
+    "tryAgain": "다시 시도",
+    "answerLabel": "내 답",
+    "answerPlaceholder": "답을 입력하세요…",
+    "check": "확인",
+    "checking": "확인 중…",
+    "correct": "정답이에요!",
+    "notQuite": "조금 아쉬워요. 다시 해 보거나 '보여 줘'를 누르세요.",
+    "checkFailed": "확인하지 못했어요. 다시 시도하거나 '보여 줘'를 누르세요."
   }
 }

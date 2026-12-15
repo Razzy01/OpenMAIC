@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "Unterrichtstafel"
   },
   "visualise": {
+    "navLabel": "Visualisieren",
     "button": "Visualisieren",
     "buttonHint": "Lass es dir vom Tutor Schritt für Schritt an der Tafel erklären",
     "title": "Ein Konzept visualisieren",
@@ -3919,7 +3920,7 @@
     "anotherWay": "Anders betrachtet",
     "showMe": "Zeig es mir",
     "yourTurn": "Du bist dran",
-    "thinkFirst": "Denk kurz nach und tippe dann auf Zeig es mir.",
+    "thinkFirst": "Gib deine Antwort ein und tippe auf „Prüfen“ oder auf „Zeig es mir“.",
     "lessonDone": "Lektion abgeschlossen",
     "restart": "Von vorn",
     "mute": "Tutor stummschalten",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "Dein Visual zu „{{topic}}“ konnte nicht erstellt werden",
     "watchNow": "Jetzt ansehen",
     "later": "Später",
-    "tryAgain": "Erneut versuchen"
+    "tryAgain": "Erneut versuchen",
+    "answerLabel": "Deine Antwort",
+    "answerPlaceholder": "Gib deine Antwort ein…",
+    "check": "Prüfen",
+    "checking": "Wird geprüft…",
+    "correct": "Richtig!",
+    "notQuite": "Noch nicht ganz. Versuch es noch einmal oder tippe auf „Zeig es mir“.",
+    "checkFailed": "Konnte nicht geprüft werden. Versuch es noch einmal oder tippe auf „Zeig es mir“."
   }
 }

@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "Pizarrón de la clase"
   },
   "visualise": {
+    "navLabel": "Visualizar",
     "button": "Visualizar",
     "buttonHint": "Que el tutor lo explique paso a paso en el pizarrón",
     "title": "Visualiza un concepto",
@@ -3919,7 +3920,7 @@
     "anotherWay": "Otra forma de verlo",
     "showMe": "Muéstrame",
     "yourTurn": "Tu turno",
-    "thinkFirst": "Piénsalo un momento y luego toca Muéstrame.",
+    "thinkFirst": "Escribe tu respuesta y toca «Comprobar», o toca «Muéstrame».",
     "lessonDone": "Lección terminada",
     "restart": "Empezar de nuevo",
     "mute": "Silenciar al tutor",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "No se pudo crear tu visual sobre «{{topic}}»",
     "watchNow": "Ver ahora",
     "later": "Más tarde",
-    "tryAgain": "Reintentar"
+    "tryAgain": "Reintentar",
+    "answerLabel": "Tu respuesta",
+    "answerPlaceholder": "Escribe tu respuesta…",
+    "check": "Comprobar",
+    "checking": "Comprobando…",
+    "correct": "¡Correcto!",
+    "notQuite": "Casi. Inténtalo otra vez o toca «Muéstrame».",
+    "checkFailed": "No se pudo comprobar. Inténtalo otra vez o toca «Muéstrame»."
   }
 }

@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "Quadro da aula"
   },
   "visualise": {
+    "navLabel": "Visualizar",
     "button": "Visualizar",
     "buttonHint": "O tutor explica passo a passo no quadro",
     "title": "Visualize um conceito",
@@ -3919,7 +3920,7 @@
     "anotherWay": "Outro jeito de ver",
     "showMe": "Mostre",
     "yourTurn": "Sua vez",
-    "thinkFirst": "Pense um pouco e depois toque em Mostre.",
+    "thinkFirst": "Digite sua resposta e toque em “Verificar”, ou em “Mostre”.",
     "lessonDone": "Aula concluída",
     "restart": "Recomeçar",
     "mute": "Silenciar o tutor",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "Não foi possível criar seu visual sobre “{{topic}}”",
     "watchNow": "Assistir agora",
     "later": "Depois",
-    "tryAgain": "Tentar de novo"
+    "tryAgain": "Tentar de novo",
+    "answerLabel": "Sua resposta",
+    "answerPlaceholder": "Digite sua resposta…",
+    "check": "Verificar",
+    "checking": "Verificando…",
+    "correct": "Isso mesmo!",
+    "notQuite": "Quase. Tente de novo ou toque em “Mostre”.",
+    "checkFailed": "Não foi possível verificar. Tente de novo ou toque em “Mostre”."
   }
 }

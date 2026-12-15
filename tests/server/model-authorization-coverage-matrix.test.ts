@@ -36,6 +36,16 @@ vi.mock('@/lib/visualise/lesson-generate', () => ({
     call: (system: string, prompt: string) => Promise<string>,
   ) => call('system', 'prompt'),
 }));
+vi.mock('@/lib/visualise/answer-check', async (original) => ({
+  ...(await original<typeof import('@/lib/visualise/answer-check')>()),
+  markAnswer: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => {
+    await call('system', 'prompt');
+    return { correct: true, feedback: 'Yes.' };
+  },
+}));
 // Videos are switched on here; making one only needs to reach the model.
 vi.mock('@/lib/visualise/video/classroom', async (original) => ({
   ...(await original<typeof import('@/lib/visualise/video/classroom')>()),
@@ -297,6 +307,19 @@ const ROUTES: RouteCase[] = [
     invoke: async () =>
       (await import('@/app/api/visualise/explain/route')).POST(
         request('/api/visualise/explain', { lessonTitle: 'Partial fractions', said: 'Split it.' }),
+      ),
+  },
+  {
+    // A reply the quick check cannot match goes to the model.
+    path: 'visualise/check',
+    invoke: async () =>
+      (await import('@/app/api/visualise/check/route')).POST(
+        request('/api/visualise/check', {
+          lessonTitle: 'Water',
+          question: 'How many water molecules give 12 hydrogens?',
+          expected: '6 water molecules',
+          reply: 'half of twelve',
+        }),
       ),
   },
   {

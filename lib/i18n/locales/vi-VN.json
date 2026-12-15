@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "Bảng lớp học"
   },
   "visualise": {
+    "navLabel": "Trực quan hóa",
     "button": "Trực quan hóa",
     "buttonHint": "Để gia sư giảng từng bước trên bảng",
     "title": "Trực quan hóa một khái niệm",
@@ -3919,7 +3920,7 @@
     "anotherWay": "Một cách nhìn khác",
     "showMe": "Cho xem",
     "yourTurn": "Đến lượt bạn",
-    "thinkFirst": "Suy nghĩ một chút rồi nhấn Cho xem.",
+    "thinkFirst": "Nhập câu trả lời rồi chạm “Kiểm tra”, hoặc chạm “Cho xem”.",
     "lessonDone": "Hoàn thành bài học",
     "restart": "Học lại",
     "mute": "Tắt tiếng gia sư",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "Không thể tạo hình minh họa về “{{topic}}”",
     "watchNow": "Xem ngay",
     "later": "Để sau",
-    "tryAgain": "Thử lại"
+    "tryAgain": "Thử lại",
+    "answerLabel": "Câu trả lời của bạn",
+    "answerPlaceholder": "Nhập câu trả lời…",
+    "check": "Kiểm tra",
+    "checking": "Đang kiểm tra…",
+    "correct": "Chính xác!",
+    "notQuite": "Chưa đúng lắm. Thử lại, hoặc chạm “Cho xem”.",
+    "checkFailed": "Không kiểm tra được. Thử lại, hoặc chạm “Cho xem”."
   }
 }

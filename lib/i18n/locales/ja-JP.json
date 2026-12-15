@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "授業ホワイトボード"
   },
   "visualise": {
+    "navLabel": "ビジュアル解説",
     "button": "可視化",
     "buttonHint": "チューターが黒板で一歩ずつ説明します",
     "title": "概念を可視化",
@@ -3919,7 +3920,7 @@
     "anotherWay": "別の見方",
     "showMe": "答えを見る",
     "yourTurn": "あなたの番",
-    "thinkFirst": "少し考えてから「答えを見る」をタップしてください。",
+    "thinkFirst": "答えを入力して「確認」をタップするか、「答えを見る」をタップしてください。",
     "lessonDone": "授業完了",
     "restart": "最初から",
     "mute": "チューターをミュート",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "「{{topic}}」のビジュアルを作成できませんでした",
     "watchNow": "今すぐ見る",
     "later": "あとで",
-    "tryAgain": "再試行"
+    "tryAgain": "再試行",
+    "answerLabel": "あなたの答え",
+    "answerPlaceholder": "答えを入力…",
+    "check": "確認",
+    "checking": "確認中…",
+    "correct": "正解です！",
+    "notQuite": "おしい！もう一度考えるか、「答えを見る」をタップしてください。",
+    "checkFailed": "確認できませんでした。もう一度試すか、「答えを見る」をタップしてください。"
   }
 }

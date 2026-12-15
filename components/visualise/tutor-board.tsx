@@ -11,6 +11,7 @@ import {
   VolumeX,
   Lightbulb,
   CheckCircle2,
+  XCircle,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -107,6 +108,11 @@ interface Explanation {
   write: BoardLine[];
 }
 
+interface Verdict {
+  correct: boolean;
+  feedback: string;
+}
+
 /**
  * A Visualise lesson played the way a tutor gives it: the board fills one
  * step at a time while the tutor speaks, and it waits after every step for
@@ -122,6 +128,11 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
   const [writeRun, setWriteRun] = useState(0);
   const [explanation, setExplanation] = useState<Explanation | null>(null);
   const [lostError, setLostError] = useState(false);
+  /** The student's reply to the current "Your turn" question, and its marking. */
+  const [reply, setReply] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [checkError, setCheckError] = useState(false);
   const runRef = useRef(0);
   const boardRef = useRef<HTMLDivElement>(null);
   const steps = lesson.steps;
@@ -135,6 +146,12 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
       setIndex(i);
       setExplanation(null);
       setLostError(false);
+      if (!opts.afterAsk) {
+        setReply('');
+        setVerdict(null);
+      }
+      setCheckError(false);
+      setChecking(false);
       if (step.ask && !opts.skipAsk) {
         setPhase('asking');
         setCaption(step.ask.question);
@@ -197,6 +214,56 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
       }
     }
   }, [index, last, lesson.problem, lesson.title, locale, steps, voice]);
+
+  /**
+   * Mark the reply to the current question (`/api/visualise/check`). Right:
+   * say so, then show the step as "Show me" would. Not right: the tutor's
+   * hint, and the student tries again or taps Show me.
+   */
+  const check = useCallback(async () => {
+    const step = steps[index];
+    const answer = reply.trim();
+    if (!step?.ask || !answer || checking) return;
+    const run = runRef.current;
+    voice.stop();
+    setChecking(true);
+    setCheckError(false);
+    setVerdict(null);
+    try {
+      const res = await fetch('/api/visualise/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lessonTitle: lesson.title,
+          question: step.ask.question,
+          expected: step.ask.answer,
+          reply: answer,
+          board: steps.slice(0, index).flatMap((s) => s.write.map((l) => l.latex)),
+          language: locale,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        correct?: boolean;
+        feedback?: string | null;
+      } | null;
+      if (!res.ok || typeof data?.correct !== 'boolean') throw new Error(`HTTP ${res.status}`);
+      if (runRef.current !== run) return;
+      const feedback =
+        data.feedback || (data.correct ? t('visualise.correct') : t('visualise.notQuite'));
+      setVerdict({ correct: data.correct, feedback });
+      setChecking(false);
+      await voice.speak(feedback);
+      if (data.correct && runRef.current === run) {
+        await playStep(index, { skipAsk: true, afterAsk: true });
+      }
+    } catch (error) {
+      console.warn('[visualise] check failed', error);
+      if (runRef.current === run) {
+        setChecking(false);
+        setCheckError(true);
+      }
+    }
+  }, [checking, index, lesson.title, locale, playStep, reply, steps, t, voice]);
 
   // Keep the newest writing in view.
   useEffect(() => {
@@ -326,7 +393,67 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
               {t('visualise.yourTurn')}
             </p>
             <p className="mt-1 text-base sm:text-lg">{question}</p>
-            <p className="mt-1 text-xs text-[#9FB6C2]">{t('visualise.thinkFirst')}</p>
+            <form
+              className="mt-3 flex flex-col gap-2 sm:flex-row"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void check();
+              }}
+            >
+              <label className="sr-only" htmlFor="tutor-answer">
+                {t('visualise.answerLabel')}
+              </label>
+              <input
+                id="tutor-answer"
+                data-testid="tutor-answer"
+                value={reply}
+                onChange={(event) => {
+                  setReply(event.target.value);
+                  if (verdict && !verdict.correct) setVerdict(null);
+                }}
+                placeholder={t('visualise.answerPlaceholder')}
+                maxLength={300}
+                disabled={checking}
+                autoComplete="off"
+                className="h-10 min-w-0 flex-1 rounded-lg border border-white/15 bg-white/10 px-3 text-[15px] text-[#F2F8FA] outline-none transition-colors placeholder:text-[#9FB6C2] focus:border-[#F5D65B]/70 focus:bg-white/[0.14] disabled:opacity-60"
+              />
+              <Button
+                type="submit"
+                data-testid="tutor-answer-check"
+                disabled={!reply.trim() || checking}
+                className="h-10 bg-[#F5D65B] text-[#022B42] hover:bg-[#F5D65B]/90"
+              >
+                {checking ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <CheckCircle2 className="size-4" aria-hidden="true" />
+                )}
+                {checking ? t('visualise.checking') : t('visualise.check')}
+              </Button>
+            </form>
+            {verdict ? (
+              <p
+                role="status"
+                data-testid="tutor-answer-verdict"
+                className={cn(
+                  'mt-2 flex items-start gap-1.5 text-sm',
+                  verdict.correct ? 'text-[#12B8A1]' : 'text-[#FF9A7F]',
+                )}
+              >
+                {verdict.correct ? (
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <XCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                )}
+                <span>{verdict.feedback}</span>
+              </p>
+            ) : checkError ? (
+              <p role="alert" className="mt-2 text-sm text-[#FF9A7F]">
+                {t('visualise.checkFailed')}
+              </p>
+            ) : (
+              <p className="mt-2 text-xs text-[#9FB6C2]">{t('visualise.thinkFirst')}</p>
+            )}
           </div>
         ) : null}
 

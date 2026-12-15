@@ -3889,6 +3889,7 @@
     "whiteboardTitle": "Tableau du cours"
   },
   "visualise": {
+    "navLabel": "Visualiser",
     "button": "Visualiser",
     "buttonHint": "Le tuteur l'explique étape par étape au tableau",
     "title": "Visualiser une notion",
@@ -3919,7 +3920,7 @@
     "anotherWay": "Une autre façon de voir",
     "showMe": "Montre-moi",
     "yourTurn": "À toi",
-    "thinkFirst": "Réfléchis un instant, puis touche Montre-moi.",
+    "thinkFirst": "Écris ta réponse et touche « Vérifier », ou « Montre-moi ».",
     "lessonDone": "Leçon terminée",
     "restart": "Recommencer",
     "mute": "Couper le son du tuteur",
@@ -3933,6 +3934,13 @@
     "sceneFailed": "Impossible de créer ton visuel sur « {{topic}} »",
     "watchNow": "Regarder",
     "later": "Plus tard",
-    "tryAgain": "Réessayer"
+    "tryAgain": "Réessayer",
+    "answerLabel": "Ta réponse",
+    "answerPlaceholder": "Écris ta réponse…",
+    "check": "Vérifier",
+    "checking": "Vérification…",
+    "correct": "C'est juste !",
+    "notQuite": "Pas tout à fait. Réessaie, ou touche « Montre-moi ».",
+    "checkFailed": "Impossible de vérifier. Réessaie, ou touche « Montre-moi »."
   }
 }
