@@ -130,7 +130,18 @@ jobs:
           tail -80 "$OUT_DIR/app.log"
           exit 1
 
+      # On a preview/check-* branch: no tunnel; a browser on this machine
+      # looks around Visualise and saves screenshots to the preview-logs artifact.
+      - name: Look around
+        if: startsWith(github.ref_name, 'preview/check')
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          node .github/preview/look.mjs
+
       - name: Open the tunnel
+        if: ${{ !startsWith(github.ref_name, 'preview/check') }}
         run: |
           # Free tunnels that need no account, best first. Cloudflare refuses
           # the shared Actions machines (HTTP 429) most of the time; Pinggy
@@ -183,12 +194,14 @@ jobs:
           echo "Preview: $url (up for $PREVIEW_MINUTES minutes)"
 
       - uses: actions/upload-artifact@v7
+        if: ${{ !startsWith(github.ref_name, 'preview/check') }}
         with:
           name: preview-url
           path: preview/url.txt
           retention-days: 1
 
       - name: Keep it up
+        if: ${{ !startsWith(github.ref_name, 'preview/check') }}
         run: |
           end=$(( $(date +%s) + PREVIEW_MINUTES * 60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
