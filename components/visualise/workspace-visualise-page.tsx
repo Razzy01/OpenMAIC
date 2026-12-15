@@ -57,6 +57,8 @@ export function WorkspaceVisualisePage() {
   const loading = phase === 'loading';
 
   useEffect(() => {
+    // Loading My videos from the browser's store on arrival.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void refresh();
   }, [refresh]);
 

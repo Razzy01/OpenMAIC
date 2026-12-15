@@ -42,7 +42,10 @@ function normalise(text: string): string {
 
 /** The numbers in a text, as written (-3, 2.5, 3/4), sorted; exponents left out. */
 function numbers(text: string): string[] {
-  const flat = normalise(text).replace(/\^-?\d+(?:\.\d+)?/g, '');
+  const flat = normalise(text)
+    .replace(/\^-?\d+(?:\.\d+)?/g, '')
+    // "(1)/(2)" from \frac{1}{2}: a bracketed lone number is just the number.
+    .replace(/\((-?\d+(?:\.\d+)?)\)/g, '$1');
   const found = flat.match(/-?\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?/g) ?? [];
   return found
     .map((n) => {
