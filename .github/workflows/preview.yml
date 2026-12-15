@@ -1,0 +1,178 @@
+name: Preview
+
+# A temporary, browsable copy of the app with Visualise switched on: the app,
+# its database and the render service run on the Actions machine, and a
+# Cloudflare quick tunnel (no account) gives it a random public
+# https://<words>.trycloudflare.com address for as long as the job runs.
+#
+# Start it by pushing a branch named preview/<anything>:
+#   git push origin HEAD:refs/heads/preview/try-1
+# The address is printed in the "Open the tunnel" step's log and uploaded as
+# the run's "preview-url" artifact. Stop it early by cancelling the run.
+# Everything made in it is gone when the job ends. Anyone with the address can
+# use the app (and the model key's quota) while it runs: share it with no one.
+
+on:
+  push:
+    branches: ['preview/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: openmaic
+          POSTGRES_USER: openmaic
+          POSTGRES_PASSWORD: openmaic-preview
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U openmaic -d openmaic"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://openmaic:openmaic-preview@localhost:5432/openmaic
+      OUT_DIR: ${{ github.workspace }}/preview
+      # How long the address stays up once the app is running.
+      PREVIEW_MINUTES: 240
+    steps:
+      - name: Check the model key is set
+        env:
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+        run: |
+          if [ -z "$QWEN_API_KEY" ]; then
+            echo "::error::Add the QWEN_API_KEY repository secret first."
+            exit 1
+          fi
+          for model in qwen3.7-max qwen3.6-plus; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' \
+              https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions \
+              -H "Authorization: Bearer $QWEN_API_KEY" -H 'Content-Type: application/json' \
+              -d "{\"model\":\"$model\",\"max_tokens\":5,\"messages\":[{\"role\":\"user\",\"content\":\"Say OK\"}]}")
+            echo "$model answered HTTP $code"
+          done
+
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup-workspace
+
+      - name: Install the render service
+        working-directory: render-service
+        run: npm ci
+
+      - name: Model configuration
+        run: |
+          cat > openmaic.yml <<'EOF'
+          providers:
+            qwen:
+              preset: qwen
+              apiKey: ${QWEN_API_KEY}
+              baseUrl: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+              models: [qwen3.7-max, qwen3.6-plus]
+          slots:
+            llm:
+              model: qwen:qwen3.7-max
+              # Each Qwen model has its own free allowance: fall back when it is used up.
+              fallback: qwen:qwen3.6-plus
+              thinking: { enabled: false }
+            # Qwen's free voice quota is used up: no narration audio.
+            tts: null
+          EOF
+
+      - name: Build the app
+        run: pnpm build
+
+      - name: Start the render service
+        working-directory: render-service
+        run: |
+          mkdir -p "$OUT_DIR"
+          shell=$(find ~/.cache -type f \( -name chrome-headless-shell -o -name headless_shell \) 2>/dev/null | head -1)
+          if [ -z "$shell" ]; then
+            npx --yes @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/.cache/headless-shell"
+            shell=$(find "$HOME/.cache/headless-shell" -type f -name chrome-headless-shell | head -1)
+          fi
+          export PRODUCER_HEADLESS_SHELL_PATH="$shell"
+          nohup npm start > "$OUT_DIR/render-service.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:9000/health > /dev/null; then echo "render service up"; exit 0; fi
+            sleep 2
+          done
+          tail -50 "$OUT_DIR/render-service.log"
+          exit 1
+
+      - name: Start the app
+        env:
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+          OPENMAIC_VISUALISE_ENABLED: 'true'
+          RENDER_SERVICE_URL: http://localhost:9000
+        run: |
+          nohup pnpm start > "$OUT_DIR/app.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://localhost:3000/; then echo "app up"; exit 0; fi
+            sleep 2
+          done
+          tail -80 "$OUT_DIR/app.log"
+          exit 1
+
+      - name: Open the tunnel
+        run: |
+          curl -fsSL -o cloudflared \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          nohup ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 \
+            > "$OUT_DIR/tunnel.log" 2>&1 &
+          for i in $(seq 1 60); do
+            url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$OUT_DIR/tunnel.log" | head -1)
+            [ -n "$url" ] && break
+            sleep 2
+          done
+          if [ -z "$url" ]; then tail -40 "$OUT_DIR/tunnel.log"; exit 1; fi
+          echo "$url" > "$OUT_DIR/url.txt"
+          echo "::notice title=Preview address::$url"
+          echo "Preview: $url (up for $PREVIEW_MINUTES minutes)"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview-url
+          path: preview/url.txt
+          retention-days: 1
+
+      - name: Keep it up
+        run: |
+          end=$(( $(date +%s) + PREVIEW_MINUTES * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            if ! curl -sf -o /dev/null http://localhost:3000/; then
+              echo "::warning::The app stopped answering."; tail -80 "$OUT_DIR/app.log"; exit 1
+            fi
+            sleep 60
+          done
+          echo "Time is up."
+
+      - name: Logs
+        if: always()
+        env:
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+        run: |
+          # The key never reaches the logs; scrub it anyway before upload.
+          if [ -n "$QWEN_API_KEY" ] && [ -d "$OUT_DIR" ]; then
+            grep -rl -- "$QWEN_API_KEY" "$OUT_DIR" 2>/dev/null | xargs -r sed -i "s|$QWEN_API_KEY|[key]|g"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: preview-logs
+          path: preview/
+          retention-days: 7
