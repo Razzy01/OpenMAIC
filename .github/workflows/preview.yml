@@ -131,14 +131,36 @@ jobs:
           curl -fsSL -o cloudflared \
             https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
           chmod +x cloudflared
-          nohup ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 \
-            > "$OUT_DIR/tunnel.log" 2>&1 &
-          for i in $(seq 1 60); do
-            url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$OUT_DIR/tunnel.log" | head -1)
-            [ -n "$url" ] && break
-            sleep 2
+          url=""
+          # Cloudflare's account-less tunnels refuse busy shared machines now
+          # and then (HTTP 429): try a few times, a minute apart.
+          for attempt in 1 2 3 4 5; do
+            nohup ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 \
+              > "$OUT_DIR/tunnel.log" 2>&1 &
+            for i in $(seq 1 30); do
+              url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$OUT_DIR/tunnel.log" | head -1)
+              [ -n "$url" ] && break 2
+              grep -q 'provisioning failed' "$OUT_DIR/tunnel.log" && break
+              sleep 2
+            done
+            echo "Cloudflare attempt $attempt: $(grep -m1 'failed' "$OUT_DIR/tunnel.log" || echo no address)"
+            pkill -f 'cloudflared tunnel' || true
+            sleep 60
           done
-          if [ -z "$url" ]; then tail -40 "$OUT_DIR/tunnel.log"; exit 1; fi
+          if [ -z "$url" ]; then
+            # Fallback: localhost.run, an SSH tunnel that needs no account either.
+            echo "Trying localhost.run"
+            nohup ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes \
+              -R 80:localhost:3000 nokey@localhost.run > "$OUT_DIR/tunnel-lhr.log" 2>&1 < /dev/null &
+            for i in $(seq 1 45); do
+              url=$(grep -oE 'https://[a-z0-9-]+\.lhr\.life' "$OUT_DIR/tunnel-lhr.log" | head -1)
+              [ -n "$url" ] && break
+              sleep 2
+            done
+          fi
+          if [ -z "$url" ]; then
+            tail -20 "$OUT_DIR/tunnel.log"; tail -20 "$OUT_DIR/tunnel-lhr.log" 2>/dev/null; exit 1
+          fi
           echo "$url" > "$OUT_DIR/url.txt"
           echo "::notice title=Preview address::$url"
           echo "Preview: $url (up for $PREVIEW_MINUTES minutes)"
