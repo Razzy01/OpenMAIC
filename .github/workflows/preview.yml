@@ -45,6 +45,10 @@ jobs:
     env:
       DATABASE_URL: postgres://openmaic:openmaic-preview@localhost:5432/openmaic
       OUT_DIR: ${{ github.workspace }}/preview
+      # The new home (the workbench and its chat box), as the codespace runs it:
+      # the first is read when the app is built, the second when it runs.
+      NEXT_PUBLIC_WORKBENCH_ENABLED: 'true'
+      OPENMAIC_AGENT_RUNTIME_ENABLED: 'true'
       # How long the address stays up once the app is running.
       PREVIEW_MINUTES: 240
     steps:
