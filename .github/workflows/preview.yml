@@ -152,8 +152,18 @@ jobs:
             https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
           chmod +x cloudflared
           SSH="ssh -T -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30"
-          try Cloudflare "$OUT_DIR/tunnel-cf.log" 'https://[a-z0-9-]+\.trycloudflare\.com' \
-              ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 ||
+          # Cloudflare's refusals are mostly brief: ask it a few times, a short
+          # wait apart, before settling for a slower tunnel.
+          cloudflare() {
+            for attempt in 1 2 3 4; do
+              try Cloudflare "$OUT_DIR/tunnel-cf.log" 'https://[a-z0-9-]+\.trycloudflare\.com' \
+                ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 && return 0
+              pkill -f 'cloudflared tunnel' || true
+              [ "$attempt" -lt 4 ] && sleep 25
+            done
+            return 1
+          }
+          cloudflare ||
             try Pinggy "$OUT_DIR/tunnel-pinggy.log" 'https://[a-z0-9.-]+\.pinggy\.link' \
               $SSH -p 443 -R0:localhost:3000 a.pinggy.io ||
             try localhost.run "$OUT_DIR/tunnel-lhr.log" 'https://[a-z0-9.-]+\.lhr\.life' \
