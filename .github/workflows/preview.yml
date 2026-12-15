@@ -151,11 +151,26 @@ jobs:
             local name=$1 log=$2 pattern=$3; shift 3
             echo "Trying $name"
             nohup "$@" > "$log" 2>&1 < /dev/null &
+            local pid=$!
             for i in $(seq 1 30); do
               url=$(sed 's/\x1b\[[0-9;]*m//g' "$log" | grep -oE "$pattern" | head -1)
-              [ -n "$url" ] && return 0
+              [ -n "$url" ] && break
               sleep 2
             done
+            if [ -n "$url" ]; then
+              # Give it out only once it opens from outside, and quickly: an
+              # address can be handed out and never published, or be throttled.
+              for i in $(seq 1 12); do
+                got=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 20 "$url/" || true)
+                echo "$name: $url answered ${got:-nothing}"
+                case "$got" in [23]0[0-9]\ [0-9].*|[23]0[0-9]\ 1[0-4].*) return 0 ;; esac
+                sleep 10
+              done
+              echo "$name gave $url but it did not open quickly from outside"
+              kill "$pid" 2>/dev/null || true
+              url=""
+              return 1
+            fi
             echo "$name gave no address: $(sed 's/\x1b\[[0-9;]*m//g' "$log" | grep -iE 'fail|error|denied' | head -1)"
             return 1
           }
