@@ -8,7 +8,6 @@ import {
   GraduationCap,
   Loader2,
   Play,
-  RotateCcw,
   Sparkles,
   Trash2,
 } from 'lucide-react';
@@ -269,32 +268,22 @@ export function WorkspaceVisualisePage() {
               video={{ title: playing.title, html: playing.film.html, steps: playing.film.steps }}
               className="overflow-hidden rounded-[14px] border border-[color:var(--ws-line)]"
               frameClassName="aspect-video"
-              endActions={(replay) => (
-                <>
-                  <button
-                    type="button"
-                    data-testid="visualise-practise"
-                    onClick={() => practise(playing)}
-                    disabled={loading}
-                    className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#12B8A1] px-4 text-sm font-semibold text-[#022B42] hover:bg-[#12B8A1]/90 disabled:opacity-60"
-                  >
-                    {loading ? (
-                      <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                    ) : (
-                      <GraduationCap className="size-4" aria-hidden="true" />
-                    )}
-                    {loading ? t('visualise.generating') : t('visualise.tryWithTutor')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={replay}
-                    className="inline-flex items-center gap-1.5 text-sm text-[#9FB6C2] underline-offset-4 hover:text-white hover:underline"
-                  >
-                    <RotateCcw className="size-3.5" aria-hidden="true" />
-                    {t('visualise.watchAgain')}
-                  </button>
-                </>
-              )}
+              endActions={
+                <button
+                  type="button"
+                  data-testid="visualise-practise"
+                  onClick={() => practise(playing)}
+                  disabled={loading}
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#12B8A1] px-4 text-sm font-semibold text-[#022B42] hover:bg-[#12B8A1]/90 disabled:opacity-60"
+                >
+                  {loading ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <GraduationCap className="size-4" aria-hidden="true" />
+                  )}
+                  {loading ? t('visualise.generating') : t('visualise.tryWithTutor')}
+                </button>
+              }
             />
           ) : (
             <VisualiseViewer key={playing.id + playing.createdAt} video={playing} />
@@ -350,7 +339,9 @@ export function WorkspaceVisualisePage() {
                     </span>
                     <span className="text-[12.5px] text-[color:var(--ws-ink-mute)]">
                       {dateFormat.format(v.createdAt)} · {formatVisualiseClock(v.durationSec)} ·{' '}
-                      {t('visualise.stepCount', { count: v.steps.length })}
+                      {t('visualise.stepCount', {
+                        count: v.film ? v.film.steps.length : v.steps.length,
+                      })}
                     </span>
                   </span>
                 </button>

@@ -9,7 +9,7 @@
  */
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { RotateCcw, Sparkles, X } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 
 import { FloatingWindow } from '@/components/ui/floating-window';
 import { useI18n } from '@/lib/hooks/use-i18n';
@@ -136,28 +136,16 @@ function OverlayBody({
         className="min-h-0 flex-1"
         frameClassName="min-h-0 flex-1"
         onEnded={() => setEnded(true)}
-        endActions={(replay) => (
-          <>
-            <button
-              type="button"
-              onClick={() => {
-                setEnded(false);
-                replay();
-              }}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#12B8A1] px-4 text-sm font-semibold text-[#022B42] hover:bg-[#12B8A1]/90"
-            >
-              <RotateCcw className="size-4" aria-hidden="true" />
-              {t('visualise.watchAgain')}
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="text-sm text-[#9FB6C2] underline-offset-4 hover:text-white hover:underline"
-            >
-              {t('visualise.backToLesson')}
-            </button>
-          </>
-        )}
+        onReplay={() => setEnded(false)}
+        endActions={
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#12B8A1] px-4 text-sm font-semibold text-[#022B42] hover:bg-[#12B8A1]/90"
+          >
+            {t('visualise.backToLesson')}
+          </button>
+        }
       />
     </>
   );

@@ -6,11 +6,11 @@
  * under it, and Play/Pause and mute. Used over the classroom
  * (`visualise-overlay`) and on the Visualise page alike.
  *
- * When the last step has been said, `endActions` is drawn over the last frame
- * (the host's choices: watch again, go back, practise...).
+ * When the last step has been said, the host's `endActions` (go back,
+ * practise...) are drawn over the last frame, with Watch again under them.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { cn } from '@/lib/utils';
@@ -26,13 +26,16 @@ export function VisualiseFilm({
   video,
   endActions,
   onEnded,
+  onReplay,
   className,
   frameClassName,
 }: {
   readonly video: OverlayVideo;
-  /** Drawn over the last frame when the video has ended; `replay` starts it over. */
-  readonly endActions?: (replay: () => void) => ReactNode;
+  /** The host's choices, drawn over the last frame when the video has ended. */
+  readonly endActions?: ReactNode;
   readonly onEnded?: () => void;
+  /** Watch again was chosen. */
+  readonly onReplay?: () => void;
   readonly className?: string;
   /** The video area's size: `flex-1` in a window, `aspect-video` on a page. */
   readonly frameClassName?: string;
@@ -110,7 +113,6 @@ export function VisualiseFilm({
     post({ type: VISUALISE_PLAYBACK, mode: 'paused' });
     setStatus('paused');
   };
-  const replay = () => void playFrom(0);
 
   const caption = steps[index]?.say ?? '';
   const iconButton =
@@ -126,16 +128,28 @@ export function VisualiseFilm({
             title={video.title}
             srcDoc={page}
             sandbox="allow-scripts"
-            onLoad={replay}
+            onLoad={() => void playFrom(0)}
             className="absolute inset-0 size-full border-0"
           />
         ) : null}
-        {status === 'done' && endActions ? (
+        {status === 'done' ? (
           <div
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#022B42]/70 px-4 backdrop-blur-[2px]"
             data-testid="visualise-film-end"
           >
-            {endActions(replay)}
+            {endActions}
+            <button
+              type="button"
+              data-testid="visualise-film-replay"
+              onClick={() => {
+                onReplay?.();
+                void playFrom(0);
+              }}
+              className="inline-flex items-center gap-1.5 text-sm text-[#9FB6C2] underline-offset-4 hover:text-white hover:underline"
+            >
+              <RotateCcw className="size-3.5" aria-hidden="true" />
+              {t('visualise.watchAgain')}
+            </button>
           </div>
         ) : null}
       </div>
