@@ -3951,6 +3951,10 @@
     "videoBusy": "Two videos are already being made. Try again when one is ready.",
     "tryWithTutor": "Now try it with the tutor",
     "kindVideo": "Video",
-    "kindLesson": "Tutor lesson"
+    "kindLesson": "Tutor lesson",
+    "playsHere": "Your video will play here",
+    "videoReadyReply": "Your video is ready.",
+    "lessonReadyReply": "Your tutor lesson is ready.",
+    "watch": "Watch"
   }
 }

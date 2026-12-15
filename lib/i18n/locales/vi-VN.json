@@ -3951,6 +3951,10 @@
     "videoBusy": "Đang tạo hai video rồi. Hãy thử lại khi một video xong.",
     "tryWithTutor": "Giờ hãy luyện cùng gia sư",
     "kindVideo": "Video",
-    "kindLesson": "Bài học với gia sư"
+    "kindLesson": "Bài học với gia sư",
+    "playsHere": "Video sẽ phát ở đây",
+    "videoReadyReply": "Video của bạn đã xong.",
+    "lessonReadyReply": "Bài học với gia sư đã sẵn sàng.",
+    "watch": "Xem"
   }
 }

@@ -3951,6 +3951,10 @@
     "videoBusy": "Deux vidéos sont déjà en cours de création. Réessaie quand l'une d'elles sera prête.",
     "tryWithTutor": "S'entraîner avec le tuteur",
     "kindVideo": "Vidéo",
-    "kindLesson": "Leçon avec le tuteur"
+    "kindLesson": "Leçon avec le tuteur",
+    "playsHere": "Ta vidéo s'affichera ici",
+    "videoReadyReply": "Ta vidéo est prête.",
+    "lessonReadyReply": "Ta leçon avec le tuteur est prête.",
+    "watch": "Regarder"
   }
 }

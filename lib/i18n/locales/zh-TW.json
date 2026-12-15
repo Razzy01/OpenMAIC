@@ -3951,6 +3951,10 @@
     "videoBusy": "已有兩部影片正在製作，請等其中一部完成後再試。",
     "tryWithTutor": "現在和導師一起練習",
     "kindVideo": "影片",
-    "kindLesson": "導師課程"
+    "kindLesson": "導師課程",
+    "playsHere": "影片會在這裡播放",
+    "videoReadyReply": "你的影片做好了。",
+    "lessonReadyReply": "你的導師課程準備好了。",
+    "watch": "觀看"
   }
 }

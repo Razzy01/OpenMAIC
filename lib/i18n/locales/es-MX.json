@@ -3951,6 +3951,10 @@
     "videoBusy": "Ya se están haciendo dos videos. Inténtalo de nuevo cuando uno esté listo.",
     "tryWithTutor": "Ahora practica con el tutor",
     "kindVideo": "Video",
-    "kindLesson": "Lección con tutor"
+    "kindLesson": "Lección con tutor",
+    "playsHere": "Tu video se reproducirá aquí",
+    "videoReadyReply": "Tu video está listo.",
+    "lessonReadyReply": "Tu lección con el tutor está lista.",
+    "watch": "Ver"
   }
 }

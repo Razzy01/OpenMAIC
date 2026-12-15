@@ -21,7 +21,9 @@ export const VISUALISE_PAGE_STAGE_ID = 'studyzi-visualise-page';
 /** How often the page asks about videos being made. */
 const POLL_MS = 6000;
 
-export type FilmStart = 'started' | 'busy' | 'unavailable' | 'failed';
+export type FilmStart =
+  | { result: 'started'; jobId: string }
+  | { result: 'busy' | 'unavailable' | 'failed' };
 
 /** Jobs this tab has already kept or reported, across remounts. */
 const handled = new Set<string>();
@@ -73,8 +75,9 @@ function newSceneId(): string {
 
 export function useVisualiseFilms(options: {
   locale: string;
-  onSaved: (video: SavedVisualisation) => void;
-  onFailed: (topic: string) => void;
+  /** A video was kept; `jobId` is the request it answers. */
+  onSaved: (video: SavedVisualisation, jobId: string) => void;
+  onFailed: (topic: string, jobId: string) => void;
 }) {
   /** Whether videos can be made here; null until the server has said. */
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -90,7 +93,7 @@ export function useVisualiseFilms(options: {
       const data = await json<{ job?: SceneJob }>(res);
       const record = data?.job ? filmRecordFrom(data.job, summary.topic) : null;
       if (!record) {
-        optionsRef.current.onFailed(summary.topic);
+        optionsRef.current.onFailed(summary.topic, summary.id);
         return;
       }
       let saved: SavedVisualisation;
@@ -100,7 +103,7 @@ export function useVisualiseFilms(options: {
         console.warn('[visualise] could not save the video to My videos', error);
         saved = { ...record, id: `unsaved-${summary.id}`, createdAt: Date.now() };
       }
-      optionsRef.current.onSaved(saved);
+      optionsRef.current.onSaved(saved, summary.id);
     } finally {
       await fetch(`/api/visualise/scenes/${encodeURIComponent(summary.id)}`, {
         method: 'DELETE',
@@ -124,7 +127,7 @@ export function useVisualiseFilms(options: {
         if (job.status === 'ready') {
           void keep(job);
         } else {
-          optionsRef.current.onFailed(job.topic);
+          optionsRef.current.onFailed(job.topic, job.id);
           void fetch(`/api/visualise/scenes/${encodeURIComponent(job.id)}`, {
             method: 'DELETE',
           }).catch(() => undefined);
@@ -151,7 +154,7 @@ export function useVisualiseFilms(options: {
 
   const start = useCallback(async (topic: string): Promise<FilmStart> => {
     const wanted = topic.trim().slice(0, 200);
-    if (!wanted) return 'failed';
+    if (!wanted) return { result: 'failed' };
     try {
       const res = await fetch('/api/visualise/scenes', {
         method: 'POST',
@@ -165,18 +168,18 @@ export function useVisualiseFilms(options: {
           language: optionsRef.current.locale,
         }),
       });
-      if (res.status === 429) return 'busy';
+      if (res.status === 429) return { result: 'busy' };
       if (res.status === 409) {
         setEnabled(false);
-        return 'unavailable';
+        return { result: 'unavailable' };
       }
       const data = await json<{ job?: SceneJobSummary }>(res);
-      if (!res.ok || !data?.job) return 'failed';
+      if (!res.ok || !data?.job) return { result: 'failed' };
       const job = data.job;
       setMaking((current) => [...current.filter((other) => other.id !== job.id), job]);
-      return 'started';
+      return { result: 'started', jobId: job.id };
     } catch {
-      return 'failed';
+      return { result: 'failed' };
     }
   }, []);
 

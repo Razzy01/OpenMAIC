@@ -3951,6 +3951,10 @@
     "videoBusy": "Es werden bereits zwei Videos erstellt. Versuch es wieder, wenn eines fertig ist.",
     "tryWithTutor": "Jetzt mit dem Tutor üben",
     "kindVideo": "Video",
-    "kindLesson": "Tutor-Lektion"
+    "kindLesson": "Tutor-Lektion",
+    "playsHere": "Hier wird dein Video abgespielt",
+    "videoReadyReply": "Dein Video ist fertig.",
+    "lessonReadyReply": "Deine Tutor-Lektion ist bereit.",
+    "watch": "Ansehen"
   }
 }

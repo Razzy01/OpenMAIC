@@ -3951,6 +3951,10 @@
     "videoBusy": "이미 영상 두 개를 만들고 있어요. 하나가 완성되면 다시 시도하세요.",
     "tryWithTutor": "이제 튜터와 함께 풀어 보기",
     "kindVideo": "영상",
-    "kindLesson": "튜터 수업"
+    "kindLesson": "튜터 수업",
+    "playsHere": "영상은 여기에서 재생돼요",
+    "videoReadyReply": "영상이 준비됐어요.",
+    "lessonReadyReply": "튜터 수업이 준비됐어요.",
+    "watch": "보기"
   }
 }

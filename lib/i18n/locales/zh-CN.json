@@ -3951,6 +3951,10 @@
     "videoBusy": "已有两个视频正在制作，请等其中一个完成后再试。",
     "tryWithTutor": "现在和导师一起练习",
     "kindVideo": "视频",
-    "kindLesson": "导师课程"
+    "kindLesson": "导师课程",
+    "playsHere": "视频会在这里播放",
+    "videoReadyReply": "你的视频做好了。",
+    "lessonReadyReply": "你的导师课程准备好了。",
+    "watch": "观看"
   }
 }

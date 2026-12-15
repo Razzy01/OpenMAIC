@@ -3951,6 +3951,10 @@
     "videoBusy": "すでに 2 本の動画を作成中です。どちらかが完成してから、もう一度お試しください。",
     "tryWithTutor": "チューターと一緒に解いてみる",
     "kindVideo": "動画",
-    "kindLesson": "チューターのレッスン"
+    "kindLesson": "チューターのレッスン",
+    "playsHere": "動画はここで再生されます",
+    "videoReadyReply": "動画ができました。",
+    "lessonReadyReply": "チューターのレッスンの準備ができました。",
+    "watch": "見る"
   }
 }
