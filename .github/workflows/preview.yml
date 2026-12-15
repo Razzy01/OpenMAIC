@@ -156,8 +156,17 @@ jobs:
           # wait apart, before settling for a slower tunnel.
           cloudflare() {
             for attempt in 1 2 3 4; do
-              try Cloudflare "$OUT_DIR/tunnel-cf.log" 'https://[a-z0-9-]+\.trycloudflare\.com' \
-                ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 && return 0
+              if try Cloudflare "$OUT_DIR/tunnel-cf.log" 'https://[a-z0-9-]+\.trycloudflare\.com' \
+                ./cloudflared tunnel --no-autoupdate --url http://localhost:3000; then
+                # The address comes before the tunnel is up, and is dropped if
+                # it never connects: wait for a connection to be registered.
+                for i in $(seq 1 30); do
+                  grep -q 'Registered tunnel connection' "$OUT_DIR/tunnel-cf.log" && return 0
+                  sleep 2
+                done
+                echo "Cloudflare gave $url but never connected"
+                url=""
+              fi
               pkill -f 'cloudflared tunnel' || true
               [ "$attempt" -lt 4 ] && sleep 25
             done
