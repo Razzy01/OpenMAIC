@@ -20,7 +20,10 @@ const log = (line) => {
 const id = (testId) => `[data-testid="${testId}"]`;
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const context = await browser.newContext({
+  viewport: { width: 1280, height: 800 },
+  locale: 'en-US',
+});
 const page = await context.newPage();
 page.on('console', (msg) => {
   if (msg.type() === 'error') log(`console error: ${msg.text().slice(0, 300)}`);
@@ -41,7 +44,7 @@ const text = async (selector) =>
 
 try {
   await page.goto(`${BASE}/workspace?view=visualise`, {
-    waitUntil: 'networkidle',
+    waitUntil: 'load',
     timeout: 120_000,
   });
   await page.waitForSelector(id('workspace-visualise-page'), { timeout: 60_000 });
@@ -85,7 +88,7 @@ try {
     await shot('05-end');
   }
 
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(3000);
   log(`after reload, My videos: ${await text(id('visualise-my-videos'))}`);
   await shot('06-after-reload');

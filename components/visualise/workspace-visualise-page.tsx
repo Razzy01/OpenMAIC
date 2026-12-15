@@ -332,7 +332,7 @@ export function WorkspaceVisualisePage() {
 
         {/* The composer, at the foot of the conversation as in a session. */}
         <form
-          className="sticky bottom-0 shrink-0 bg-[var(--ws-surface)] px-4 pb-4 pt-2 md:static"
+          className="sticky bottom-0 shrink-0 bg-[var(--ws-surface)] px-4 pb-4 pt-2 md:static md:bg-transparent"
           onSubmit={(event) => {
             event.preventDefault();
             submit();
