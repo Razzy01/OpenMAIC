@@ -11,6 +11,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 
 import type { Lesson } from './lesson';
+import type { OverlayStep } from './overlay-store';
 import type { Storyboard } from './storyboard';
 
 export interface SavedVisualStep {
@@ -30,6 +31,12 @@ export interface SavedVisualisation {
   steps: SavedVisualStep[];
   /** A tutor lesson, played step by step on the board. */
   lesson?: Lesson;
+  /**
+   * An animated explainer (the classroom's HyperFrames video, made on the
+   * Visualise page): the page, and each spoken step with its stretch of the
+   * timeline. Played by `VisualiseFilm`.
+   */
+  film?: { html: string; steps: OverlayStep[] };
   /** Older items: a compiled HyperFrames video and the storyboard it came from. */
   html?: string;
   storyboard?: Storyboard;

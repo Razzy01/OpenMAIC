@@ -3943,6 +3943,14 @@
     "notQuite": "Pas tout à fait. Réessaie, ou touche « Montre-moi ».",
     "checkFailed": "Impossible de vérifier. Réessaie, ou touche « Montre-moi ».",
     "watchAgain": "Revoir",
-    "backToLesson": "Retour à la leçon"
+    "backToLesson": "Retour à la leçon",
+    "pageDescription": "Pose une question ou indique un sujet. Tu obtiens une courte vidéo animée qui l'explique, puis tu peux le travailler avec le tuteur.",
+    "videoHint": "Les vidéos prennent quelques minutes à créer.",
+    "videoMaking": "Ta vidéo est en cours de création. Cela prend en général 3 à 5 minutes. Tu peux quitter cette page ; elle t'attendra dans Mes vidéos.",
+    "videoFailed": "Impossible de créer une vidéo pour « {{topic}} ». Réessaie, ou formule-le autrement.",
+    "videoBusy": "Deux vidéos sont déjà en cours de création. Réessaie quand l'une d'elles sera prête.",
+    "tryWithTutor": "S'entraîner avec le tuteur",
+    "kindVideo": "Vidéo",
+    "kindLesson": "Leçon avec le tuteur"
   }
 }

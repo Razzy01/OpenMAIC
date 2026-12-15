@@ -3943,6 +3943,14 @@
     "notQuite": "還不太對。再試一次，或點「給我看」。",
     "checkFailed": "暫時無法檢查。請再試一次，或點「給我看」。",
     "watchAgain": "再看一遍",
-    "backToLesson": "回到課堂"
+    "backToLesson": "回到課堂",
+    "pageDescription": "提一個問題或說一個主題。你會得到一段講解它的短動畫影片，看完後可以和導師一步步練習。",
+    "videoHint": "影片需要幾分鐘來製作。",
+    "videoMaking": "正在製作你的影片，通常需要 3 到 5 分鐘。你可以離開此頁面，影片會保存在「我的影片」中。",
+    "videoFailed": "沒能為「{{topic}}」製作影片。請重試，或換個說法。",
+    "videoBusy": "已有兩部影片正在製作，請等其中一部完成後再試。",
+    "tryWithTutor": "現在和導師一起練習",
+    "kindVideo": "影片",
+    "kindLesson": "導師課程"
   }
 }

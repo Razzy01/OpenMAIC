@@ -3943,6 +3943,14 @@
     "notQuite": "Not quite. Have another go, or tap Show me.",
     "checkFailed": "Couldn't check that. Try again, or tap Show me.",
     "watchAgain": "Watch again",
-    "backToLesson": "Back to the lesson"
+    "backToLesson": "Back to the lesson",
+    "pageDescription": "Ask a question or name a topic. You'll get a short animated video that explains it, then you can work through it with the tutor.",
+    "videoHint": "Videos take a few minutes to make.",
+    "videoMaking": "Making your video. This usually takes 3 to 5 minutes. You can leave this page; it will be waiting in My videos.",
+    "videoFailed": "We couldn't make a video for “{{topic}}”. Try again, or ask in other words.",
+    "videoBusy": "Two videos are already being made. Try again when one is ready.",
+    "tryWithTutor": "Now try it with the tutor",
+    "kindVideo": "Video",
+    "kindLesson": "Tutor lesson"
   }
 }

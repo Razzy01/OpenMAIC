@@ -3943,6 +3943,14 @@
     "notQuite": "Quase. Tente de novo ou toque em “Mostre”.",
     "checkFailed": "Não foi possível verificar. Tente de novo ou toque em “Mostre”.",
     "watchAgain": "Assistir de novo",
-    "backToLesson": "Voltar à aula"
+    "backToLesson": "Voltar à aula",
+    "pageDescription": "Faça uma pergunta ou diga um tema. Você recebe um vídeo animado curto que explica e depois pode praticar com o tutor.",
+    "videoHint": "Os vídeos levam alguns minutos para ficar prontos.",
+    "videoMaking": "Estamos fazendo seu vídeo. Costuma levar de 3 a 5 minutos. Você pode sair desta página; ele estará em Meus vídeos.",
+    "videoFailed": "Não conseguimos fazer um vídeo para “{{topic}}”. Tente de novo ou pergunte com outras palavras.",
+    "videoBusy": "Já há dois vídeos sendo feitos. Tente de novo quando um estiver pronto.",
+    "tryWithTutor": "Agora pratique com o tutor",
+    "kindVideo": "Vídeo",
+    "kindLesson": "Aula com tutor"
   }
 }

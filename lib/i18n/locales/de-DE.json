@@ -3943,6 +3943,14 @@
     "notQuite": "Noch nicht ganz. Versuch es noch einmal oder tippe auf „Zeig es mir“.",
     "checkFailed": "Konnte nicht geprüft werden. Versuch es noch einmal oder tippe auf „Zeig es mir“.",
     "watchAgain": "Noch einmal ansehen",
-    "backToLesson": "Zurück zur Lektion"
+    "backToLesson": "Zurück zur Lektion",
+    "pageDescription": "Stell eine Frage oder nenne ein Thema. Du bekommst ein kurzes Animationsvideo, das es erklärt, und kannst es danach mit dem Tutor durcharbeiten.",
+    "videoHint": "Videos brauchen ein paar Minuten.",
+    "videoMaking": "Dein Video wird erstellt. Das dauert meist 3 bis 5 Minuten. Du kannst die Seite verlassen; es wartet dann in Meine Videos.",
+    "videoFailed": "Für „{{topic}}“ konnten wir kein Video erstellen. Versuch es noch einmal oder frag mit anderen Worten.",
+    "videoBusy": "Es werden bereits zwei Videos erstellt. Versuch es wieder, wenn eines fertig ist.",
+    "tryWithTutor": "Jetzt mit dem Tutor üben",
+    "kindVideo": "Video",
+    "kindLesson": "Tutor-Lektion"
   }
 }

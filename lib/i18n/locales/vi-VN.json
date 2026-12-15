@@ -3943,6 +3943,14 @@
     "notQuite": "Chưa đúng lắm. Thử lại, hoặc chạm “Cho xem”.",
     "checkFailed": "Không kiểm tra được. Thử lại, hoặc chạm “Cho xem”.",
     "watchAgain": "Xem lại",
-    "backToLesson": "Quay lại bài học"
+    "backToLesson": "Quay lại bài học",
+    "pageDescription": "Đặt câu hỏi hoặc nêu một chủ đề. Bạn sẽ nhận được một video hoạt hình ngắn giải thích, rồi có thể luyện tập cùng gia sư.",
+    "videoHint": "Video cần vài phút để tạo.",
+    "videoMaking": "Đang tạo video của bạn, thường mất 3 đến 5 phút. Bạn có thể rời trang này; video sẽ có trong Video của tôi.",
+    "videoFailed": "Không thể tạo video cho “{{topic}}”. Hãy thử lại hoặc hỏi theo cách khác.",
+    "videoBusy": "Đang tạo hai video rồi. Hãy thử lại khi một video xong.",
+    "tryWithTutor": "Giờ hãy luyện cùng gia sư",
+    "kindVideo": "Video",
+    "kindLesson": "Bài học với gia sư"
   }
 }

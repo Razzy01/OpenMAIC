@@ -3943,6 +3943,14 @@
     "notQuite": "还不太对。再试一次，或点“给我看”。",
     "checkFailed": "暂时无法检查。请再试一次，或点“给我看”。",
     "watchAgain": "再看一遍",
-    "backToLesson": "回到课堂"
+    "backToLesson": "回到课堂",
+    "pageDescription": "提一个问题或说一个主题。你会得到一段讲解它的短动画视频，看完后可以和导师一步步练习。",
+    "videoHint": "视频需要几分钟来制作。",
+    "videoMaking": "正在制作你的视频，通常需要 3 到 5 分钟。你可以离开此页面，视频会保存在“我的视频”中。",
+    "videoFailed": "没能为“{{topic}}”制作视频。请重试，或换个说法。",
+    "videoBusy": "已有两个视频正在制作，请等其中一个完成后再试。",
+    "tryWithTutor": "现在和导师一起练习",
+    "kindVideo": "视频",
+    "kindLesson": "导师课程"
   }
 }
