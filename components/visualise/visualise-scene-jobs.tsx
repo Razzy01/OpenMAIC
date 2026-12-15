@@ -2,8 +2,10 @@
 
 /**
  * "Visualise this slide" in the classroom: start a video for a slide, follow
- * it while the lecture carries on, and place it right after the slide when it
- * is ready, with a quiet notice (Watch now / Later). Nothing plays by itself.
+ * it while the lecture carries on, and when it is ready keep it for that
+ * slide and say so quietly (Watch now / Later). Watching opens it over the
+ * slide like the whiteboard (`visualise-overlay`); the lesson's slides are
+ * not changed. Nothing plays by itself.
  */
 import { useCallback, useEffect } from 'react';
 import { toast } from 'sonner';
@@ -11,6 +13,12 @@ import { toast } from 'sonner';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { useStageStore } from '@/lib/store';
 import type { Scene } from '@/lib/types/stage';
+import {
+  overlayVideoFrom,
+  rememberSlideVideo,
+  slideVideo,
+  useVisualiseOverlay,
+} from '@/lib/visualise/overlay-store';
 import {
   sceneFromJob,
   useVisualiseSceneJobs,
@@ -93,13 +101,18 @@ export function VisualiseSceneJobs() {
       if (!job || store.stage?.id !== summary.stageId) return;
       const scene = sceneFromJob(job, summary.stageId);
       if (!scene) return;
-      if (!store.getSceneById(scene.id)) store.insertSceneAfter(summary.anchorSceneId, scene);
+      const video = overlayVideoFrom(
+        scene.title,
+        scene.content as unknown as { html?: unknown; widgetConfig?: unknown },
+      );
+      if (!video) return;
+      rememberSlideVideo(summary.stageId, summary.anchorSceneId, video);
       await forget(summary.id);
       toast.success(t('visualise.sceneReady', { topic: summary.topic }), {
         duration: 15000,
         action: {
           label: t('visualise.watchNow'),
-          onClick: () => useStageStore.getState().setCurrentSceneId(scene.id),
+          onClick: () => useVisualiseOverlay.getState().open(video),
         },
         cancel: { label: t('visualise.later'), onClick: () => {} },
       });
@@ -137,6 +150,19 @@ export function VisualiseSceneJobs() {
   }, [jobs, jobsStageId, stageId, place, reportFailure]);
 
   return null;
+}
+
+/**
+ * Show the video already made for a scene over the classroom. False when the
+ * scene has none, so the caller makes one.
+ */
+export function openSlideVideo(scene: Scene | null | undefined): boolean {
+  const stageId = useStageStore.getState().stage?.id;
+  if (!scene || !stageId) return false;
+  const video = slideVideo(stageId, scene.id);
+  if (!video) return false;
+  useVisualiseOverlay.getState().open(video);
+  return true;
 }
 
 /** The video being made for a scene, for its progress pill. */

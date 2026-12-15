@@ -3927,7 +3927,7 @@
     "unmute": "取消静音",
     "stepOf": "第 {{current}} / {{total}} 步",
     "sceneStarted": "正在制作你的动画讲解…约 2 分钟",
-    "sceneStartedHint": "继续上课吧，它会出现在这张幻灯片之后。",
+    "sceneStartedHint": "继续上课吧，做好后会提醒你。",
     "sceneMaking": "正在制作动画讲解…",
     "sceneBusy": "已有两个动画讲解正在制作，请等其中一个完成后再试。",
     "sceneReady": "“{{topic}}”的动画讲解已完成",
@@ -3941,6 +3941,8 @@
     "checking": "正在检查…",
     "correct": "答对了！",
     "notQuite": "还不太对。再试一次，或点“给我看”。",
-    "checkFailed": "暂时无法检查。请再试一次，或点“给我看”。"
+    "checkFailed": "暂时无法检查。请再试一次，或点“给我看”。",
+    "watchAgain": "再看一遍",
+    "backToLesson": "回到课堂"
   }
 }

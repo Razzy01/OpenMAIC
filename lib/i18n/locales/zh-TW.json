@@ -3927,7 +3927,7 @@
     "unmute": "取消靜音",
     "stepOf": "第 {{current}} / {{total}} 步",
     "sceneStarted": "正在製作你的動畫講解…約 2 分鐘",
-    "sceneStartedHint": "繼續上課吧，它會出現在這張投影片之後。",
+    "sceneStartedHint": "繼續上課吧，做好後會提醒你。",
     "sceneMaking": "正在製作動畫講解…",
     "sceneBusy": "已有兩個動畫講解正在製作，請等其中一個完成後再試。",
     "sceneReady": "「{{topic}}」的動畫講解已完成",
@@ -3941,6 +3941,8 @@
     "checking": "正在檢查…",
     "correct": "答對了！",
     "notQuite": "還不太對。再試一次，或點「給我看」。",
-    "checkFailed": "暫時無法檢查。請再試一次，或點「給我看」。"
+    "checkFailed": "暫時無法檢查。請再試一次，或點「給我看」。",
+    "watchAgain": "再看一遍",
+    "backToLesson": "回到課堂"
   }
 }

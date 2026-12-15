@@ -51,6 +51,7 @@ import { ClassroomModeSwitch } from '@/components/workbench/ClassroomModeSwitch'
 import { VisualiseDialog } from '@/components/visualise/visualise-dialog';
 import {
   canVisualiseScene,
+  openSlideVideo,
   useStartVisualiseScene,
   useVisualiseJobFor,
   VisualiseSceneJobs,
@@ -168,6 +169,8 @@ export function HeaderControls({
   // are switched on, otherwise the step-by-step board.
   const makingVisual = useVisualiseJobFor(currentSceneId);
   const openVisualise = async () => {
+    // A video already made for this slide opens over it, like the whiteboard.
+    if (openSlideVideo(currentScene)) return;
     if (canVisualiseScene(currentScene) && (await startVisualiseScene(currentScene))) return;
     setVisualiseMounted(true);
     setVisualiseOpen(true);

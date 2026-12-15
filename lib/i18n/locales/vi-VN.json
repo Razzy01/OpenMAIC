@@ -3927,7 +3927,7 @@
     "unmute": "Bật tiếng gia sư",
     "stepOf": "Bước {{current}}/{{total}}",
     "sceneStarted": "Đang tạo hình minh họa… khoảng 2 phút",
-    "sceneStartedHint": "Cứ tiếp tục bài học. Nó sẽ xuất hiện ngay sau trang chiếu này.",
+    "sceneStartedHint": "Hãy tiếp tục bài học. Chúng tôi sẽ báo khi xong.",
     "sceneMaking": "Đang tạo hình minh họa…",
     "sceneBusy": "Đang tạo hai hình minh họa rồi. Hãy thử lại khi có một cái xong.",
     "sceneReady": "Hình minh họa về “{{topic}}” đã sẵn sàng",
@@ -3941,6 +3941,8 @@
     "checking": "Đang kiểm tra…",
     "correct": "Chính xác!",
     "notQuite": "Chưa đúng lắm. Thử lại, hoặc chạm “Cho xem”.",
-    "checkFailed": "Không kiểm tra được. Thử lại, hoặc chạm “Cho xem”."
+    "checkFailed": "Không kiểm tra được. Thử lại, hoặc chạm “Cho xem”.",
+    "watchAgain": "Xem lại",
+    "backToLesson": "Quay lại bài học"
   }
 }

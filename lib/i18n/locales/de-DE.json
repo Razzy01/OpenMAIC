@@ -3927,7 +3927,7 @@
     "unmute": "Tutor einschalten",
     "stepOf": "Schritt {{current}} von {{total}}",
     "sceneStarted": "Dein Visual wird erstellt … etwa 2 Min.",
-    "sceneStartedHint": "Mach mit der Lektion weiter. Es erscheint direkt nach dieser Folie.",
+    "sceneStartedHint": "Mach mit der Lektion weiter. Wir sagen dir Bescheid, wenn es fertig ist.",
     "sceneMaking": "Visual wird erstellt …",
     "sceneBusy": "Es werden bereits zwei Visuals erstellt. Versuche es erneut, sobald eines fertig ist.",
     "sceneReady": "Dein Visual zu „{{topic}}“ ist fertig",
@@ -3941,6 +3941,8 @@
     "checking": "Wird geprüft…",
     "correct": "Richtig!",
     "notQuite": "Noch nicht ganz. Versuch es noch einmal oder tippe auf „Zeig es mir“.",
-    "checkFailed": "Konnte nicht geprüft werden. Versuch es noch einmal oder tippe auf „Zeig es mir“."
+    "checkFailed": "Konnte nicht geprüft werden. Versuch es noch einmal oder tippe auf „Zeig es mir“.",
+    "watchAgain": "Noch einmal ansehen",
+    "backToLesson": "Zurück zur Lektion"
   }
 }

@@ -3927,7 +3927,7 @@
     "unmute": "Remettre le son du tuteur",
     "stepOf": "Étape {{current}} sur {{total}}",
     "sceneStarted": "Création de ton visuel… environ 2 min",
-    "sceneStartedHint": "Continue la leçon. Il apparaîtra juste après cette diapositive.",
+    "sceneStartedHint": "Continue la leçon. On te prévient quand c'est prêt.",
     "sceneMaking": "Création du visuel…",
     "sceneBusy": "Deux visuels sont déjà en cours. Réessaie quand l’un d’eux sera prêt.",
     "sceneReady": "Ton visuel sur « {{topic}} » est prêt",
@@ -3941,6 +3941,8 @@
     "checking": "Vérification…",
     "correct": "C'est juste !",
     "notQuite": "Pas tout à fait. Réessaie, ou touche « Montre-moi ».",
-    "checkFailed": "Impossible de vérifier. Réessaie, ou touche « Montre-moi »."
+    "checkFailed": "Impossible de vérifier. Réessaie, ou touche « Montre-moi ».",
+    "watchAgain": "Revoir",
+    "backToLesson": "Retour à la leçon"
   }
 }

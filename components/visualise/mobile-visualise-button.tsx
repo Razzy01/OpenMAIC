@@ -14,6 +14,7 @@ import { useStageStore } from '@/lib/store';
 import { VisualiseDialog } from '@/components/visualise/visualise-dialog';
 import {
   canVisualiseScene,
+  openSlideVideo,
   useStartVisualiseScene,
   useVisualiseJobFor,
   VisualiseSceneJobs,
@@ -33,6 +34,7 @@ export function MobileVisualiseButton() {
   if (currentScene && !canVisualiseScene(currentScene)) return <VisualiseSceneJobs />;
 
   const open = async () => {
+    if (openSlideVideo(currentScene)) return;
     if (currentScene && (await startVisualiseScene(currentScene))) return;
     setBoardOpen(true);
   };

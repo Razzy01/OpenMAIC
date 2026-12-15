@@ -3927,7 +3927,7 @@
     "unmute": "Activar al tutor",
     "stepOf": "Paso {{current}} de {{total}}",
     "sceneStarted": "Creando tu visual… unos 2 min",
-    "sceneStartedHint": "Sigue con la clase. Aparecerá justo después de esta diapositiva.",
+    "sceneStartedHint": "Sigue con la clase. Te avisaremos cuando esté listo.",
     "sceneMaking": "Creando tu visual…",
     "sceneBusy": "Ya se están creando dos visuales. Inténtalo de nuevo cuando uno esté listo.",
     "sceneReady": "Tu visual sobre «{{topic}}» está listo",
@@ -3941,6 +3941,8 @@
     "checking": "Comprobando…",
     "correct": "¡Correcto!",
     "notQuite": "Casi. Inténtalo otra vez o toca «Muéstrame».",
-    "checkFailed": "No se pudo comprobar. Inténtalo otra vez o toca «Muéstrame»."
+    "checkFailed": "No se pudo comprobar. Inténtalo otra vez o toca «Muéstrame».",
+    "watchAgain": "Ver de nuevo",
+    "backToLesson": "Volver a la clase"
   }
 }
