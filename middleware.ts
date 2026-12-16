@@ -11,6 +11,8 @@ import {
   anonymousOwnerForNavigation,
   type NavigationIdentity,
 } from '@/lib/server/identity/navigation';
+import { supabaseAuthSettings } from '@/lib/auth/supabase-env';
+import { supabaseMiddleware } from '@/lib/auth/supabase-middleware';
 
 /**
  * Let the request through, carrying the anonymous owner a page request
@@ -25,6 +27,21 @@ function next(request: NextRequest, identity: NavigationIdentity | undefined): N
   const response = NextResponse.next({ request: { headers } });
   response.headers.append('set-cookie', identity.setCookie);
   return response;
+}
+
+/** A 400 for an API request that still sends the removed provider headers. */
+function deprecatedHeaderRefusal(request: NextRequest, pathname: string): NextResponse | undefined {
+  if (!pathname.startsWith('/api/') || pathname === '/api/health') return undefined;
+  const deprecated = DEPRECATED_PROVIDER_HEADERS.filter((name) => request.headers.has(name));
+  if (!deprecated.length) return undefined;
+  return NextResponse.json(
+    {
+      success: false,
+      errorCode: 'INVALID_REQUEST',
+      error: `Remove deprecated provider headers: ${deprecated.join(', ')}. Configure providers and slots in OpenMAIC instead. Migration: ${PROVIDER_MIGRATION_URL}`,
+    },
+    { status: 400 },
+  );
 }
 
 export async function middleware(request: NextRequest) {
@@ -44,6 +61,14 @@ export async function middleware(request: NextRequest) {
     return new NextResponse('Not found', { status: 404 });
   }
 
+  // Studyzi student accounts: sign-in required. Refreshes the session and
+  // sends a signed-out visitor to /login (an API answers 401 instead). No
+  // anonymous owner is minted and the access code is not used.
+  const supabase = supabaseAuthSettings();
+  if (supabase) {
+    return deprecatedHeaderRefusal(request, pathname) ?? supabaseMiddleware(request, supabase);
+  }
+
   // One anonymous owner per browser, established on the page response before
   // any API request can mint its own.
   const identity = anonymousOwnerForNavigation({
@@ -54,20 +79,7 @@ export async function middleware(request: NextRequest) {
 
   // Keep the existing access gate ahead of migration errors.
   const forward = () => {
-    if (pathname.startsWith('/api/') && pathname !== '/api/health') {
-      const deprecated = DEPRECATED_PROVIDER_HEADERS.filter((name) => request.headers.has(name));
-      if (deprecated.length) {
-        return NextResponse.json(
-          {
-            success: false,
-            errorCode: 'INVALID_REQUEST',
-            error: `Remove deprecated provider headers: ${deprecated.join(', ')}. Configure providers and slots in OpenMAIC instead. Migration: ${PROVIDER_MIGRATION_URL}`,
-          },
-          { status: 400 },
-        );
-      }
-    }
-    return next(request, identity);
+    return deprecatedHeaderRefusal(request, pathname) ?? next(request, identity);
   };
 
   const accessCode = process.env.ACCESS_CODE;

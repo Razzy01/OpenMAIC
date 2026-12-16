@@ -421,6 +421,19 @@ async function validateBootConfiguration(): Promise<void> {
   //
   // A registration that throws stops the process too, reported as a startup
   // failure with its stack (it is host code, not a setting).
+  //
+  // Studyzi: student accounts. With Supabase configured, sign-in is required:
+  // every owner-scoped request must carry a verified account session, and no
+  // anonymous owner is ever minted.
+  const { isSupabaseAuthEnabled } = await import('@/lib/auth/supabase-env');
+  if (isSupabaseAuthEnabled()) {
+    const { configureOwnerAuthentication } = await import('@/lib/server/identity');
+    const { supabaseOwnerAuthMethod } = await import('@/lib/server/identity/supabase');
+    configureOwnerAuthentication({
+      methods: [supabaseOwnerAuthMethod()],
+      anonymousFallback: false,
+    });
+  }
   const { validateOwnerIdentityConfiguration } = await import('@/lib/server/identity/registry');
   runConfigurationCheck(validateOwnerIdentityConfiguration);
 

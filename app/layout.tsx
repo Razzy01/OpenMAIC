@@ -16,6 +16,7 @@ import { ModelSettingsInit } from '@/components/model-settings-init';
 import { StorageHealthNotice } from '@/components/storage-health-notice';
 import { AccessCodeGuard } from '@/components/access-code-guard';
 import { WorkbenchShellExtensionsProvider } from '@/lib/workbench/shell-extensions';
+import { AccountShellExtension } from '@/components/auth/account-shell-extension';
 import { VisualiseShellExtension } from '@/components/visualise/visualise-shell-extension';
 import { loadLocaleResource } from '@/lib/i18n/load-resource';
 import { LOCALE_COOKIE, resolveRequestLocale } from '@/lib/i18n/resolve-locale';
@@ -96,11 +97,14 @@ export default async function RootLayout({
                   account summary provides them here (see
                   `lib/workbench/shell-extensions.tsx`). */}
               <WorkbenchShellExtensionsProvider>
-                {/* Studyzi: Visualise as a rail destination. */}
+                {/* Studyzi: Visualise as a rail destination, and the signed-in
+                    student in the account block. */}
                 <VisualiseShellExtension>
-                  <ExporterSdkProvider enabled={isExporterSdkEnabled()}>
-                    <AccessCodeGuard>{children}</AccessCodeGuard>
-                  </ExporterSdkProvider>
+                  <AccountShellExtension>
+                    <ExporterSdkProvider enabled={isExporterSdkEnabled()}>
+                      <AccessCodeGuard>{children}</AccessCodeGuard>
+                    </ExporterSdkProvider>
+                  </AccountShellExtension>
                 </VisualiseShellExtension>
               </WorkbenchShellExtensionsProvider>
               <Toaster position="top-center" />
