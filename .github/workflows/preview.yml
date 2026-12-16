@@ -30,7 +30,9 @@ jobs:
     timeout-minutes: 300
     services:
       postgres:
-        image: postgres:16
+        # The official image via its public mirror: Docker Hub refuses
+        # anonymous pulls from the runners at times.
+        image: public.ecr.aws/docker/library/postgres:16
         env:
           POSTGRES_DB: openmaic
           POSTGRES_USER: openmaic
