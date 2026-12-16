@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { User } from '@supabase/supabase-js';
 
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { supabaseBrowser } from '@/lib/auth/supabase-browser';
@@ -43,8 +44,8 @@ export function AccountShellExtension({ children }: { readonly children?: ReactN
     const supabase = supabaseBrowser();
     if (!supabase) return;
     let live = true;
-    void supabase.auth.getUser().then(({ data }) => {
-      const user = data.user;
+    void supabase.auth.getUser().then((result: { data: { user: User | null } }) => {
+      const user = result.data.user;
       if (!live || !user) return;
       const meta = (user.user_metadata ?? {}) as { full_name?: unknown; level?: unknown };
       setStudent({
