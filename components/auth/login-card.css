@@ -301,14 +301,33 @@
   font-weight: 600;
   color: var(--sz-muted);
 }
-.sz-auth-field input {
+/* The field box is the only box: the input inside has no border, ring,
+   shadow or autofill tint of its own, in any browser or focus state. */
+.sz-auth-field input,
+.sz-auth-field input:focus,
+.sz-auth-field input:focus-visible {
   width: 100%;
   border: 0;
-  outline: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
   background: transparent;
   font-size: 14px;
   color: var(--sz-ink);
   padding: 1px 0;
+}
+.sz-auth-field input:-webkit-autofill,
+.sz-auth-field input:-webkit-autofill:hover,
+.sz-auth-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--sz-ink);
+  /* paint over the browser's autofill tint with the field's own colour */
+  -webkit-box-shadow: 0 0 0 40px var(--sz-field) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+.sz-auth-field:focus-within input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px #fff inset;
 }
 .sz-auth-password {
   display: flex;
