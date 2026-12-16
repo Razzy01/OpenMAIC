@@ -93,6 +93,10 @@ jobs:
               thinking: { enabled: false }
             # Qwen's free voice quota is used up: no narration audio.
             tts: null
+          # As Studyzi runs for students: models and keys are the server's alone.
+          # Settings shows them read-only; students add no keys and change no model.
+          allowUserKeys: false
+          lock: all
           EOF
 
       - name: Build the app
