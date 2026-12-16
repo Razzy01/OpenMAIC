@@ -165,6 +165,16 @@ jobs:
               [ -n "$url" ] && break
               sleep 2
             done
+            if [ -n "$url" ] && [ -n "${READY:-}" ]; then
+              # The address comes before the tunnel is up, and is only
+              # published once a connection is registered: wait for that first.
+              for i in $(seq 1 45); do
+                grep -q "$READY" "$log" && break
+                sleep 2
+              done
+              grep -q "$READY" "$log" ||
+                echo "$name gave $url but never connected: $(grep -m2 -E 'ERR|error' "$log" | tr '\n' ' ')"
+            fi
             if [ -n "$url" ]; then
               # Give it out only once it opens from outside, and quickly: an
               # address can be handed out and never published, or be throttled.
@@ -202,17 +212,9 @@ jobs:
           # wait apart, before settling for a slower tunnel.
           cloudflare() {
             for attempt in 1 2 3 4; do
-              if try Cloudflare "$OUT_DIR/tunnel-cf.log" 'https://[a-z0-9-]+\.trycloudflare\.com' \
-                ./cloudflared tunnel --no-autoupdate --url http://localhost:3000; then
-                # The address comes before the tunnel is up, and is dropped if
-                # it never connects: wait for a connection to be registered.
-                for i in $(seq 1 30); do
-                  grep -q 'Registered tunnel connection' "$OUT_DIR/tunnel-cf.log" && return 0
-                  sleep 2
-                done
-                echo "Cloudflare gave $url but never connected"
-                url=""
-              fi
+              READY='Registered tunnel connection' try Cloudflare "$OUT_DIR/tunnel-cf.log" \
+                'https://[a-z0-9-]+\.trycloudflare\.com' \
+                ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 && return 0
               pkill -f 'cloudflared tunnel' || true
               [ "$attempt" -lt 4 ] && sleep 25
             done
