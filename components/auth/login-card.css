@@ -34,12 +34,14 @@
     radial-gradient(circle at 50% 50%, rgb(18 184 161 / 0.22), rgb(2 43 66 / 0) 70%);
 }
 .sz-auth-bg-ball.is-one {
+  animation: sz-auth-drift 26s ease-in-out infinite;
   width: 340px;
   height: 340px;
   right: -90px;
   top: -110px;
 }
 .sz-auth-bg-ball.is-two {
+  animation: sz-auth-drift 32s ease-in-out -11s infinite reverse;
   width: 260px;
   height: 260px;
   left: -80px;
@@ -184,14 +186,17 @@
   border-radius: 50%;
   border: 1.5px solid rgb(255 255 255 / 0.28);
   transform: rotate(-18deg);
+  animation: sz-auth-orbit 20s linear infinite;
 }
 .sz-auth-ball.is-big {
+  animation: sz-auth-float 6s ease-in-out infinite;
   width: 150px;
   height: 150px;
   left: 30%;
   bottom: 70px;
 }
 .sz-auth-ball.is-small {
+  animation: sz-auth-float 7.5s ease-in-out -2.5s infinite;
   width: 110px;
   height: 110px;
   left: -30px;
@@ -210,6 +215,38 @@
 }
 .sz-auth-card[data-panel='covering'] .sz-auth-ball {
   opacity: 0;
+}
+/* Gentle idle motion: transforms only, so it stays cheap on phones. It
+   pauses while the panel sweeps so the two movements never fight. */
+.sz-auth-card[data-panel='covering'] .sz-auth-ball,
+.sz-auth-card[data-panel='covering'] .sz-auth-ball::after {
+  animation-play-state: paused;
+}
+@keyframes sz-auth-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes sz-auth-orbit {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(342deg);
+  }
+}
+@keyframes sz-auth-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-14px, 12px);
+  }
 }
 
 /* ---- The form ---------------------------------------------------------- */
@@ -537,6 +574,8 @@
 @media (prefers-reduced-motion: reduce) {
   .sz-auth-brand,
   .sz-auth-ball,
+  .sz-auth-ball::after,
+  .sz-auth-bg-ball,
   .sz-auth-pane {
     transition: none !important;
     animation: none !important;
