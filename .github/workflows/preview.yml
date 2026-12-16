@@ -168,12 +168,20 @@ jobs:
             if [ -n "$url" ]; then
               # Give it out only once it opens from outside, and quickly: an
               # address can be handed out and never published, or be throttled.
-              # Looked up through public DNS over HTTPS: the runner's own
-              # resolver caches the "not found" from a lookup made before the
-              # new name was published, and then never sees it appear.
+              # The new name is published a few seconds after the tunnel
+              # starts, and a lookup made before that is cached as "not found"
+              # by the runner's resolver. So wait first, and ask 1.1.1.1
+              # directly each time, pinning curl to the address it gives.
+              sleep 15
+              local host=${url#https://}
               for i in $(seq 1 12); do
-                got=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 20 \
-                  --doh-url https://cloudflare-dns.com/dns-query "$url/" || true)
+                ip=$(dig +short @1.1.1.1 "$host" A 2>/dev/null | grep -E '^[0-9.]+$' | head -1)
+                if [ -n "$ip" ]; then
+                  got=$(curl -sS -o /dev/null -w '%{http_code} %{time_total}' --max-time 20 \
+                    --resolve "$host:443:$ip" "$url/" 2>&1 || true)
+                else
+                  got="no DNS answer yet"
+                fi
                 echo "$name: $url answered ${got:-nothing}"
                 case "$got" in [23]0[0-9]\ [0-9].*|[23]0[0-9]\ 1[0-4].*) return 0 ;; esac
                 sleep 10
