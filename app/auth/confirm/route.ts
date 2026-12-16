@@ -16,11 +16,21 @@ const log = createLogger('StudentAccounts');
  * session cookie, then goes on to `next`. A link that is used up or expired
  * lands on the sign-in page with a note.
  */
+/**
+ * A same-site redirect with a relative Location. Behind a proxy or tunnel the
+ * server's own `request.url` is its internal address (https://localhost:3000),
+ * so an absolute URL built from it sends the student somewhere unreachable.
+ * The browser resolves a relative Location against the address it is really on.
+ */
+function redirectTo(path: string): NextResponse {
+  return new NextResponse(null, { status: 303, headers: { Location: path } });
+}
+
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const next = safeNextPath(params.get('next'));
   const supabase = await supabaseForRequest();
-  if (!supabase) return NextResponse.redirect(new URL('/', request.url));
+  if (!supabase) return redirectTo('/');
 
   const code = params.get('code');
   const tokenHash = params.get('token_hash');
@@ -33,9 +43,7 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     log.warn('Confirmation link refused:', error.message);
-    const login = new URL('/login', request.url);
-    login.searchParams.set('error', 'link');
-    return NextResponse.redirect(login);
+    return redirectTo('/login?error=link');
   }
-  return NextResponse.redirect(new URL(next, request.url));
+  return redirectTo(next);
 }
