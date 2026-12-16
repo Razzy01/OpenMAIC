@@ -148,12 +148,20 @@ export interface SettingsSections {
    * voices of the user's own to manage.
    */
   modelServices: readonly SlotCapability[];
+  /**
+   * Course Model Config: some slot can still be chosen. When the deployment
+   * fixes every slot there is nothing for a user to do there, and the model
+   * map would only tell learners which vendor the server pays for.
+   */
+  courseModels: boolean;
 }
 
 export function settingsSections(view: ModelSettingsView): SettingsSections {
   const shape = settingsShape(view);
   const manageAccount = !!accountPlanEntry(view);
-  if (shape === 'admin') return { shape, tokenPlan: manageAccount, modelServices: [] };
+  if (shape === 'admin') {
+    return { shape, tokenPlan: manageAccount, modelServices: [], courseModels: false };
+  }
   const yourself = shape === 'yourself';
   return {
     shape,
@@ -165,6 +173,7 @@ export function settingsSections(view: ModelSettingsView): SettingsSections {
         (yourself && canAddService(view, capability)) ||
         (capability === 'tts' && narrationVoicesManageable(view)),
     ),
+    courseModels: true,
   };
 }
 
