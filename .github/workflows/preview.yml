@@ -150,6 +150,8 @@ jobs:
 
       - name: Open the tunnel
         if: ${{ !startsWith(github.ref_name, 'preview/check') }}
+        env:
+          NGROK_AUTHTOKEN: ${{ secrets.NGROK_AUTHTOKEN }}
         run: |
           # Free tunnels that need no account, best first. Cloudflare refuses
           # the shared Actions machines (HTTP 429) most of the time; Pinggy
@@ -222,7 +224,18 @@ jobs:
             done
             return 1
           }
-          cloudflare ||
+          # ngrok first when its token is set (a free account): the tunnels
+          # that need none have been refusing GitHub's machines.
+          ngrok_tunnel() {
+            [ -n "${NGROK_AUTHTOKEN:-}" ] || return 1
+            curl -fsSL -o ngrok.tgz https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz &&
+              tar -xzf ngrok.tgz || return 1
+            ./ngrok config add-authtoken "$NGROK_AUTHTOKEN" > /dev/null || return 1
+            try ngrok "$OUT_DIR/tunnel-ngrok.log" 'https://[a-z0-9.-]+\.ngrok-free\.(app|dev)' \
+              ./ngrok http 3000 --log stdout --log-format logfmt
+          }
+          ngrok_tunnel ||
+            cloudflare ||
             try Pinggy "$OUT_DIR/tunnel-pinggy.log" 'https://[a-z0-9.-]+\.pinggy\.link' \
               $SSH -p 443 -R0:localhost:3000 a.pinggy.io ||
             try localhost.run "$OUT_DIR/tunnel-lhr.log" 'https://[a-z0-9.-]+\.lhr\.life' \
