@@ -168,8 +168,12 @@ jobs:
             if [ -n "$url" ]; then
               # Give it out only once it opens from outside, and quickly: an
               # address can be handed out and never published, or be throttled.
+              # Looked up through public DNS over HTTPS: the runner's own
+              # resolver caches the "not found" from a lookup made before the
+              # new name was published, and then never sees it appear.
               for i in $(seq 1 12); do
-                got=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 20 "$url/" || true)
+                got=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 20 \
+                  --doh-url https://cloudflare-dns.com/dns-query "$url/" || true)
                 echo "$name: $url answered ${got:-nothing}"
                 case "$got" in [23]0[0-9]\ [0-9].*|[23]0[0-9]\ 1[0-4].*) return 0 ;; esac
                 sleep 10
