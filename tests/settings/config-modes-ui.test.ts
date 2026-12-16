@@ -378,8 +378,11 @@ describe('labels without user keys or with everything locked', () => {
     ).toBe('DeepSeek');
   });
 
-  it('names them on the read-only diagram', async () => {
-    await openDialog(viewFor({ ...labelled, lock: 'all' }));
+  it('names them on the read-only diagram', () => {
+    // Settings no longer lists the map when everything is fixed; the map
+    // itself still names every provider read-only.
+    const view = viewFor({ ...labelled, lock: 'all' });
+    mount(createElement(ModelMap, { view, apply: recordingApply(view).apply, t: T }));
     const line = (slot: string) =>
       document.body.querySelector(`[data-locked-slot="${slot}"]`)?.textContent;
     expect(line('document')).toContain('MinerU');
