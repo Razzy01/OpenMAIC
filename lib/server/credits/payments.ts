@@ -557,7 +557,7 @@ export async function listPaymentsToCheck(
     `SELECT * FROM credit_payments
      WHERE status = 'pending' AND provider_ref IS NOT NULL
        AND (last_checked_at IS NULL
-            OR last_checked_at < $1 - LEAST(interval '30 minutes',
+            OR last_checked_at < $1::timestamptz - LEAST(interval '30 minutes',
                                             interval '1 minute' * power(2, LEAST(checks, 5))))
      ORDER BY last_checked_at ASC NULLS FIRST
      LIMIT $2`,
