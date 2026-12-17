@@ -345,6 +345,13 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
           true,
         );
       }
+      if (deps.checkNewPage) {
+        const allowed = await deps.checkNewPage(params.stageId, {
+          pages: doc.scenes.length,
+          newPage: !existing,
+        });
+        if (!allowed.ok) return result(allowed.message, { refused: true }, true);
+      }
       if (
         params.type !== 'interactive' &&
         (params.widgetType !== undefined || params.widgetOutline !== undefined)
@@ -714,6 +721,13 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
         ? scenes.find((scene) => scene.id === params.templateSceneId)
         : scenes.find((scene) => scene.order === params.templateOrder);
       if (!template) return result('Template page not found.', {}, true);
+      if (deps.checkNewPage) {
+        const allowed = await deps.checkNewPage(params.stageId, {
+          pages: scenes.length,
+          newPage: true,
+        });
+        if (!allowed.ok) return result(allowed.message, { refused: true }, true);
+      }
       const at = Math.min(params.targetOrder, scenes.length + 1);
       const shifted = shiftCourseOrders(
         scenes,

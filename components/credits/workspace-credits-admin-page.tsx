@@ -89,6 +89,7 @@ function PricesSection({
   }));
   const [starter, setStarter] = useState(String(state.settings.starterCredits));
   const [validDays, setValidDays] = useState(String(state.settings.topupValidDays));
+  const [maxPages, setMaxPages] = useState(String(state.settings.maxPagesPerClassroom));
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
 
@@ -99,12 +100,15 @@ function PricesSection({
     ) as Record<CreditAction, number | null>;
     const starterCredits = wholeNumber(starter);
     const topupValidDays = wholeNumber(validDays);
+    const maxPagesPerClassroom = wholeNumber(maxPages);
     if (
       Object.values(parsed).some((value) => value === null || value < 0) ||
       starterCredits === null ||
       starterCredits < 0 ||
       topupValidDays === null ||
-      topupValidDays < 1
+      topupValidDays < 1 ||
+      maxPagesPerClassroom === null ||
+      maxPagesPerClassroom < 0
     ) {
       setNotice({
         tone: 'error',
@@ -117,7 +121,7 @@ function PricesSection({
     try {
       const next = await adminCredits.save({
         prices: parsed as Record<CreditAction, number>,
-        settings: { starterCredits, topupValidDays },
+        settings: { starterCredits, topupValidDays, maxPagesPerClassroom },
       });
       onSaved(next);
       announceCreditsChanged();
@@ -166,10 +170,20 @@ function PricesSection({
               className={INPUT}
             />
           </Label>
+          <Label text="Most pages in one classroom (0: no limit)">
+            <input
+              inputMode="numeric"
+              value={maxPages}
+              onChange={(event) => setMaxPages(event.target.value)}
+              className={INPUT}
+              data-testid="admin-max-pages"
+            />
+          </Label>
         </div>
         <p className="text-[12px] text-[color:var(--ws-ink-mute)]">
-          0 means free. Starter credits are given once, the first time a new student opens the app;
-          changing the amount does not affect students who already have an account.
+          0 means free. A classroom made in the chat is charged once it has its first page, and
+          refunded if it gets none. Starter credits are given once, the first time a new student
+          opens the app; changing the amount does not affect students who already have an account.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" disabled={busy} className="ws-page-btn ws-page-btn-primary">

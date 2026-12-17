@@ -5,6 +5,7 @@
  * claims, lease generations, event ordering, cancellation, and conversation
  * recovery. A client connection is never part of the execution lifetime.
  */
+import { pageChecker, stageCharger } from '@/lib/server/credits/agent-stage';
 import { ModelAuthorizationError } from '@/lib/server/model-config/model-authorization';
 import {
   assertRuntimeSchemaCompatibility,
@@ -2006,6 +2007,7 @@ async function executeSession(
             ownerId: meta.ownerId,
             abortSignal: abort.signal,
             getActiveSkill: () => activeSkill,
+            checkNewPage: pageChecker(meta.ownerId),
           });
           const curriculumTools = buildCurriculumTools({
             store: ownerScopedStore,
@@ -2016,6 +2018,7 @@ async function executeSession(
             onLibraryChanged: (change) => emit(LIFECYCLE.libraryChanged, change),
             onCheckpoint: (info) => emit(LIFECYCLE.checkpoint, info),
             courseGenerations,
+            chargeNewStage: stageCharger(meta.ownerId),
           });
           // Scene preview is registered beside the course toolset with its own
           // owner probe (reference semantics) — it is not wrapped by the generic

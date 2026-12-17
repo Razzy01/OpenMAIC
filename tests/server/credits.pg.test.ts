@@ -29,6 +29,7 @@ import {
   topupExpiry,
   type CreditSettings,
 } from '@/lib/server/credits/ledger';
+import { checkNewPageIn, holdNewStageIn } from '@/lib/server/credits/agent-stage';
 import { settleOpenHolds } from '@/lib/server/credits/settle';
 import type { CreditDatabase } from '@/lib/server/credits/store';
 
@@ -36,7 +37,11 @@ const contractUrl = process.env.PG_CONTRACT_URL;
 const TEST_SCHEMA = 'studyzi_credits_test';
 const OWNER = 'supabase:11111111-1111-4111-8111-111111111111';
 const OTHER = 'supabase:22222222-2222-4222-8222-222222222222';
-const SETTINGS: CreditSettings = { starterCredits: 15, topupValidDays: 365 };
+const SETTINGS: CreditSettings = {
+  starterCredits: 15,
+  topupValidDays: 365,
+  maxPagesPerClassroom: 0,
+};
 
 describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
   let admin: Pool;
@@ -57,6 +62,12 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
     await pool.query(
       `CREATE TABLE generation_runs (id TEXT PRIMARY KEY, state TEXT NOT NULL,
          scenes_completed INTEGER NOT NULL DEFAULT 0)`,
+    );
+    // Stand-ins for the document store's classroom and page tables.
+    await pool.query(`CREATE TABLE document_stages (id TEXT PRIMARY KEY)`);
+    await pool.query(
+      `CREATE TABLE document_scenes (stage_id TEXT NOT NULL REFERENCES document_stages(id)
+         ON DELETE CASCADE, id TEXT NOT NULL, PRIMARY KEY (stage_id, id))`,
     );
     db = {
       pool,
@@ -80,7 +91,8 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
   beforeEach(async () => {
     await pool.query(
       `TRUNCATE credit_accounts, credit_grants, credit_holds, credit_ledger, credit_prices,
-                credit_settings, credit_codes, credit_code_redemptions, generation_runs`,
+                credit_settings, credit_codes, credit_code_redemptions, generation_runs,
+                document_scenes, document_stages`,
     );
   });
 
@@ -430,6 +442,91 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
         [OWNER],
       );
       expect(Number(rows[0].low)).toBeGreaterThanOrEqual(0);
+    });
+  });
+
+  describe('classrooms the chat assistant builds', () => {
+    const STAGE = 'stage-abc';
+    const holdStage = (ownerId: string, stageId = STAGE) =>
+      db.transaction((tx) => holdNewStageIn(tx, ownerId, stageId));
+    const checkPage = (pages: number, newPage = true, settings = SETTINGS, stageId = STAGE) =>
+      db.transaction((tx) => checkNewPageIn(tx, OWNER, stageId, { pages, newPage }, settings));
+    const age = (minutes: number) =>
+      pool.query(`UPDATE credit_holds SET created_at = now() - make_interval(mins => $1)`, [
+        minutes,
+      ]);
+    const status = async (holdId: string) =>
+      (await pool.query('SELECT status FROM credit_holds WHERE id = $1', [holdId])).rows[0]
+        ?.status as string | undefined;
+
+    beforeEach(async () => {
+      await db.transaction((tx) => openAccountIn(tx, OWNER, SETTINGS));
+      await setPrice(pool, 'classroom', 10, 'test');
+    });
+
+    it('holds the classroom price once per classroom, and refuses without enough', async () => {
+      expect(await holdStage(OWNER)).toMatchObject({ ok: true, holdId: `stage:${STAGE}` });
+      expect(await holdStage(OWNER)).toMatchObject({ ok: true });
+      expect((await readBalance(pool, OWNER)).total).toBe(5);
+      expect(await holdStage(OWNER, 'stage-two')).toEqual({
+        ok: false,
+        reason: 'no-credits',
+        needed: 10,
+        balance: 5,
+      });
+    });
+
+    it('charges once the classroom has a page', async () => {
+      await holdStage(OWNER);
+      await pool.query(`INSERT INTO document_stages (id) VALUES ($1)`, [STAGE]);
+      await settleOpenHolds(db);
+      expect(await status(`stage:${STAGE}`)).toBe('held');
+      await pool.query(`INSERT INTO document_scenes (stage_id, id) VALUES ($1, 'p1')`, [STAGE]);
+      await settleOpenHolds(db);
+      expect(await status(`stage:${STAGE}`)).toBe('captured');
+      expect((await readBalance(pool, OWNER)).total).toBe(5);
+    });
+
+    it('refunds an empty classroom after a while, and a missing one sooner', async () => {
+      await grant(OWNER, 20);
+      await holdStage(OWNER);
+      await holdStage(OWNER, 'stage-gone');
+      await pool.query(`INSERT INTO document_stages (id) VALUES ($1)`, [STAGE]);
+      await age(10);
+      await settleOpenHolds(db);
+      expect(await status(`stage:${STAGE}`)).toBe('held');
+      expect(await status('stage:stage-gone')).toBe('released');
+      await age(31);
+      await settleOpenHolds(db);
+      expect(await status(`stage:${STAGE}`)).toBe('released');
+      expect((await readBalance(pool, OWNER)).total).toBe(35);
+    });
+
+    it("charges a refunded classroom's first page again, and nothing else", async () => {
+      // A classroom never held here (older, or made by a generation run) is not charged.
+      expect(await checkPage(0)).toEqual({ ok: true });
+      await holdStage(OWNER);
+      // Held: its pages are already paid for.
+      expect(await checkPage(0)).toEqual({ ok: true });
+      await db.transaction((tx) => settleHoldIn(tx, `stage:${STAGE}`, 'released'));
+      expect(await checkPage(0)).toEqual({ ok: true });
+      expect(await status(`stage:${STAGE}:2`)).toBe('held');
+      expect((await readBalance(pool, OWNER)).total).toBe(5);
+      // Replacing a page, or a classroom that already has pages, takes nothing more.
+      expect(await checkPage(0, false)).toEqual({ ok: true });
+      expect(await checkPage(3)).toEqual({ ok: true });
+      expect((await readBalance(pool, OWNER)).total).toBe(5);
+    });
+
+    it('keeps to the page limit for new pages only', async () => {
+      const limited = { ...SETTINGS, maxPagesPerClassroom: 3 };
+      expect(await checkPage(2, true, limited)).toEqual({ ok: true });
+      expect(await checkPage(3, true, limited)).toEqual({
+        ok: false,
+        reason: 'page-limit',
+        limit: 3,
+      });
+      expect(await checkPage(3, false, limited)).toEqual({ ok: true });
     });
   });
 });

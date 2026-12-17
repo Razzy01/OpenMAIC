@@ -6,6 +6,7 @@ import { Coins, ShieldCheck } from 'lucide-react';
 import { supabaseAuthSettings } from '@/lib/auth/supabase-env';
 import { CREDITS_CHANGED_EVENT, fetchCredits, type CreditsState } from '@/lib/credits/client';
 import { useI18n } from '@/lib/hooks/use-i18n';
+import { useWorkbenchStore } from '@/lib/workbench/session-store';
 import {
   WorkbenchShellExtensionsProvider,
   type WorkbenchShellExtensions,
@@ -52,6 +53,13 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [accounts, refresh]);
+
+  // A classroom the chat assistant made takes its price when it is created:
+  // the run's library counter moving is the cue to read the balance again.
+  const libraryRevision = useWorkbenchStore((store) => store.libraryRevision);
+  useEffect(() => {
+    if (libraryRevision > 0) refresh();
+  }, [libraryRevision, refresh]);
 
   const enabled = state?.enabled === true;
   const admin = state?.enabled === true && state.admin;

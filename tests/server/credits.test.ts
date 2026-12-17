@@ -5,7 +5,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { CODE_PATTERN, normalizeCode, topupExpiry } from '@/lib/server/credits/ledger';
-import { ORPHAN_RUN_HOLD_MS, outcomeForRun } from '@/lib/server/credits/settle';
+import {
+  EMPTY_STAGE_HOLD_MS,
+  MISSING_STAGE_HOLD_MS,
+  ORPHAN_RUN_HOLD_MS,
+  outcomeForAgentStage,
+  outcomeForRun,
+} from '@/lib/server/credits/settle';
 import { isCreditsEnabled } from '@/lib/server/credits/store';
 
 describe('isCreditsEnabled', () => {
@@ -76,5 +82,21 @@ describe('topupExpiry', () => {
   it('is the given number of days later', () => {
     const now = new Date('2026-12-17T00:00:00Z');
     expect(topupExpiry(365, now).toISOString()).toBe('2027-12-17T00:00:00.000Z');
+  });
+});
+
+describe('outcomeForAgentStage', () => {
+  it('charges a classroom with a page, whatever its age', () => {
+    expect(outcomeForAgentStage({ scenes: 1 }, 0)).toBe('captured');
+  });
+
+  it('waits for the first page, then refunds', () => {
+    expect(outcomeForAgentStage({ scenes: 0 }, EMPTY_STAGE_HOLD_MS - 1)).toBeUndefined();
+    expect(outcomeForAgentStage({ scenes: 0 }, EMPTY_STAGE_HOLD_MS + 1)).toBe('released');
+  });
+
+  it('refunds a classroom that was never saved or was deleted', () => {
+    expect(outcomeForAgentStage(undefined, MISSING_STAGE_HOLD_MS - 1)).toBeUndefined();
+    expect(outcomeForAgentStage(undefined, MISSING_STAGE_HOLD_MS + 1)).toBe('released');
   });
 });

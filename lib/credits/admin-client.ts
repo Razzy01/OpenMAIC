@@ -7,6 +7,7 @@ import type { CreditAction, CreditBalance, CreditHistoryEntry } from './client';
 export interface AdminCreditSettings {
   starterCredits: number;
   topupValidDays: number;
+  maxPagesPerClassroom: number;
 }
 
 export interface AdminBonusCode {

@@ -27,6 +27,7 @@
  *    per-type editors) and is layered into every runner prompt by
  *    `buildRunnerCoursePrompt` (runner-contract.ts).
  */
+import type { CheckNewPage } from '@/lib/server/credits/agent-stage';
 import type { AgentTool } from '@earendil-works/pi-agent-core';
 import type { DocumentFolderStore, DocumentStore, MaicDocument } from '@openmaic/storage';
 import type { Stage } from '@openmaic/dsl';
@@ -108,6 +109,11 @@ export interface CourseToolDeps {
   getActiveSkill?: () => LoadedSkill | null;
   /** Resolved capability map for the runner session. */
   capabilities?: ResolvedCapabilityMap;
+  /**
+   * Studyzi credits: may a page be added to this classroom (the page limit,
+   * and the price of a refunded classroom's first page)? Absent: always.
+   */
+  checkNewPage?: CheckNewPage;
   /** Present when the healthy render service advertises interactive checks. */
   checkInteractiveRuntime?: InteractiveRuntimeClient;
 }

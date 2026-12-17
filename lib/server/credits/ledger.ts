@@ -22,7 +22,11 @@ export const CREDIT_ACTIONS = ['classroom', 'visualise-video', 'visualise-lesson
 export type CreditAction = (typeof CREDIT_ACTIONS)[number];
 
 /** The work a hold pays for, so a reconciler can find out how it ended. */
-export type CreditSubjectKind = 'generation-run' | 'visualise-video' | 'visualise-lesson';
+export type CreditSubjectKind =
+  | 'generation-run'
+  | 'visualise-video'
+  | 'visualise-lesson'
+  | 'agent-stage';
 
 export type CreditPocket = 'plan' | 'topup';
 export type CreditSource = 'starter' | 'bonus' | 'purchase' | 'plan' | 'admin';
@@ -33,6 +37,8 @@ export const CREDIT_SETTING_DEFAULTS = {
   starterCredits: 0,
   /** How long top-up credits (bought, gifted, adjusted) stay spendable. */
   topupValidDays: 365,
+  /** Most pages the assistant may make in one classroom; 0: no limit. */
+  maxPagesPerClassroom: 0,
 } as const;
 export type CreditSettingKey = keyof typeof CREDIT_SETTING_DEFAULTS;
 export type CreditSettings = { [K in CreditSettingKey]: number };
