@@ -21,7 +21,7 @@ import type { Queryable } from '@openmaic/storage/document/pg';
 
 import { createLogger } from '@/lib/logger';
 
-import { holdCreditsIn, openAccountIn, readSettings, type CreditSettings } from './ledger';
+import { holdCreditsIn, openAccountIn, priceOf, readSettings, type CreditSettings } from './ledger';
 import { settleHoldSoon } from './settle';
 import { creditDatabase, isCreditsEnabled } from './store';
 
@@ -36,7 +36,7 @@ export function stageHoldId(stageId: string, attempt = 1): string {
 export type StageCreditAnswer =
   | { ok: true }
   | { ok: false; reason: 'no-credits'; needed: number; balance: number }
-  | { ok: false; reason: 'page-limit'; limit: number };
+  | { ok: false; reason: 'page-limit'; limit: number; classroomPrice: number };
 
 /** Hold the classroom price for a classroom about to be made. Idempotent per stage. */
 export async function holdNewStageIn(
@@ -69,7 +69,14 @@ export async function checkNewPageIn(
 ): Promise<StageCreditAnswer> {
   if (!page.newPage) return { ok: true };
   const limit = settings.maxPagesPerClassroom;
-  if (limit > 0 && page.pages >= limit) return { ok: false, reason: 'page-limit', limit };
+  if (limit > 0 && page.pages >= limit) {
+    return {
+      ok: false,
+      reason: 'page-limit',
+      limit,
+      classroomPrice: await priceOf(tx, 'classroom'),
+    };
+  }
   if (page.pages > 0) return { ok: true };
 
   // The first page of a classroom: is its price held or paid?
@@ -94,7 +101,13 @@ export async function checkNewPageIn(
 /** What the assistant is told when a classroom or page is refused. */
 export function stageRefusalMessage(answer: Exclude<StageCreditAnswer, { ok: true }>): string {
   if (answer.reason === 'page-limit') {
-    return `This classroom already has the most pages allowed (${answer.limit}). Tell the student, and offer to make a new classroom for the rest. Do not try again.`;
+    // A new classroom costs the student credits, so the assistant must not
+    // make one on its own to fit the rest in.
+    const cost =
+      answer.classroomPrice > 0
+        ? `A new classroom costs ${answer.classroomPrice} credits`
+        : 'A new classroom can hold the rest';
+    return `This classroom already has the most pages allowed (${answer.limit}); the page was not made. Stop building now. Do NOT create another classroom yourself. Tell the student the classroom is full. ${cost}: make one only if the student asks you to in a new message.`;
   }
   return `The student does not have enough Studyzi credits: a classroom costs ${answer.needed} credits and they have ${answer.balance}. Nothing was made. Tell them, and that they can get more on the Credits page in the sidebar. Do not try again.`;
 }

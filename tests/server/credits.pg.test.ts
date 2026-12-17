@@ -525,6 +525,7 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
         ok: false,
         reason: 'page-limit',
         limit: 3,
+        classroomPrice: 10,
       });
       expect(await checkPage(3, false, limited)).toEqual({ ok: true });
     });
