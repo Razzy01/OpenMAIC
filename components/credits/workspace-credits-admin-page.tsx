@@ -338,7 +338,7 @@ function CodesSection({
                 {item.expiresAt ? `until ${day(item.expiresAt)}` : 'no end date'}
               </span>
               {item.note && (
-                <span className="min-w-0 flex-1 truncate text-[color:var(--ws-ink-mute)]">
+                <span className="order-last basis-full truncate text-[12px] text-[color:var(--ws-ink-mute)]">
                   {item.note}
                 </span>
               )}
@@ -407,6 +407,8 @@ function StudentDetail({ ownerId, onChanged }: { ownerId: string; onChanged: () 
       setAmount('');
       setReason('');
       onChanged();
+      // The admin may have changed their own balance: refresh the account block.
+      announceCreditsChanged();
     } catch (error) {
       setNotice({ tone: 'error', text: (error as Error).message });
     } finally {
@@ -521,7 +523,7 @@ function StudentsSection() {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="ws-section-title">Students</h2>
-      <label className="ws-page-search w-full">
+      <label className="ws-page-search" style={{ width: '100%' }}>
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <input
           value={query}
