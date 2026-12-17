@@ -114,6 +114,7 @@ export async function register(): Promise<void> {
     | import('@/lib/server/materials/extractor-wake').OwnerMaterialExtractorHandle
     | undefined;
   let schemaMonitor: ReturnType<typeof startRuntimeSchemaMonitor> | undefined;
+  let creditReconciler: import('@/lib/server/credits/schedule').CreditReconcilerHandle | undefined;
   let shutdownPromise: Promise<void> | undefined;
   // Holds Next's exit on SIGTERM/SIGINT until the shutdown below has settled.
   let exitHold: ExitHold | undefined;
@@ -179,6 +180,7 @@ export async function register(): Promise<void> {
       }
       await checkpointSchedule?.stop();
       await teachingWatchdog?.stop();
+      creditReconciler?.stop();
       const connectionString = process.env.DATABASE_URL?.trim();
       if (connectionString) {
         try {
@@ -248,6 +250,17 @@ export async function register(): Promise<void> {
     generationRunner = startGenerationRunner();
   } catch (error) {
     console.error('[instrumentation] Generation runner startup failed', error);
+  }
+  try {
+    // Studyzi credits: settles the credits held for classrooms and videos
+    // once their work has ended (lib/server/credits/settle.ts).
+    const { isCreditsEnabled } = await import('@/lib/server/credits/store');
+    if (isCreditsEnabled()) {
+      const { startCreditReconciler } = await import('@/lib/server/credits/schedule');
+      creditReconciler = startCreditReconciler();
+    }
+  } catch (error) {
+    console.error('[instrumentation] Credit reconciler startup failed', error);
   }
   try {
     // The durable video export queue (RENDER_DURABLE_QUEUE=true): this
@@ -433,6 +446,13 @@ async function validateBootConfiguration(): Promise<void> {
       methods: [supabaseOwnerAuthMethod()],
       anonymousFallback: false,
     });
+    // Studyzi credits: a classroom holds its price when its run starts.
+    const { isCreditsEnabled } = await import('@/lib/server/credits/store');
+    if (isCreditsEnabled()) {
+      const { configureGenerationRunHooks } = await import('@/lib/server/generation-run-hooks');
+      const { creditGenerationRunHooks } = await import('@/lib/server/credits/generation-hooks');
+      configureGenerationRunHooks(creditGenerationRunHooks);
+    }
   }
   const { validateOwnerIdentityConfiguration } = await import('@/lib/server/identity/registry');
   runConfigurationCheck(validateOwnerIdentityConfiguration);

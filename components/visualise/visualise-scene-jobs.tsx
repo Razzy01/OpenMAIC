@@ -60,6 +60,8 @@ export function useStartVisualiseScene() {
         toast(t('visualise.sceneStarted'), { description: t('visualise.sceneStartedHint') });
       } else if (result === 'busy') {
         toast(t('visualise.sceneBusy'));
+      } else if (result === 'no-credits') {
+        toast.error(t('credits.notEnough'));
       } else {
         toast.error(t('visualise.sceneFailed', { topic: concept || scene.title }));
       }

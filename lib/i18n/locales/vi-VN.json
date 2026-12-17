@@ -4005,5 +4005,51 @@
     "samePassword": "Hãy chọn mật khẩu bạn chưa từng dùng.",
     "linkExpired": "Liên kết đã hết hạn hoặc đã được dùng. Vui lòng thử lại.",
     "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+  },
+  "credits": {
+    "navLabel": "Tín dụng",
+    "unit": "tín dụng",
+    "summary": "{{count}} tín dụng",
+    "summary_one": "{{count}} tín dụng",
+    "summary_other": "{{count}} tín dụng",
+    "balanceTitle": "Số dư của bạn",
+    "planPart": "{{count}} từ gói",
+    "topupPart": "{{count}} bổ sung",
+    "nextExpiry": "Tín dụng bổ sung hết hạn từ {{date}}",
+    "held": "{{count}} đang dùng cho việc đang làm",
+    "pricesTitle": "Chi phí",
+    "free": "Miễn phí",
+    "refundNote": "Nếu tạo không thành công, tín dụng sẽ tự động được hoàn lại.",
+    "notEnough": "Bạn không đủ tín dụng. Mở Tín dụng để nạp thêm hoặc nhập mã.",
+    "historyTitle": "Hoạt động gần đây",
+    "historyEmpty": "Chưa có gì.",
+    "action": {
+      "classroom": "Tạo lớp học",
+      "video": "Tạo video Visualise",
+      "lesson": "Bài giảng bảng trắng Visualise",
+      "other": "Khác"
+    },
+    "redeem": {
+      "title": "Bạn có mã?",
+      "placeholder": "Nhập mã",
+      "button": "Đổi mã",
+      "hint": "Mã được chia sẻ trong cộng đồng WhatsApp của Studyzi và các chương trình khuyến mãi.",
+      "added": "Đã thêm {{count}} tín dụng.",
+      "unknown": "Mã không hợp lệ.",
+      "expired": "Mã đã hết hạn.",
+      "usedUp": "Mã đã hết lượt dùng.",
+      "already": "Bạn đã dùng mã này rồi.",
+      "tooMany": "Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
+      "failed": "Không đổi được mã. Hãy thử lại."
+    },
+    "history": {
+      "used": "Đã dùng: {{action}}",
+      "refunded": "Hoàn lại: {{action}}",
+      "welcome": "Tín dụng chào mừng",
+      "bonus": "Mã {{code}}",
+      "added": "Đã thêm tín dụng",
+      "purchase": "Đã mua tín dụng",
+      "plan": "Tín dụng gói tháng"
+    }
   }
 }

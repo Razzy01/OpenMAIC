@@ -4,6 +4,7 @@
  * owner-scoped by the request's identity; a failure throws a
  * {@link RunApiError} carrying the route's error code.
  */
+import { announceCreditsChanged, INSUFFICIENT_CREDITS } from '@/lib/credits/client';
 import { resolveWorkbenchMaterialMime } from '@/lib/workbench/material-upload-policy';
 
 import { announceRunsChanged } from './runs-changed';
@@ -33,6 +34,7 @@ export function runApiErrorText(
   t: (key: string, values?: Record<string, string | number>) => string,
 ): string {
   if (error.errorCode === 'ACTIVE_RUN_LIMIT') return t('generation.activeRunLimit');
+  if (error.errorCode === INSUFFICIENT_CREDITS) return t('credits.notEnough');
   return error.serverMessage ?? t(error.fallbackKey, error.fallbackValues);
 }
 
@@ -75,13 +77,18 @@ async function postJson<T>(url: string, body: unknown, fallbackKey: string): Pro
 export type StartRunInput = GenerationRunInput;
 
 export async function startGenerationRun(input: StartRunInput): Promise<RunSnapshot> {
-  const body = await postJson<{ run: RunSnapshot }>(
-    '/api/generation-runs',
-    input,
-    'upload.generateFailed',
-  );
-  announceRunsChanged();
-  return body.run;
+  try {
+    const body = await postJson<{ run: RunSnapshot }>(
+      '/api/generation-runs',
+      input,
+      'upload.generateFailed',
+    );
+    announceRunsChanged();
+    return body.run;
+  } finally {
+    // A start holds a classroom's credits; a refusal may mean the balance moved.
+    announceCreditsChanged();
+  }
 }
 
 /** The run's snapshot, or null when the owner has no such run. */

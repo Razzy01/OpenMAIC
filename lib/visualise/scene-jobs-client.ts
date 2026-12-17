@@ -10,6 +10,7 @@
  */
 import { create } from 'zustand';
 
+import { announceCreditsChanged, isCreditsRefusal } from '@/lib/credits/client';
 import { resolveSceneOutline } from '@/lib/agent/client/resolve-scene-outline';
 import type { Scene, Stage } from '@/lib/types/stage';
 import type { SceneOutline } from '@/lib/types/generation';
@@ -17,7 +18,7 @@ import type { SceneJob, SceneJobSummary } from '@/lib/visualise/video/scene-jobs
 
 export type { SceneJobSummary };
 
-export type StartResult = 'started' | 'busy' | 'unavailable' | 'failed';
+export type StartResult = 'started' | 'busy' | 'unavailable' | 'failed' | 'no-credits';
 
 interface SceneJobsState {
   /** Whether videos can be made here; null until the server has said. */
@@ -105,6 +106,7 @@ export const useVisualiseSceneJobs = create<SceneJobsState>((set, get) => ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(sceneJobRequest(input)),
       });
+      if (isCreditsRefusal(res)) return 'no-credits';
       if (res.status === 429) return 'busy';
       if (res.status === 409) {
         set({ enabled: false });
@@ -113,6 +115,7 @@ export const useVisualiseSceneJobs = create<SceneJobsState>((set, get) => ({
       const data = await json<{ job?: SceneJobSummary }>(res);
       if (!res.ok || !data?.job) return 'failed';
       const job = data.job;
+      announceCreditsChanged();
       set((state) => ({
         stageId: input.stage.id,
         jobs: [

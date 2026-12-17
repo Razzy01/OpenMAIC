@@ -4005,5 +4005,51 @@
     "samePassword": "Choose a password you have not used before.",
     "linkExpired": "That link has expired or was already used. Please try again.",
     "failed": "Something went wrong. Please try again."
+  },
+  "credits": {
+    "navLabel": "Credits",
+    "unit": "credits",
+    "summary": "{{count}} credits",
+    "summary_one": "{{count}} credit",
+    "summary_other": "{{count}} credits",
+    "balanceTitle": "Your balance",
+    "planPart": "{{count}} from your plan",
+    "topupPart": "{{count}} extra",
+    "nextExpiry": "Extra credits expire from {{date}}",
+    "held": "{{count}} in use for work in progress",
+    "pricesTitle": "What things cost",
+    "free": "Free",
+    "refundNote": "If something fails to be made, its credits come back automatically.",
+    "notEnough": "You don't have enough credits for this. Open Credits to top up or redeem a code.",
+    "historyTitle": "Recent activity",
+    "historyEmpty": "Nothing yet.",
+    "action": {
+      "classroom": "Make a classroom",
+      "video": "Make a Visualise video",
+      "lesson": "Visualise whiteboard lesson",
+      "other": "Other"
+    },
+    "redeem": {
+      "title": "Have a code?",
+      "placeholder": "Enter code",
+      "button": "Redeem",
+      "hint": "Codes are shared in the Studyzi WhatsApp community and in promotions.",
+      "added": "{{count}} credits added.",
+      "unknown": "That code is not valid.",
+      "expired": "That code has expired.",
+      "usedUp": "That code has been used up.",
+      "already": "You've already used that code.",
+      "tooMany": "Too many tries. Wait a few minutes and try again.",
+      "failed": "Couldn't redeem the code. Try again."
+    },
+    "history": {
+      "used": "Used: {{action}}",
+      "refunded": "Refunded: {{action}}",
+      "welcome": "Welcome credits",
+      "bonus": "Bonus code {{code}}",
+      "added": "Credits added",
+      "purchase": "Credits bought",
+      "plan": "Monthly plan credits"
+    }
   }
 }

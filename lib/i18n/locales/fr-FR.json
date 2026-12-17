@@ -4005,5 +4005,51 @@
     "samePassword": "Choisissez un mot de passe que vous n'avez jamais utilisé.",
     "linkExpired": "Ce lien a expiré ou a déjà été utilisé. Veuillez réessayer.",
     "failed": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "credits": {
+    "navLabel": "Crédits",
+    "unit": "crédits",
+    "summary": "{{count}} crédits",
+    "summary_one": "{{count}} crédit",
+    "summary_other": "{{count}} crédits",
+    "balanceTitle": "Ton solde",
+    "planPart": "{{count}} de ton forfait",
+    "topupPart": "{{count}} en plus",
+    "nextExpiry": "Les crédits en plus expirent à partir du {{date}}",
+    "held": "{{count}} réservés pour un travail en cours",
+    "pricesTitle": "Ce que ça coûte",
+    "free": "Gratuit",
+    "refundNote": "Si une création échoue, ses crédits sont rendus automatiquement.",
+    "notEnough": "Tu n'as pas assez de crédits pour cela. Ouvre Crédits pour recharger ou utiliser un code.",
+    "historyTitle": "Activité récente",
+    "historyEmpty": "Rien pour l'instant.",
+    "action": {
+      "classroom": "Créer une classe",
+      "video": "Créer une vidéo Visualise",
+      "lesson": "Cours au tableau Visualise",
+      "other": "Autre"
+    },
+    "redeem": {
+      "title": "Tu as un code ?",
+      "placeholder": "Saisis le code",
+      "button": "Utiliser",
+      "hint": "Les codes sont partagés dans la communauté WhatsApp de Studyzi et lors des promotions.",
+      "added": "{{count}} crédits ajoutés.",
+      "unknown": "Ce code n'est pas valide.",
+      "expired": "Ce code a expiré.",
+      "usedUp": "Ce code a été épuisé.",
+      "already": "Tu as déjà utilisé ce code.",
+      "tooMany": "Trop d'essais. Attends quelques minutes et réessaie.",
+      "failed": "Impossible d'utiliser le code. Réessaie."
+    },
+    "history": {
+      "used": "Utilisé : {{action}}",
+      "refunded": "Remboursé : {{action}}",
+      "welcome": "Crédits de bienvenue",
+      "bonus": "Code {{code}}",
+      "added": "Crédits ajoutés",
+      "purchase": "Crédits achetés",
+      "plan": "Crédits du forfait mensuel"
+    }
   }
 }

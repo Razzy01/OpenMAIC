@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { announceCreditsChanged, isCreditsRefusal } from '@/lib/credits/client';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { saveVisualisation, type SavedVisualisation } from '@/lib/visualise/library';
 import type { Lesson } from '@/lib/visualise/lesson';
@@ -59,8 +60,15 @@ export function useVisualiseGenerator(
           body: JSON.stringify({ topic: wanted, context, language: locale }),
           signal: controller.signal,
         });
+        if (isCreditsRefusal(res)) {
+          if (controller.signal.aborted) return;
+          setErrorText(t('credits.notEnough'));
+          setPhase('error');
+          return;
+        }
         const data = (await res.json().catch(() => null)) as ApiReply | null;
         if (!res.ok || !data?.lesson) throw new Error(`HTTP ${res.status}`);
+        announceCreditsChanged();
         const made = {
           topic: wanted,
           title: data.lesson.title || wanted,

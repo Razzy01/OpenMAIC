@@ -4005,5 +4005,51 @@
     "samePassword": "Elige una contraseña que no hayas usado antes.",
     "linkExpired": "El enlace expiró o ya se usó. Inténtalo de nuevo.",
     "failed": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "credits": {
+    "navLabel": "Créditos",
+    "unit": "créditos",
+    "summary": "{{count}} créditos",
+    "summary_one": "{{count}} crédito",
+    "summary_other": "{{count}} créditos",
+    "balanceTitle": "Tu saldo",
+    "planPart": "{{count}} de tu plan",
+    "topupPart": "{{count}} extra",
+    "nextExpiry": "Los créditos extra vencen a partir del {{date}}",
+    "held": "{{count}} en uso para trabajos en curso",
+    "pricesTitle": "Lo que cuesta cada cosa",
+    "free": "Gratis",
+    "refundNote": "Si algo no se puede crear, sus créditos se devuelven automáticamente.",
+    "notEnough": "No tienes suficientes créditos para esto. Abre Créditos para recargar o canjear un código.",
+    "historyTitle": "Actividad reciente",
+    "historyEmpty": "Aún no hay nada.",
+    "action": {
+      "classroom": "Crear una clase",
+      "video": "Crear un video de Visualise",
+      "lesson": "Clase en pizarra de Visualise",
+      "other": "Otro"
+    },
+    "redeem": {
+      "title": "¿Tienes un código?",
+      "placeholder": "Escribe el código",
+      "button": "Canjear",
+      "hint": "Los códigos se comparten en la comunidad de WhatsApp de Studyzi y en promociones.",
+      "added": "Se agregaron {{count}} créditos.",
+      "unknown": "Ese código no es válido.",
+      "expired": "Ese código ya venció.",
+      "usedUp": "Ese código ya se agotó.",
+      "already": "Ya usaste ese código.",
+      "tooMany": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+      "failed": "No se pudo canjear el código. Inténtalo de nuevo."
+    },
+    "history": {
+      "used": "Usado: {{action}}",
+      "refunded": "Reembolsado: {{action}}",
+      "welcome": "Créditos de bienvenida",
+      "bonus": "Código {{code}}",
+      "added": "Créditos agregados",
+      "purchase": "Créditos comprados",
+      "plan": "Créditos del plan mensual"
+    }
   }
 }

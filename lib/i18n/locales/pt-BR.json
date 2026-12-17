@@ -4005,5 +4005,51 @@
     "samePassword": "Escolha uma senha que você ainda não usou.",
     "linkExpired": "O link expirou ou já foi usado. Tente novamente.",
     "failed": "Algo deu errado. Tente novamente."
+  },
+  "credits": {
+    "navLabel": "Créditos",
+    "unit": "créditos",
+    "summary": "{{count}} créditos",
+    "summary_one": "{{count}} crédito",
+    "summary_other": "{{count}} créditos",
+    "balanceTitle": "Seu saldo",
+    "planPart": "{{count}} do seu plano",
+    "topupPart": "{{count}} extras",
+    "nextExpiry": "Os créditos extras vencem a partir de {{date}}",
+    "held": "{{count}} em uso em trabalhos em andamento",
+    "pricesTitle": "Quanto custa cada coisa",
+    "free": "Grátis",
+    "refundNote": "Se algo não puder ser criado, os créditos voltam automaticamente.",
+    "notEnough": "Você não tem créditos suficientes para isso. Abra Créditos para recarregar ou usar um código.",
+    "historyTitle": "Atividade recente",
+    "historyEmpty": "Nada ainda.",
+    "action": {
+      "classroom": "Criar uma aula",
+      "video": "Criar um vídeo do Visualise",
+      "lesson": "Aula no quadro do Visualise",
+      "other": "Outro"
+    },
+    "redeem": {
+      "title": "Tem um código?",
+      "placeholder": "Digite o código",
+      "button": "Resgatar",
+      "hint": "Os códigos são compartilhados na comunidade do Studyzi no WhatsApp e em promoções.",
+      "added": "{{count}} créditos adicionados.",
+      "unknown": "Esse código não é válido.",
+      "expired": "Esse código expirou.",
+      "usedUp": "Esse código esgotou.",
+      "already": "Você já usou esse código.",
+      "tooMany": "Muitas tentativas. Aguarde alguns minutos e tente de novo.",
+      "failed": "Não foi possível resgatar o código. Tente de novo."
+    },
+    "history": {
+      "used": "Usado: {{action}}",
+      "refunded": "Reembolsado: {{action}}",
+      "welcome": "Créditos de boas-vindas",
+      "bonus": "Código {{code}}",
+      "added": "Créditos adicionados",
+      "purchase": "Créditos comprados",
+      "plan": "Créditos do plano mensal"
+    }
   }
 }

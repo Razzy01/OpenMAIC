@@ -4005,5 +4005,51 @@
     "samePassword": "以前に使っていないパスワードにしてください。",
     "linkExpired": "このリンクは期限切れか、すでに使用されています。もう一度お試しください。",
     "failed": "問題が発生しました。もう一度お試しください。"
+  },
+  "credits": {
+    "navLabel": "クレジット",
+    "unit": "クレジット",
+    "summary": "{{count}} クレジット",
+    "summary_one": "{{count}} クレジット",
+    "summary_other": "{{count}} クレジット",
+    "balanceTitle": "残高",
+    "planPart": "プラン {{count}}",
+    "topupPart": "追加 {{count}}",
+    "nextExpiry": "追加クレジットは {{date}} から期限切れになります",
+    "held": "{{count}} が処理中の作業に使われています",
+    "pricesTitle": "料金",
+    "free": "無料",
+    "refundNote": "作成に失敗した場合、クレジットは自動で戻ります。",
+    "notEnough": "クレジットが足りません。「クレジット」でチャージするかコードを入力してください。",
+    "historyTitle": "最近の履歴",
+    "historyEmpty": "まだありません。",
+    "action": {
+      "classroom": "クラスを作成",
+      "video": "Visualise 動画を作成",
+      "lesson": "Visualise ホワイトボード授業",
+      "other": "その他"
+    },
+    "redeem": {
+      "title": "コードをお持ちですか？",
+      "placeholder": "コードを入力",
+      "button": "適用",
+      "hint": "コードは Studyzi の WhatsApp コミュニティやキャンペーンで配布されます。",
+      "added": "{{count}} クレジットを追加しました。",
+      "unknown": "無効なコードです。",
+      "expired": "コードの有効期限が切れています。",
+      "usedUp": "このコードは上限に達しました。",
+      "already": "このコードはすでに使用済みです。",
+      "tooMany": "試行回数が多すぎます。数分後にもう一度お試しください。",
+      "failed": "コードを適用できませんでした。もう一度お試しください。"
+    },
+    "history": {
+      "used": "使用：{{action}}",
+      "refunded": "返却：{{action}}",
+      "welcome": "ウェルカムクレジット",
+      "bonus": "コード {{code}}",
+      "added": "クレジット追加",
+      "purchase": "クレジット購入",
+      "plan": "月額プランのクレジット"
+    }
   }
 }

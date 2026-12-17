@@ -11,6 +11,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { announceCreditsChanged, isCreditsRefusal } from '@/lib/credits/client';
 import { saveVisualisation, type SavedVisualisation } from '@/lib/visualise/library';
 import { overlayVideoFrom } from '@/lib/visualise/overlay-store';
 import type { SceneJob, SceneJobSummary } from '@/lib/visualise/video/scene-jobs';
@@ -23,7 +24,7 @@ const POLL_MS = 6000;
 
 export type FilmStart =
   | { result: 'started'; jobId: string }
-  | { result: 'busy' | 'unavailable' | 'failed' };
+  | { result: 'busy' | 'unavailable' | 'failed' | 'no-credits' };
 
 /** Jobs this tab has already kept or reported, across remounts. */
 const handled = new Set<string>();
@@ -168,6 +169,7 @@ export function useVisualiseFilms(options: {
           language: optionsRef.current.locale,
         }),
       });
+      if (isCreditsRefusal(res)) return { result: 'no-credits' };
       if (res.status === 429) return { result: 'busy' };
       if (res.status === 409) {
         setEnabled(false);
@@ -176,6 +178,7 @@ export function useVisualiseFilms(options: {
       const data = await json<{ job?: SceneJobSummary }>(res);
       if (!res.ok || !data?.job) return { result: 'failed' };
       const job = data.job;
+      announceCreditsChanged();
       setMaking((current) => [...current.filter((other) => other.id !== job.id), job]);
       return { result: 'started', jobId: job.id };
     } catch {

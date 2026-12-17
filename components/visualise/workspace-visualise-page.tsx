@@ -176,7 +176,12 @@ export function WorkspaceVisualisePage() {
       }
       updateAsk((one) => one.key === key, {
         status: 'failed',
-        error: started.result === 'busy' ? t('visualise.videoBusy') : t('visualise.failed'),
+        error:
+          started.result === 'busy'
+            ? t('visualise.videoBusy')
+            : started.result === 'no-credits'
+              ? t('credits.notEnough')
+              : t('visualise.failed'),
       });
     },
     [askTutor, startFilm, t, updateAsk],

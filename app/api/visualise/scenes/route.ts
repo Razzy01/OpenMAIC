@@ -15,6 +15,8 @@ import type { NextRequest } from 'next/server';
 import { callLLM } from '@/lib/ai/llm';
 import { createLogger } from '@/lib/logger';
 import { ownerApiError, ownerJson } from '@/lib/server/agent-runtime/route-response';
+import { insufficientCreditsMessage } from '@/lib/server/credits/generation-hooks';
+import { holdForWork } from '@/lib/server/credits/work';
 import { withRequestOwner } from '@/lib/server/identity/with-owner';
 import { resolveModelFromRequest } from '@/lib/server/resolve-model';
 import type { SceneOutline } from '@/lib/types/generation';
@@ -88,6 +90,18 @@ export async function POST(req: NextRequest) {
     };
     const topic = concept ?? title;
 
+    // The price is held before anything starts, and settled by how the video ends.
+    const held = await holdForWork(ownerId, 'visualise-video', 'visualise-video');
+    if (!held.ok) {
+      return ownerApiError(
+        'INSUFFICIENT_CREDITS',
+        402,
+        insufficientCreditsMessage(held.needed, held.balance),
+        headers,
+      );
+    }
+    const { work } = held;
+
     const started = sceneJobs().start({ ownerId, stageId, anchorSceneId: sceneId, topic }, () =>
       makeVisualiseScene(outline, {
         // Not tied to this request: the video keeps going when the student leaves.
@@ -105,9 +119,20 @@ export async function POST(req: NextRequest) {
         },
         language: text(body.language, 20),
         log,
-      }),
+      }).then(
+        async (scene) => {
+          if (scene) await work.delivered();
+          else await work.refund('Video was not finished');
+          return scene;
+        },
+        async (error: unknown) => {
+          await work.refund('Video was not finished');
+          throw error;
+        },
+      ),
     );
     if (!started.ok) {
+      await work.refund('Video was not started');
       return ownerApiError(
         'RATE_LIMITED',
         429,

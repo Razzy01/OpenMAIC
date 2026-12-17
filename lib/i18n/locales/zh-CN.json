@@ -4005,5 +4005,51 @@
     "samePassword": "请使用一个之前没用过的密码。",
     "linkExpired": "该链接已过期或已被使用，请重试。",
     "failed": "出了点问题，请重试。"
+  },
+  "credits": {
+    "navLabel": "积分",
+    "unit": "积分",
+    "summary": "{{count}} 积分",
+    "summary_one": "{{count}} 积分",
+    "summary_other": "{{count}} 积分",
+    "balanceTitle": "你的余额",
+    "planPart": "套餐 {{count}}",
+    "topupPart": "额外 {{count}}",
+    "nextExpiry": "额外积分自 {{date}} 起到期",
+    "held": "{{count}} 正用于进行中的任务",
+    "pricesTitle": "各项费用",
+    "free": "免费",
+    "refundNote": "如果生成失败，积分会自动退回。",
+    "notEnough": "积分不足。请打开“积分”充值或兑换代码。",
+    "historyTitle": "最近记录",
+    "historyEmpty": "暂无记录。",
+    "action": {
+      "classroom": "生成课堂",
+      "video": "生成 Visualise 视频",
+      "lesson": "Visualise 白板课",
+      "other": "其他"
+    },
+    "redeem": {
+      "title": "有兑换码？",
+      "placeholder": "输入兑换码",
+      "button": "兑换",
+      "hint": "兑换码会在 Studyzi WhatsApp 社群和推广活动中发布。",
+      "added": "已添加 {{count}} 积分。",
+      "unknown": "兑换码无效。",
+      "expired": "兑换码已过期。",
+      "usedUp": "兑换码已被领完。",
+      "already": "你已经使用过这个兑换码。",
+      "tooMany": "尝试次数过多，请几分钟后再试。",
+      "failed": "兑换失败，请重试。"
+    },
+    "history": {
+      "used": "使用：{{action}}",
+      "refunded": "退回：{{action}}",
+      "welcome": "欢迎积分",
+      "bonus": "兑换码 {{code}}",
+      "added": "已添加积分",
+      "purchase": "购买积分",
+      "plan": "月度套餐积分"
+    }
   }
 }

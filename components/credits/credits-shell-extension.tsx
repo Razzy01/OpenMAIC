@@ -1,0 +1,85 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Coins } from 'lucide-react';
+
+import { supabaseAuthSettings } from '@/lib/auth/supabase-env';
+import { CREDITS_CHANGED_EVENT, fetchCredits, type CreditsState } from '@/lib/credits/client';
+import { useI18n } from '@/lib/hooks/use-i18n';
+import {
+  WorkbenchShellExtensionsProvider,
+  type WorkbenchShellExtensions,
+} from '@/lib/workbench/shell-extensions';
+
+import { CreditsContext } from './credits-context';
+import { WORKSPACE_CREDITS_VIEW, WorkspaceCreditsPage } from './workspace-credits-page';
+
+/**
+ * Studyzi credits in the workspace: the balance in the account block, and a
+ * Credits page in the rail (balance, prices, history, bonus codes). Shown only
+ * when the server says credits are on; it refreshes whenever something fires
+ * `CREDITS_CHANGED_EVENT`, and when the tab comes back into view.
+ */
+export function CreditsShellExtension({ children }: { readonly children?: ReactNode }) {
+  const { t } = useI18n();
+  const accounts = supabaseAuthSettings() !== undefined;
+  const [state, setState] = useState<CreditsState | null>(null);
+
+  const refresh = useCallback(() => {
+    if (!accounts) return;
+    void fetchCredits()
+      .then((next) => {
+        if (next) setState(next);
+      })
+      .catch(() => undefined);
+  }, [accounts]);
+
+  useEffect(() => {
+    if (!accounts) return;
+    refresh();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    window.addEventListener(CREDITS_CHANGED_EVENT, refresh);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener(CREDITS_CHANGED_EVENT, refresh);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [accounts, refresh]);
+
+  const enabled = state?.enabled === true;
+  const total = state?.enabled ? state.balance.total : 0;
+  const navLabel = t('credits.navLabel');
+  const summary = t('credits.summary', { count: total });
+
+  const value = useMemo<WorkbenchShellExtensions>(
+    () =>
+      enabled
+        ? {
+            navItems: [
+              {
+                id: WORKSPACE_CREDITS_VIEW,
+                label: navLabel,
+                icon: Coins,
+                render: () => <WorkspaceCreditsPage />,
+              },
+            ],
+            accountSummary: (
+              <span data-testid="credits-summary" className="tabular-nums">
+                {summary}
+              </span>
+            ),
+          }
+        : {},
+    [enabled, navLabel, summary],
+  );
+  const context = useMemo(() => ({ state, refresh }), [state, refresh]);
+
+  if (!accounts) return <>{children}</>;
+  return (
+    <CreditsContext.Provider value={context}>
+      <WorkbenchShellExtensionsProvider value={value}>{children}</WorkbenchShellExtensionsProvider>
+    </CreditsContext.Provider>
+  );
+}

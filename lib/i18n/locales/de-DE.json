@@ -4005,5 +4005,51 @@
     "samePassword": "Wähle ein Passwort, das du noch nicht benutzt hast.",
     "linkExpired": "Der Link ist abgelaufen oder wurde schon benutzt. Bitte versuche es erneut.",
     "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  },
+  "credits": {
+    "navLabel": "Credits",
+    "unit": "Credits",
+    "summary": "{{count}} Credits",
+    "summary_one": "{{count}} Credit",
+    "summary_other": "{{count}} Credits",
+    "balanceTitle": "Dein Guthaben",
+    "planPart": "{{count}} aus deinem Tarif",
+    "topupPart": "{{count}} extra",
+    "nextExpiry": "Extra-Credits verfallen ab {{date}}",
+    "held": "{{count}} für laufende Arbeiten reserviert",
+    "pricesTitle": "Was es kostet",
+    "free": "Kostenlos",
+    "refundNote": "Wenn etwas nicht erstellt werden kann, bekommst du die Credits automatisch zurück.",
+    "notEnough": "Du hast nicht genug Credits dafür. Öffne „Credits“, um aufzuladen oder einen Code einzulösen.",
+    "historyTitle": "Letzte Aktivität",
+    "historyEmpty": "Noch nichts.",
+    "action": {
+      "classroom": "Klassenzimmer erstellen",
+      "video": "Visualise-Video erstellen",
+      "lesson": "Visualise-Tafelstunde",
+      "other": "Sonstiges"
+    },
+    "redeem": {
+      "title": "Hast du einen Code?",
+      "placeholder": "Code eingeben",
+      "button": "Einlösen",
+      "hint": "Codes werden in der Studyzi-WhatsApp-Community und bei Aktionen geteilt.",
+      "added": "{{count}} Credits hinzugefügt.",
+      "unknown": "Dieser Code ist ungültig.",
+      "expired": "Dieser Code ist abgelaufen.",
+      "usedUp": "Dieser Code ist aufgebraucht.",
+      "already": "Du hast diesen Code schon verwendet.",
+      "tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+      "failed": "Der Code konnte nicht eingelöst werden. Versuche es erneut."
+    },
+    "history": {
+      "used": "Verwendet: {{action}}",
+      "refunded": "Erstattet: {{action}}",
+      "welcome": "Willkommens-Credits",
+      "bonus": "Code {{code}}",
+      "added": "Credits hinzugefügt",
+      "purchase": "Credits gekauft",
+      "plan": "Monatliche Tarif-Credits"
+    }
   }
 }

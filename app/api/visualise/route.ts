@@ -10,6 +10,10 @@ import type { NextRequest } from 'next/server';
 import { callLLM } from '@/lib/ai/llm';
 import { createLogger } from '@/lib/logger';
 import { apiError, apiSuccess, modelAuthorizationResponse } from '@/lib/server/api-response';
+import { insufficientCreditsMessage } from '@/lib/server/credits/generation-hooks';
+import { isCreditsEnabled } from '@/lib/server/credits/store';
+import { holdForWork, type HeldWork } from '@/lib/server/credits/work';
+import { withRequestOwner } from '@/lib/server/identity/with-owner';
 import { resolveModelFromRequest } from '@/lib/server/resolve-model';
 import { VisualiseGenerationError } from '@/lib/visualise/generate';
 import { lessonSeconds, stepLabel } from '@/lib/visualise/lesson';
@@ -32,8 +36,29 @@ function text(value: unknown, max: number): string | undefined {
   return trimmed ? trimmed.slice(0, max) : undefined;
 }
 
+const FREE: HeldWork = { delivered: async () => undefined, refund: async () => undefined };
+
 export async function POST(req: NextRequest) {
+  if (!isCreditsEnabled()) return visualise(req, FREE);
+  // With credits on, the lesson's price is held first and kept only when a
+  // lesson comes back.
+  return withRequestOwner(req, async ({ ownerId }, headers) => {
+    const held = await holdForWork(ownerId, 'visualise-lesson', 'visualise-lesson');
+    const response = held.ok
+      ? await visualise(req, held.work)
+      : apiError(
+          'INSUFFICIENT_CREDITS',
+          402,
+          insufficientCreditsMessage(held.needed, held.balance),
+        );
+    headers.forEach((value, name) => response.headers.append(name, value));
+    return response;
+  });
+}
+
+async function visualise(req: NextRequest, work: HeldWork): Promise<Response> {
   let topic: string | undefined;
+  let delivered = false;
   try {
     const body = (await req.json()) as VisualiseBody;
     topic = text(body.topic, 300);
@@ -66,6 +91,8 @@ export async function POST(req: NextRequest) {
     log.info(
       `Visualised "${topic.slice(0, 60)}" with ${modelString} in ${result.attempts} attempt(s), ${result.lesson.steps.length} steps`,
     );
+    await work.delivered();
+    delivered = true;
     return apiSuccess({
       lesson: result.lesson,
       durationSec: lessonSeconds(result.lesson),
@@ -85,5 +112,7 @@ export async function POST(req: NextRequest) {
     }
     log.error(`Visualise failed for "${topic?.slice(0, 60) ?? 'unknown'}":`, error);
     return apiError('INTERNAL_ERROR', 500, 'Failed to generate the visualisation');
+  } finally {
+    if (!delivered) await work.refund('Lesson was not finished');
   }
 }

@@ -51,6 +51,8 @@ export const API_ERROR_CODES = {
   INTERNAL_ERROR: 'INTERNAL_ERROR',
   ACTIVE_RUN_LIMIT: 'ACTIVE_RUN_LIMIT',
   RUN_STATE_CONFLICT: 'RUN_STATE_CONFLICT',
+  /** Studyzi: the action costs more credits than the account has (402). */
+  INSUFFICIENT_CREDITS: 'INSUFFICIENT_CREDITS',
 } as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[keyof typeof API_ERROR_CODES];

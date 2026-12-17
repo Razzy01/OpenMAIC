@@ -4005,5 +4005,51 @@
     "samePassword": "請使用一個之前沒用過的密碼。",
     "linkExpired": "此連結已過期或已被使用，請再試一次。",
     "failed": "發生錯誤，請再試一次。"
+  },
+  "credits": {
+    "navLabel": "點數",
+    "unit": "點數",
+    "summary": "{{count}} 點",
+    "summary_one": "{{count}} 點",
+    "summary_other": "{{count}} 點",
+    "balanceTitle": "你的餘額",
+    "planPart": "方案 {{count}}",
+    "topupPart": "額外 {{count}}",
+    "nextExpiry": "額外點數自 {{date}} 起到期",
+    "held": "{{count}} 正用於進行中的工作",
+    "pricesTitle": "各項費用",
+    "free": "免費",
+    "refundNote": "如果製作失敗，點數會自動退回。",
+    "notEnough": "點數不足。請開啟「點數」加值或兌換代碼。",
+    "historyTitle": "最近紀錄",
+    "historyEmpty": "尚無紀錄。",
+    "action": {
+      "classroom": "製作課堂",
+      "video": "製作 Visualise 影片",
+      "lesson": "Visualise 白板課",
+      "other": "其他"
+    },
+    "redeem": {
+      "title": "有兌換碼？",
+      "placeholder": "輸入兌換碼",
+      "button": "兌換",
+      "hint": "兌換碼會在 Studyzi WhatsApp 社群和推廣活動中公布。",
+      "added": "已加入 {{count}} 點。",
+      "unknown": "兌換碼無效。",
+      "expired": "兌換碼已過期。",
+      "usedUp": "兌換碼已被用完。",
+      "already": "你已經用過這個兌換碼。",
+      "tooMany": "嘗試次數過多，請幾分鐘後再試。",
+      "failed": "兌換失敗，請再試一次。"
+    },
+    "history": {
+      "used": "使用：{{action}}",
+      "refunded": "退回：{{action}}",
+      "welcome": "歡迎點數",
+      "bonus": "兌換碼 {{code}}",
+      "added": "已加入點數",
+      "purchase": "購買點數",
+      "plan": "每月方案點數"
+    }
   }
 }
