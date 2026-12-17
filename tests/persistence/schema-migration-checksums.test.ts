@@ -445,6 +445,13 @@ const SHIPPED: readonly (readonly [
     false,
     'afc5292f2b47f02ab8fd2190a2fb451caab3078ad88e66c96b55ed4acca2a2db',
   ],
+  [
+    'studyzi-credits',
+    2,
+    'account-details',
+    true,
+    '0e4544907f9c389f0864047d444cb9e72250655d5460819252da893b13a66650',
+  ],
 ];
 
 /**

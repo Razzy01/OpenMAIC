@@ -35,6 +35,8 @@ export type CreditsState =
   | { enabled: false }
   | {
       enabled: true;
+      /** The signed-in account may open the admin page. */
+      admin: boolean;
       balance: CreditBalance;
       prices: Record<CreditAction, number>;
       history: CreditHistoryEntry[];
@@ -61,6 +63,7 @@ export async function fetchCredits(): Promise<CreditsState | null> {
   if (!body.enabled) return { enabled: false };
   return {
     enabled: true,
+    admin: body.admin === true,
     balance: body.balance,
     prices: body.prices,
     history: body.history,

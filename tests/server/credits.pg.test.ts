@@ -1,12 +1,22 @@
 /**
  * Studyzi credits on PostgreSQL: the starter gift, holds (which credits they
  * take, refusing without enough, two at once), settling them (by hand and from
- * how a classroom run or a video ended), and bonus codes.
+ * how a classroom run or a video ended), bonus codes, and what the admin page
+ * does (codes, finding students, adding and removing credits).
  */
 import { Pool } from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { ensureCreditSchema } from '@/lib/persistence/credits';
+import {
+  adjustCreditsIn,
+  createCode,
+  listCodes,
+  readStudent,
+  recordAccountDetails,
+  searchStudents,
+  setCodeActive,
+} from '@/lib/server/credits/admin';
 import {
   grantCreditsIn,
   holdCreditsIn,
@@ -302,6 +312,124 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
       expect(await redeem(OWNER, 'ONE-ONLY')).toMatchObject({ ok: true });
       expect(await redeem(OTHER, 'ONE-ONLY')).toEqual({ ok: false, reason: 'used-up' });
       expect((await readBalance(pool, OTHER)).total).toBe(0);
+    });
+  });
+
+  describe('admin', () => {
+    const adjust = (ownerId: string, amount: number, reason = 'Test') =>
+      db.transaction((tx) =>
+        adjustCreditsIn(tx, { ownerId, amount, reason, actor: 'admin' }, SETTINGS),
+      );
+
+    it('creates a code once, normalized, with its limits, and switches it off and on', async () => {
+      expect(
+        await createCode(pool, { code: ' whatsapp-dec ', credits: 20, maxUses: 100 }, 'admin'),
+      ).toEqual({ ok: true, code: 'WHATSAPP-DEC' });
+      expect(await createCode(pool, { code: 'WHATSAPP-DEC', credits: 5 }, 'admin')).toEqual({
+        ok: false,
+        reason: 'exists',
+      });
+      expect(await createCode(pool, { code: 'x', credits: 5 }, 'admin')).toEqual({
+        ok: false,
+        reason: 'invalid-code',
+      });
+      expect(await createCode(pool, { code: 'FREE', credits: 0 }, 'admin')).toEqual({
+        ok: false,
+        reason: 'invalid-credits',
+      });
+      expect(await createCode(pool, { code: 'FREE', credits: 5, maxUses: 0 }, 'admin')).toEqual({
+        ok: false,
+        reason: 'invalid-limits',
+      });
+
+      const [code] = await listCodes(pool);
+      expect(code).toMatchObject({
+        code: 'WHATSAPP-DEC',
+        credits: 20,
+        maxUses: 100,
+        uses: 0,
+        active: true,
+      });
+
+      await db.transaction((tx) => openAccountIn(tx, OWNER, SETTINGS));
+      expect(await setCodeActive(pool, 'whatsapp-dec', false)).toBe(true);
+      expect(
+        await db.transaction((tx) => redeemCodeIn(tx, OWNER, 'WHATSAPP-DEC', SETTINGS)),
+      ).toMatchObject({
+        ok: false,
+        reason: 'unknown',
+      });
+      await setCodeActive(pool, 'WHATSAPP-DEC', true);
+      expect(
+        await db.transaction((tx) => redeemCodeIn(tx, OWNER, 'WHATSAPP-DEC', SETTINGS)),
+      ).toMatchObject({
+        ok: true,
+        credits: 20,
+      });
+      expect((await listCodes(pool))[0].uses).toBe(1);
+      expect(await setCodeActive(pool, 'NO-SUCH', false)).toBe(false);
+    });
+
+    it('finds students by any part of their email or name, any case', async () => {
+      await db.transaction((tx) => openAccountIn(tx, OWNER, SETTINGS));
+      await db.transaction((tx) => openAccountIn(tx, OTHER, { ...SETTINGS, starterCredits: 0 }));
+      await recordAccountDetails(pool, OWNER, {
+        email: 'Tendai.Moyo@example.com',
+        name: 'Tendai Moyo',
+        level: 'A Level',
+      });
+      await recordAccountDetails(pool, OTHER, {
+        email: 'rufaro@example.com',
+        name: null,
+        level: null,
+      });
+
+      expect((await searchStudents(pool, 'tendai')).map((s) => s.ownerId)).toEqual([OWNER]);
+      expect((await searchStudents(pool, 'MOYO@EX')).map((s) => s.ownerId)).toEqual([OWNER]);
+      expect((await searchStudents(pool, 'example.com')).length).toBe(2);
+      // LIKE wildcards in the query are matched literally.
+      expect(await searchStudents(pool, '%')).toEqual([]);
+      expect((await searchStudents(pool, '')).length).toBe(2);
+
+      const student = await readStudent(pool, OWNER);
+      expect(student).toMatchObject({
+        email: 'Tendai.Moyo@example.com',
+        level: 'A Level',
+        balance: 15,
+      });
+      // A later sign-in without a name keeps the one on record.
+      await recordAccountDetails(pool, OWNER, {
+        email: 'tendai@example.com',
+        name: null,
+        level: null,
+      });
+      expect(await readStudent(pool, OWNER)).toMatchObject({
+        email: 'tendai@example.com',
+        name: 'Tendai Moyo',
+      });
+      expect(await readStudent(pool, 'supabase:nobody')).toBeNull();
+    });
+
+    it('adds and removes credits with a reason the student sees', async () => {
+      await db.transaction((tx) => openAccountIn(tx, OWNER, SETTINGS));
+      expect(await adjust(OWNER, 10, 'EcoCash ref 123')).toEqual({ ok: true, balance: 25 });
+      expect(await adjust(OWNER, -20, 'Duplicate payment')).toEqual({ ok: true, balance: 5 });
+      expect(await adjust(OWNER, -6)).toEqual({ ok: false, reason: 'not-enough', balance: 5 });
+      expect(await adjust(OWNER, 0)).toEqual({ ok: false, reason: 'invalid-amount' });
+      expect(await adjust(OWNER, 5, '  ')).toEqual({ ok: false, reason: 'no-reason' });
+      expect(await adjust('supabase:nobody', 5)).toEqual({ ok: false, reason: 'unknown-student' });
+
+      const history = await readHistory(pool, OWNER, 10);
+      expect(history.slice(0, 2).map((item) => [item.delta, item.note])).toEqual([
+        [-20, 'Duplicate payment'],
+        [10, 'EcoCash ref 123'],
+      ]);
+      // Removing never leaves a grant below zero.
+      const { rows } = await pool.query(
+        'SELECT min(remaining) AS low FROM credit_grants WHERE owner_id = $1',
+        [OWNER],
+      );
+      expect(Number(rows[0].low)).toBeGreaterThanOrEqual(0);
     });
   });
 });

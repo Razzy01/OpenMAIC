@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Coins } from 'lucide-react';
+import { Coins, ShieldCheck } from 'lucide-react';
 
 import { supabaseAuthSettings } from '@/lib/auth/supabase-env';
 import { CREDITS_CHANGED_EVENT, fetchCredits, type CreditsState } from '@/lib/credits/client';
@@ -12,13 +12,18 @@ import {
 } from '@/lib/workbench/shell-extensions';
 
 import { CreditsContext } from './credits-context';
+import {
+  WORKSPACE_CREDITS_ADMIN_VIEW,
+  WorkspaceCreditsAdminPage,
+} from './workspace-credits-admin-page';
 import { WORKSPACE_CREDITS_VIEW, WorkspaceCreditsPage } from './workspace-credits-page';
 
 /**
  * Studyzi credits in the workspace: the balance in the account block, and a
  * Credits page in the rail (balance, prices, history, bonus codes). Shown only
  * when the server says credits are on; it refreshes whenever something fires
- * `CREDITS_CHANGED_EVENT`, and when the tab comes back into view.
+ * `CREDITS_CHANGED_EVENT`, and when the tab comes back into view. Admins also
+ * get the Credits admin page (the server checks the role on every call).
  */
 export function CreditsShellExtension({ children }: { readonly children?: ReactNode }) {
   const { t } = useI18n();
@@ -49,6 +54,7 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
   }, [accounts, refresh]);
 
   const enabled = state?.enabled === true;
+  const admin = state?.enabled === true && state.admin;
   const total = state?.enabled ? state.balance.total : 0;
   const navLabel = t('credits.navLabel');
   const summary = t('credits.summary', { count: total });
@@ -64,6 +70,16 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
                 icon: Coins,
                 render: () => <WorkspaceCreditsPage />,
               },
+              ...(admin
+                ? [
+                    {
+                      id: WORKSPACE_CREDITS_ADMIN_VIEW,
+                      label: 'Credits admin',
+                      icon: ShieldCheck,
+                      render: () => <WorkspaceCreditsAdminPage />,
+                    },
+                  ]
+                : []),
             ],
             accountSummary: (
               <span data-testid="credits-summary" className="tabular-nums">
@@ -72,7 +88,7 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
             ),
           }
         : {},
-    [enabled, navLabel, summary],
+    [enabled, admin, navLabel, summary],
   );
   const context = useMemo(() => ({ state, refresh }), [state, refresh]);
 

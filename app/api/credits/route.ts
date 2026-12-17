@@ -8,7 +8,10 @@
  */
 import type { NextRequest } from 'next/server';
 
+import { supabaseForRequest } from '@/lib/auth/supabase-server';
+import { createLogger } from '@/lib/logger';
 import { ownerJson } from '@/lib/server/agent-runtime/route-response';
+import { recordAccountDetails, type AccountDetails } from '@/lib/server/credits/admin';
 import {
   listPrices,
   openAccountIn,
@@ -18,24 +21,56 @@ import {
 } from '@/lib/server/credits/ledger';
 import { settleOpenHolds } from '@/lib/server/credits/settle';
 import { creditDatabase, isCreditsEnabled } from '@/lib/server/credits/store';
+import { OWNER_ROLES } from '@/lib/server/identity/types';
 import { withRequestOwner } from '@/lib/server/identity/with-owner';
+
+const log = createLogger('Credits');
+
+/** The student's name, email and level from their verified session, for the admin's search. */
+async function signedInDetails(): Promise<AccountDetails | null> {
+  try {
+    const supabase = await supabaseForRequest();
+    const { data } = (await supabase?.auth.getClaims()) ?? { data: null };
+    const claims = data?.claims as unknown as
+      | { email?: unknown; user_metadata?: { full_name?: unknown; level?: unknown } }
+      | undefined;
+    if (!claims) return null;
+    const text = (value: unknown) =>
+      typeof value === 'string' && value.trim() ? value.trim() : null;
+    return {
+      email: text(claims.email),
+      name: text(claims.user_metadata?.full_name),
+      level: text(claims.user_metadata?.level),
+    };
+  } catch (error) {
+    log.warn('Could not read the signed-in details:', error);
+    return null;
+  }
+}
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
-  return withRequestOwner(req, async ({ ownerId }, headers) => {
+  return withRequestOwner(req, async ({ ownerId, roles }, headers) => {
     if (!isCreditsEnabled()) return ownerJson({ success: true, enabled: false }, 200, headers);
     const db = await creditDatabase();
     await db.transaction(async (tx) => {
       await openAccountIn(tx, ownerId, await readSettings(tx));
     });
+    const details = await signedInDetails();
+    if (details) await recordAccountDetails(db.pool, ownerId, details);
     await settleOpenHolds(db, { ownerId });
     const [balance, prices, history] = await Promise.all([
       readBalance(db.pool, ownerId),
       listPrices(db.pool),
       readHistory(db.pool, ownerId, 30),
     ]);
-    return ownerJson({ success: true, enabled: true, balance, prices, history }, 200, headers);
+    const admin = roles.has(OWNER_ROLES.admin);
+    return ownerJson(
+      { success: true, enabled: true, admin, balance, prices, history },
+      200,
+      headers,
+    );
   });
 }

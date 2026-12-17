@@ -23,6 +23,10 @@
  *   top-up credits last), edited by an admin.
  * - `credit_codes` / `credit_code_redemptions`: bonus codes and who used them,
  *   at most once per owner.
+ *
+ * Version 2 adds who the account belongs to (`email`, `display_name`,
+ * `level`), copied from the student's verified sign-in each time their credits
+ * are read, and `last_seen_at`, so an admin can find a student by email.
  */
 import type { Queryable } from '@openmaic/storage/document/pg';
 import { applySchemaMigrations, type SchemaMigrationSet } from '@openmaic/storage/pg-migrations';
@@ -126,6 +130,17 @@ CREATE TABLE IF NOT EXISTS credit_code_redemptions (
   redeemed_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (code, owner_id)
 );
+`,
+    },
+    {
+      version: 2,
+      name: 'account-details',
+      up: `
+ALTER TABLE credit_accounts ADD COLUMN IF NOT EXISTS email TEXT;
+ALTER TABLE credit_accounts ADD COLUMN IF NOT EXISTS display_name TEXT;
+ALTER TABLE credit_accounts ADD COLUMN IF NOT EXISTS level TEXT;
+ALTER TABLE credit_accounts ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ;
+CREATE INDEX IF NOT EXISTS credit_accounts_email_idx ON credit_accounts (lower(email));
 `,
     },
   ],
