@@ -4049,7 +4049,9 @@
       "bonus": "Code {{code}}",
       "added": "Credits hinzugefügt",
       "purchase": "Credits gekauft",
-      "plan": "Monatliche Tarif-Credits"
+      "plan": "Monatliche Tarif-Credits",
+      "pending": "Ausstehend",
+      "pendingHint": "Wird berechnet, wenn es fertig ist, und erstattet, wenn es fehlschlägt"
     }
   }
 }

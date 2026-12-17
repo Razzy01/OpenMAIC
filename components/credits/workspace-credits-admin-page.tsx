@@ -494,6 +494,8 @@ function StudentDetail({ ownerId, onChanged }: { ownerId: string; onChanged: () 
             <li key={item.id} className="flex items-center gap-3 px-3 py-2 text-[12.5px]">
               <span className="min-w-0 flex-1 truncate text-[color:var(--ws-ink)]">
                 {historyText(item)}
+                {item.subject ? ` · ${item.subject}` : ''}
+                {item.pending ? ' (pending)' : ''}
               </span>
               <span className="shrink-0 text-[color:var(--ws-ink-mute)]">{day(item.at)}</span>
               <span

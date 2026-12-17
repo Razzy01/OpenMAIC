@@ -29,6 +29,10 @@ export interface CreditHistoryEntry {
   code: string | null;
   note: string | null;
   at: string;
+  /** A use whose work is still going: it may still be refunded. */
+  pending: boolean;
+  /** The classroom a use was for, when it is known. */
+  subject: string | null;
 }
 
 export type CreditsState =

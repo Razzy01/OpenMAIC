@@ -250,9 +250,24 @@ export function WorkspaceCreditsPage() {
                 >
                   {ready.history.map((item) => (
                     <li key={item.id} className="flex items-center gap-3 px-4 py-3 text-[13px]">
-                      <span className="min-w-0 flex-1 truncate text-[color:var(--ws-ink)]">
-                        {historyLabel(item, t)}
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate text-[color:var(--ws-ink)]">
+                          {historyLabel(item, t)}
+                        </span>
+                        {item.subject && (
+                          <span className="truncate text-[12px] text-[color:var(--ws-ink-mute)]">
+                            {item.subject}
+                          </span>
+                        )}
                       </span>
+                      {item.pending && (
+                        <span
+                          className="shrink-0 rounded-full bg-[var(--ws-accent-wash)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--ws-ink-mute)]"
+                          title={t('credits.history.pendingHint')}
+                        >
+                          {t('credits.history.pending')}
+                        </span>
+                      )}
                       <span className="shrink-0 text-[12px] text-[color:var(--ws-ink-mute)]">
                         {formatDate(item.at, locale)}
                       </span>

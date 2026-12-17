@@ -494,6 +494,48 @@ export interface CreditHistoryEntry {
   code: string | null;
   note: string | null;
   at: string;
+  /** A use whose work is still going: it may still be refunded. */
+  pending: boolean;
+  /** The classroom a use was for, when it is known. */
+  subject: string | null;
+}
+
+async function relationExists(queryable: Queryable, name: string): Promise<boolean> {
+  const { rows } = await queryable.query<{ found: string | null }>(
+    'SELECT to_regclass($1)::text AS found',
+    [name],
+  );
+  return !!rows[0]?.found;
+}
+
+/**
+ * Classroom names for history rows, by hold subject. The document and run
+ * tables belong to other stores; without them there are simply no names.
+ */
+async function classroomNames(
+  queryable: Queryable,
+  subjects: { kind: string; id: string }[],
+): Promise<Map<string, string>> {
+  const names = new Map<string, string>();
+  if (!subjects.length || !(await relationExists(queryable, 'document_stages'))) return names;
+  const stageIds = subjects.filter((s) => s.kind === 'agent-stage').map((s) => s.id);
+  const runIds = subjects.filter((s) => s.kind === 'generation-run').map((s) => s.id);
+  if (stageIds.length) {
+    const { rows } = await queryable.query<{ id: string; name: string }>(
+      'SELECT id, name FROM document_stages WHERE id = ANY($1::text[])',
+      [stageIds],
+    );
+    for (const row of rows) names.set(`agent-stage:${row.id}`, row.name);
+  }
+  if (runIds.length && (await relationExists(queryable, 'generation_runs'))) {
+    const { rows } = await queryable.query<{ id: string; name: string }>(
+      `SELECT r.id, s.name FROM generation_runs r JOIN document_stages s ON s.id = r.stage_id
+       WHERE r.id = ANY($1::text[])`,
+      [runIds],
+    );
+    for (const row of rows) names.set(`generation-run:${row.id}`, row.name);
+  }
+  return names;
 }
 
 /**
@@ -514,13 +556,25 @@ export async function readHistory(
     source: CreditSource | null;
     source_ref: string | null;
     created_at: Date | string;
+    hold_status: string | null;
+    subject_kind: string | null;
+    subject_id: string | null;
   }>(
-    `SELECT l.id, l.entry, l.delta, l.action, l.note, g.source, g.source_ref, l.created_at
-     FROM credit_ledger l LEFT JOIN credit_grants g ON g.id = l.grant_id
+    `SELECT l.id, l.entry, l.delta, l.action, l.note, g.source, g.source_ref, l.created_at,
+            h.status AS hold_status, h.subject_kind, h.subject_id
+     FROM credit_ledger l
+       LEFT JOIN credit_grants g ON g.id = l.grant_id
+       LEFT JOIN credit_holds h ON h.id = l.hold_id
      WHERE l.owner_id = $1 AND l.entry <> 'capture'
      ORDER BY l.id DESC LIMIT $2`,
     [ownerId, Math.max(1, Math.min(200, limit))],
   );
+  const names = await classroomNames(
+    queryable,
+    rows.flatMap((row) =>
+      row.subject_kind && row.subject_id ? [{ kind: row.subject_kind, id: row.subject_id }] : [],
+    ),
+  ).catch(() => new Map<string, string>());
   return rows.map((row) => ({
     id: String(row.id),
     entry: row.entry,
@@ -533,5 +587,10 @@ export async function readHistory(
         : null,
     note: row.note,
     at: new Date(row.created_at).toISOString(),
+    pending: row.entry === 'hold' && row.hold_status === 'held',
+    subject:
+      row.subject_kind && row.subject_id
+        ? (names.get(`${row.subject_kind}:${row.subject_id}`) ?? null)
+        : null,
   }));
 }

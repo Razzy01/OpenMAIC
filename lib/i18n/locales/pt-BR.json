@@ -4049,7 +4049,9 @@
       "bonus": "Código {{code}}",
       "added": "Créditos adicionados",
       "purchase": "Créditos comprados",
-      "plan": "Créditos do plano mensal"
+      "plan": "Créditos do plano mensal",
+      "pending": "Pendente",
+      "pendingHint": "Cobrado quando ficar pronto, reembolsado se falhar"
     }
   }
 }

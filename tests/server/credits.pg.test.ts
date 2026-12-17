@@ -64,7 +64,9 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
          scenes_completed INTEGER NOT NULL DEFAULT 0)`,
     );
     // Stand-ins for the document store's classroom and page tables.
-    await pool.query(`CREATE TABLE document_stages (id TEXT PRIMARY KEY)`);
+    await pool.query(
+      `CREATE TABLE document_stages (id TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT 'Untitled')`,
+    );
     await pool.query(
       `CREATE TABLE document_scenes (stage_id TEXT NOT NULL REFERENCES document_stages(id)
          ON DELETE CASCADE, id TEXT NOT NULL, PRIMARY KEY (stage_id, id))`,
@@ -478,6 +480,21 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
         reason: 'no-credits',
         needed: 10,
         balance: 5,
+      });
+    });
+
+    it('shows the classroom in the history, pending until it is charged', async () => {
+      await holdStage(OWNER);
+      await pool.query(`INSERT INTO document_stages (id, name) VALUES ($1, 'Solar System')`, [
+        STAGE,
+      ]);
+      const [use] = await readHistory(pool, OWNER, 1);
+      expect(use).toMatchObject({ entry: 'hold', pending: true, subject: 'Solar System' });
+      await pool.query(`INSERT INTO document_scenes (stage_id, id) VALUES ($1, 'p1')`, [STAGE]);
+      await settleOpenHolds(db);
+      expect((await readHistory(pool, OWNER, 1))[0]).toMatchObject({
+        pending: false,
+        subject: 'Solar System',
       });
     });
 

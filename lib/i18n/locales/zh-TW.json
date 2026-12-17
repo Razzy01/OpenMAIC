@@ -4049,7 +4049,9 @@
       "bonus": "兌換碼 {{code}}",
       "added": "已加入點數",
       "purchase": "購買點數",
-      "plan": "每月方案點數"
+      "plan": "每月方案點數",
+      "pending": "處理中",
+      "pendingHint": "完成後扣除，失敗則退還"
     }
   }
 }

@@ -4049,7 +4049,9 @@
       "bonus": "兑换码 {{code}}",
       "added": "已添加积分",
       "purchase": "购买积分",
-      "plan": "月度套餐积分"
+      "plan": "月度套餐积分",
+      "pending": "处理中",
+      "pendingHint": "完成后扣除，失败则退还"
     }
   }
 }

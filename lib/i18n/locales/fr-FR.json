@@ -4049,7 +4049,9 @@
       "bonus": "Code {{code}}",
       "added": "Crédits ajoutés",
       "purchase": "Crédits achetés",
-      "plan": "Crédits du forfait mensuel"
+      "plan": "Crédits du forfait mensuel",
+      "pending": "En attente",
+      "pendingHint": "Débité une fois prêt, remboursé en cas d’échec"
     }
   }
 }

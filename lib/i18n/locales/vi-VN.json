@@ -4049,7 +4049,9 @@
       "bonus": "Mã {{code}}",
       "added": "Đã thêm tín dụng",
       "purchase": "Đã mua tín dụng",
-      "plan": "Tín dụng gói tháng"
+      "plan": "Tín dụng gói tháng",
+      "pending": "Đang chờ",
+      "pendingHint": "Bị trừ khi hoàn tất, được hoàn lại nếu thất bại"
     }
   }
 }

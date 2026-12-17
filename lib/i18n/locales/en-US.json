@@ -4049,7 +4049,9 @@
       "bonus": "Bonus code {{code}}",
       "added": "Credits added",
       "purchase": "Credits bought",
-      "plan": "Monthly plan credits"
+      "plan": "Monthly plan credits",
+      "pending": "Pending",
+      "pendingHint": "Charged when it is ready, refunded if it fails"
     }
   }
 }
