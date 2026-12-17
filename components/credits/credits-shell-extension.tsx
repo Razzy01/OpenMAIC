@@ -13,6 +13,7 @@ import {
 } from '@/lib/workbench/shell-extensions';
 
 import { CreditsContext } from './credits-context';
+import { daysUntil } from './credits-store';
 import {
   WORKSPACE_CREDITS_ADMIN_VIEW,
   WorkspaceCreditsAdminPage,
@@ -66,6 +67,13 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
   const total = state?.enabled ? state.balance.total : 0;
   const navLabel = t('credits.navLabel');
   const summary = t('credits.summary', { count: total });
+  // The renewal reminder: mobile money cannot renew a plan by itself.
+  const plan = state?.enabled ? state.plan : null;
+  const planNote = plan?.current?.renewable
+    ? t('credits.store.endsSoonShort', { count: daysUntil(plan.current.endsAt) })
+    : plan?.ended && Date.now() - Date.parse(plan.ended.endedAt) < 14 * 24 * 60 * 60 * 1000
+      ? t('credits.store.endedShort')
+      : null;
 
   const loading = accounts && state === null;
   const value = useMemo<WorkbenchShellExtensions>(
@@ -96,11 +104,17 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
               accountSummary: (
                 <span data-testid="credits-summary" className="tabular-nums">
                   {summary}
+                  {planNote && (
+                    <span data-testid="credits-plan-note" className="text-[#c9a30f]">
+                      {' · '}
+                      {planNote}
+                    </span>
+                  )}
                 </span>
               ),
             }
           : {},
-    [loading, enabled, admin, navLabel, summary],
+    [loading, enabled, admin, navLabel, summary, planNote],
   );
   const context = useMemo(() => ({ state, refresh }), [state, refresh]);
 

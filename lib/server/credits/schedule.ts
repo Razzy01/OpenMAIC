@@ -1,11 +1,13 @@
 /**
  * The credit reconciler: once a minute, settle every hold whose work has ended
- * (./settle.ts). Started from `instrumentation.ts` when credits are on; one
+ * (./settle.ts), and check open payments with the payment provider
+ * (./payment-sync.ts), whose callback is sent only once. Started from `instrumentation.ts` when credits are on; one
  * per process, which is safe with several processes because settling a hold is
  * idempotent under the owner's credit lock.
  */
 import { createLogger } from '@/lib/logger';
 
+import { syncOpenPayments } from './payment-sync';
 import { settleOpenHolds } from './settle';
 import { creditDatabase } from './store';
 
@@ -23,8 +25,11 @@ export function startCreditReconciler(): CreditReconcilerHandle {
     if (running) return;
     running = true;
     try {
-      const settled = await settleOpenHolds(await creditDatabase());
+      const db = await creditDatabase();
+      const settled = await settleOpenHolds(db);
       if (settled) log.info(`Settled ${settled} credit hold(s)`);
+      const payments = await syncOpenPayments(db);
+      if (payments) log.info(`Settled ${payments} payment(s)`);
     } catch (error) {
       log.warn('Credit reconciler pass failed; retrying next minute:', error);
     } finally {

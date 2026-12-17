@@ -27,6 +27,18 @@
  * Version 2 adds who the account belongs to (`email`, `display_name`,
  * `level`), copied from the student's verified sign-in each time their credits
  * are read, and `last_seen_at`, so an admin can find a student by email.
+ *
+ * Version 3 adds buying credits:
+ * - `credit_products`: what a student can buy, edited by an admin. A `plan`
+ *   is a monthly plan: `credits` for `period_days` (plan credits, spent first,
+ *   gone at the period's end). A `pack` is a top-up: `credits` that last as
+ *   long as the top-up setting says. Prices are in cents of `currency`.
+ * - `credit_payments`: one row per checkout, `id` being the merchant
+ *   reference sent to the payment provider. It keeps a copy of what was
+ *   bought (the product may change later) and moves `created` -> `pending`
+ *   -> `paid` | `failed` (or `expired` when it never finished). Credits are
+ *   granted once, on `paid`, under the grant reference `payment:<id>`.
+ *   A paid plan records the period it bought (`period_starts_at`, `period_ends_at`).
  */
 import type { Queryable } from '@openmaic/storage/document/pg';
 import { applySchemaMigrations, type SchemaMigrationSet } from '@openmaic/storage/pg-migrations';
@@ -141,6 +153,67 @@ ALTER TABLE credit_accounts ADD COLUMN IF NOT EXISTS display_name TEXT;
 ALTER TABLE credit_accounts ADD COLUMN IF NOT EXISTS level TEXT;
 ALTER TABLE credit_accounts ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ;
 CREATE INDEX IF NOT EXISTS credit_accounts_email_idx ON credit_accounts (lower(email));
+`,
+    },
+    {
+      version: 3,
+      name: 'payments',
+      up: `
+CREATE TABLE IF NOT EXISTS credit_products (
+  id           TEXT PRIMARY KEY,
+  kind         TEXT NOT NULL,
+  name         TEXT NOT NULL,
+  description  TEXT,
+  credits      INTEGER NOT NULL,
+  price_cents  INTEGER NOT NULL,
+  currency     TEXT NOT NULL DEFAULT 'USD',
+  period_days  INTEGER,
+  active       BOOLEAN NOT NULL DEFAULT true,
+  sort         INTEGER NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_by   TEXT,
+  CONSTRAINT credit_products_kind_known CHECK (kind IN ('plan','pack')),
+  CONSTRAINT credit_products_credits_range CHECK (credits > 0 AND credits <= 100000),
+  CONSTRAINT credit_products_price_range CHECK (price_cents > 0 AND price_cents <= 10000000),
+  CONSTRAINT credit_products_period CHECK (
+    (kind = 'plan' AND period_days BETWEEN 1 AND 366) OR (kind = 'pack' AND period_days IS NULL))
+);
+CREATE TABLE IF NOT EXISTS credit_payments (
+  id                TEXT PRIMARY KEY,
+  owner_id          TEXT NOT NULL,
+  product_id        TEXT NOT NULL,
+  kind              TEXT NOT NULL,
+  product_name      TEXT NOT NULL,
+  credits           INTEGER NOT NULL,
+  price_cents       INTEGER NOT NULL,
+  currency          TEXT NOT NULL,
+  period_days       INTEGER,
+  status            TEXT NOT NULL DEFAULT 'created',
+  provider          TEXT NOT NULL,
+  provider_ref      TEXT,
+  poll_url          TEXT,
+  redirect_url      TEXT,
+  provider_status   TEXT,
+  failure           TEXT,
+  grant_id          TEXT,
+  period_starts_at  TIMESTAMPTZ,
+  period_ends_at    TIMESTAMPTZ,
+  checks            INTEGER NOT NULL DEFAULT 0,
+  last_checked_at   TIMESTAMPTZ,
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+  settled_at        TIMESTAMPTZ,
+  CONSTRAINT credit_payments_kind_known CHECK (kind IN ('plan','pack')),
+  CONSTRAINT credit_payments_status_known CHECK (status IN
+    ('created','pending','paid','failed','expired')),
+  CONSTRAINT credit_payments_provider_ref_once UNIQUE (provider, provider_ref)
+);
+CREATE INDEX IF NOT EXISTS credit_payments_owner_idx ON credit_payments (owner_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS credit_payments_open_idx
+  ON credit_payments (created_at) WHERE status IN ('created','pending');
+CREATE INDEX IF NOT EXISTS credit_payments_plan_idx
+  ON credit_payments (owner_id, period_ends_at) WHERE status = 'paid' AND kind = 'plan';
 `,
     },
   ],

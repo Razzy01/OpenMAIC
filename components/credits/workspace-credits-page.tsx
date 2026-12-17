@@ -13,6 +13,7 @@ import { useI18n } from '@/lib/hooks/use-i18n';
 import { cn } from '@/lib/utils';
 
 import { useCredits } from './credits-context';
+import { CreditsStore, PaymentResult, PaymentsList, PlanSummary } from './credits-store';
 
 /** The page's id in the rail, and in `/workspace?view=`. */
 export const WORKSPACE_CREDITS_VIEW = 'credits';
@@ -87,8 +88,9 @@ function formatDate(iso: string, locale: string): string {
 }
 
 /**
- * The Credits page: what the student has, what things cost, a box for bonus
- * codes, and what changed recently.
+ * The Credits page: what the student has, their monthly plan, the plans and
+ * top-up packs on sale (paid on Pesepay), what things cost, a box for bonus
+ * codes, what changed recently and their payments.
  */
 export function WorkspaceCreditsPage() {
   const { t, locale } = useI18n();
@@ -123,6 +125,10 @@ export function WorkspaceCreditsPage() {
         <header className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="ws-page-title min-w-0">{t('credits.navLabel')}</h1>
         </header>
+
+        <div className="mt-6 empty:hidden">
+          <PaymentResult onSettled={refresh} />
+        </div>
 
         {!ready ? (
           <div className="ws-page-empty">
@@ -163,6 +169,9 @@ export function WorkspaceCreditsPage() {
                 )}
               </div>
             </section>
+
+            <PlanSummary plan={ready.plan} />
+            <CreditsStore store={ready.store} plan={ready.plan} />
 
             <section className="flex flex-col gap-3">
               <h2 className="ws-section-title">{t('credits.pricesTitle')}</h2>
@@ -284,6 +293,8 @@ export function WorkspaceCreditsPage() {
                 </ul>
               )}
             </section>
+
+            <PaymentsList payments={ready.payments} />
           </div>
         )}
       </div>

@@ -2,7 +2,8 @@
  * Studyzi credits on PostgreSQL: the starter gift, holds (which credits they
  * take, refusing without enough, two at once), settling them (by hand and from
  * how a classroom run or a video ended), bonus codes, and what the admin page
- * does (codes, finding students, adding and removing credits).
+ * does (codes, finding students, adding and removing credits), and buying
+ * credits (products, payments confirmed once, plans and their renewal).
  */
 import { Pool } from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -30,6 +31,21 @@ import {
   type CreditSettings,
 } from '@/lib/server/credits/ledger';
 import { checkNewPageIn, holdNewStageIn } from '@/lib/server/credits/agent-stage';
+import {
+  MAX_RECENT_PAYMENTS,
+  PAYMENT_GIVE_UP_MS,
+  applyPaymentStatusIn,
+  createPaymentIn,
+  expireStalePayments,
+  findPaymentByProviderRef,
+  listPayments,
+  listPaymentsToCheck,
+  listProducts,
+  markPaymentStarted,
+  readPayment,
+  readPlanStatus,
+  saveProduct,
+} from '@/lib/server/credits/payments';
 import { settleOpenHolds } from '@/lib/server/credits/settle';
 import type { CreditDatabase } from '@/lib/server/credits/store';
 
@@ -99,7 +115,7 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
     await pool.query(
       `TRUNCATE credit_accounts, credit_grants, credit_holds, credit_ledger, credit_prices,
                 credit_settings, credit_codes, credit_code_redemptions, generation_runs,
-                stage_meta, document_scenes, document_stages`,
+                stage_meta, document_scenes, document_stages, credit_products, credit_payments`,
     );
   });
 
@@ -556,6 +572,228 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
         classroomPrice: 10,
       });
       expect(await checkPage(3, false, limited)).toEqual({ ok: true });
+    });
+  });
+
+  describe('buying credits', () => {
+    const DAY = 24 * 60 * 60 * 1000;
+
+    const product = async (kind: 'plan' | 'pack', credits = 100, priceCents = 499) => {
+      const saved = await saveProduct(
+        pool,
+        null,
+        { kind, name: kind === 'plan' ? 'Student' : 'Extra 50', credits, priceCents },
+        'admin',
+      );
+      if (!saved.ok) throw new Error(saved.reason);
+      return saved.product;
+    };
+
+    const checkout = async (productId: string, now = new Date(), ownerId = OWNER) => {
+      const created = await db.transaction((tx) =>
+        createPaymentIn(tx, ownerId, productId, 'pesepay', now),
+      );
+      if (created.ok) {
+        await markPaymentStarted(pool, created.payment.id, {
+          providerRef: `PSP-${created.payment.id}`,
+          redirectUrl: 'https://pay.pesepay.test/x',
+          pollUrl: null,
+        });
+      }
+      return created;
+    };
+
+    const confirm = (
+      id: string,
+      outcome: 'paid' | 'failed' | 'pending',
+      amount: number | null = 4.99,
+      now = new Date(),
+    ) =>
+      db.transaction((tx) =>
+        applyPaymentStatusIn(
+          tx,
+          id,
+          {
+            outcome,
+            providerStatus:
+              outcome === 'paid' ? 'SUCCESS' : outcome === 'failed' ? 'FAILED' : 'PENDING',
+            description: null,
+            amount: amount === null ? null : { amount, currencyCode: 'USD' },
+          },
+          now,
+        ),
+      );
+
+    it('checks what an admin enters for a product', async () => {
+      expect(
+        await saveProduct(pool, null, { kind: 'x', name: 'A', credits: 1, priceCents: 1 }, 'a'),
+      ).toEqual({ ok: false, reason: 'invalid-kind' });
+      expect(
+        await saveProduct(pool, null, { kind: 'pack', name: ' ', credits: 1, priceCents: 1 }, 'a'),
+      ).toEqual({ ok: false, reason: 'invalid-name' });
+      expect(
+        await saveProduct(pool, null, { kind: 'pack', name: 'A', credits: 0, priceCents: 1 }, 'a'),
+      ).toEqual({ ok: false, reason: 'invalid-credits' });
+      expect(
+        await saveProduct(pool, null, { kind: 'pack', name: 'A', credits: 5, priceCents: 0 }, 'a'),
+      ).toEqual({ ok: false, reason: 'invalid-price' });
+      expect(
+        await saveProduct(
+          pool,
+          null,
+          { kind: 'plan', name: 'A', credits: 5, priceCents: 9, periodDays: 400 },
+          'a',
+        ),
+      ).toEqual({ ok: false, reason: 'invalid-period' });
+      const plan = await product('plan');
+      expect(plan).toMatchObject({ kind: 'plan', periodDays: 30, currency: 'USD', active: true });
+      const pack = await product('pack');
+      expect(pack.periodDays).toBeNull();
+      // A change keeps the kind, and switching off hides it from students.
+      const changed = await saveProduct(
+        pool,
+        plan.id,
+        { kind: 'pack', priceCents: 599, active: false },
+        'a',
+      );
+      expect(changed).toMatchObject({
+        ok: true,
+        product: { kind: 'plan', priceCents: 599, active: false },
+      });
+      expect((await listProducts(pool, { activeOnly: true })).map((p) => p.id)).toEqual([pack.id]);
+    });
+
+    it('adds a paid pack once, however often it is confirmed', async () => {
+      const pack = await product('pack', 50, 299);
+      const created = await checkout(pack.id);
+      if (!created.ok) throw new Error(created.reason);
+      const id = created.payment.id;
+      expect((await readPayment(pool, id))?.status).toBe('pending');
+      expect((await confirm(id, 'paid', 2.99))?.changed).toBe(true);
+      expect((await confirm(id, 'paid', 2.99))?.changed).toBe(false);
+      const balance = await readBalance(pool, OWNER);
+      expect(balance).toMatchObject({ total: 50, topup: 50, plan: 0 });
+      expect(await readPayment(pool, id)).toMatchObject({
+        status: 'paid',
+        providerStatus: 'SUCCESS',
+      });
+      const [entry] = await readHistory(pool, OWNER, 1);
+      expect(entry).toMatchObject({
+        entry: 'grant',
+        source: 'purchase',
+        delta: 50,
+        note: 'Extra 50',
+      });
+    });
+
+    it('adds nothing for a failed payment, and a failed payment stays failed', async () => {
+      const pack = await product('pack');
+      const created = await checkout(pack.id);
+      if (!created.ok) throw new Error(created.reason);
+      await confirm(created.payment.id, 'failed');
+      expect((await confirm(created.payment.id, 'paid'))?.changed).toBe(false);
+      expect((await readBalance(pool, OWNER)).total).toBe(0);
+      expect((await readPayment(pool, created.payment.id))?.status).toBe('failed');
+    });
+
+    it('adds nothing when less than the price, or another currency, was paid', async () => {
+      const pack = await product('pack', 50, 499);
+      const low = await checkout(pack.id);
+      if (!low.ok) throw new Error(low.reason);
+      await confirm(low.payment.id, 'paid', 0.5);
+      expect(await readPayment(pool, low.payment.id)).toMatchObject({ status: 'failed' });
+      expect((await readPayment(pool, low.payment.id))?.failure).toMatch(/does not match/);
+      const unknown = await checkout(pack.id);
+      if (!unknown.ok) throw new Error(unknown.reason);
+      await confirm(unknown.payment.id, 'paid', null);
+      expect((await readPayment(pool, unknown.payment.id))?.status).toBe('failed');
+      expect((await readBalance(pool, OWNER)).total).toBe(0);
+    });
+
+    it('keeps checking a payment still in progress, less often each time', async () => {
+      const pack = await product('pack');
+      const created = await checkout(pack.id);
+      if (!created.ok) throw new Error(created.reason);
+      const now = new Date();
+      expect((await listPaymentsToCheck(pool, now)).map((p) => p.id)).toEqual([created.payment.id]);
+      await confirm(created.payment.id, 'pending', 4.99, now);
+      expect(await readPayment(pool, created.payment.id)).toMatchObject({
+        status: 'pending',
+        checks: 1,
+      });
+      // Checked once: due again after two minutes, not before.
+      expect(await listPaymentsToCheck(pool, new Date(now.getTime() + 60_000))).toEqual([]);
+      expect(await listPaymentsToCheck(pool, new Date(now.getTime() + 121_000))).toHaveLength(1);
+    });
+
+    it('gives up on unfinished payments, but still honours a late confirmation', async () => {
+      const pack = await product('pack', 50, 499);
+      const created = await checkout(pack.id);
+      if (!created.ok) throw new Error(created.reason);
+      expect(
+        await expireStalePayments(pool, new Date(Date.now() + PAYMENT_GIVE_UP_MS + 1000)),
+      ).toBe(1);
+      expect((await readPayment(pool, created.payment.id))?.status).toBe('expired');
+      await confirm(created.payment.id, 'paid');
+      expect((await readPayment(pool, created.payment.id))?.status).toBe('paid');
+      expect((await readBalance(pool, OWNER)).total).toBe(50);
+    });
+
+    it('starts a plan, lets it be renewed only in its last days, and chains the periods', async () => {
+      const plan = await product('plan', 100, 499);
+      const start = new Date();
+      const first = await checkout(plan.id, start);
+      if (!first.ok) throw new Error(first.reason);
+      await confirm(first.payment.id, 'paid', 4.99, start);
+      const status = await readPlanStatus(pool, OWNER, start);
+      expect(status.current).toMatchObject({ name: 'Student', credits: 100, renewable: false });
+      const endsAt = Date.parse(status.current!.endsAt);
+      expect(endsAt - start.getTime()).toBe(30 * DAY);
+      expect(await readBalance(pool, OWNER)).toMatchObject({ plan: 100, topup: 0 });
+
+      // Too early to renew.
+      expect(await checkout(plan.id, new Date(start.getTime() + 10 * DAY))).toEqual({
+        ok: false,
+        reason: 'plan-active',
+      });
+      // In the last week: the new period starts when this one ends.
+      const late = new Date(endsAt - 3 * DAY);
+      const renewal = await checkout(plan.id, late);
+      if (!renewal.ok) throw new Error(renewal.reason);
+      await confirm(renewal.payment.id, 'paid', 4.99, late);
+      const renewed = await readPayment(pool, renewal.payment.id);
+      expect(Date.parse(renewed!.periodStartsAt!)).toBe(endsAt);
+      expect(Date.parse(renewed!.periodEndsAt!)).toBe(endsAt + 30 * DAY);
+      expect((await readPlanStatus(pool, OWNER, late)).current?.renewable).toBe(false);
+      // Once every period is over, the plan shows as ended.
+      const after = await readPlanStatus(pool, OWNER, new Date(endsAt + 31 * DAY));
+      expect(after).toMatchObject({ current: null, ended: { name: 'Student' } });
+    });
+
+    it('refuses a product no longer sold, and too many checkouts at once', async () => {
+      const pack = await product('pack');
+      await saveProduct(pool, pack.id, { active: false }, 'admin');
+      expect(await checkout(pack.id)).toEqual({ ok: false, reason: 'unknown-product' });
+      await saveProduct(pool, pack.id, { active: true }, 'admin');
+      for (let i = 0; i < MAX_RECENT_PAYMENTS; i += 1) {
+        expect((await checkout(pack.id)).ok).toBe(true);
+      }
+      expect(await checkout(pack.id)).toEqual({ ok: false, reason: 'too-many' });
+      // Another student is not affected.
+      expect((await checkout(pack.id, new Date(), OTHER)).ok).toBe(true);
+    });
+
+    it('lists payments for the student and for the admin, and finds one by Pesepay reference', async () => {
+      const pack = await product('pack');
+      const mine = await checkout(pack.id);
+      const theirs = await checkout(pack.id, new Date(), OTHER);
+      if (!mine.ok || !theirs.ok) throw new Error('checkout');
+      expect((await listPayments(pool, OWNER)).map((p) => p.id)).toEqual([mine.payment.id]);
+      expect(await listPayments(pool, null)).toHaveLength(2);
+      expect(await readPayment(pool, theirs.payment.id, OWNER)).toBeNull();
+      expect((await findPaymentByProviderRef(pool, 'pesepay', `PSP-${mine.payment.id}`))?.id).toBe(
+        mine.payment.id,
+      );
     });
   });
 });

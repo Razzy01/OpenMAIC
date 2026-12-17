@@ -4052,6 +4052,54 @@
       "plan": "Monthly plan credits",
       "pending": "Pending",
       "pendingHint": "Charged when it is ready, refunded if it fails"
+    },
+    "store": {
+      "plansTitle": "Monthly plans",
+      "packsTitle": "Top-up packs",
+      "perPeriod": "/ {{count}} days",
+      "perPeriod_one": "/ {{count}} day",
+      "perPeriod_other": "/ {{count}} days",
+      "planCredits": "{{count}} plan credits",
+      "planCredits_one": "{{count}} plan credit",
+      "planCredits_other": "{{count}} plan credits",
+      "choosePlan": "Choose plan",
+      "renew": "Renew",
+      "buy": "Buy",
+      "planNote": "Plan credits are used first and reset when a new period starts. You can renew in the last 7 days of your plan; the new period starts when the current one ends.",
+      "packNote": "Extra credits are used after your plan credits and last 12 months.",
+      "renewLocked": "You can renew in the last 7 days of your plan.",
+      "tooMany": "Too many payments started. Wait a few minutes and try again.",
+      "notAvailable": "Buying credits is not available yet.",
+      "gone": "That plan or pack is no longer offered.",
+      "startFailed": "Pesepay could not start the payment. Please try again.",
+      "payNote": "You pay securely on Pesepay with EcoCash, InnBucks, Omari, Zimswitch, Visa or Mastercard. Credits are added as soon as Pesepay confirms the payment.",
+      "currentPlan": "Your plan: {{name}}",
+      "endsOn": "Active until {{date}}",
+      "endsSoon": "Ends in {{count}} days ({{date}}). Renew to keep getting monthly credits.",
+      "endsSoon_one": "Ends in {{count}} day ({{date}}). Renew to keep getting monthly credits.",
+      "endsSoon_other": "Ends in {{count}} days ({{date}}). Renew to keep getting monthly credits.",
+      "endsSoonShort": "plan ends in {{count}} days",
+      "endsSoonShort_one": "plan ends in {{count}} day",
+      "endsSoonShort_other": "plan ends in {{count}} days",
+      "ended": "Your {{name}} plan ended on {{date}}. Renew it below to get monthly credits again.",
+      "endedShort": "plan ended"
+    },
+    "payment": {
+      "checking": "Checking your payment with Pesepay…",
+      "paid": "Payment received: {{count}} credits added.",
+      "paid_one": "Payment received: {{count}} credit added.",
+      "paid_other": "Payment received: {{count}} credits added.",
+      "paidPlan": "Payment received: your {{name}} plan is active until {{date}}.",
+      "failed": "The payment was not completed, so no credits were added. You can try again.",
+      "stillPending": "Pesepay has not confirmed the payment yet. If you paid, your credits will be added automatically within a few minutes.",
+      "dismiss": "Dismiss",
+      "title": "Payments",
+      "status": {
+        "paid": "Paid",
+        "failed": "Not completed",
+        "expired": "Not completed",
+        "pending": "Waiting"
+      }
     }
   }
 }

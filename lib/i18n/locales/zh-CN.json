@@ -4052,6 +4052,54 @@
       "plan": "月度套餐积分",
       "pending": "处理中",
       "pendingHint": "完成后扣除，失败则退还"
+    },
+    "store": {
+      "plansTitle": "月度套餐",
+      "packsTitle": "充值包",
+      "perPeriod": "/ {{count}} 天",
+      "perPeriod_one": "/ {{count}} 天",
+      "perPeriod_other": "/ {{count}} 天",
+      "planCredits": "{{count}} 套餐点数",
+      "planCredits_one": "{{count}} 套餐点数",
+      "planCredits_other": "{{count}} 套餐点数",
+      "choosePlan": "选择套餐",
+      "renew": "续费",
+      "buy": "购买",
+      "planNote": "优先使用套餐点数，新周期开始时重置。可在套餐最后 7 天内续费，新周期在当前周期结束后开始。",
+      "packNote": "额外点数在套餐点数之后使用，有效期 12 个月。",
+      "renewLocked": "可在套餐最后 7 天内续费。",
+      "tooMany": "发起的付款过多，请稍等几分钟再试。",
+      "notAvailable": "暂时还不能购买点数。",
+      "gone": "该套餐或充值包已不再提供。",
+      "startFailed": "Pesepay 无法发起付款，请重试。",
+      "payNote": "在 Pesepay 上使用 EcoCash、InnBucks、Omari、Zimswitch、Visa 或 Mastercard 安全付款。Pesepay 确认付款后立即到账。",
+      "currentPlan": "你的套餐：{{name}}",
+      "endsOn": "有效期至 {{date}}",
+      "endsSoon": "{{count}} 天后到期（{{date}}）。续费即可继续获得每月点数。",
+      "endsSoon_one": "{{count}} 天后到期（{{date}}）。续费即可继续获得每月点数。",
+      "endsSoon_other": "{{count}} 天后到期（{{date}}）。续费即可继续获得每月点数。",
+      "endsSoonShort": "套餐 {{count}} 天后到期",
+      "endsSoonShort_one": "套餐 {{count}} 天后到期",
+      "endsSoonShort_other": "套餐 {{count}} 天后到期",
+      "ended": "你的 {{name}} 套餐已于 {{date}} 到期。在下方续费即可重新获得每月点数。",
+      "endedShort": "套餐已到期"
+    },
+    "payment": {
+      "checking": "正在向 Pesepay 核实你的付款…",
+      "paid": "付款成功：已添加 {{count}} 点数。",
+      "paid_one": "付款成功：已添加 {{count}} 点数。",
+      "paid_other": "付款成功：已添加 {{count}} 点数。",
+      "paidPlan": "付款成功：你的 {{name}} 套餐有效期至 {{date}}。",
+      "failed": "付款未完成，因此没有添加点数。你可以重试。",
+      "stillPending": "Pesepay 尚未确认付款。如果你已付款，点数会在几分钟内自动到账。",
+      "dismiss": "关闭",
+      "title": "付款记录",
+      "status": {
+        "paid": "已付款",
+        "failed": "未完成",
+        "expired": "未完成",
+        "pending": "等待中"
+      }
     }
   }
 }

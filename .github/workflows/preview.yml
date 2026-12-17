@@ -59,6 +59,11 @@ jobs:
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
       # Studyzi credits: charging on (prices start at 0, so all free until set).
       CREDITS_ENABLED: 'true'
+      # Buying credits: Pesepay's SANDBOX (test payments only). The keys are
+      # repository secrets the owner adds; unset, students see no plans.
+      PESEPAY_MODE: sandbox
+      PESEPAY_INTEGRATION_KEY: ${{ secrets.PESEPAY_INTEGRATION_KEY }}
+      PESEPAY_ENCRYPTION_KEY: ${{ secrets.PESEPAY_ENCRYPTION_KEY }}
     steps:
       - name: Check the model key is set
         env:

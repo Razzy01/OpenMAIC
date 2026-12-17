@@ -452,6 +452,13 @@ const SHIPPED: readonly (readonly [
     true,
     '0e4544907f9c389f0864047d444cb9e72250655d5460819252da893b13a66650',
   ],
+  [
+    'studyzi-credits',
+    3,
+    'payments',
+    true,
+    '7995746624eb372806a2d2fef62c555e5c529eb756366c0a0a0360e63975ddd5',
+  ],
 ];
 
 /**

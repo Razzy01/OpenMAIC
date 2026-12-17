@@ -1,7 +1,7 @@
 /**
  * Admin: one student.
  *
- * GET  -> the student, their balance and their recent history.
+ * GET  -> the student, their balance, plan, payments and recent history.
  * POST `{ amount, reason }` adds (amount > 0) or removes (amount < 0) credits.
  *      The reason is required; it shows in the student's history and is kept
  *      with the admin's id.
@@ -12,6 +12,7 @@ import { ownerApiError, ownerJson } from '@/lib/server/agent-runtime/route-respo
 import { adjustCreditsIn, readStudent } from '@/lib/server/credits/admin';
 import { jsonBody, withCreditAdmin } from '@/lib/server/credits/admin-route';
 import { readBalance, readHistory, readSettings } from '@/lib/server/credits/ledger';
+import { listPayments, readPlanStatus } from '@/lib/server/credits/payments';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -32,11 +33,13 @@ export async function GET(req: NextRequest, { params }: Params) {
   return withCreditAdmin(req, async ({ db }, headers) => {
     const student = await readStudent(db.pool, ownerId);
     if (!student) return ownerApiError('INVALID_REQUEST', 404, 'No such student', headers);
-    const [balance, history] = await Promise.all([
+    const [balance, history, plan, payments] = await Promise.all([
       readBalance(db.pool, ownerId),
       readHistory(db.pool, ownerId, 100),
+      readPlanStatus(db.pool, ownerId),
+      listPayments(db.pool, ownerId, 20),
     ]);
-    return ownerJson({ success: true, student, balance, history }, 200, headers);
+    return ownerJson({ success: true, student, balance, history, plan, payments }, 200, headers);
   });
 }
 

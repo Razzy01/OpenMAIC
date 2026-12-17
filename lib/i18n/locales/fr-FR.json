@@ -4052,6 +4052,54 @@
       "plan": "Crédits du forfait mensuel",
       "pending": "En attente",
       "pendingHint": "Débité une fois prêt, remboursé en cas d’échec"
+    },
+    "store": {
+      "plansTitle": "Forfaits mensuels",
+      "packsTitle": "Packs de recharge",
+      "perPeriod": "/ {{count}} jours",
+      "perPeriod_one": "/ {{count}} jour",
+      "perPeriod_other": "/ {{count}} jours",
+      "planCredits": "{{count}} crédits du forfait",
+      "planCredits_one": "{{count}} crédit du forfait",
+      "planCredits_other": "{{count}} crédits du forfait",
+      "choosePlan": "Choisir",
+      "renew": "Renouveler",
+      "buy": "Acheter",
+      "planNote": "Les crédits du forfait sont utilisés en premier et remis à zéro à chaque nouvelle période. Vous pouvez renouveler pendant les 7 derniers jours de votre forfait ; la nouvelle période commence à la fin de l’actuelle.",
+      "packNote": "Les crédits supplémentaires sont utilisés après ceux du forfait et sont valables 12 mois.",
+      "renewLocked": "Vous pouvez renouveler pendant les 7 derniers jours de votre forfait.",
+      "tooMany": "Trop de paiements lancés. Attendez quelques minutes et réessayez.",
+      "notAvailable": "L’achat de crédits n’est pas encore disponible.",
+      "gone": "Ce forfait ou ce pack n’est plus proposé.",
+      "startFailed": "Pesepay n’a pas pu lancer le paiement. Veuillez réessayer.",
+      "payNote": "Vous payez en toute sécurité sur Pesepay avec EcoCash, InnBucks, Omari, Zimswitch, Visa ou Mastercard. Les crédits sont ajoutés dès que Pesepay confirme le paiement.",
+      "currentPlan": "Votre forfait : {{name}}",
+      "endsOn": "Actif jusqu’au {{date}}",
+      "endsSoon": "Se termine dans {{count}} jours ({{date}}). Renouvelez pour continuer à recevoir vos crédits mensuels.",
+      "endsSoon_one": "Se termine dans {{count}} jour ({{date}}). Renouvelez pour continuer à recevoir vos crédits mensuels.",
+      "endsSoon_other": "Se termine dans {{count}} jours ({{date}}). Renouvelez pour continuer à recevoir vos crédits mensuels.",
+      "endsSoonShort": "forfait fini dans {{count}} jours",
+      "endsSoonShort_one": "forfait fini dans {{count}} jour",
+      "endsSoonShort_other": "forfait fini dans {{count}} jours",
+      "ended": "Votre forfait {{name}} a pris fin le {{date}}. Renouvelez-le ci-dessous pour retrouver vos crédits mensuels.",
+      "endedShort": "forfait terminé"
+    },
+    "payment": {
+      "checking": "Vérification de votre paiement auprès de Pesepay…",
+      "paid": "Paiement reçu : {{count}} crédits ajoutés.",
+      "paid_one": "Paiement reçu : {{count}} crédit ajouté.",
+      "paid_other": "Paiement reçu : {{count}} crédits ajoutés.",
+      "paidPlan": "Paiement reçu : votre forfait {{name}} est actif jusqu’au {{date}}.",
+      "failed": "Le paiement n’a pas abouti, aucun crédit n’a donc été ajouté. Vous pouvez réessayer.",
+      "stillPending": "Pesepay n’a pas encore confirmé le paiement. Si vous avez payé, vos crédits seront ajoutés automatiquement dans quelques minutes.",
+      "dismiss": "Fermer",
+      "title": "Paiements",
+      "status": {
+        "paid": "Payé",
+        "failed": "Non abouti",
+        "expired": "Non abouti",
+        "pending": "En attente"
+      }
     }
   }
 }

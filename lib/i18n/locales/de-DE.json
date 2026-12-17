@@ -4052,6 +4052,54 @@
       "plan": "Monatliche Tarif-Credits",
       "pending": "Ausstehend",
       "pendingHint": "Wird berechnet, wenn es fertig ist, und erstattet, wenn es fehlschlägt"
+    },
+    "store": {
+      "plansTitle": "Monatspläne",
+      "packsTitle": "Aufladepakete",
+      "perPeriod": "/ {{count}} Tage",
+      "perPeriod_one": "/ {{count}} Tag",
+      "perPeriod_other": "/ {{count}} Tage",
+      "planCredits": "{{count}} Plan-Credits",
+      "planCredits_one": "{{count}} Plan-Credit",
+      "planCredits_other": "{{count}} Plan-Credits",
+      "choosePlan": "Plan wählen",
+      "renew": "Verlängern",
+      "buy": "Kaufen",
+      "planNote": "Plan-Credits werden zuerst verbraucht und mit jedem neuen Zeitraum zurückgesetzt. Du kannst in den letzten 7 Tagen deines Plans verlängern; der neue Zeitraum beginnt, wenn der aktuelle endet.",
+      "packNote": "Zusätzliche Credits werden nach deinen Plan-Credits verbraucht und gelten 12 Monate.",
+      "renewLocked": "Du kannst in den letzten 7 Tagen deines Plans verlängern.",
+      "tooMany": "Zu viele Zahlungen gestartet. Warte ein paar Minuten und versuche es erneut.",
+      "notAvailable": "Credits können noch nicht gekauft werden.",
+      "gone": "Dieser Plan oder dieses Paket wird nicht mehr angeboten.",
+      "startFailed": "Pesepay konnte die Zahlung nicht starten. Bitte versuche es erneut.",
+      "payNote": "Du bezahlst sicher bei Pesepay mit EcoCash, InnBucks, Omari, Zimswitch, Visa oder Mastercard. Die Credits werden gutgeschrieben, sobald Pesepay die Zahlung bestätigt.",
+      "currentPlan": "Dein Plan: {{name}}",
+      "endsOn": "Aktiv bis {{date}}",
+      "endsSoon": "Endet in {{count}} Tagen ({{date}}). Verlängere, um weiter monatliche Credits zu erhalten.",
+      "endsSoon_one": "Endet in {{count}} Tag ({{date}}). Verlängere, um weiter monatliche Credits zu erhalten.",
+      "endsSoon_other": "Endet in {{count}} Tagen ({{date}}). Verlängere, um weiter monatliche Credits zu erhalten.",
+      "endsSoonShort": "Plan endet in {{count}} Tagen",
+      "endsSoonShort_one": "Plan endet in {{count}} Tag",
+      "endsSoonShort_other": "Plan endet in {{count}} Tagen",
+      "ended": "Dein Plan {{name}} ist am {{date}} abgelaufen. Verlängere ihn unten, um wieder monatliche Credits zu erhalten.",
+      "endedShort": "Plan abgelaufen"
+    },
+    "payment": {
+      "checking": "Deine Zahlung wird bei Pesepay geprüft…",
+      "paid": "Zahlung erhalten: {{count}} Credits gutgeschrieben.",
+      "paid_one": "Zahlung erhalten: {{count}} Credit gutgeschrieben.",
+      "paid_other": "Zahlung erhalten: {{count}} Credits gutgeschrieben.",
+      "paidPlan": "Zahlung erhalten: Dein Plan {{name}} ist aktiv bis {{date}}.",
+      "failed": "Die Zahlung wurde nicht abgeschlossen, daher wurden keine Credits gutgeschrieben. Du kannst es erneut versuchen.",
+      "stillPending": "Pesepay hat die Zahlung noch nicht bestätigt. Wenn du bezahlt hast, werden deine Credits in wenigen Minuten automatisch gutgeschrieben.",
+      "dismiss": "Schließen",
+      "title": "Zahlungen",
+      "status": {
+        "paid": "Bezahlt",
+        "failed": "Nicht abgeschlossen",
+        "expired": "Nicht abgeschlossen",
+        "pending": "Ausstehend"
+      }
     }
   }
 }

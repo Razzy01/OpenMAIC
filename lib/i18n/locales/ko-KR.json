@@ -4052,6 +4052,54 @@
       "plan": "월간 플랜 크레딧",
       "pending": "대기 중",
       "pendingHint": "완성되면 차감되고, 실패하면 환불됩니다"
+    },
+    "store": {
+      "plansTitle": "월간 플랜",
+      "packsTitle": "충전 팩",
+      "perPeriod": "/ {{count}}일",
+      "perPeriod_one": "/ {{count}}일",
+      "perPeriod_other": "/ {{count}}일",
+      "planCredits": "플랜 크레딧 {{count}}",
+      "planCredits_one": "플랜 크레딧 {{count}}",
+      "planCredits_other": "플랜 크레딧 {{count}}",
+      "choosePlan": "플랜 선택",
+      "renew": "갱신",
+      "buy": "구매",
+      "planNote": "플랜 크레딧이 먼저 사용되며 새 기간이 시작되면 초기화됩니다. 플랜의 마지막 7일 동안 갱신할 수 있으며, 새 기간은 현재 기간이 끝나면 시작됩니다.",
+      "packNote": "추가 크레딧은 플랜 크레딧 다음에 사용되며 12개월 동안 유효합니다.",
+      "renewLocked": "플랜의 마지막 7일 동안 갱신할 수 있습니다.",
+      "tooMany": "시작한 결제가 너무 많습니다. 몇 분 후에 다시 시도하세요.",
+      "notAvailable": "아직 크레딧을 구매할 수 없습니다.",
+      "gone": "더 이상 제공되지 않는 플랜 또는 팩입니다.",
+      "startFailed": "Pesepay에서 결제를 시작하지 못했습니다. 다시 시도해 주세요.",
+      "payNote": "Pesepay에서 EcoCash, InnBucks, Omari, Zimswitch, Visa 또는 Mastercard로 안전하게 결제합니다. Pesepay가 결제를 확인하면 바로 크레딧이 추가됩니다.",
+      "currentPlan": "내 플랜: {{name}}",
+      "endsOn": "{{date}}까지 이용 가능",
+      "endsSoon": "{{count}}일 후 종료됩니다({{date}}). 매월 크레딧을 계속 받으려면 갱신하세요.",
+      "endsSoon_one": "{{count}}일 후 종료됩니다({{date}}). 매월 크레딧을 계속 받으려면 갱신하세요.",
+      "endsSoon_other": "{{count}}일 후 종료됩니다({{date}}). 매월 크레딧을 계속 받으려면 갱신하세요.",
+      "endsSoonShort": "플랜 {{count}}일 후 종료",
+      "endsSoonShort_one": "플랜 {{count}}일 후 종료",
+      "endsSoonShort_other": "플랜 {{count}}일 후 종료",
+      "ended": "{{name}} 플랜이 {{date}}에 종료되었습니다. 아래에서 갱신하면 다시 매월 크레딧을 받을 수 있습니다.",
+      "endedShort": "플랜 종료됨"
+    },
+    "payment": {
+      "checking": "Pesepay에서 결제를 확인하는 중…",
+      "paid": "결제 완료: {{count}} 크레딧이 추가되었습니다.",
+      "paid_one": "결제 완료: {{count}} 크레딧이 추가되었습니다.",
+      "paid_other": "결제 완료: {{count}} 크레딧이 추가되었습니다.",
+      "paidPlan": "결제 완료: {{name}} 플랜을 {{date}}까지 이용할 수 있습니다.",
+      "failed": "결제가 완료되지 않아 크레딧이 추가되지 않았습니다. 다시 시도할 수 있습니다.",
+      "stillPending": "Pesepay가 아직 결제를 확인하지 않았습니다. 결제하셨다면 몇 분 안에 크레딧이 자동으로 추가됩니다.",
+      "dismiss": "닫기",
+      "title": "결제 내역",
+      "status": {
+        "paid": "결제됨",
+        "failed": "미완료",
+        "expired": "미완료",
+        "pending": "대기 중"
+      }
     }
   }
 }

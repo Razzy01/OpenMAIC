@@ -2,7 +2,7 @@
  * The admin page's calls (`/api/admin/credits/**`). Each answers the parsed
  * body, or throws an Error carrying the route's message.
  */
-import type { CreditAction, CreditBalance, CreditHistoryEntry } from './client';
+import type { CreditAction, CreditBalance, CreditHistoryEntry, PlanStatus } from './client';
 
 export interface AdminCreditSettings {
   starterCredits: number;
@@ -38,10 +38,58 @@ export interface AdminStudent {
   lastSeenAt: string | null;
 }
 
+export interface AdminProduct {
+  id: string;
+  kind: 'plan' | 'pack';
+  name: string;
+  description: string | null;
+  credits: number;
+  priceCents: number;
+  currency: string;
+  periodDays: number | null;
+  active: boolean;
+  sort: number;
+}
+
+export interface AdminPayment {
+  id: string;
+  ownerId: string;
+  kind: 'plan' | 'pack';
+  productName: string;
+  credits: number;
+  priceCents: number;
+  currency: string;
+  status: 'created' | 'pending' | 'paid' | 'failed' | 'expired';
+  providerRef: string | null;
+  providerStatus: string | null;
+  failure: string | null;
+  periodEndsAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminStore {
+  products: AdminProduct[];
+  payments: AdminPayment[];
+  pesepay: { configured: boolean; live: boolean };
+}
+
+export interface AdminProductInput {
+  kind?: 'plan' | 'pack';
+  name?: string;
+  description?: string | null;
+  credits?: number;
+  priceCents?: number;
+  periodDays?: number;
+  active?: boolean;
+  sort?: number;
+}
+
 export interface AdminStudentDetail {
   student: AdminStudent;
   balance: CreditBalance;
   history: CreditHistoryEntry[];
+  plan: PlanStatus;
+  payments: AdminPayment[];
 }
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
@@ -95,6 +143,20 @@ export const adminCredits = {
 
   student: (ownerId: string) =>
     call<AdminStudentDetail>(`/api/admin/credits/students/${encodeURIComponent(ownerId)}`),
+
+  store: () => call<AdminStore>('/api/admin/credits/products'),
+
+  createProduct: (input: AdminProductInput) =>
+    call<{ product: AdminProduct }>('/api/admin/credits/products', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  updateProduct: (id: string, input: AdminProductInput) =>
+    call<{ product: AdminProduct }>('/api/admin/credits/products', {
+      method: 'PATCH',
+      body: JSON.stringify({ id, ...input }),
+    }),
 
   adjust: (ownerId: string, amount: number, reason: string) =>
     call<{ balance: CreditBalance; history: CreditHistoryEntry[] }>(

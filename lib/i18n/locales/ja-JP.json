@@ -4052,6 +4052,54 @@
       "plan": "月額プランのクレジット",
       "pending": "保留中",
       "pendingHint": "完成したら確定し、失敗したら返金されます"
+    },
+    "store": {
+      "plansTitle": "月額プラン",
+      "packsTitle": "追加パック",
+      "perPeriod": "/ {{count}}日",
+      "perPeriod_one": "/ {{count}}日",
+      "perPeriod_other": "/ {{count}}日",
+      "planCredits": "プランクレジット {{count}}",
+      "planCredits_one": "プランクレジット {{count}}",
+      "planCredits_other": "プランクレジット {{count}}",
+      "choosePlan": "このプランにする",
+      "renew": "更新する",
+      "buy": "購入",
+      "planNote": "プランのクレジットが先に使われ、新しい期間が始まるとリセットされます。更新はプラン最後の7日間にでき、新しい期間は現在の期間が終わってから始まります。",
+      "packNote": "追加クレジットはプランのクレジットの後に使われ、12か月有効です。",
+      "renewLocked": "プランの更新は最後の7日間にできます。",
+      "tooMany": "開始した支払いが多すぎます。数分待ってからもう一度お試しください。",
+      "notAvailable": "クレジットはまだ購入できません。",
+      "gone": "このプランまたはパックは提供されていません。",
+      "startFailed": "Pesepay で支払いを開始できませんでした。もう一度お試しください。",
+      "payNote": "Pesepay で EcoCash、InnBucks、Omari、Zimswitch、Visa、Mastercard を使って安全に支払えます。Pesepay が支払いを確認するとすぐにクレジットが追加されます。",
+      "currentPlan": "ご利用中のプラン：{{name}}",
+      "endsOn": "{{date}} まで有効",
+      "endsSoon": "あと {{count}} 日で終了します（{{date}}）。毎月のクレジットを受け取り続けるには更新してください。",
+      "endsSoon_one": "あと {{count}} 日で終了します（{{date}}）。毎月のクレジットを受け取り続けるには更新してください。",
+      "endsSoon_other": "あと {{count}} 日で終了します（{{date}}）。毎月のクレジットを受け取り続けるには更新してください。",
+      "endsSoonShort": "プラン終了まで {{count}} 日",
+      "endsSoonShort_one": "プラン終了まで {{count}} 日",
+      "endsSoonShort_other": "プラン終了まで {{count}} 日",
+      "ended": "{{name}} プランは {{date}} に終了しました。下から更新すると毎月のクレジットが再び受け取れます。",
+      "endedShort": "プラン終了"
+    },
+    "payment": {
+      "checking": "Pesepay で支払いを確認しています…",
+      "paid": "支払いを受け付けました：{{count}} クレジットを追加しました。",
+      "paid_one": "支払いを受け付けました：{{count}} クレジットを追加しました。",
+      "paid_other": "支払いを受け付けました：{{count}} クレジットを追加しました。",
+      "paidPlan": "支払いを受け付けました：{{name}} プランは {{date}} まで有効です。",
+      "failed": "支払いが完了しなかったため、クレジットは追加されていません。もう一度お試しいただけます。",
+      "stillPending": "Pesepay はまだ支払いを確認していません。支払い済みの場合、数分以内に自動でクレジットが追加されます。",
+      "dismiss": "閉じる",
+      "title": "お支払い",
+      "status": {
+        "paid": "支払い済み",
+        "failed": "未完了",
+        "expired": "未完了",
+        "pending": "確認待ち"
+      }
     }
   }
 }

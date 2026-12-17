@@ -3,8 +3,9 @@
 /**
  * The credits admin page, for Studyzi staff only (the server refuses anyone
  * without the admin role; the rail shows it only to admins). Prices and
- * settings, bonus codes, and students: find one, see their history, add or
- * remove credits with a reason.
+ * settings, bonus codes, the plans and packs on sale with recent payments, and
+ * students: find one, see their plan, payments and history, add or remove
+ * credits with a reason.
  *
  * English only on purpose: it is an internal tool, not part of the product a
  * student sees.
@@ -16,6 +17,9 @@ import {
   adminCredits,
   type AdminBonusCode,
   type AdminCreditState,
+  type AdminPayment,
+  type AdminProduct,
+  type AdminStore,
   type AdminStudent,
   type AdminStudentDetail,
 } from '@/lib/credits/admin-client';
@@ -371,6 +375,324 @@ function CodesSection({
   );
 }
 
+// ---- Plans, packs and payments ----------------------------------------------------
+
+function money(cents: number, currency = 'USD'): string {
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cents / 100);
+  } catch {
+    return `${(cents / 100).toFixed(2)} ${currency}`;
+  }
+}
+
+/** "4.99" -> 499 cents; null when it is not a price. */
+function priceCents(value: string): number | null {
+  const text = value.trim().replace(/^\$/, '');
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) return null;
+  const cents = Math.round(Number(text) * 100);
+  return cents > 0 ? cents : null;
+}
+
+const PAYMENT_TONES: Record<AdminPayment['status'], string> = {
+  paid: 'bg-[#12b8a1]/15 text-[#0ea28e]',
+  failed: 'bg-[#ee4623]/10 text-[#ee4623]',
+  expired: 'bg-[#ee4623]/10 text-[#ee4623]',
+  pending: 'bg-[var(--ws-accent-wash)] text-[color:var(--ws-ink-mute)]',
+  created: 'bg-[var(--ws-accent-wash)] text-[color:var(--ws-ink-mute)]',
+};
+
+function PaymentRows({ payments, showOwner }: { payments: AdminPayment[]; showOwner: boolean }) {
+  return (
+    <ul className="divide-y divide-[color:var(--ws-line)] rounded-lg border border-[color:var(--ws-line)]">
+      {payments.map((payment) => (
+        <li
+          key={payment.id}
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-[12.5px]"
+        >
+          <span className="min-w-0 flex-1 truncate text-[color:var(--ws-ink)]">
+            {payment.productName}
+            {showOwner ? ` · ${payment.ownerId}` : ''}
+          </span>
+          <span
+            className={cn(
+              'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium',
+              PAYMENT_TONES[payment.status],
+            )}
+          >
+            {payment.status}
+            {payment.providerStatus ? ` (${payment.providerStatus})` : ''}
+          </span>
+          <span className="shrink-0 text-[color:var(--ws-ink-mute)]">{day(payment.createdAt)}</span>
+          <span className="w-16 shrink-0 text-right font-medium tabular-nums text-[color:var(--ws-ink)]">
+            {money(payment.priceCents, payment.currency)}
+          </span>
+          {(payment.failure || payment.providerRef) && (
+            <span className="basis-full truncate text-[11.5px] text-[color:var(--ws-ink-mute)]">
+              {[payment.providerRef ? `Pesepay ref ${payment.providerRef}` : null, payment.failure]
+                .filter(Boolean)
+                .join(' · ')}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const EMPTY_PRODUCT = {
+  kind: 'plan' as 'plan' | 'pack',
+  name: '',
+  credits: '',
+  price: '',
+  days: '30',
+  description: '',
+  sort: '0',
+};
+
+function StoreSection() {
+  const [store, setStore] = useState<AdminStore | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [form, setForm] = useState(EMPTY_PRODUCT);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+
+  const load = useCallback(() => {
+    adminCredits
+      .store()
+      .then(setStore)
+      .catch((failure) => setError((failure as Error).message));
+  }, []);
+  useEffect(load, [load]);
+
+  const edit = (product: AdminProduct) => {
+    setEditing(product.id);
+    setNotice(null);
+    setForm({
+      kind: product.kind,
+      name: product.name,
+      credits: String(product.credits),
+      price: (product.priceCents / 100).toFixed(2),
+      days: String(product.periodDays ?? 30),
+      description: product.description ?? '',
+      sort: String(product.sort),
+    });
+  };
+
+  const reset = () => {
+    setEditing(null);
+    setForm(EMPTY_PRODUCT);
+  };
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    const credits = wholeNumber(form.credits);
+    const cents = priceCents(form.price);
+    const days = wholeNumber(form.days);
+    const sort = wholeNumber(form.sort) ?? 0;
+    if (!form.name.trim() || credits === null || credits <= 0 || cents === null) {
+      setNotice({ tone: 'error', text: 'Enter a name, credits above 0 and a price like 4.99.' });
+      return;
+    }
+    if (form.kind === 'plan' && (days === null || days < 1 || days > 366)) {
+      setNotice({ tone: 'error', text: 'A plan lasts 1 to 366 days.' });
+      return;
+    }
+    const input = {
+      name: form.name.trim(),
+      description: form.description.trim() || null,
+      credits,
+      priceCents: cents,
+      sort,
+      ...(form.kind === 'plan' ? { periodDays: days! } : {}),
+    };
+    setBusy(true);
+    setNotice(null);
+    try {
+      if (editing) await adminCredits.updateProduct(editing, input);
+      else await adminCredits.createProduct({ ...input, kind: form.kind });
+      setNotice({ tone: 'ok', text: editing ? `${input.name} saved.` : `${input.name} added.` });
+      reset();
+      load();
+    } catch (failure) {
+      setNotice({ tone: 'error', text: (failure as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const toggle = async (product: AdminProduct) => {
+    try {
+      await adminCredits.updateProduct(product.id, { active: !product.active });
+      load();
+    } catch (failure) {
+      setNotice({ tone: 'error', text: (failure as Error).message });
+    }
+  };
+
+  if (error) return <Notice tone="error">{error}</Notice>;
+  if (!store) return null;
+
+  return (
+    <section className="flex flex-col gap-3" data-testid="admin-store">
+      <h2 className="ws-section-title">Plans and top-up packs</h2>
+      <p className="text-[12.5px] text-[color:var(--ws-ink-mute)]" data-testid="admin-pesepay">
+        {store.pesepay.configured
+          ? `Pesepay is connected (${store.pesepay.live ? 'LIVE: real money' : 'sandbox: test payments only'}). Students see the products switched on below.`
+          : 'Pesepay is not connected yet: add PESEPAY_INTEGRATION_KEY and PESEPAY_ENCRYPTION_KEY to the server. Until then students see no plans or packs.'}
+      </p>
+      <form
+        onSubmit={save}
+        className={cn(CARD, 'flex flex-col gap-4')}
+        data-testid="admin-product-form"
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Label text="Type">
+            <select
+              value={form.kind}
+              disabled={!!editing}
+              onChange={(event) =>
+                setForm({ ...form, kind: event.target.value as 'plan' | 'pack' })
+              }
+              className={INPUT}
+              data-testid="admin-product-kind"
+            >
+              <option value="plan">Monthly plan</option>
+              <option value="pack">Top-up pack</option>
+            </select>
+          </Label>
+          <Label text="Name">
+            <input
+              value={form.name}
+              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              placeholder={form.kind === 'plan' ? 'Student' : 'Extra 50'}
+              maxLength={60}
+              className={INPUT}
+              data-testid="admin-product-name"
+            />
+          </Label>
+          <Label text="Credits">
+            <input
+              inputMode="numeric"
+              value={form.credits}
+              onChange={(event) => setForm({ ...form, credits: event.target.value })}
+              className={INPUT}
+              data-testid="admin-product-credits"
+            />
+          </Label>
+          <Label text="Price (USD)">
+            <input
+              inputMode="decimal"
+              value={form.price}
+              onChange={(event) => setForm({ ...form, price: event.target.value })}
+              placeholder="4.99"
+              className={INPUT}
+              data-testid="admin-product-price"
+            />
+          </Label>
+          {form.kind === 'plan' && (
+            <Label text="Days per period">
+              <input
+                inputMode="numeric"
+                value={form.days}
+                onChange={(event) => setForm({ ...form, days: event.target.value })}
+                className={INPUT}
+              />
+            </Label>
+          )}
+          <Label text="Order (lower shows first)">
+            <input
+              inputMode="numeric"
+              value={form.sort}
+              onChange={(event) => setForm({ ...form, sort: event.target.value })}
+              className={INPUT}
+            />
+          </Label>
+          <div className="sm:col-span-2">
+            <Label text="Short description (optional, students see it)">
+              <input
+                value={form.description}
+                onChange={(event) => setForm({ ...form, description: event.target.value })}
+                placeholder="About 6 classrooms a month"
+                maxLength={200}
+                className={INPUT}
+              />
+            </Label>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="submit" disabled={busy} className="ws-page-btn ws-page-btn-primary">
+            {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+            {editing ? 'Save changes' : form.kind === 'plan' ? 'Add plan' : 'Add pack'}
+          </button>
+          {editing && (
+            <button type="button" onClick={reset} className="ws-page-btn">
+              Cancel
+            </button>
+          )}
+          {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
+        </div>
+        <p className="text-[12px] text-[color:var(--ws-ink-mute)]">
+          Changing a product never changes past payments. Switch a product off to stop selling it.
+        </p>
+      </form>
+
+      {store.products.length > 0 && (
+        <ul className="divide-y divide-[color:var(--ws-line)] rounded-xl border border-[color:var(--ws-line)] bg-[var(--ws-surface)]">
+          {store.products.map((product) => (
+            <li
+              key={product.id}
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-[13px]"
+              data-testid="admin-product"
+            >
+              <span
+                className={cn(
+                  'font-semibold',
+                  product.active
+                    ? 'text-[color:var(--ws-ink)]'
+                    : 'text-[color:var(--ws-ink-mute)] line-through',
+                )}
+              >
+                {product.name}
+              </span>
+              <span className="text-[color:var(--ws-ink-mute)]">
+                {product.kind === 'plan' ? `plan, ${product.periodDays} days` : 'top-up pack'}
+              </span>
+              <span className="text-[color:var(--ws-ink)]">{product.credits} credits</span>
+              <span className="font-medium tabular-nums text-[color:var(--ws-ink)]">
+                {money(product.priceCents, product.currency)}
+              </span>
+              <span className="ml-auto flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => edit(product)}
+                  className="ws-page-btn h-8 px-3 text-[12.5px]"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void toggle(product)}
+                  className="ws-page-btn h-8 px-3 text-[12.5px]"
+                >
+                  {product.active ? 'Switch off' : 'Switch on'}
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3 className="mt-2 text-[13px] font-semibold text-[color:var(--ws-ink)]">Recent payments</h3>
+      {store.payments.length ? (
+        <PaymentRows payments={store.payments} showOwner />
+      ) : (
+        <p className="text-[12.5px] text-[color:var(--ws-ink-mute)]">No payments yet.</p>
+      )}
+    </section>
+  );
+}
+
 // ---- Students -------------------------------------------------------------------
 
 function historyText(item: AdminStudentDetail['history'][number]): string {
@@ -487,6 +809,17 @@ function StudentDetail({ ownerId, onChanged }: { ownerId: string; onChanged: () 
         </button>
       </form>
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
+
+      {detail.plan.current ? (
+        <p className="text-[12.5px] text-[color:var(--ws-ink)]" data-testid="admin-student-plan">
+          Plan: {detail.plan.current.name}, until {day(detail.plan.current.endsAt)}
+        </p>
+      ) : detail.plan.ended ? (
+        <p className="text-[12.5px] text-[color:var(--ws-ink-mute)]">
+          Plan {detail.plan.ended.name} ended {day(detail.plan.ended.endedAt)}
+        </p>
+      ) : null}
+      {detail.payments.length > 0 && <PaymentRows payments={detail.payments} showOwner={false} />}
 
       {detail.history.length > 0 ? (
         <ul className="divide-y divide-[color:var(--ws-line)] rounded-lg border border-[color:var(--ws-line)]">
@@ -630,6 +963,7 @@ export function WorkspaceCreditsAdminPage() {
                 setState((current) => (current ? { ...current, codes } : current))
               }
             />
+            <StoreSection />
             <StudentsSection />
           </div>
         )}

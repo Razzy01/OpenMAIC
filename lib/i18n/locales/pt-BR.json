@@ -4052,6 +4052,54 @@
       "plan": "Créditos do plano mensal",
       "pending": "Pendente",
       "pendingHint": "Cobrado quando ficar pronto, reembolsado se falhar"
+    },
+    "store": {
+      "plansTitle": "Planos mensais",
+      "packsTitle": "Pacotes de recarga",
+      "perPeriod": "/ {{count}} dias",
+      "perPeriod_one": "/ {{count}} dia",
+      "perPeriod_other": "/ {{count}} dias",
+      "planCredits": "{{count}} créditos do plano",
+      "planCredits_one": "{{count}} crédito do plano",
+      "planCredits_other": "{{count}} créditos do plano",
+      "choosePlan": "Escolher plano",
+      "renew": "Renovar",
+      "buy": "Comprar",
+      "planNote": "Os créditos do plano são usados primeiro e reiniciam a cada novo período. Você pode renovar nos últimos 7 dias do seu plano; o novo período começa quando o atual termina.",
+      "packNote": "Os créditos extras são usados depois dos créditos do plano e duram 12 meses.",
+      "renewLocked": "Você pode renovar nos últimos 7 dias do seu plano.",
+      "tooMany": "Muitos pagamentos iniciados. Aguarde alguns minutos e tente novamente.",
+      "notAvailable": "A compra de créditos ainda não está disponível.",
+      "gone": "Esse plano ou pacote não está mais disponível.",
+      "startFailed": "O Pesepay não conseguiu iniciar o pagamento. Tente novamente.",
+      "payNote": "Você paga com segurança no Pesepay com EcoCash, InnBucks, Omari, Zimswitch, Visa ou Mastercard. Os créditos são adicionados assim que o Pesepay confirma o pagamento.",
+      "currentPlan": "Seu plano: {{name}}",
+      "endsOn": "Ativo até {{date}}",
+      "endsSoon": "Termina em {{count}} dias ({{date}}). Renove para continuar recebendo créditos mensais.",
+      "endsSoon_one": "Termina em {{count}} dia ({{date}}). Renove para continuar recebendo créditos mensais.",
+      "endsSoon_other": "Termina em {{count}} dias ({{date}}). Renove para continuar recebendo créditos mensais.",
+      "endsSoonShort": "plano termina em {{count}} dias",
+      "endsSoonShort_one": "plano termina em {{count}} dia",
+      "endsSoonShort_other": "plano termina em {{count}} dias",
+      "ended": "Seu plano {{name}} terminou em {{date}}. Renove abaixo para voltar a receber créditos mensais.",
+      "endedShort": "plano encerrado"
+    },
+    "payment": {
+      "checking": "Verificando seu pagamento com o Pesepay…",
+      "paid": "Pagamento recebido: {{count}} créditos adicionados.",
+      "paid_one": "Pagamento recebido: {{count}} crédito adicionado.",
+      "paid_other": "Pagamento recebido: {{count}} créditos adicionados.",
+      "paidPlan": "Pagamento recebido: seu plano {{name}} está ativo até {{date}}.",
+      "failed": "O pagamento não foi concluído, então nenhum crédito foi adicionado. Você pode tentar novamente.",
+      "stillPending": "O Pesepay ainda não confirmou o pagamento. Se você pagou, seus créditos serão adicionados automaticamente em alguns minutos.",
+      "dismiss": "Fechar",
+      "title": "Pagamentos",
+      "status": {
+        "paid": "Pago",
+        "failed": "Não concluído",
+        "expired": "Não concluído",
+        "pending": "Aguardando"
+      }
     }
   }
 }

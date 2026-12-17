@@ -35,6 +35,44 @@ export interface CreditHistoryEntry {
   subject: string | null;
 }
 
+/** A monthly plan or top-up pack on sale. Prices are in cents. */
+export interface StoreProduct {
+  id: string;
+  kind: 'plan' | 'pack';
+  name: string;
+  description: string | null;
+  credits: number;
+  priceCents: number;
+  currency: string;
+  periodDays: number | null;
+}
+
+export interface PlanStatus {
+  current: {
+    productId: string;
+    name: string;
+    credits: number;
+    startsAt: string;
+    endsAt: string;
+    renewable: boolean;
+  } | null;
+  ended: { productId: string; name: string; endedAt: string } | null;
+}
+
+export type PaymentStatusName = 'created' | 'pending' | 'paid' | 'failed' | 'expired';
+
+export interface PaymentSummary {
+  id: string;
+  kind: 'plan' | 'pack';
+  productName: string;
+  credits: number;
+  priceCents: number;
+  currency: string;
+  status: PaymentStatusName;
+  createdAt: string;
+  periodEndsAt?: string | null;
+}
+
 export type CreditsState =
   | { enabled: false }
   | {
@@ -44,6 +82,10 @@ export type CreditsState =
       balance: CreditBalance;
       prices: Record<CreditAction, number>;
       history: CreditHistoryEntry[];
+      /** Plans and packs on sale; empty while buying is not available. */
+      store: StoreProduct[];
+      plan: PlanStatus;
+      payments: PaymentSummary[];
     };
 
 export function announceCreditsChanged(): void {
@@ -71,7 +113,77 @@ export async function fetchCredits(): Promise<CreditsState | null> {
     balance: body.balance,
     prices: body.prices,
     history: body.history,
+    store: body.store ?? [],
+    plan: body.plan ?? { current: null, ended: null },
+    payments: body.payments ?? [],
   };
+}
+
+/** A price in cents, as money: "$4.99". */
+export function formatPrice(cents: number, currency: string, locale?: string): string {
+  try {
+    return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(cents / 100);
+  } catch {
+    return `${(cents / 100).toFixed(2)} ${currency}`;
+  }
+}
+
+export type CheckoutRefusal =
+  | 'unknown-product'
+  | 'plan-active'
+  | 'too-many'
+  | 'not-configured'
+  | 'provider-failed'
+  | 'failed';
+
+/** Start buying a product. On success the browser should go to `redirectUrl` (Pesepay). */
+export async function startCheckout(
+  productId: string,
+): Promise<{ ok: true; redirectUrl: string } | { ok: false; reason: CheckoutRefusal }> {
+  try {
+    const response = await fetch('/api/credits/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ productId }),
+    });
+    const body = (await response.json().catch(() => null)) as {
+      success?: boolean;
+      redirectUrl?: string;
+      reason?: string;
+    } | null;
+    if (response.ok && body?.success && typeof body.redirectUrl === 'string') {
+      return { ok: true, redirectUrl: body.redirectUrl };
+    }
+    const reason = body?.reason;
+    if (
+      reason === 'unknown-product' ||
+      reason === 'plan-active' ||
+      reason === 'too-many' ||
+      reason === 'not-configured' ||
+      reason === 'provider-failed'
+    ) {
+      return { ok: false, reason };
+    }
+    return { ok: false, reason: 'failed' };
+  } catch {
+    return { ok: false, reason: 'failed' };
+  }
+}
+
+/** One of the student's payments, checked with Pesepay while it is open. */
+export async function fetchPayment(paymentId: string): Promise<PaymentSummary | null> {
+  try {
+    const response = await fetch(`/api/credits/payments/${encodeURIComponent(paymentId)}`, {
+      cache: 'no-store',
+    });
+    if (!response.ok) return null;
+    const body = (await response.json().catch(() => null)) as {
+      payment?: PaymentSummary;
+    } | null;
+    return body?.payment ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export type RedeemAnswer =

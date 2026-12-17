@@ -49,6 +49,9 @@ export async function middleware(request: NextRequest) {
 
   // This machine-only route verifies its own signed gateway request in Node.
   if (pathname === '/api/sandbox/preview/resolve') return NextResponse.next();
+  // Pesepay's result callback: no student session. The route checks the
+  // integration key and reads the status back from Pesepay itself.
+  if (pathname === '/api/payments/pesepay/result') return NextResponse.next();
 
   // Return an actual server-side 404 when either half of the workbench is off.
   // Edge middleware cannot reliably inspect server-only deployment variables,

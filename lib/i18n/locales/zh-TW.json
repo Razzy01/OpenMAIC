@@ -4052,6 +4052,54 @@
       "plan": "每月方案點數",
       "pending": "處理中",
       "pendingHint": "完成後扣除，失敗則退還"
+    },
+    "store": {
+      "plansTitle": "月付方案",
+      "packsTitle": "加值包",
+      "perPeriod": "/ {{count}} 天",
+      "perPeriod_one": "/ {{count}} 天",
+      "perPeriod_other": "/ {{count}} 天",
+      "planCredits": "{{count}} 方案點數",
+      "planCredits_one": "{{count}} 方案點數",
+      "planCredits_other": "{{count}} 方案點數",
+      "choosePlan": "選擇方案",
+      "renew": "續訂",
+      "buy": "購買",
+      "planNote": "優先使用方案點數，新週期開始時重置。可在方案最後 7 天內續訂，新週期會在目前週期結束後開始。",
+      "packNote": "額外點數在方案點數之後使用，有效期 12 個月。",
+      "renewLocked": "可在方案最後 7 天內續訂。",
+      "tooMany": "發起的付款過多，請稍候幾分鐘再試。",
+      "notAvailable": "目前還無法購買點數。",
+      "gone": "此方案或加值包已不再提供。",
+      "startFailed": "Pesepay 無法發起付款，請再試一次。",
+      "payNote": "在 Pesepay 上使用 EcoCash、InnBucks、Omari、Zimswitch、Visa 或 Mastercard 安全付款。Pesepay 確認付款後立即入帳。",
+      "currentPlan": "你的方案：{{name}}",
+      "endsOn": "有效至 {{date}}",
+      "endsSoon": "{{count}} 天後到期（{{date}}）。續訂即可繼續獲得每月點數。",
+      "endsSoon_one": "{{count}} 天後到期（{{date}}）。續訂即可繼續獲得每月點數。",
+      "endsSoon_other": "{{count}} 天後到期（{{date}}）。續訂即可繼續獲得每月點數。",
+      "endsSoonShort": "方案 {{count}} 天後到期",
+      "endsSoonShort_one": "方案 {{count}} 天後到期",
+      "endsSoonShort_other": "方案 {{count}} 天後到期",
+      "ended": "你的 {{name}} 方案已於 {{date}} 到期。在下方續訂即可重新獲得每月點數。",
+      "endedShort": "方案已到期"
+    },
+    "payment": {
+      "checking": "正在向 Pesepay 確認你的付款…",
+      "paid": "付款成功：已加入 {{count}} 點數。",
+      "paid_one": "付款成功：已加入 {{count}} 點數。",
+      "paid_other": "付款成功：已加入 {{count}} 點數。",
+      "paidPlan": "付款成功：你的 {{name}} 方案有效至 {{date}}。",
+      "failed": "付款未完成，因此沒有加入點數。你可以再試一次。",
+      "stillPending": "Pesepay 尚未確認付款。如果你已付款，點數會在幾分鐘內自動入帳。",
+      "dismiss": "關閉",
+      "title": "付款紀錄",
+      "status": {
+        "paid": "已付款",
+        "failed": "未完成",
+        "expired": "未完成",
+        "pending": "等待中"
+      }
     }
   }
 }

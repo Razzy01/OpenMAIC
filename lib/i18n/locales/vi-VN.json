@@ -4052,6 +4052,54 @@
       "plan": "Tín dụng gói tháng",
       "pending": "Đang chờ",
       "pendingHint": "Bị trừ khi hoàn tất, được hoàn lại nếu thất bại"
+    },
+    "store": {
+      "plansTitle": "Gói hằng tháng",
+      "packsTitle": "Gói nạp thêm",
+      "perPeriod": "/ {{count}} ngày",
+      "perPeriod_one": "/ {{count}} ngày",
+      "perPeriod_other": "/ {{count}} ngày",
+      "planCredits": "{{count}} tín dụng của gói",
+      "planCredits_one": "{{count}} tín dụng của gói",
+      "planCredits_other": "{{count}} tín dụng của gói",
+      "choosePlan": "Chọn gói",
+      "renew": "Gia hạn",
+      "buy": "Mua",
+      "planNote": "Tín dụng của gói được dùng trước và được đặt lại khi bắt đầu kỳ mới. Bạn có thể gia hạn trong 7 ngày cuối của gói; kỳ mới bắt đầu khi kỳ hiện tại kết thúc.",
+      "packNote": "Tín dụng thêm được dùng sau tín dụng của gói và có hiệu lực 12 tháng.",
+      "renewLocked": "Bạn có thể gia hạn trong 7 ngày cuối của gói.",
+      "tooMany": "Đã bắt đầu quá nhiều thanh toán. Hãy đợi vài phút rồi thử lại.",
+      "notAvailable": "Hiện chưa thể mua tín dụng.",
+      "gone": "Gói này không còn được cung cấp.",
+      "startFailed": "Pesepay không thể bắt đầu thanh toán. Vui lòng thử lại.",
+      "payNote": "Bạn thanh toán an toàn trên Pesepay bằng EcoCash, InnBucks, Omari, Zimswitch, Visa hoặc Mastercard. Tín dụng được cộng ngay khi Pesepay xác nhận thanh toán.",
+      "currentPlan": "Gói của bạn: {{name}}",
+      "endsOn": "Hiệu lực đến {{date}}",
+      "endsSoon": "Kết thúc sau {{count}} ngày ({{date}}). Gia hạn để tiếp tục nhận tín dụng hằng tháng.",
+      "endsSoon_one": "Kết thúc sau {{count}} ngày ({{date}}). Gia hạn để tiếp tục nhận tín dụng hằng tháng.",
+      "endsSoon_other": "Kết thúc sau {{count}} ngày ({{date}}). Gia hạn để tiếp tục nhận tín dụng hằng tháng.",
+      "endsSoonShort": "gói hết hạn sau {{count}} ngày",
+      "endsSoonShort_one": "gói hết hạn sau {{count}} ngày",
+      "endsSoonShort_other": "gói hết hạn sau {{count}} ngày",
+      "ended": "Gói {{name}} của bạn đã kết thúc vào {{date}}. Gia hạn bên dưới để nhận lại tín dụng hằng tháng.",
+      "endedShort": "gói đã hết hạn"
+    },
+    "payment": {
+      "checking": "Đang kiểm tra thanh toán với Pesepay…",
+      "paid": "Đã nhận thanh toán: đã cộng {{count}} tín dụng.",
+      "paid_one": "Đã nhận thanh toán: đã cộng {{count}} tín dụng.",
+      "paid_other": "Đã nhận thanh toán: đã cộng {{count}} tín dụng.",
+      "paidPlan": "Đã nhận thanh toán: gói {{name}} của bạn có hiệu lực đến {{date}}.",
+      "failed": "Thanh toán chưa hoàn tất nên chưa cộng tín dụng. Bạn có thể thử lại.",
+      "stillPending": "Pesepay chưa xác nhận thanh toán. Nếu bạn đã trả tiền, tín dụng sẽ được cộng tự động trong vài phút.",
+      "dismiss": "Đóng",
+      "title": "Thanh toán",
+      "status": {
+        "paid": "Đã thanh toán",
+        "failed": "Chưa hoàn tất",
+        "expired": "Chưa hoàn tất",
+        "pending": "Đang chờ"
+      }
     }
   }
 }
