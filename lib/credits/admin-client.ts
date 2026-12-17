@@ -54,6 +54,7 @@ export interface AdminProduct {
 export interface AdminPayment {
   id: string;
   ownerId: string;
+  ownerEmail?: string | null;
   kind: 'plan' | 'pack';
   productName: string;
   credits: number;

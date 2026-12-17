@@ -69,6 +69,8 @@ export interface CreditPayment {
   lastCheckedAt: string | null;
   createdAt: string;
   settledAt: string | null;
+  /** The student's email, when the listing joined it in. */
+  ownerEmail?: string | null;
 }
 
 function int(value: unknown): number {
@@ -314,6 +316,7 @@ type PaymentRow = {
   last_checked_at: Date | string | null;
   created_at: Date | string;
   settled_at: Date | string | null;
+  owner_email?: string | null;
 };
 
 function paymentOf(row: PaymentRow): CreditPayment {
@@ -338,6 +341,7 @@ function paymentOf(row: PaymentRow): CreditPayment {
     lastCheckedAt: iso(row.last_checked_at),
     createdAt: iso(row.created_at)!,
     settledAt: iso(row.settled_at),
+    ...(row.owner_email !== undefined ? { ownerEmail: row.owner_email } : {}),
   };
 }
 
@@ -359,8 +363,10 @@ export async function listPayments(
   limit = 20,
 ): Promise<CreditPayment[]> {
   const { rows } = await queryable.query<PaymentRow>(
-    `SELECT * FROM credit_payments ${ownerId ? 'WHERE owner_id = $2' : ''}
-     ORDER BY created_at DESC LIMIT $1`,
+    `SELECT p.*, a.email AS owner_email
+     FROM credit_payments p LEFT JOIN credit_accounts a ON a.owner_id = p.owner_id
+     ${ownerId ? 'WHERE p.owner_id = $2' : ''}
+     ORDER BY p.created_at DESC LIMIT $1`,
     ownerId ? [Math.max(1, Math.min(200, limit)), ownerId] : [Math.max(1, Math.min(200, limit))],
   );
   return rows.map(paymentOf);

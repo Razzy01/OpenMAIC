@@ -795,6 +795,16 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
       if (!mine.ok || !theirs.ok) throw new Error('checkout');
       expect((await listPayments(pool, OWNER)).map((p) => p.id)).toEqual([mine.payment.id]);
       expect(await listPayments(pool, null)).toHaveLength(2);
+      // The admin's list names the student by email once their account has one.
+      await db.transaction((tx) => openAccountIn(tx, OWNER, SETTINGS));
+      await recordAccountDetails(pool, OWNER, {
+        email: 'tendai@example.com',
+        name: null,
+        level: null,
+      });
+      expect((await listPayments(pool, null)).find((p) => p.ownerId === OWNER)?.ownerEmail).toBe(
+        'tendai@example.com',
+      );
       expect(await readPayment(pool, theirs.payment.id, OWNER)).toBeNull();
       expect((await findPaymentByProviderRef(pool, 'pesepay', `PSP-${mine.payment.id}`))?.id).toBe(
         mine.payment.id,

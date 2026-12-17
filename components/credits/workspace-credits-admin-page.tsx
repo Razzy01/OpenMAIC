@@ -411,7 +411,7 @@ function PaymentRows({ payments, showOwner }: { payments: AdminPayment[]; showOw
         >
           <span className="min-w-0 flex-1 truncate text-[color:var(--ws-ink)]">
             {payment.productName}
-            {showOwner ? ` · ${payment.ownerId}` : ''}
+            {showOwner ? ` · ${payment.ownerEmail || payment.ownerId}` : ''}
           </span>
           <span
             className={cn(
