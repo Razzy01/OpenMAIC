@@ -746,7 +746,12 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
       if (!first.ok) throw new Error(first.reason);
       await confirm(first.payment.id, 'paid', 4.99, start);
       const status = await readPlanStatus(pool, OWNER, start);
-      expect(status.current).toMatchObject({ name: 'Student', credits: 100, renewable: false });
+      expect(status.current).toMatchObject({
+        name: 'Student',
+        credits: 100,
+        renewable: false,
+        daysLeft: 30,
+      });
       const endsAt = Date.parse(status.current!.endsAt);
       expect(endsAt - start.getTime()).toBe(30 * DAY);
       expect(await readBalance(pool, OWNER)).toMatchObject({ plan: 100, topup: 0 });
@@ -767,7 +772,7 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
       expect((await readPlanStatus(pool, OWNER, late)).current?.renewable).toBe(false);
       // Once every period is over, the plan shows as ended.
       const after = await readPlanStatus(pool, OWNER, new Date(endsAt + 31 * DAY));
-      expect(after).toMatchObject({ current: null, ended: { name: 'Student' } });
+      expect(after).toMatchObject({ current: null, ended: { name: 'Student', recent: true } });
     });
 
     it('refuses a product no longer sold, and too many checkouts at once', async () => {

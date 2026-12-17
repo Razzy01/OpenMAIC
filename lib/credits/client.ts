@@ -55,8 +55,9 @@ export interface PlanStatus {
     startsAt: string;
     endsAt: string;
     renewable: boolean;
+    daysLeft: number;
   } | null;
-  ended: { productId: string; name: string; endedAt: string } | null;
+  ended: { productId: string; name: string; endedAt: string; recent: boolean } | null;
 }
 
 export type PaymentStatusName = 'created' | 'pending' | 'paid' | 'failed' | 'expired';

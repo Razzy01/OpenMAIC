@@ -18,8 +18,6 @@ import { cn } from '@/lib/utils';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 export function formatDay(iso: string, locale: string): string {
   try {
     return new Intl.DateTimeFormat(locale, {
@@ -30,11 +28,6 @@ export function formatDay(iso: string, locale: string): string {
   } catch {
     return iso.slice(0, 10);
   }
-}
-
-/** Whole days left until `iso`, at least 0. */
-export function daysUntil(iso: string, now: number = Date.now()): number {
-  return Math.max(0, Math.ceil((Date.parse(iso) - now) / DAY_MS));
 }
 
 function refusalMessage(reason: CheckoutRefusal, t: Translate): string {
@@ -57,7 +50,7 @@ function refusalMessage(reason: CheckoutRefusal, t: Translate): string {
 export function PlanSummary({ plan }: { plan: PlanStatus }) {
   const { t, locale } = useI18n();
   if (plan.current) {
-    const days = daysUntil(plan.current.endsAt);
+    const days = plan.current.daysLeft;
     const soon = plan.current.renewable;
     return (
       <section

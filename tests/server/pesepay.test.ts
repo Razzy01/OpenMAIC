@@ -37,24 +37,27 @@ function reply(body: unknown, status = 200): Response {
   });
 }
 
+/** An environment with only these variables. */
+function env(values: Record<string, string>): NodeJS.ProcessEnv {
+  return values as NodeJS.ProcessEnv;
+}
+
 describe('pesepayConfig', () => {
   it('needs both keys, the encryption key being 32 characters', () => {
-    expect(pesepayConfig({})).toBeUndefined();
-    expect(pesepayConfig({ PESEPAY_INTEGRATION_KEY: 'x', PESEPAY_ENCRYPTION_KEY: 'short' })).toBe(
-      undefined,
-    );
+    expect(pesepayConfig(env({}))).toBeUndefined();
     expect(
-      pesepayConfig({ PESEPAY_INTEGRATION_KEY: 'x', PESEPAY_ENCRYPTION_KEY: KEY }),
+      pesepayConfig(env({ PESEPAY_INTEGRATION_KEY: 'x', PESEPAY_ENCRYPTION_KEY: 'short' })),
+    ).toBeUndefined();
+    expect(
+      pesepayConfig(env({ PESEPAY_INTEGRATION_KEY: 'x', PESEPAY_ENCRYPTION_KEY: KEY })),
     ).toMatchObject({ live: false, baseUrl: PESEPAY_SANDBOX_BASE });
   });
 
   it('uses production only when asked to', () => {
     expect(
-      pesepayConfig({
-        PESEPAY_INTEGRATION_KEY: 'x',
-        PESEPAY_ENCRYPTION_KEY: KEY,
-        PESEPAY_MODE: 'live',
-      }),
+      pesepayConfig(
+        env({ PESEPAY_INTEGRATION_KEY: 'x', PESEPAY_ENCRYPTION_KEY: KEY, PESEPAY_MODE: 'live' }),
+      ),
     ).toMatchObject({ live: true, baseUrl: PESEPAY_LIVE_BASE });
   });
 });

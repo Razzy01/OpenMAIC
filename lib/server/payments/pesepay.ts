@@ -144,6 +144,21 @@ export class PesepayError extends Error {
 
 type Fetch = typeof fetch;
 
+interface ResponseBody {
+  payload?: unknown;
+  message?: unknown;
+}
+
+function parseBody(raw: string): ResponseBody | null {
+  if (!raw) return null;
+  try {
+    const value: unknown = JSON.parse(raw);
+    return value && typeof value === 'object' ? (value as ResponseBody) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function call<T>(
   config: PesepayConfig,
   method: 'GET' | 'POST',
@@ -166,13 +181,7 @@ async function call<T>(
   } catch (error) {
     throw new PesepayError(`Pesepay could not be reached: ${(error as Error).message}`);
   }
-  const raw = await response.text().catch(() => '');
-  let parsed: { payload?: unknown; message?: unknown } | null = null;
-  try {
-    parsed = raw ? (JSON.parse(raw) as typeof parsed) : null;
-  } catch {
-    parsed = null;
-  }
+  const parsed = parseBody(await response.text().catch(() => ''));
   if (!response.ok) {
     const message =
       typeof parsed?.message === 'string' ? parsed.message : `HTTP ${response.status}`;

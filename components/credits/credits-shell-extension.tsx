@@ -13,7 +13,6 @@ import {
 } from '@/lib/workbench/shell-extensions';
 
 import { CreditsContext } from './credits-context';
-import { daysUntil } from './credits-store';
 import {
   WORKSPACE_CREDITS_ADMIN_VIEW,
   WorkspaceCreditsAdminPage,
@@ -70,8 +69,8 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
   // The renewal reminder: mobile money cannot renew a plan by itself.
   const plan = state?.enabled ? state.plan : null;
   const planNote = plan?.current?.renewable
-    ? t('credits.store.endsSoonShort', { count: daysUntil(plan.current.endsAt) })
-    : plan?.ended && Date.now() - Date.parse(plan.ended.endedAt) < 14 * 24 * 60 * 60 * 1000
+    ? t('credits.store.endsSoonShort', { count: plan.current.daysLeft })
+    : plan?.ended?.recent
       ? t('credits.store.endedShort')
       : null;
 

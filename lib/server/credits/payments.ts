@@ -228,10 +228,21 @@ export interface PlanStatus {
     endsAt: string;
     /** Whether it can be renewed now (its last days). */
     renewable: boolean;
+    /** Whole days until it ends, rounded up. */
+    daysLeft: number;
   } | null;
   /** The most recent plan that has ended, when there is no current one. */
-  ended: { productId: string; name: string; endedAt: string } | null;
+  ended: {
+    productId: string;
+    name: string;
+    endedAt: string;
+    /** Ended in the last two weeks: worth a reminder. */
+    recent: boolean;
+  } | null;
 }
+
+/** How long after a plan ends the student is reminded to renew it. */
+export const ENDED_REMINDER_DAYS = 14;
 
 export async function readPlanStatus(
   queryable: Queryable,
@@ -261,6 +272,7 @@ export async function readPlanStatus(
         productId: latest.product_id,
         name: latest.product_name,
         endedAt: endsAt.toISOString(),
+        recent: now.getTime() - endsAt.getTime() < ENDED_REMINDER_DAYS * DAY_MS,
       },
     };
   }
@@ -272,6 +284,7 @@ export async function readPlanStatus(
       startsAt: new Date(latest.period_starts_at).toISOString(),
       endsAt: endsAt.toISOString(),
       renewable: endsAt.getTime() - now.getTime() <= RENEW_WINDOW_DAYS * DAY_MS,
+      daysLeft: Math.ceil((endsAt.getTime() - now.getTime()) / DAY_MS),
     },
     ended: null,
   };
@@ -575,17 +588,18 @@ export async function expireStalePayments(
   queryable: Queryable,
   now: Date = new Date(),
 ): Promise<number> {
-  const { rowCount } = await queryable.query(
+  const { rows } = await queryable.query<{ id: string }>(
     `UPDATE credit_payments SET status = 'expired', updated_at = $1, settled_at = $1
      WHERE (status = 'created' AND created_at < $2)
-        OR (status = 'pending' AND created_at < $3)`,
+        OR (status = 'pending' AND created_at < $3)
+     RETURNING id`,
     [
       now,
       new Date(now.getTime() - PAYMENT_UNSTARTED_MS),
       new Date(now.getTime() - PAYMENT_GIVE_UP_MS),
     ],
   );
-  return rowCount ?? 0;
+  return rows.length;
 }
 
 /** Find a payment by the provider's reference (a callback names it this way). */
