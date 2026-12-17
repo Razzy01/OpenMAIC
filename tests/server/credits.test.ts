@@ -95,6 +95,13 @@ describe('outcomeForAgentStage', () => {
     expect(outcomeForAgentStage({ scenes: 0 }, EMPTY_STAGE_HOLD_MS + 1)).toBe('released');
   });
 
+  it('treats a deleted classroom as missing unless it already had a page', () => {
+    expect(outcomeForAgentStage({ scenes: 0, deleted: true }, MISSING_STAGE_HOLD_MS + 1)).toBe(
+      'released',
+    );
+    expect(outcomeForAgentStage({ scenes: 2, deleted: true }, 0)).toBe('captured');
+  });
+
   it('refunds a classroom that was never saved or was deleted', () => {
     expect(outcomeForAgentStage(undefined, MISSING_STAGE_HOLD_MS - 1)).toBeUndefined();
     expect(outcomeForAgentStage(undefined, MISSING_STAGE_HOLD_MS + 1)).toBe('released');

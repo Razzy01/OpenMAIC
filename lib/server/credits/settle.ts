@@ -42,14 +42,16 @@ export const MISSING_STAGE_HOLD_MS = 5 * 60 * 1000;
 
 /**
  * How an assistant-built classroom settles its hold; `undefined` while it can
- * still get its first page. `stage` is undefined when it does not exist.
+ * still get its first page. `stage` is undefined when it does not exist; a
+ * deleted classroom (retired in `stage_meta`, its rows kept) counts as missing
+ * unless it already had a page.
  */
 export function outcomeForAgentStage(
-  stage: { scenes: number } | undefined,
+  stage: { scenes: number; deleted?: boolean } | undefined,
   holdAgeMs: number,
 ): SettleOutcome | undefined {
-  if (!stage) return holdAgeMs > MISSING_STAGE_HOLD_MS ? 'released' : undefined;
-  if (stage.scenes > 0) return 'captured';
+  if (stage && stage.scenes > 0) return 'captured';
+  if (!stage || stage.deleted) return holdAgeMs > MISSING_STAGE_HOLD_MS ? 'released' : undefined;
   return holdAgeMs > EMPTY_STAGE_HOLD_MS ? 'released' : undefined;
 }
 
@@ -76,17 +78,28 @@ async function tableExists(queryable: Queryable, table: string): Promise<boolean
 async function stagePages(
   queryable: Queryable,
   stageIds: string[],
-): Promise<Map<string, { scenes: number }> | null> {
+): Promise<Map<string, { scenes: number; deleted: boolean }> | null> {
   if (!stageIds.length) return new Map();
   // The document store lives in the same database; without its tables (a
   // host storing documents elsewhere) nothing can be told, so nothing settles.
   if (!(await tableExists(queryable, 'document_stages'))) return null;
-  const { rows } = await queryable.query<{ id: string; scenes: string | number }>(
-    `SELECT s.id, (SELECT count(*) FROM document_scenes c WHERE c.stage_id = s.id) AS scenes
+  // Deleting a course retires it in `stage_meta` and keeps its rows.
+  const retired = (await tableExists(queryable, 'stage_meta'))
+    ? `EXISTS (SELECT 1 FROM stage_meta m WHERE m.stage_id = s.id AND m.deleted_at IS NOT NULL)`
+    : 'false';
+  const { rows } = await queryable.query<{
+    id: string;
+    scenes: string | number;
+    deleted: boolean;
+  }>(
+    `SELECT s.id, (SELECT count(*) FROM document_scenes c WHERE c.stage_id = s.id) AS scenes,
+            ${retired} AS deleted
      FROM document_stages s WHERE s.id = ANY($1::text[])`,
     [stageIds],
   );
-  return new Map(rows.map((row) => [row.id, { scenes: Number(row.scenes) }]));
+  return new Map(
+    rows.map((row) => [row.id, { scenes: Number(row.scenes), deleted: row.deleted === true }]),
+  );
 }
 
 type OpenHold = {

@@ -69,6 +69,11 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
       `CREATE TABLE document_scenes (stage_id TEXT NOT NULL REFERENCES document_stages(id)
          ON DELETE CASCADE, id TEXT NOT NULL, PRIMARY KEY (stage_id, id))`,
     );
+    // Deleting a course retires it here and keeps its rows.
+    await pool.query(
+      `CREATE TABLE stage_meta (stage_id TEXT PRIMARY KEY REFERENCES document_stages(id)
+         ON DELETE CASCADE, deleted_at TIMESTAMPTZ)`,
+    );
     db = {
       pool,
       async transaction(body) {
@@ -92,7 +97,7 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
     await pool.query(
       `TRUNCATE credit_accounts, credit_grants, credit_holds, credit_ledger, credit_prices,
                 credit_settings, credit_codes, credit_code_redemptions, generation_runs,
-                document_scenes, document_stages`,
+                stage_meta, document_scenes, document_stages`,
     );
   });
 
@@ -487,19 +492,25 @@ describe.skipIf(!contractUrl)('Studyzi credits on PostgreSQL', () => {
       expect((await readBalance(pool, OWNER)).total).toBe(5);
     });
 
-    it('refunds an empty classroom after a while, and a missing one sooner', async () => {
-      await grant(OWNER, 20);
+    it('refunds an empty classroom after a while, and a missing or deleted one sooner', async () => {
+      await grant(OWNER, 30);
       await holdStage(OWNER);
       await holdStage(OWNER, 'stage-gone');
-      await pool.query(`INSERT INTO document_stages (id) VALUES ($1)`, [STAGE]);
+      await holdStage(OWNER, 'stage-deleted');
+      await pool.query(`INSERT INTO document_stages (id) VALUES ($1), ('stage-deleted')`, [STAGE]);
+      await pool.query(
+        `INSERT INTO stage_meta (stage_id, deleted_at) VALUES ($1, NULL), ('stage-deleted', now())`,
+        [STAGE],
+      );
       await age(10);
       await settleOpenHolds(db);
       expect(await status(`stage:${STAGE}`)).toBe('held');
       expect(await status('stage:stage-gone')).toBe('released');
+      expect(await status('stage:stage-deleted')).toBe('released');
       await age(31);
       await settleOpenHolds(db);
       expect(await status(`stage:${STAGE}`)).toBe('released');
-      expect((await readBalance(pool, OWNER)).total).toBe(35);
+      expect((await readBalance(pool, OWNER)).total).toBe(45);
     });
 
     it("charges a refunded classroom's first page again, and nothing else", async () => {
