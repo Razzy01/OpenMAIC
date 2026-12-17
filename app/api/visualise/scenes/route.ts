@@ -101,9 +101,13 @@ export async function POST(req: NextRequest) {
       );
     }
     const { work } = held;
+    // Set when the registry really starts a video: a slide already being made
+    // answers its running job without starting (or charging) another.
+    let startedNew = false;
 
-    const started = sceneJobs().start({ ownerId, stageId, anchorSceneId: sceneId, topic }, () =>
-      makeVisualiseScene(outline, {
+    const started = sceneJobs().start({ ownerId, stageId, anchorSceneId: sceneId, topic }, () => {
+      startedNew = true;
+      return makeVisualiseScene(outline, {
         // Not tied to this request: the video keeps going when the student leaves.
         callModel: async (system, prompt) => {
           const reply = await callLLM(
@@ -129,10 +133,10 @@ export async function POST(req: NextRequest) {
           await work.refund('Video was not finished');
           throw error;
         },
-      ),
-    );
+      );
+    });
+    if (!startedNew) await work.refund('Video was already being made');
     if (!started.ok) {
-      await work.refund('Video was not started');
       return ownerApiError(
         'RATE_LIMITED',
         429,
