@@ -95,6 +95,12 @@ export interface WorkbenchShellIdentity {
 
 export interface WorkbenchShellExtensions {
   readonly navItems?: readonly WorkbenchShellNavItem[];
+  /**
+   * Page ids (`?view=`) a host registers only once something has loaded, such
+   * as a balance. Until then the shell keeps such a view in the address
+   * instead of dropping it as unknown, so a link straight to the page works.
+   */
+  readonly pendingViews?: readonly string[];
   readonly accountMenuItems?: readonly WorkbenchShellMenuItem[];
   /** A line in the account block and the account menu header (a balance, a plan). */
   readonly accountSummary?: ReactNode;
@@ -129,6 +135,7 @@ export function mergeWorkbenchShellExtensions(
 ): WorkbenchShellExtensions {
   return {
     navItems: [...(outer.navItems ?? []), ...(inner.navItems ?? [])],
+    pendingViews: [...(outer.pendingViews ?? []), ...(inner.pendingViews ?? [])],
     accountMenuItems: [...(outer.accountMenuItems ?? []), ...(inner.accountMenuItems ?? [])],
     accountSummary: inner.accountSummary ?? outer.accountSummary,
     accountBadge: inner.accountBadge ?? outer.accountBadge,

@@ -67,36 +67,40 @@ export function CreditsShellExtension({ children }: { readonly children?: ReactN
   const navLabel = t('credits.navLabel');
   const summary = t('credits.summary', { count: total });
 
+  const loading = accounts && state === null;
   const value = useMemo<WorkbenchShellExtensions>(
     () =>
-      enabled
-        ? {
-            navItems: [
-              {
-                id: WORKSPACE_CREDITS_VIEW,
-                label: navLabel,
-                icon: Coins,
-                render: () => <WorkspaceCreditsPage />,
-              },
-              ...(admin
-                ? [
-                    {
-                      id: WORKSPACE_CREDITS_ADMIN_VIEW,
-                      label: 'Credits admin',
-                      icon: ShieldCheck,
-                      render: () => <WorkspaceCreditsAdminPage />,
-                    },
-                  ]
-                : []),
-            ],
-            accountSummary: (
-              <span data-testid="credits-summary" className="tabular-nums">
-                {summary}
-              </span>
-            ),
-          }
-        : {},
-    [enabled, admin, navLabel, summary],
+      loading
+        ? // A link straight to a credits page waits for the balance to load.
+          { pendingViews: [WORKSPACE_CREDITS_VIEW, WORKSPACE_CREDITS_ADMIN_VIEW] }
+        : enabled
+          ? {
+              navItems: [
+                {
+                  id: WORKSPACE_CREDITS_VIEW,
+                  label: navLabel,
+                  icon: Coins,
+                  render: () => <WorkspaceCreditsPage />,
+                },
+                ...(admin
+                  ? [
+                      {
+                        id: WORKSPACE_CREDITS_ADMIN_VIEW,
+                        label: 'Credits admin',
+                        icon: ShieldCheck,
+                        render: () => <WorkspaceCreditsAdminPage />,
+                      },
+                    ]
+                  : []),
+              ],
+              accountSummary: (
+                <span data-testid="credits-summary" className="tabular-nums">
+                  {summary}
+                </span>
+              ),
+            }
+          : {},
+    [loading, enabled, admin, navLabel, summary],
   );
   const context = useMemo(() => ({ state, refresh }), [state, refresh]);
 

@@ -943,7 +943,8 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
     !!panes.view &&
     panes.view !== WORKSPACE_LIBRARY_VIEW &&
     panes.view !== WORKSPACE_COURSES_VIEW &&
-    !hostPages.has(panes.view);
+    !hostPages.has(panes.view) &&
+    !(shellExtensions.pendingViews ?? []).includes(panes.view);
   useEffect(() => {
     if (unknownView) navigation.replace(withView(panes, null));
   }, [navigation, panes, unknownView]);
