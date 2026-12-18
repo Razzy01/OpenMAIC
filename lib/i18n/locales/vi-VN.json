@@ -3955,7 +3955,15 @@
     "playsHere": "Video sẽ phát ở đây",
     "videoReadyReply": "Video của bạn đã xong.",
     "lessonReadyReply": "Bài học với gia sư đã sẵn sàng.",
-    "watch": "Xem"
+    "watch": "Xem",
+    "chatIntro": "Trò chuyện với gia sư. Nêu một chủ đề và gia sư sẽ làm video hoạt hình ngắn; hỏi bất cứ điều gì bạn chưa hiểu, hoặc làm từng bước.",
+    "chatPlaceholder": "Hỏi gia sư bất cứ điều gì, hoặc nêu một chủ đề để xem giải thích",
+    "answerInChat": "Trả lời trong khung chat, hoặc nhấn Cho tôi xem.",
+    "yourTurnChat": "**Đến lượt bạn:** {{question}}",
+    "tutorFailed": "Gia sư chưa trả lời được lúc này. Vui lòng thử lại.",
+    "tutorThinking": "Gia sư đang suy nghĩ…",
+    "stepByStep": "Làm từng bước",
+    "send": "Gửi"
   },
   "auth": {
     "signInTitle": "Đăng nhập",

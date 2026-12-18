@@ -46,6 +46,16 @@ vi.mock('@/lib/visualise/answer-check', async (original) => ({
     return { correct: true, feedback: 'Yes.' };
   },
 }));
+vi.mock('@/lib/visualise/tutor-chat', async (original) => ({
+  ...(await original<typeof import('@/lib/visualise/tutor-chat')>()),
+  tutorReply: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => {
+    await call('system', 'prompt');
+    return { reply: 'Yes.', action: 'none' };
+  },
+}));
 // Videos are switched on here; making one only needs to reach the model.
 vi.mock('@/lib/visualise/video/classroom', async (original) => ({
   ...(await original<typeof import('@/lib/visualise/video/classroom')>()),
@@ -319,6 +329,15 @@ const ROUTES: RouteCase[] = [
           question: 'How many water molecules give 12 hydrogens?',
           expected: '6 water molecules',
           reply: 'half of twelve',
+        }),
+      ),
+  },
+  {
+    path: 'visualise/ask',
+    invoke: async () =>
+      (await import('@/app/api/visualise/ask/route')).POST(
+        request('/api/visualise/ask', {
+          turns: [{ role: 'student', text: 'Why does the curve cross zero twice?' }],
         }),
       ),
   },

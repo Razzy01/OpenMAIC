@@ -3955,7 +3955,15 @@
     "playsHere": "動画はここで再生されます",
     "videoReadyReply": "動画ができました。",
     "lessonReadyReply": "チューターのレッスンの準備ができました。",
-    "watch": "見る"
+    "watch": "見る",
+    "chatIntro": "チューターと話しましょう。トピックを伝えると短いアニメーション動画を作ります。わからないところを質問したり、ステップごとに解いたりできます。",
+    "chatPlaceholder": "チューターに何でも質問、またはトピックを入力して解説を見る",
+    "answerInChat": "チャットで答えるか、「見せて」をタップしてください。",
+    "yourTurnChat": "**あなたの番:** {{question}}",
+    "tutorFailed": "チューターが今は答えられませんでした。もう一度お試しください。",
+    "tutorThinking": "チューターが考えています…",
+    "stepByStep": "ステップごとに解く",
+    "send": "送信"
   },
   "auth": {
     "signInTitle": "ログイン",

@@ -3955,7 +3955,15 @@
     "playsHere": "影片會在這裡播放",
     "videoReadyReply": "你的影片做好了。",
     "lessonReadyReply": "你的導師課程準備好了。",
-    "watch": "觀看"
+    "watch": "觀看",
+    "chatIntro": "和你的導師對話。說出一個主題，它會製作一段簡短的動畫影片；有不懂的地方隨時發問，或一步一步地練習。",
+    "chatPlaceholder": "向導師提問，或輸入主題查看講解",
+    "answerInChat": "在聊天中回答，或點選「給我看」。",
+    "yourTurnChat": "**輪到你了：** {{question}}",
+    "tutorFailed": "導師暫時無法回答，請再試一次。",
+    "tutorThinking": "導師正在思考…",
+    "stepByStep": "一步一步練習",
+    "send": "傳送"
   },
   "auth": {
     "signInTitle": "登入",

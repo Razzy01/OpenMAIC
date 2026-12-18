@@ -3955,7 +3955,15 @@
     "playsHere": "Hier wird dein Video abgespielt",
     "videoReadyReply": "Dein Video ist fertig.",
     "lessonReadyReply": "Deine Tutor-Lektion ist bereit.",
-    "watch": "Ansehen"
+    "watch": "Ansehen",
+    "chatIntro": "Sprich mit deinem Tutor. Nenne ein Thema und er erstellt ein kurzes Erklärvideo; frag nach allem, was du nicht verstehst, oder arbeite es Schritt für Schritt durch.",
+    "chatPlaceholder": "Frag deinen Tutor etwas oder nenne ein Thema, das erklärt werden soll",
+    "answerInChat": "Antworte im Chat oder tippe auf „Zeig es mir“.",
+    "yourTurnChat": "**Du bist dran:** {{question}}",
+    "tutorFailed": "Dein Tutor konnte gerade nicht antworten. Bitte versuch es noch einmal.",
+    "tutorThinking": "Dein Tutor denkt nach…",
+    "stepByStep": "Schritt für Schritt durcharbeiten",
+    "send": "Senden"
   },
   "auth": {
     "signInTitle": "Anmelden",

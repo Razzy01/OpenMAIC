@@ -11,9 +11,13 @@ import {
   Play,
   Sparkles,
   Trash2,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 
+import { SpeechButton } from '@/components/audio/speech-button';
 import { wbStyles } from '@/components/workbench/chat/chat-styles';
+import { TextBlock } from '@/components/workbench/chat/text-block';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { cn } from '@/lib/utils';
 import { CHAT_WIDTH_DEFAULT } from '@/lib/workbench/workspace-panes';
@@ -23,6 +27,8 @@ import {
   type SavedVisualisation,
 } from '@/lib/visualise/library';
 
+import { TutorBoard, type BoardQuestion, type TutorBoardControl } from './tutor-board';
+import { useTutorVoice } from './use-tutor-voice';
 import { useVisualiseFilms } from './use-visualise-films';
 import { useVisualiseGenerator } from './use-visualise-generator';
 import { VisualiseFilm } from './visualise-film';
@@ -32,9 +38,10 @@ import { VisualiseViewer } from './visualise-viewer';
 /** The view id of this page in the workspace rail: `/workspace?view=visualise`. */
 export const WORKSPACE_VISUALISE_VIEW = 'visualise';
 
-/** One thing asked on this visit, as the conversation shows it. */
+/** A video or lesson being made for the conversation, as it shows it. */
 interface Ask {
   key: string;
+  type: 'make';
   topic: string;
   kind: 'video' | 'lesson';
   status: 'making' | 'ready' | 'failed';
@@ -45,17 +52,80 @@ interface Ask {
   error?: string;
 }
 
+/** One line of the conversation with the tutor. */
+type Item =
+  | { key: string; type: 'student'; text: string }
+  | { key: string; type: 'tutor'; text: string }
+  | { key: string; type: 'error'; text: string }
+  | Ask;
+
+/** What the tutor's conversation route answers (`/api/visualise/ask`). */
+interface TutorAnswer {
+  reply: string | null;
+  say?: string;
+  action: 'none' | 'video' | 'lesson';
+  topic?: string;
+  answer?: 'right' | 'wrong' | 'not-an-answer';
+}
+
+let itemCount = 0;
+function itemKey(prefix: string): string {
+  itemCount += 1;
+  return `${prefix}-${Date.now()}-${itemCount}`;
+}
+
+/** The conversation as the tutor reads it: what each side said, newest last. */
+function turnsOf(items: readonly Item[]): { role: 'student' | 'tutor'; text: string }[] {
+  const turns: { role: 'student' | 'tutor'; text: string }[] = [];
+  for (const item of items) {
+    if (item.type === 'student') turns.push({ role: 'student', text: item.text });
+    else if (item.type === 'tutor') turns.push({ role: 'tutor', text: item.text });
+    else if (item.type === 'make' && item.status === 'ready') {
+      turns.push({
+        role: 'tutor',
+        text: `(I made a ${item.kind === 'video' ? 'video' : 'step-by-step lesson'} on "${item.topic}".)`,
+      });
+    }
+  }
+  return turns.slice(-12);
+}
+
+/** What is on screen, for the tutor: its title and what its narration says. */
+function screenOf(item: SavedVisualisation | null) {
+  if (!item) return undefined;
+  if (item.film) {
+    return {
+      kind: 'video' as const,
+      title: item.title,
+      topic: item.topic,
+      narration: item.film.steps.map((step) => step.say),
+    };
+  }
+  if (item.lesson) {
+    return {
+      kind: 'lesson' as const,
+      title: item.title,
+      topic: item.topic,
+      narration: item.lesson.steps.map((step) => step.say),
+    };
+  }
+  return { kind: 'video' as const, title: item.title, topic: item.topic, narration: [] };
+}
+
 /**
  * "Visualise" as a page of the workspace, opened from its rail, for a student
  * who wants to see something explained away from any classroom. It is laid out
- * like a classroom session: the conversation on the left (what was asked, what
- * is being made, the student's videos, and the composer at its foot) and the
- * video on the right, in the same panes, headers and widths.
+ * like a classroom session: the conversation on the left (the student's
+ * videos, the conversation with the tutor, and the composer at its foot) and
+ * the video on the right, in the same panes, headers and widths.
  *
- * A topic makes an animated explainer (the classroom's HyperFrames video, made
- * in the background); once it has played, the student can work through it
- * with the tutor on the board. Where videos are not switched on, the topic goes
- * straight to the tutor. `?topic=` starts at once.
+ * It is a two-way conversation with one tutor (`/api/visualise/ask`). The
+ * student names a topic and the tutor makes an animated explainer (the
+ * classroom's HyperFrames video, made in the background); they ask about it
+ * and the tutor answers, knowing what the video on screen says; they can work
+ * through it step by step on the board, and answer its "Your turn" questions
+ * in the same conversation. The tutor speaks its replies (mute in the header)
+ * and the student can talk with the mic. `?topic=` starts a video at once.
  */
 export function WorkspaceVisualisePage() {
   const { t, locale } = useI18n();
@@ -67,7 +137,13 @@ export function WorkspaceVisualisePage() {
   const [playingId, setPlayingId] = useState<string | null>(null);
   /** An item just made, shown even when the browser could not keep it. */
   const [fresh, setFresh] = useState<SavedVisualisation | null>(null);
-  const [asks, setAsks] = useState<Ask[]>([]);
+  const [asks, setAsks] = useState<Item[]>([]);
+  /** The tutor is answering. */
+  const [thinking, setThinking] = useState(false);
+  /** The board's "Your turn" question, waiting for an answer in the conversation. */
+  const [question, setQuestion] = useState<BoardQuestion | null>(null);
+  const boardRef = useRef<TutorBoardControl>(null);
+  const voice = useTutorVoice(locale);
   const startedRef = useRef(false);
   const threadEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -83,10 +159,10 @@ export function WorkspaceVisualisePage() {
 
   const updateAsk = useCallback((match: (ask: Ask) => boolean, change: Partial<Ask>) => {
     setAsks((current) => {
-      const index = current.findLastIndex(match);
+      const index = current.findLastIndex((item) => item.type === 'make' && match(item));
       if (index === -1) return current;
       const next = [...current];
-      next[index] = { ...next[index], ...change };
+      next[index] = { ...(next[index] as Ask), ...change };
       return next;
     });
   }, []);
@@ -135,11 +211,22 @@ export function WorkspaceVisualisePage() {
     (failedTopic: string, jobId: string) => {
       const error = t('visualise.videoFailed', { topic: failedTopic });
       setAsks((current) =>
-        current.some((ask) => ask.jobId === jobId)
-          ? current.map((ask) => (ask.jobId === jobId ? { ...ask, status: 'failed', error } : ask))
+        current.some((item) => item.type === 'make' && item.jobId === jobId)
+          ? current.map((item) =>
+              item.type === 'make' && item.jobId === jobId
+                ? { ...item, status: 'failed', error }
+                : item,
+            )
           : [
               ...current,
-              { key: jobId, topic: failedTopic, kind: 'video', status: 'failed', error },
+              {
+                key: jobId,
+                type: 'make',
+                topic: failedTopic,
+                kind: 'video',
+                status: 'failed',
+                error,
+              },
             ],
       );
     },
@@ -152,7 +239,7 @@ export function WorkspaceVisualisePage() {
     (wanted: string) => {
       setAsks((current) => [
         ...current,
-        { key: `lesson-${Date.now()}`, topic: wanted, kind: 'lesson', status: 'making' },
+        { key: itemKey('lesson'), type: 'make', topic: wanted, kind: 'lesson', status: 'making' },
       ]);
       void generate(wanted);
     },
@@ -162,8 +249,11 @@ export function WorkspaceVisualisePage() {
   /** A video when videos are on here, else (or when the server says so) the tutor. */
   const ask = useCallback(
     async (wanted: string) => {
-      const key = `video-${Date.now()}`;
-      setAsks((current) => [...current, { key, topic: wanted, kind: 'video', status: 'making' }]);
+      const key = itemKey('video');
+      setAsks((current) => [
+        ...current,
+        { key, type: 'make', topic: wanted, kind: 'video', status: 'making' },
+      ]);
       const started = await startFilm(wanted);
       if (started.result === 'started') {
         updateAsk((one) => one.key === key, { jobId: started.jobId });
@@ -187,6 +277,99 @@ export function WorkspaceVisualisePage() {
     [askTutor, startFilm, t, updateAsk],
   );
 
+  const playing =
+    (fresh && fresh.id === playingId ? fresh : videos?.find((v) => v.id === playingId)) ?? null;
+
+  // Everything said this visit, read by the tutor through a ref so a reply
+  // never waits on a re-render.
+  const asksRef = useRef<Item[]>([]);
+  useEffect(() => {
+    asksRef.current = asks;
+  }, [asks]);
+
+  const addLine = useCallback((item: Item) => setAsks((current) => [...current, item]), []);
+
+  /** The board asked "Your turn": the question comes into the conversation. */
+  const askedRef = useRef<string | null>(null);
+  const onBoardQuestion = useCallback(
+    (next: BoardQuestion | null) => {
+      setQuestion(next);
+      const key = next ? `${next.question}\n${next.board.length}` : null;
+      if (next && key !== askedRef.current) {
+        addLine({
+          key: itemKey('turn'),
+          type: 'tutor',
+          text: t('visualise.yourTurnChat', { question: next.question }),
+        });
+        requestAnimationFrame(() => inputRef.current?.focus());
+      }
+      askedRef.current = key;
+    },
+    [addLine, t],
+  );
+
+  /** The student said something: the tutor answers, makes something, or marks it. */
+  const talk = useCallback(
+    async (said: string) => {
+      const waiting = question;
+      const student: Item = { key: itemKey('student'), type: 'student', text: said };
+      const turns = turnsOf([...asksRef.current, student]);
+      addLine(student);
+      setThinking(true);
+      voice.stop();
+      try {
+        const res = await fetch('/api/visualise/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            turns,
+            onScreen: screenOf(playing),
+            pendingQuestion: waiting ?? undefined,
+            videosAvailable: films.enabled !== false,
+            language: locale,
+          }),
+        });
+        const data = (await res.json().catch(() => null)) as
+          | (TutorAnswer & {
+              success?: boolean;
+            })
+          | null;
+        if (!res.ok || !data || (data.reply === null && data.answer !== 'right')) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        if (waiting && (data.answer === 'right' || data.answer === 'wrong')) {
+          const correct = data.answer === 'right';
+          const feedback =
+            data.reply ?? (correct ? t('visualise.correct') : t('visualise.notQuite'));
+          addLine({ key: itemKey('tutor'), type: 'tutor', text: feedback });
+          // The board says it, and shows the step when the answer is right.
+          boardRef.current?.answered(correct, data.say || feedback);
+          return;
+        }
+
+        const reply = data.reply ?? '';
+        addLine({ key: itemKey('tutor'), type: 'tutor', text: reply });
+        if (data.action === 'video' && data.topic) void ask(data.topic);
+        else if (data.action === 'lesson' && data.topic) askTutor(data.topic);
+        void voice.speak(data.say || reply);
+      } catch (error) {
+        console.warn('[visualise] the tutor could not answer', error);
+        // Nothing on screen and nothing made yet: the message is a topic, so make it.
+        const madeSomething = asksRef.current.some((item) => item.type === 'make');
+        if (!playing && !waiting && !madeSomething) {
+          if (films.enabled === false) askTutor(said);
+          else void ask(said);
+          return;
+        }
+        addLine({ key: itemKey('error'), type: 'error', text: t('visualise.tutorFailed') });
+      } finally {
+        setThinking(false);
+      }
+    },
+    [addLine, ask, askTutor, films.enabled, locale, playing, question, t, voice],
+  );
+
   useEffect(() => {
     // Loading My videos from the browser's store on arrival.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -207,12 +390,12 @@ export function WorkspaceVisualisePage() {
 
   // The conversation follows its newest line.
   useEffect(() => {
-    if (asks.length > 0) threadEndRef.current?.scrollIntoView({ block: 'nearest' });
-  }, [asks]);
+    if (asks.length > 0 || thinking) threadEndRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [asks, thinking]);
 
-  const playing =
-    (fresh && fresh.id === playingId ? fresh : videos?.find((v) => v.id === playingId)) ?? null;
-  const makingVideo = asks.some((a) => a.kind === 'video' && a.status === 'making');
+  const makingVideo = asks.some(
+    (a) => a.type === 'make' && a.kind === 'video' && a.status === 'making',
+  );
 
   async function remove(id: string) {
     await deleteVisualisation(id).catch((error) =>
@@ -222,12 +405,11 @@ export function WorkspaceVisualisePage() {
     void refresh();
   }
 
-  function submit() {
-    const wanted = topic.trim();
-    if (!wanted) return;
+  function submit(said: string = topic) {
+    const wanted = said.trim().slice(0, 600);
+    if (!wanted || thinking) return;
     setTopic('');
-    if (films.enabled === false) askTutor(wanted);
-    else void ask(wanted);
+    void talk(wanted);
   }
 
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
@@ -246,13 +428,29 @@ export function WorkspaceVisualisePage() {
         <header className="ws-pane-head flex shrink-0 items-center gap-2 px-3">
           <Sparkles className="size-3.5 shrink-0 text-[#12B8A1]" aria-hidden="true" />
           <p className="ws-pane-title min-w-0 flex-1 truncate">{t('visualise.homeTitle')}</p>
-          <span className="ws-pane-eyebrow shrink-0">{t('visualise.navLabel')}</span>
+          <button
+            type="button"
+            onClick={voice.toggleMuted}
+            data-testid="visualise-tutor-voice"
+            aria-label={voice.muted ? t('visualise.unmute') : t('visualise.mute')}
+            title={voice.muted ? t('visualise.unmute') : t('visualise.mute')}
+            className="grid size-7 shrink-0 place-items-center rounded-md text-[color:var(--ws-ink-mute)] transition-colors hover:bg-[var(--ws-tint,rgba(0,0,0,0.04))] hover:text-[color:var(--ws-ink)]"
+          >
+            {voice.muted ? (
+              <VolumeX className="size-3.5" aria-hidden="true" />
+            ) : (
+              <Volume2
+                className={cn('size-3.5', voice.speaking && 'animate-pulse text-[#12B8A1]')}
+                aria-hidden="true"
+              />
+            )}
+          </button>
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-4" data-testid="visualise-thread">
           {asks.length === 0 ? (
             <p className="pb-4 text-[13px] leading-relaxed text-[color:var(--ws-ink-mute)]">
-              {t('visualise.pageDescription')}
+              {t('visualise.chatIntro')}
             </p>
           ) : null}
 
@@ -316,21 +514,45 @@ export function WorkspaceVisualisePage() {
           </section>
 
           {/* This visit's conversation: what was asked, and what came back. */}
-          <ol className={wbStyles.timeline.root}>
+          <ol className={wbStyles.timeline.root} data-testid="visualise-conversation">
             {asks.map((item) => (
-              <li key={item.key} className="flex flex-col gap-2">
-                <div className={wbStyles.userBubble.row}>
-                  <p className={wbStyles.userBubble.bubble}>{item.topic}</p>
-                </div>
-                <AskReply
-                  item={item}
-                  onOpen={(id) => setPlayingId(id)}
-                  makingText={
-                    item.kind === 'video' ? t('visualise.videoMaking') : t('visualise.generating')
-                  }
-                />
+              <li key={item.key} className="flex flex-col gap-2" data-line={item.type}>
+                {item.type === 'student' ? (
+                  <div className={wbStyles.userBubble.row}>
+                    <p className={wbStyles.userBubble.bubble}>{item.text}</p>
+                  </div>
+                ) : item.type === 'tutor' ? (
+                  <div className="text-[13.5px]" data-testid="visualise-tutor-reply">
+                    <TextBlock text={item.text} />
+                  </div>
+                ) : item.type === 'error' ? (
+                  <p role="alert" className={wbStyles.systemNotice.row} data-tone="error">
+                    <CircleAlert
+                      className="mt-[2px] size-3.5 shrink-0 text-[var(--wb-danger)]"
+                      aria-hidden="true"
+                    />
+                    <span className="text-[12.5px] leading-relaxed">{item.text}</span>
+                  </p>
+                ) : (
+                  <AskReply
+                    item={item}
+                    onOpen={(id) => setPlayingId(id)}
+                    makingText={
+                      item.kind === 'video' ? t('visualise.videoMaking') : t('visualise.generating')
+                    }
+                  />
+                )}
               </li>
             ))}
+            {thinking ? (
+              <li
+                className="flex items-center gap-2 text-[12.5px] text-[var(--wb-text-muted)]"
+                data-testid="visualise-tutor-thinking"
+              >
+                <Loader2 className="size-3.5 animate-spin text-[#12B8A1]" aria-hidden="true" />
+                {t('visualise.tutorThinking')}
+              </li>
+            ) : null}
           </ol>
           <div ref={threadEndRef} className="h-4" />
         </div>
@@ -359,8 +581,10 @@ export function WorkspaceVisualisePage() {
                   submit();
                 }
               }}
-              placeholder={t('visualise.topicPlaceholder')}
-              maxLength={300}
+              placeholder={
+                question ? t('visualise.answerPlaceholder') : t('visualise.chatPlaceholder')
+              }
+              maxLength={600}
               rows={2}
               autoFocus={!initialTopic}
               className={cn(
@@ -372,12 +596,21 @@ export function WorkspaceVisualisePage() {
               {films.enabled === false ? t('visualise.generatingHint') : t('visualise.videoHint')}
             </span>
             <div className={wbStyles.composer.actionsRow}>
+              <SpeechButton
+                size="md"
+                disabled={thinking}
+                onTranscription={(heard) => {
+                  const said = `${topic} ${heard}`.trim();
+                  if (!topic.trim()) submit(said);
+                  else setTopic(said);
+                }}
+              />
               <button
                 type="submit"
                 data-testid="workspace-visualise-generate"
-                aria-label={t('visualise.generate')}
-                title={t('visualise.generate')}
-                disabled={!topic.trim()}
+                aria-label={t('visualise.send')}
+                title={t('visualise.send')}
+                disabled={!topic.trim() || thinking}
                 className={wbStyles.composer.sendAction}
               >
                 <ArrowUp className="size-4" aria-hidden="true" />
@@ -438,9 +671,16 @@ export function WorkspaceVisualisePage() {
                     ) : (
                       <GraduationCap className="size-4" aria-hidden="true" />
                     )}
-                    {lessonLoading ? t('visualise.generating') : t('visualise.tryWithTutor')}
+                    {lessonLoading ? t('visualise.generating') : t('visualise.stepByStep')}
                   </button>
                 }
+              />
+            ) : playing?.lesson ? (
+              <TutorBoard
+                key={playing.id + playing.createdAt}
+                lesson={playing.lesson}
+                onQuestion={onBoardQuestion}
+                controlRef={boardRef}
               />
             ) : playing ? (
               <VisualiseViewer key={playing.id + playing.createdAt} video={playing} />

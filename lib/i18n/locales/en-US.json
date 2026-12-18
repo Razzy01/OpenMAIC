@@ -3955,7 +3955,15 @@
     "playsHere": "Your video will play here",
     "videoReadyReply": "Your video is ready.",
     "lessonReadyReply": "Your tutor lesson is ready.",
-    "watch": "Watch"
+    "watch": "Watch",
+    "chatIntro": "Talk with your tutor. Name a topic and it makes a short animated video; ask about anything you don't follow, or work through it step by step.",
+    "chatPlaceholder": "Ask your tutor anything, or name a topic to see it explained",
+    "answerInChat": "Answer in the chat, or tap Show me.",
+    "yourTurnChat": "**Your turn:** {{question}}",
+    "tutorFailed": "Your tutor couldn't answer just now. Please try again.",
+    "tutorThinking": "Your tutor is thinking…",
+    "stepByStep": "Work through it step by step",
+    "send": "Send"
   },
   "auth": {
     "signInTitle": "Sign in",

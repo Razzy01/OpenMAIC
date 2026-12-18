@@ -3955,7 +3955,15 @@
     "playsHere": "视频会在这里播放",
     "videoReadyReply": "你的视频做好了。",
     "lessonReadyReply": "你的导师课程准备好了。",
-    "watch": "观看"
+    "watch": "观看",
+    "chatIntro": "和你的导师对话。说出一个主题，它会制作一段简短的动画视频；有不懂的地方随时提问，或一步一步地练习。",
+    "chatPlaceholder": "向导师提问，或输入主题查看讲解",
+    "answerInChat": "在聊天中回答，或点击「给我看」。",
+    "yourTurnChat": "**轮到你了：** {{question}}",
+    "tutorFailed": "导师暂时无法回答，请重试。",
+    "tutorThinking": "导师正在思考…",
+    "stepByStep": "一步一步练习",
+    "send": "发送"
   },
   "auth": {
     "signInTitle": "登录",

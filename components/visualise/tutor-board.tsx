@@ -1,6 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type Ref,
+} from 'react';
 import {
   ArrowRight,
   HelpCircle,
@@ -11,6 +19,7 @@ import {
   VolumeX,
   Lightbulb,
   CheckCircle2,
+  MessageCircle,
   XCircle,
 } from 'lucide-react';
 
@@ -113,12 +122,40 @@ interface Verdict {
   feedback: string;
 }
 
+/** A "Your turn" question waiting for the student, as the conversation beside the board sees it. */
+export interface BoardQuestion {
+  question: string;
+  expected: string;
+  /** The working on the board so far, LaTeX lines. */
+  board: string[];
+}
+
+/** What the conversation beside the board can do to it. */
+export interface TutorBoardControl {
+  /** The tutor marked the student's answer in the conversation: say it, and move on when right. */
+  answered(correct: boolean, feedback: string): void;
+}
+
 /**
  * A Visualise lesson played the way a tutor gives it: the board fills one
  * step at a time while the tutor speaks, and it waits after every step for
  * Next, Say that again or I'm lost here.
+ *
+ * Beside a conversation with the tutor (`onQuestion`), a "Your turn" question
+ * is answered there: the board reports each question it asks, and the
+ * conversation tells it through `controlRef` how the answer was marked. On its
+ * own, the board takes the answer in a box of its own.
  */
-export function TutorBoard({ lesson }: { lesson: Lesson }) {
+export function TutorBoard({
+  lesson,
+  onQuestion,
+  controlRef,
+}: {
+  lesson: Lesson;
+  onQuestion?: (question: BoardQuestion | null) => void;
+  controlRef?: Ref<TutorBoardControl>;
+}) {
+  const inChat = !!onQuestion;
   const { t, locale } = useI18n();
   const voice = useTutorVoice(locale);
   const [index, setIndex] = useState(-1);
@@ -265,6 +302,42 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
     }
   }, [checking, index, lesson.title, locale, playStep, reply, steps, t, voice]);
 
+  // Beside a conversation: tell it about each question asked, and take its marking.
+  const onQuestionRef = useRef(onQuestion);
+  useEffect(() => {
+    onQuestionRef.current = onQuestion;
+  }, [onQuestion]);
+  useEffect(() => {
+    const step = index >= 0 ? steps[index] : undefined;
+    onQuestionRef.current?.(
+      phase === 'asking' && step?.ask
+        ? {
+            question: step.ask.question,
+            expected: step.ask.answer,
+            board: steps.slice(0, index).flatMap((s) => s.write.map((l) => l.latex)),
+          }
+        : null,
+    );
+  }, [index, phase, steps]);
+  useEffect(() => () => onQuestionRef.current?.(null), []);
+  useImperativeHandle(
+    controlRef,
+    () => ({
+      answered(correct: boolean, feedback: string) {
+        const run = runRef.current;
+        voice.stop();
+        setVerdict({ correct, feedback });
+        void (async () => {
+          await voice.speak(feedback);
+          if (correct && runRef.current === run) {
+            await playStep(index, { skipAsk: true, afterAsk: true });
+          }
+        })();
+      },
+    }),
+    [index, playStep, voice],
+  );
+
   // Keep the newest writing in view.
   useEffect(() => {
     const board = boardRef.current;
@@ -393,44 +466,55 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
               {t('visualise.yourTurn')}
             </p>
             <p className="mt-1 text-base sm:text-lg">{question}</p>
-            <form
-              className="mt-3 flex flex-col gap-2 sm:flex-row"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void check();
-              }}
-            >
-              <label className="sr-only" htmlFor="tutor-answer">
-                {t('visualise.answerLabel')}
-              </label>
-              <input
-                id="tutor-answer"
-                data-testid="tutor-answer"
-                value={reply}
-                onChange={(event) => {
-                  setReply(event.target.value);
-                  if (verdict && !verdict.correct) setVerdict(null);
-                }}
-                placeholder={t('visualise.answerPlaceholder')}
-                maxLength={300}
-                disabled={checking}
-                autoComplete="off"
-                className="h-10 min-w-0 flex-1 rounded-lg border border-white/15 bg-white/10 px-3 text-[15px] text-[#F2F8FA] outline-none transition-colors placeholder:text-[#9FB6C2] focus:border-[#F5D65B]/70 focus:bg-white/[0.14] disabled:opacity-60"
-              />
-              <Button
-                type="submit"
-                data-testid="tutor-answer-check"
-                disabled={!reply.trim() || checking}
-                className="h-10 bg-[#F5D65B] text-[#022B42] hover:bg-[#F5D65B]/90"
+            {inChat ? (
+              <p
+                className="mt-2 flex items-center gap-1.5 text-sm text-[#F5D65B]"
+                data-testid="tutor-answer-in-chat"
               >
-                {checking ? (
-                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <CheckCircle2 className="size-4" aria-hidden="true" />
-                )}
-                {checking ? t('visualise.checking') : t('visualise.check')}
-              </Button>
-            </form>
+                <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+                {t('visualise.answerInChat')}
+              </p>
+            ) : null}
+            {inChat ? null : (
+              <form
+                className="mt-3 flex flex-col gap-2 sm:flex-row"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void check();
+                }}
+              >
+                <label className="sr-only" htmlFor="tutor-answer">
+                  {t('visualise.answerLabel')}
+                </label>
+                <input
+                  id="tutor-answer"
+                  data-testid="tutor-answer"
+                  value={reply}
+                  onChange={(event) => {
+                    setReply(event.target.value);
+                    if (verdict && !verdict.correct) setVerdict(null);
+                  }}
+                  placeholder={t('visualise.answerPlaceholder')}
+                  maxLength={300}
+                  disabled={checking}
+                  autoComplete="off"
+                  className="h-10 min-w-0 flex-1 rounded-lg border border-white/15 bg-white/10 px-3 text-[15px] text-[#F2F8FA] outline-none transition-colors placeholder:text-[#9FB6C2] focus:border-[#F5D65B]/70 focus:bg-white/[0.14] disabled:opacity-60"
+                />
+                <Button
+                  type="submit"
+                  data-testid="tutor-answer-check"
+                  disabled={!reply.trim() || checking}
+                  className="h-10 bg-[#F5D65B] text-[#022B42] hover:bg-[#F5D65B]/90"
+                >
+                  {checking ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2 className="size-4" aria-hidden="true" />
+                  )}
+                  {checking ? t('visualise.checking') : t('visualise.check')}
+                </Button>
+              </form>
+            )}
             {verdict ? (
               <p
                 role="status"
@@ -451,7 +535,7 @@ export function TutorBoard({ lesson }: { lesson: Lesson }) {
               <p role="alert" className="mt-2 text-sm text-[#FF9A7F]">
                 {t('visualise.checkFailed')}
               </p>
-            ) : (
+            ) : inChat ? null : (
               <p className="mt-2 text-xs text-[#9FB6C2]">{t('visualise.thinkFirst')}</p>
             )}
           </div>

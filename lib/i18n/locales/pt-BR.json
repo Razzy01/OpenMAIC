@@ -3955,7 +3955,15 @@
     "playsHere": "Seu vídeo vai passar aqui",
     "videoReadyReply": "Seu vídeo está pronto.",
     "lessonReadyReply": "Sua aula com o tutor está pronta.",
-    "watch": "Assistir"
+    "watch": "Assistir",
+    "chatIntro": "Converse com seu tutor. Diga um tema e ele faz um vídeo animado curto; pergunte o que não entender ou resolva passo a passo.",
+    "chatPlaceholder": "Pergunte qualquer coisa ao tutor ou diga um tema para ver explicado",
+    "answerInChat": "Responda no chat ou toque em Mostre-me.",
+    "yourTurnChat": "**Sua vez:** {{question}}",
+    "tutorFailed": "Seu tutor não conseguiu responder agora. Tente de novo.",
+    "tutorThinking": "Seu tutor está pensando…",
+    "stepByStep": "Resolver passo a passo",
+    "send": "Enviar"
   },
   "auth": {
     "signInTitle": "Entrar",

@@ -3955,7 +3955,15 @@
     "playsHere": "영상은 여기에서 재생돼요",
     "videoReadyReply": "영상이 준비됐어요.",
     "lessonReadyReply": "튜터 수업이 준비됐어요.",
-    "watch": "보기"
+    "watch": "보기",
+    "chatIntro": "튜터와 대화하세요. 주제를 말하면 짧은 애니메이션 영상을 만들어 줍니다. 이해되지 않는 부분을 묻거나 단계별로 풀어 보세요.",
+    "chatPlaceholder": "튜터에게 무엇이든 묻거나 설명을 볼 주제를 입력하세요",
+    "answerInChat": "채팅에 답하거나 '보여 줘'를 누르세요.",
+    "yourTurnChat": "**당신 차례:** {{question}}",
+    "tutorFailed": "튜터가 지금 답하지 못했어요. 다시 시도해 주세요.",
+    "tutorThinking": "튜터가 생각 중…",
+    "stepByStep": "단계별로 풀어 보기",
+    "send": "보내기"
   },
   "auth": {
     "signInTitle": "로그인",
