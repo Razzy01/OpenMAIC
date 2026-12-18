@@ -57,6 +57,8 @@ jobs:
       # secrets: both are public by design. Unset, the preview has no accounts.
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      # "Continue with Google" (the Google provider is switched on in Supabase).
+      NEXT_PUBLIC_SUPABASE_GOOGLE: 'true'
       # Studyzi credits: charging on (prices start at 0, so all free until set).
       CREDITS_ENABLED: 'true'
       # Buying credits: Pesepay's SANDBOX (test payments only). The keys are

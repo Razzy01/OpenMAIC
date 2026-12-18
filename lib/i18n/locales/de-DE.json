@@ -4012,7 +4012,9 @@
     "weakPassword": "Wähle ein stärkeres Passwort: mindestens 8 Zeichen, Buchstaben und Zahlen gemischt.",
     "samePassword": "Wähle ein Passwort, das du noch nicht benutzt hast.",
     "linkExpired": "Der Link ist abgelaufen oder wurde schon benutzt. Bitte versuche es erneut.",
-    "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    "failed": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "levelWhy": "So passen wir deine Lektionen an dein Niveau an. Du musst das nur einmal beantworten.",
+    "levelFailed": "Das wurde nicht gespeichert. Bitte versuch es noch einmal."
   },
   "credits": {
     "navLabel": "Credits",

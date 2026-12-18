@@ -4012,7 +4012,9 @@
     "weakPassword": "Choisissez un mot de passe plus fort : au moins 8 caractères, lettres et chiffres.",
     "samePassword": "Choisissez un mot de passe que vous n'avez jamais utilisé.",
     "linkExpired": "Ce lien a expiré ou a déjà été utilisé. Veuillez réessayer.",
-    "failed": "Une erreur est survenue. Veuillez réessayer."
+    "failed": "Une erreur est survenue. Veuillez réessayer.",
+    "levelWhy": "Pour adapter tes leçons à ton niveau. Tu n'as à répondre qu'une seule fois.",
+    "levelFailed": "Ça n'a pas été enregistré. Réessaie."
   },
   "credits": {
     "navLabel": "Crédits",

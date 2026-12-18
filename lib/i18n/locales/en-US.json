@@ -4012,7 +4012,9 @@
     "weakPassword": "Choose a stronger password: at least 8 characters, mixing letters and numbers.",
     "samePassword": "Choose a password you have not used before.",
     "linkExpired": "That link has expired or was already used. Please try again.",
-    "failed": "Something went wrong. Please try again."
+    "failed": "Something went wrong. Please try again.",
+    "levelWhy": "We'll pitch your lessons at the right level. You only need to answer this once.",
+    "levelFailed": "That didn't save. Please try again."
   },
   "credits": {
     "navLabel": "Credits",

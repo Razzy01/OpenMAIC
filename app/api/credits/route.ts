@@ -37,14 +37,18 @@ async function signedInDetails(): Promise<AccountDetails | null> {
     const supabase = await supabaseForRequest();
     const { data } = (await supabase?.auth.getClaims()) ?? { data: null };
     const claims = data?.claims as unknown as
-      | { email?: unknown; user_metadata?: { full_name?: unknown; level?: unknown } }
+      | {
+          email?: unknown;
+          user_metadata?: { full_name?: unknown; name?: unknown; level?: unknown };
+        }
       | undefined;
     if (!claims) return null;
     const text = (value: unknown) =>
       typeof value === 'string' && value.trim() ? value.trim() : null;
     return {
       email: text(claims.email),
-      name: text(claims.user_metadata?.full_name),
+      // Google sign-ups carry their name as `full_name` and `name`.
+      name: text(claims.user_metadata?.full_name) ?? text(claims.user_metadata?.name),
       level: text(claims.user_metadata?.level),
     };
   } catch (error) {

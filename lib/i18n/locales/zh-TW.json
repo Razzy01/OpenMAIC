@@ -4012,7 +4012,9 @@
     "weakPassword": "請使用更強的密碼：至少 8 個字元，字母與數字混合。",
     "samePassword": "請使用一個之前沒用過的密碼。",
     "linkExpired": "此連結已過期或已被使用，請再試一次。",
-    "failed": "發生錯誤，請再試一次。"
+    "failed": "發生錯誤，請再試一次。",
+    "levelWhy": "我們會依你的程度安排課程。只需回答一次。",
+    "levelFailed": "沒有儲存成功，請再試一次。"
   },
   "credits": {
     "navLabel": "點數",

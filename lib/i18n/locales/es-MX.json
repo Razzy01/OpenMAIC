@@ -4012,7 +4012,9 @@
     "weakPassword": "Elige una contraseña más segura: al menos 8 caracteres, con letras y números.",
     "samePassword": "Elige una contraseña que no hayas usado antes.",
     "linkExpired": "El enlace expiró o ya se usó. Inténtalo de nuevo.",
-    "failed": "Algo salió mal. Inténtalo de nuevo."
+    "failed": "Algo salió mal. Inténtalo de nuevo.",
+    "levelWhy": "Así ajustamos tus lecciones a tu nivel. Solo tienes que responder una vez.",
+    "levelFailed": "No se guardó. Inténtalo de nuevo."
   },
   "credits": {
     "navLabel": "Créditos",
