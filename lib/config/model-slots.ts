@@ -75,6 +75,7 @@ export const MODEL_SLOTS = [
     noThinkingEffort: true,
   },
   { id: 'agent.title', capability: 'chat', parent: 'agent', configOnly: true },
+  { id: 'visualise', capability: 'chat', parent: 'llm' },
   { id: 'tts', capability: 'tts', parent: null },
   { id: 'asr', capability: 'asr', parent: null },
   { id: 'image', capability: 'image', parent: null },
@@ -113,6 +114,7 @@ export const STAGE_SLOTS = {
   'maic-agent-driver': 'agent',
   'conversation-title': 'agent.title',
   'material-chapters': 'material.chapters',
+  visualise: 'visualise',
 } as const satisfies Record<LlmStage, SlotId>;
 
 const SLOT_BY_ID = new Map<string, SlotDefinition>(MODEL_SLOTS.map((slot) => [slot.id, slot]));

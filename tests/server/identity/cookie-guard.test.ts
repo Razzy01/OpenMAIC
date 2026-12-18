@@ -95,11 +95,14 @@ const BUILT_IN_IMPORT =
  * Reading an incoming request's `Authorization` (or `Proxy-Authorization`)
  * header: a bearer credential, which only a host auth method may interpret.
  * The app sets `Authorization` on its own outgoing provider requests (API
- * keys), which is not a read and is not matched; no current code reads the
- * incoming header with `.get()`, so this has no allowlist outside the host
- * directory.
+ * keys), which is not a read and is not matched.
+ *
+ * One exception, outside identity altogether: Pesepay's result callback
+ * authenticates the payment provider (its integration key arrives in
+ * `Authorization`), never a student, and resolves no owner.
  */
 const AUTHORIZATION_READ = /\.get\(\s*['"`](?:proxy-)?authorization['"`]\s*\)/i;
+const PROVIDER_CALLBACKS = [join('app', 'api', 'payments', 'pesepay', 'result', 'route.ts')];
 
 /**
  * The configuration of the removed built-in gateway-header authenticator.
@@ -247,7 +250,7 @@ describe('owner identity boundary', () => {
   });
 
   it('reads an incoming Authorization header only in the host methods directory', () => {
-    expect(offenders(AUTHORIZATION_READ, outsideHostMethods)).toEqual([]);
+    expect(offenders(AUTHORIZATION_READ, outsideHostMethods)).toEqual(PROVIDER_CALLBACKS);
   });
 
   it('keeps the built-in methods and resolution internals inside core identity', () => {

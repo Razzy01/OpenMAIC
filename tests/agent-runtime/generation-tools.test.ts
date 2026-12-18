@@ -11,8 +11,29 @@ import {
   filterKnownActions,
 } from '@/lib/server/agent-runtime/generation-tools';
 import { generateImagePromptBlock } from '@/lib/server/agent-runtime/generate-image';
-import type { InteractiveRuntimeClient } from '@/lib/server/agent-runtime/interactive-runtime';
+import {
+  createInteractiveRuntimeClient,
+  type InteractiveRuntimeClient,
+} from '@/lib/server/agent-runtime/interactive-runtime';
+import * as proxy from '@/lib/server/proxy-fetch';
 import type { Scene } from '@/lib/types/stage';
+
+// Visualise videos: switched off unless a test turns them on, and made by a
+// stand-in for the real video maker (which needs the render service).
+const video = vi.hoisted(() => ({ enabled: false, requests: [] as unknown[] }));
+vi.mock('@/lib/visualise/video/classroom', () => ({
+  isVisualiseConfigured: () => video.enabled,
+  createClassroomVisualise: () => async (outline: unknown) => {
+    video.requests.push(outline);
+    return {
+      html: '<!DOCTYPE html><html><body><div id="video"></div></body></html>',
+      widgetConfig: {
+        type: 'visualise',
+        steps: [{ n: 1, say: 'Watch the coil turn.', start: 0, end: 4 }],
+      },
+    };
+  },
+}));
 
 function slide(id: string, order: number, title = id): Scene {
   return {
@@ -102,13 +123,11 @@ function deps(store: CourseStore, extra: Record<string, unknown> = {}) {
 }
 
 describe('generation and deck tools', () => {
-  it('checks the saved interactive page and feeds bounded errors back to the author', async () => {
+  it('checks the candidate interactive page and feeds bounded errors back to the author', async () => {
     const current = state(document([]));
     const html = '<!doctype html><html><body><script>missing()</script></body></html>';
     const actions = [{ id: 'reveal', type: 'widget_reveal', target: '#part' }];
-    let persistedDuringCheck: Scene | undefined;
     const checkInteractiveRuntime = vi.fn<InteractiveRuntimeClient>(async () => {
-      persistedDuringCheck = current.get()?.scenes[0];
       return [
         { phase: 'load', message: 'ReferenceError: missing is not defined' },
         { phase: 'load', message: 'ReferenceError: missing is not defined' },
@@ -137,12 +156,13 @@ describe('generation and deck tools', () => {
     } as never);
 
     expect(checkInteractiveRuntime).toHaveBeenCalledOnce();
-    expect(persistedDuringCheck).toMatchObject({
+    const persisted = current.get()?.scenes[0];
+    expect(persisted).toMatchObject({
       content: { html: expect.stringContaining('<script>missing()</script>') },
       actions,
     });
     expect(checkInteractiveRuntime).toHaveBeenCalledWith(
-      persistedDuringCheck,
+      persisted,
       expect.objectContaining({ id: 'stage-test' }),
       expect.any(AbortSignal),
     );
@@ -156,6 +176,95 @@ describe('generation and deck tools', () => {
     expect(text).toContain(`actions[0] (REVEAL_ELEMENT) "${'x'.repeat(177)}..."`);
     expect(text).not.toContain('Fifth failure');
   });
+
+  it.each([
+    { outcome: 'pass', reply: () => Response.json({ errors: [] }), feedback: '' },
+    {
+      outcome: 'runtime error',
+      reply: () =>
+        Response.json({ errors: [{ phase: 'load', message: 'ReferenceError: missing' }] }),
+      feedback: 'ReferenceError: missing',
+    },
+    {
+      outcome: 'HTTP 422',
+      reply: () =>
+        Response.json({ error: 'Interactive HTML exceeds the DOM limit' }, { status: 422 }),
+      feedback: 'Interactive HTML exceeds the DOM limit',
+    },
+    { outcome: 'timeout', feedback: 'Interactive page runtime was not checked.' },
+  ])(
+    'waits for the interactive check before writing and checkpointing on $outcome',
+    async ({ reply, feedback }) => {
+      vi.stubEnv('RENDER_SERVICE_URL', 'https://render.example');
+      const fetch = vi.spyOn(proxy, 'proxyFetch');
+      try {
+        const current = state(document([]));
+        const putScene = vi.mocked(current.store.putScene);
+        const onCheckpoint = vi.fn();
+        const tools = buildDslCourseToolset(
+          deps(current.store, {
+            aiCall: async () => '<!doctype html><html><body>Initial widget</body></html>',
+            generateActions: async () => [],
+            checkInteractiveRuntime: createInteractiveRuntimeClient('owner'),
+            onCheckpoint,
+          }),
+        );
+        const generate = find(tools, 'generate_scene');
+        const patch = find(tools, 'patch_stage');
+
+        async function verifyWrite(startTool: () => ReturnType<typeof generate.execute>) {
+          const started = Promise.withResolvers<void>();
+          const check = Promise.withResolvers<Response>();
+          fetch.mockImplementationOnce(() => {
+            started.resolve();
+            return check.promise;
+          });
+          putScene.mockClear();
+          onCheckpoint.mockClear();
+          const pending = startTool();
+          await started.promise;
+          expect(putScene).not.toHaveBeenCalled();
+          expect(onCheckpoint).not.toHaveBeenCalled();
+
+          if (reply) check.resolve(reply());
+          else check.reject(new DOMException('Deadline expired', 'TimeoutError'));
+          const output = await pending;
+          expect(output).not.toHaveProperty('isError');
+          expect(putScene).toHaveBeenCalledOnce();
+          expect(onCheckpoint).toHaveBeenCalledOnce();
+          expect(onCheckpoint).toHaveBeenCalledAfter(putScene);
+          const text = (output.content[0] as { text: string }).text;
+          if (feedback) expect(text).toContain(feedback);
+          else expect(text).not.toMatch(/runtime|patch_stage/);
+        }
+
+        await verifyWrite(() =>
+          generate.execute('generate', {
+            stageId: 'stage-test',
+            order: 1,
+            title: 'Widget',
+            type: 'interactive',
+            brief: 'Explore a widget',
+          } as never),
+        );
+
+        const scene = current.get()!.scenes[0]!;
+        const editedHtml = '<!doctype html><html><body>Edited widget</body></html>';
+        await verifyWrite(() =>
+          patch.execute('patch', {
+            stageId: 'stage-test',
+            target: `/scenes/${scene.id}`,
+            intent: 'Edit the widget',
+            ops: [{ op: 'set', path: '/content/html', value: editedHtml }],
+          } as never),
+        );
+        expect(current.get()?.scenes[0]?.content).toMatchObject({ html: editedHtml });
+      } finally {
+        fetch.mockRestore();
+        vi.unstubAllEnvs();
+      }
+    },
+  );
 
   it('reports active-skill diagnostics against the persisted stage after generation', async () => {
     const current = state(document([]));
@@ -448,6 +557,71 @@ describe('generation and deck tools', () => {
     expect(current.get()?.scenes[0]?.content).toMatchObject({ widgetType: 'simulation' });
   });
 
+  it('refuses a Visualise page where videos are not available, writing nothing', async () => {
+    video.enabled = false;
+    const current = state(document([]));
+    const generate = find(buildGenerationTools(deps(current.store)), 'generate_scene');
+    const response = await generate.execute('call', {
+      stageId: 'stage-test',
+      order: 1,
+      title: 'How the motor turns',
+      type: 'interactive',
+      brief: 'The commutator flips the current every half turn',
+      widgetType: 'visualise',
+    } as never);
+    expect(response).toMatchObject({ isError: true, details: { error: 'visualise-unavailable' } });
+    expect(current.get()?.scenes).toHaveLength(0);
+  });
+
+  it('makes a Visualise page with the video maker, its lines from the video script', async () => {
+    video.enabled = true;
+    video.requests.length = 0;
+    try {
+      const current = state(document([]));
+      const aiCall = vi.fn(async () => '[]');
+      const generate = find(
+        buildGenerationTools(deps(current.store, { aiCall })),
+        'generate_scene',
+      );
+      const response = await generate.execute('call', {
+        stageId: 'stage-test',
+        order: 1,
+        title: 'How the motor turns',
+        type: 'interactive',
+        brief: 'The commutator flips the current every half turn',
+        widgetType: 'visualise',
+      } as never);
+      expect(response).not.toMatchObject({ isError: true });
+      // A bare visualise page gets the concept and what to picture from its brief.
+      expect(video.requests[0]).toMatchObject({
+        widgetType: 'visualise',
+        widgetOutline: {
+          concept: 'How the motor turns',
+          picture: 'The commutator flips the current every half turn',
+        },
+      });
+      const scene = current.get()?.scenes[0];
+      expect(scene?.content).toMatchObject({ widgetType: 'visualise' });
+      expect(scene?.actions?.map((a) => a.type)).toEqual(['widget_setState', 'speech']);
+    } finally {
+      video.enabled = false;
+    }
+  });
+
+  it('accepts visualise as a widgetType in the tool schema', () => {
+    const generate = find(buildGenerationTools(deps(state(null).store)), 'generate_scene');
+    expect(
+      Value.Check(generate.parameters, {
+        stageId: 's',
+        order: 1,
+        title: 't',
+        type: 'interactive',
+        brief: 'b',
+        widgetType: 'visualise',
+      }),
+    ).toBe(true);
+  });
+
   it('rejects widgetType on non-interactive pages without writing anything', async () => {
     const current = state(document([]));
     const generate = find(buildGenerationTools(deps(current.store)), 'generate_scene');
@@ -733,7 +907,7 @@ describe('generation and deck tools', () => {
       }
     ).properties.widgetOutline;
     const description =
-      'Interactive pages only: widget configuration object matching widgetType (e.g. { concept, keyVariables } for simulation, { diagramType, nodes } for diagram, { language } for code, { gameType, challenge } for game, { visualizationType, objects } for visualization3d). Must be a plain object. Defaults to { concept: title } when widgetType is set; when only widgetOutline is set, widgetType defaults to simulation.';
+      'Interactive pages only: widget configuration object matching widgetType (e.g. { concept, keyVariables } for simulation, { diagramType, nodes } for diagram, { language } for code, { gameType, challenge } for game, { visualizationType, objects } for visualization3d, { concept, picture } for visualise, where picture says what the diagram shows and how it moves). Must be a plain object. Defaults to { concept: title } when widgetType is set; when only widgetOutline is set, widgetType defaults to simulation.';
 
     // The model-facing schema is this JSON Schema. Type.Unknown omits `type`,
     // so providers do not require an object and models send a JSON string.

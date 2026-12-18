@@ -36,6 +36,7 @@ import { interactiveRuntimeFeedback } from './interactive-runtime';
 import { mayNameAPoolAsset } from '@/lib/media/media-placeholder';
 import { isMediaPlaceholder } from '@/lib/store/media-generation';
 import { createLogger } from '@/lib/logger';
+import { createClassroomVisualise, isVisualiseConfigured } from '@/lib/visualise/video/classroom';
 
 const MAX_GENERATE_SCENE_MEDIA = 8;
 const SUPPORTED_SCENE_TYPES = new Set(['slide', 'quiz', 'interactive', 'pbl']);
@@ -62,10 +63,11 @@ const SceneParams = Type.Object({
         Type.Literal('code'),
         Type.Literal('game'),
         Type.Literal('visualization3d'),
+        Type.Literal('visualise'),
       ],
       {
         description:
-          'Interactive pages only: which widget to build. simulation = parameter explorer, diagram = flowchart/mindmap/hierarchy/system graph, code = programming challenge, game = quiz/puzzle/strategy/card/action, visualization3d = 3D scene. Defaults to simulation when omitted. procedural-skill stays gated behind task-engine mode and is not accepted here.',
+          'Interactive pages only: which widget to build. simulation = parameter explorer, diagram = flowchart/mindmap/hierarchy/system graph, code = programming challenge, game = quiz/puzzle/strategy/card/action, visualization3d = 3D scene, visualise = a short narrated explainer video (up to about 90 seconds) in which one diagram builds up as the teacher explains a process that is hard to picture; use it at most once or twice per course, right after the slide that introduces that idea; it takes several minutes to make and is refused where videos are not available. Defaults to simulation when omitted. procedural-skill stays gated behind task-engine mode and is not accepted here.',
       },
     ),
   ),
@@ -77,7 +79,7 @@ const SceneParams = Type.Object({
       {},
       {
         description:
-          'Interactive pages only: widget configuration object matching widgetType (e.g. { concept, keyVariables } for simulation, { diagramType, nodes } for diagram, { language } for code, { gameType, challenge } for game, { visualizationType, objects } for visualization3d). Must be a plain object. Defaults to { concept: title } when widgetType is set; when only widgetOutline is set, widgetType defaults to simulation.',
+          'Interactive pages only: widget configuration object matching widgetType (e.g. { concept, keyVariables } for simulation, { diagramType, nodes } for diagram, { language } for code, { gameType, challenge } for game, { visualizationType, objects } for visualization3d, { concept, picture } for visualise, where picture says what the diagram shows and how it moves). Must be a plain object. Defaults to { concept: title } when widgetType is set; when only widgetOutline is set, widgetType defaults to simulation.',
       },
     ),
   ),
@@ -296,7 +298,7 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
     name: 'generate_scene',
     label: 'Generate page',
     description:
-      'Generate and durably persist one page from an explicit title, type, and brief. Reusing an order replaces that page. Content and look are separate inputs: brief and materialFacts say what the page teaches; for a slide, design says how it looks (style and layout) and is rejected for other page types. Interactive pages accept widgetType (simulation/diagram/code/game/visualization3d) plus a matching widgetOutline object; both are rejected for other page types. To put a source figure, table image or generated image on the page, pass it in `media`: one { src, description, width, height } per image, where src is the id returned by use_material_media or generate_image. The content model places them; a page generated without `media` has no images.',
+      'Generate and durably persist one page from an explicit title, type, and brief. Reusing an order replaces that page. Content and look are separate inputs: brief and materialFacts say what the page teaches; for a slide, design says how it looks (style and layout) and is rejected for other page types. Interactive pages accept widgetType (simulation/diagram/code/game/visualization3d/visualise) plus a matching widgetOutline object; both are rejected for other page types. To put a source figure, table image or generated image on the page, pass it in `media`: one { src, description, width, height } per image, where src is the id returned by use_material_media or generate_image. The content model places them; a page generated without `media` has no images.',
     parameters: SceneParams,
     async execute(_callId, params, signal) {
       if (!Number.isInteger(params.order) || params.order < 1) {
@@ -343,6 +345,13 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
           true,
         );
       }
+      if (deps.checkNewPage) {
+        const allowed = await deps.checkNewPage(params.stageId, {
+          pages: doc.scenes.length,
+          newPage: !existing,
+        });
+        if (!allowed.ok) return result(allowed.message, { refused: true }, true);
+      }
       if (
         params.type !== 'interactive' &&
         (params.widgetType !== undefined || params.widgetOutline !== undefined)
@@ -362,6 +371,14 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
         return result(
           'generate_scene needs widgetOutline to be an object matching widgetType.',
           { error: 'invalid-widget-outline' },
+          true,
+        );
+      }
+      const wantsVideo = params.type === 'interactive' && params.widgetType === 'visualise';
+      if (wantsVideo && !isVisualiseConfigured()) {
+        return result(
+          'Visualise videos are not available on this server; nothing was written. Choose another widgetType for this page.',
+          { error: 'visualise-unavailable', order: params.order, title },
           true,
         );
       }
@@ -394,11 +411,11 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
           ? {
               widgetType: params.widgetType ?? 'simulation',
               // Mirror the generator fallback so a bare widgetType still generates.
-              widgetOutline: (params.widgetOutline as
-                | SceneOutline['widgetOutline']
-                | undefined) ?? {
-                concept: title,
-              },
+              widgetOutline:
+                (params.widgetOutline as SceneOutline['widgetOutline'] | undefined) ??
+                (params.widgetType === 'visualise'
+                  ? { concept: title, picture: brief }
+                  : { concept: title }),
             }
           : {}),
         ...(params.type === 'pbl'
@@ -463,6 +480,18 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
           agents,
           languageDirective: doc.stage.languageDirective ?? '',
           allowProceduralSkill: true,
+          // A Visualise page: the same video maker the classroom generation uses.
+          ...(wantsVideo
+            ? {
+                generateVisualise:
+                  createClassroomVisualise({
+                    callModel: (system, prompt) =>
+                      aiCallFor(sceneContentStage(params.type))(system, prompt),
+                    signal: signal ?? deps.abortSignal,
+                    log,
+                  }) ?? undefined,
+              }
+            : {}),
           ...(assignedImages.length ? { assignedImages, imageMapping } : {}),
           ...(params.instruction ? { editDirective: params.instruction } : {}),
           ...(baseline ? { baselineContent: baseline } : {}),
@@ -527,6 +556,12 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
       });
       if (!built) return result('Page assembly failed; nothing was written.', {}, true);
       const scene = built as Scene;
+      const runtimeFeedback = await interactiveRuntimeFeedback(
+        deps.checkInteractiveRuntime,
+        scene,
+        doc.stage,
+        signal ?? deps.abortSignal,
+      );
       await runStageMutation(signal, () =>
         putSceneBringingCurrent(deps.store, params.stageId, scene),
       );
@@ -547,12 +582,6 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
         ...(skillViolations.length ? { skillViolations } : {}),
         detail: `page ${scene.order} persisted`,
       });
-      const runtimeFeedback = await interactiveRuntimeFeedback(
-        deps.checkInteractiveRuntime,
-        persisted,
-        doc.stage,
-        signal ?? deps.abortSignal,
-      );
       return result(
         `Page ${scene.order} "${scene.title}" persisted.${
           skillViolations.length
@@ -692,6 +721,13 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
         ? scenes.find((scene) => scene.id === params.templateSceneId)
         : scenes.find((scene) => scene.order === params.templateOrder);
       if (!template) return result('Template page not found.', {}, true);
+      if (deps.checkNewPage) {
+        const allowed = await deps.checkNewPage(params.stageId, {
+          pages: scenes.length,
+          newPage: true,
+        });
+        if (!allowed.ok) return result(allowed.message, { refused: true }, true);
+      }
       const at = Math.min(params.targetOrder, scenes.length + 1);
       const shifted = shiftCourseOrders(
         scenes,

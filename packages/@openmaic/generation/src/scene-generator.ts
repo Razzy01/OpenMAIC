@@ -15,6 +15,7 @@ import type {
   PPTShapeElement,
   QuizQuestion,
   SlideBackground,
+  WidgetConfigBase,
   WidgetType,
 } from '@openmaic/dsl';
 import { isWidgetType, normalizeElement, safeKatexOptions } from '@openmaic/dsl';
@@ -88,6 +89,21 @@ export interface SceneContentFailure {
   message?: string;
 }
 
+/** A finished Visualise video: the HyperFrames page and its config (steps, timings). */
+export interface VisualiseVideo {
+  html: string;
+  widgetConfig: WidgetConfigBase;
+}
+
+/**
+ * Makes the Visualise video for one outline. The host supplies it (it needs the
+ * host's models, voice and check service); null when the video could not be made.
+ */
+export type VisualiseGenerator = (
+  outline: SceneOutline,
+  languageDirective?: string,
+) => Promise<VisualiseVideo | null>;
+
 export interface SceneContentOptions {
   assignedImages?: PdfImage[];
   imageMapping?: ImageMapping;
@@ -110,6 +126,8 @@ export interface SceneContentOptions {
   /** Original course request/profile, used by PBL v2 for explicit learner-level signals. */
   userRequirements?: UserRequirements;
   allowProceduralSkill?: boolean;
+  /** Makes Visualise videos; without it a `visualise` outline yields no content. */
+  generateVisualise?: VisualiseGenerator;
   /**
    * Natural-language edit instruction for whole-slide regeneration (MAIC Editor
    * agent `regenerate_scene`). When set, the slide content prompt switches to
@@ -281,6 +299,10 @@ export async function generateSceneContent(
       };
     }
 
+    if (outline.widgetType === 'visualise') {
+      return generateVisualiseContent(outline, languageDirective, options);
+    }
+
     // Route to widget generation (handles all 5 types)
     return generateWidgetContent(outline, aiCall, languageDirective, {
       allowProceduralSkill,
@@ -321,6 +343,65 @@ export async function generateSceneContent(
     default:
       return null;
   }
+}
+
+/** A Visualise scene: the host makes the video; the package only places it. */
+async function generateVisualiseContent(
+  outline: SceneOutline,
+  languageDirective: string | undefined,
+  options: SceneContentOptions,
+): Promise<GeneratedInteractiveContent | null> {
+  const log = options.logger ?? noopGenerationLogger;
+  if (!options.generateVisualise) {
+    log.warn(`Visualise widget "${outline.title}" has no video generator`);
+    options.onFailure?.({ code: 'prompt-unavailable' });
+    return null;
+  }
+  const video = await options.generateVisualise(outline, languageDirective);
+  if (!video || !video.html.trim()) {
+    log.error(`Failed to make the Visualise video for: ${outline.title}`);
+    options.onFailure?.({ code: 'invalid-model-output' });
+    return null;
+  }
+  return {
+    html: video.html,
+    widgetType: 'visualise',
+    widgetConfig: { ...video.widgetConfig, type: 'visualise' },
+  };
+}
+
+/**
+ * A Visualise scene's actions, step by step: a `widget_setState` that tells the
+ * page which stretch of its timeline to play (`{ visualise: { step, start, end } }`),
+ * then the teacher's line for it. The video's own script is the narration, so
+ * no model writes it a second time. Empty when the config carries no steps.
+ */
+export function visualiseActions(widgetConfig: WidgetConfigBase | undefined): Action[] {
+  const steps = Array.isArray(widgetConfig?.steps) ? widgetConfig.steps : [];
+  return steps.flatMap((raw, i): Action[] => {
+    const step = (raw ?? {}) as { say?: unknown; start?: unknown; end?: unknown; n?: unknown };
+    if (typeof step.say !== 'string' || !step.say.trim()) return [];
+    const timed =
+      typeof step.start === 'number' && typeof step.end === 'number' && step.end > step.start;
+    return [
+      ...(timed
+        ? [
+            {
+              id: `action_${nanoid(8)}`,
+              type: 'widget_setState' as const,
+              state: {
+                visualise: {
+                  step: typeof step.n === 'number' ? step.n : i + 1,
+                  start: step.start,
+                  end: step.end,
+                },
+              },
+            },
+          ]
+        : []),
+      { id: `action_${nanoid(8)}`, type: 'speech' as const, text: step.say.trim() },
+    ];
+  });
 }
 
 /**
@@ -1854,6 +1935,11 @@ export async function generateSceneActions(
     }
 
     return generateDefaultQuizActions(outline);
+  }
+
+  if (outline.type === 'interactive' && 'html' in content && content.widgetType === 'visualise') {
+    const actions = visualiseActions(content.widgetConfig);
+    if (actions.length > 0) return actions;
   }
 
   if (outline.type === 'interactive' && 'html' in content) {

@@ -2,6 +2,7 @@
 
 import {
   useCallback,
+  useEffect,
   useImperativeHandle,
   useLayoutEffect,
   useRef,
@@ -24,6 +25,9 @@ import { useInWorkbenchPanel } from '@/lib/workbench/panel-context';
 import type { PPTElement } from '@openmaic/dsl';
 import type { WhiteboardElementReference } from '@/lib/types/chat';
 import { SlideElementPickOverlay } from '@/components/canvas/slide-element-pick-overlay';
+import { MobileVisualiseButton } from '@/components/visualise/mobile-visualise-button';
+import { VisualiseOverlay } from '@/components/visualise/visualise-overlay';
+import { useVisualiseOverlay } from '@/lib/visualise/overlay-store';
 
 interface CanvasAreaProps extends CanvasToolbarProps {
   readonly revealControlsRef?: Ref<() => void>;
@@ -160,6 +164,20 @@ export function CanvasArea({
     [showControls, isLiveSession, onPlayPause, currentScene?.type, mobile, toggleMobileControls],
   );
 
+  // A Visualise video opens over the slide like the whiteboard: the lecture
+  // pauses while it plays, and the student resumes it from where it stopped.
+  const visualiseOpen = useVisualiseOverlay((s) => s.video !== null);
+  useEffect(() => {
+    if (visualiseOpen && engineState === 'playing') onPlayPause();
+    // Only the moment it opens: a lecture the student resumes over it is theirs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visualiseOpen]);
+  const visualiseLayer = (
+    <div className={cn('absolute inset-0 pointer-events-none', mobile ? 'z-[125]' : 'z-[115]')}>
+      <VisualiseOverlay mobile={mobile} />
+    </div>
+  );
+
   const whiteboardLayer = (
     <div className={cn('absolute inset-0 pointer-events-none', mobile ? 'z-[120]' : 'z-[110]')}>
       <SceneProvider>
@@ -226,6 +244,7 @@ export function CanvasArea({
           onClick={handleSlideClick}
         >
           {!mobile && whiteboardLayer}
+          {!mobile && visualiseLayer}
 
           {/* Scene Content */}
           {currentScene && !whiteboardOpen && (
@@ -364,6 +383,7 @@ export function CanvasArea({
           </AnimatePresence>
         </StageViewport>
         {mobile && whiteboardLayer}
+        {mobile && visualiseLayer}
         {mobile && (
           <>
             <div
@@ -378,6 +398,7 @@ export function CanvasArea({
                 <span>{mobileCourseName}</span>
               </div>
               <div className="mobile-canvas-footer">
+                <MobileVisualiseButton />
                 <button
                   type="button"
                   aria-label={t('mobileClassroom.captions')}

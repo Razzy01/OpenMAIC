@@ -402,6 +402,14 @@ describe('merging nested providers', () => {
     expect([...hostPageItems(merged).keys()]).toEqual(['a']);
   });
 
+  it('keeps every pending view from both providers', () => {
+    const merged = mergeWorkbenchShellExtensions(
+      { pendingViews: ['credits'] },
+      { pendingViews: ['credits-admin'] },
+    );
+    expect(merged.pendingViews).toEqual(['credits', 'credits-admin']);
+  });
+
   it('merges through the provider tree', async () => {
     const seen = vi.fn();
     function Probe() {

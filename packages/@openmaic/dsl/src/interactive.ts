@@ -7,7 +7,12 @@ export type WidgetType =
   | 'code'
   | 'game'
   | 'visualization3d'
-  | 'procedural-skill';
+  | 'procedural-skill'
+  /**
+   * A short narrated explainer video: `html` is a HyperFrames page whose paused
+   * timeline the player drives, one spoken step at a time.
+   */
+  | 'visualise';
 
 /** Frozen set of every valid {@link WidgetType}. */
 export const WIDGET_TYPES = [
@@ -17,6 +22,7 @@ export const WIDGET_TYPES = [
   'game',
   'visualization3d',
   'procedural-skill',
+  'visualise',
 ] as const satisfies readonly WidgetType[];
 
 // Compile-time exhaustiveness in both directions: `satisfies` above rejects an

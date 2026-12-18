@@ -55,6 +55,9 @@ takes the course's whole point with it.
 - `diagram`: `concept`, `diagramType`, `nodes`
 - `game`: `concept`, `gameType`, `challenge`, `playerControls`
 - `visualization3d`: `concept`, `visualizationType`, `objects`, `interactions`
+- `visualise`: `concept`, `picture` (what the diagram shows and how it moves): a short narrated
+  explainer video of a process that is hard to picture; at most once or twice per course, and
+  where generate_scene refuses it (videos not available), another type instead
 
 `keyPoints` on an interactive page describe **the task and what doing it
 reveals** — what the learner changes, what they should notice, what conclusion

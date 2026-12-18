@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import {
   Bot,
   Clapperboard,
+  Eye,
   FileText,
   Film,
   FolderKanban,
@@ -39,6 +40,7 @@ const SLOT_ICONS: Record<string, LucideIcon> = {
   'course.actions': Clapperboard,
   classroom: GraduationCap,
   agent: Bot,
+  visualise: Eye,
 };
 
 export const CAPABILITY_ICONS: Record<SlotCapability, LucideIcon> = {

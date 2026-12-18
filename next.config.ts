@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     '/*': [
-      'skills/pbl/pbl-explanation/SKILL.md',
+      'skills/pbl/*/SKILL.md',
       'lib/server/agent-runtime/import-pptx-worker.mjs',
       'skills/openmaic/**',
       'skills/agent-runtime/**',
@@ -87,6 +87,15 @@ const nextConfig: NextConfig = {
         headers: [
           { key: 'Access-Control-Allow-Origin', value: '*' },
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        // KaTeX fonts for Visualise videos, which play in a sandboxed frame
+        // with an opaque origin: a cross-origin font load needs this header.
+        source: '/vendor/video-export/fonts/:path*',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
         ],
       },
       {

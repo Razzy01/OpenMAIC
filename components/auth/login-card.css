@@ -1,0 +1,620 @@
+/* Studyzi sign-in card (components/auth/login-card.tsx). Brand: navy #022B42,
+   teal #12B8A1, coral #EE4623, yellow #F5D65B. */
+
+.sz-auth-page {
+  --sz-navy: #022b42;
+  --sz-navy-2: #04405f;
+  --sz-teal: #12b8a1;
+  --sz-teal-2: #0e9a87;
+  --sz-ink: #0b2233;
+  --sz-muted: #5b6b78;
+  --sz-line: #dbe3ea;
+  --sz-field: #eef3f6;
+  --sz-sweep: 420ms cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 15% 10%, #0a5a7a 0%, transparent 55%),
+    radial-gradient(90% 80% at 90% 100%, #06374f 0%, transparent 60%), var(--sz-navy);
+  font-family: inherit;
+  color: var(--sz-ink);
+}
+
+.sz-auth-bg-ball {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.18), transparent 60%),
+    radial-gradient(circle at 50% 50%, rgb(18 184 161 / 0.22), rgb(2 43 66 / 0) 70%);
+}
+.sz-auth-bg-ball.is-one {
+  animation: sz-auth-drift 26s ease-in-out infinite;
+  width: 340px;
+  height: 340px;
+  right: -90px;
+  top: -110px;
+}
+.sz-auth-bg-ball.is-two {
+  animation: sz-auth-drift 32s ease-in-out -11s infinite reverse;
+  width: 260px;
+  height: 260px;
+  left: -80px;
+  bottom: -100px;
+}
+
+/* ---- The card ---------------------------------------------------------- */
+
+.sz-auth-card {
+  position: relative;
+  width: min(940px, 100%);
+  min-height: 580px;
+  border-radius: 22px;
+  background: #f7fafc;
+  box-shadow:
+    0 30px 80px -20px rgb(0 0 0 / 0.55),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+  /* clip, not hidden: a hidden box can still be scrolled by focus, which
+     shifted the whole card up by the decorative ball's overhang. */
+  overflow: clip;
+  isolation: isolate;
+}
+
+.sz-auth-forms {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px 56px;
+}
+.sz-auth-card.is-sign-up .sz-auth-forms {
+  justify-content: flex-start;
+}
+
+.sz-auth-pane {
+  width: min(340px, 46%);
+  animation: sz-auth-in 320ms ease both;
+}
+@keyframes sz-auth-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---- Brand panel and its sweep -----------------------------------------
+   The panel is a full-card layer clipped to an ellipse: on the left for
+   sign-in, covering the whole card mid-sweep, on the right for sign-up. */
+
+.sz-auth-brand {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  color: #fff;
+  background:
+    radial-gradient(90% 70% at 20% 15%, rgb(18 184 161 / 0.35), transparent 60%),
+    linear-gradient(160deg, var(--sz-navy-2) 0%, var(--sz-navy) 70%);
+  clip-path: ellipse(52% 120% at 0% 50%);
+  transition: clip-path var(--sz-sweep);
+  pointer-events: none;
+}
+.sz-auth-card[data-panel='covering'] .sz-auth-brand {
+  clip-path: ellipse(170% 170% at 0% 50%);
+}
+.sz-auth-card.is-sign-up[data-panel='covering'] .sz-auth-brand {
+  clip-path: ellipse(170% 170% at 100% 50%);
+}
+.sz-auth-card[data-panel='sign-up'] .sz-auth-brand {
+  clip-path: ellipse(52% 120% at 100% 50%);
+}
+
+.sz-auth-brand-inner {
+  position: absolute;
+  top: 44px;
+  left: 48px;
+  width: min(330px, 38%);
+  transition: opacity 200ms ease;
+}
+.sz-auth-card.is-sign-up .sz-auth-brand-inner {
+  left: auto;
+  right: 48px;
+}
+.sz-auth-card[data-panel='covering'] .sz-auth-brand-inner {
+  opacity: 0;
+}
+
+.sz-auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.sz-auth-logo img {
+  width: 26px;
+  height: 26px;
+}
+.sz-auth-greeting {
+  margin-top: 64px;
+  font-size: 38px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.sz-auth-tag {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sz-teal);
+}
+.sz-auth-body {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.sz-auth-ball {
+  position: absolute;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0) 22%),
+    radial-gradient(circle at 40% 38%, #5ee0cc 0%, var(--sz-teal) 35%, #0b6f73 70%, #053a4a 100%);
+  box-shadow:
+    inset -18px -22px 40px rgb(2 43 66 / 0.55),
+    0 24px 50px -10px rgb(0 0 0 / 0.45);
+  transition:
+    left var(--sz-sweep),
+    right var(--sz-sweep),
+    opacity 200ms ease;
+}
+.sz-auth-ball::after {
+  /* a faint orbit line across the ball */
+  content: '';
+  position: absolute;
+  inset: 12% -6%;
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / 0.28);
+  transform: rotate(-18deg);
+  animation: sz-auth-orbit 20s linear infinite;
+}
+.sz-auth-ball.is-big {
+  animation: sz-auth-float 6s ease-in-out infinite;
+  width: 150px;
+  height: 150px;
+  left: 30%;
+  bottom: 70px;
+}
+.sz-auth-ball.is-small {
+  animation: sz-auth-float 7.5s ease-in-out -2.5s infinite;
+  width: 110px;
+  height: 110px;
+  left: -30px;
+  bottom: -36px;
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.75) 0%, rgb(255 255 255 / 0) 22%),
+    radial-gradient(circle at 40% 38%, #f9e58f 0%, #f5d65b 40%, #c9a52b 80%);
+}
+.sz-auth-card.is-sign-up .sz-auth-ball.is-big {
+  left: auto;
+  right: 30%;
+}
+.sz-auth-card.is-sign-up .sz-auth-ball.is-small {
+  left: auto;
+  right: -30px;
+}
+.sz-auth-card[data-panel='covering'] .sz-auth-ball {
+  opacity: 0;
+}
+/* Gentle idle motion: transforms only, so it stays cheap on phones. It
+   pauses while the panel sweeps so the two movements never fight. */
+.sz-auth-card[data-panel='covering'] .sz-auth-ball,
+.sz-auth-card[data-panel='covering'] .sz-auth-ball::after {
+  animation-play-state: paused;
+}
+@keyframes sz-auth-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes sz-auth-orbit {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(342deg);
+  }
+}
+@keyframes sz-auth-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-14px, 12px);
+  }
+}
+
+/* ---- The form ---------------------------------------------------------- */
+
+.sz-auth-form h1,
+.sz-auth-sent h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--sz-ink);
+}
+.sz-auth-sub {
+  margin: 4px 0 20px;
+  font-size: 13px;
+  color: var(--sz-muted);
+}
+.sz-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sz-auth-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--sz-field);
+  border: 1.5px solid transparent;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+  cursor: text;
+}
+.sz-auth-field:focus-within {
+  background: #fff;
+  border-color: var(--sz-teal);
+}
+.sz-auth-field-icon {
+  color: var(--sz-muted);
+  display: inline-flex;
+}
+.sz-auth-field-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.sz-auth-field-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--sz-muted);
+}
+/* The field box is the only box: the input inside has no border, ring,
+   shadow or autofill tint of its own, in any browser or focus state. */
+.sz-auth-field input,
+.sz-auth-field input:focus,
+.sz-auth-field input:focus-visible {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--sz-ink);
+  padding: 1px 0;
+}
+.sz-auth-field input:-webkit-autofill,
+.sz-auth-field input:-webkit-autofill:hover,
+.sz-auth-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--sz-ink);
+  /* paint over the browser's autofill tint with the field's own colour */
+  -webkit-box-shadow: 0 0 0 40px var(--sz-field) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+.sz-auth-field:focus-within input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px #fff inset;
+}
+.sz-auth-password {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sz-auth-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sz-teal-2);
+}
+
+.sz-auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 4px;
+  font-size: 12.5px;
+}
+.sz-auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--sz-muted);
+  cursor: pointer;
+}
+.sz-auth-check input {
+  accent-color: var(--sz-teal);
+  width: 14px;
+  height: 14px;
+}
+
+.sz-auth-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sz-teal-2);
+  align-self: center;
+}
+.sz-auth-link:hover {
+  text-decoration: underline;
+}
+
+.sz-auth-primary,
+.sz-auth-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 150ms ease,
+    transform 100ms ease,
+    box-shadow 150ms ease;
+}
+.sz-auth-primary {
+  margin-top: 4px;
+  color: #fff;
+  background: var(--sz-navy);
+  box-shadow: 0 10px 22px -12px rgb(2 43 66 / 0.8);
+}
+.sz-auth-primary:hover:not(:disabled) {
+  background: var(--sz-navy-2);
+}
+.sz-auth-secondary {
+  color: var(--sz-ink);
+  background: #fff;
+  border: 1.5px solid var(--sz-line);
+}
+.sz-auth-secondary:hover:not(:disabled) {
+  border-color: var(--sz-teal);
+}
+.sz-auth-primary:active:not(:disabled),
+.sz-auth-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.sz-auth-primary:disabled,
+.sz-auth-secondary:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.sz-auth-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--sz-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sz-auth-or::before,
+.sz-auth-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sz-line);
+}
+
+.sz-auth-switch {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--sz-muted);
+}
+.sz-auth-switch button {
+  font-weight: 700;
+  color: var(--sz-teal-2);
+}
+.sz-auth-switch button:hover {
+  text-decoration: underline;
+}
+
+.sz-auth-level {
+  border: 0;
+  padding: 0;
+  margin: 2px 0 0;
+}
+.sz-auth-level legend {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sz-muted);
+  margin-bottom: 6px;
+}
+.sz-auth-level [role='radiogroup'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sz-auth-level-option {
+  height: 38px;
+  border-radius: 10px;
+  border: 1.5px solid var(--sz-line);
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sz-ink);
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
+}
+.sz-auth-level-option:hover {
+  border-color: var(--sz-teal);
+}
+.sz-auth-level-option.is-on {
+  border-color: var(--sz-teal);
+  background: rgb(18 184 161 / 0.1);
+  color: var(--sz-teal-2);
+}
+
+.sz-auth-notice {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgb(18 184 161 / 0.1);
+  color: var(--sz-teal-2);
+}
+.sz-auth-notice.is-error {
+  background: rgb(238 70 35 / 0.09);
+  color: #c4361a;
+}
+
+.sz-auth-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--sz-teal-2);
+}
+.sz-auth-sent p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sz-muted);
+}
+.sz-auth-sent .sz-auth-link {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.sz-auth-form :focus-visible,
+.sz-auth-sent :focus-visible {
+  outline: 2px solid var(--sz-teal);
+  outline-offset: 2px;
+}
+
+/* ---- Phones: brand panel on top, form below, no sideways sweep ---------- */
+
+@media (max-width: 767px) {
+  .sz-auth-page {
+    padding: 0;
+    align-items: stretch;
+  }
+  .sz-auth-card {
+    width: 100%;
+    min-height: 100dvh;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .sz-auth-brand,
+  .sz-auth-card[data-panel] .sz-auth-brand {
+    position: relative;
+    inset: auto;
+    height: 230px;
+    flex: none;
+    clip-path: ellipse(120% 100% at 50% 0%);
+    transition: none;
+    order: -1;
+  }
+  .sz-auth-brand-inner,
+  .sz-auth-card.is-sign-up .sz-auth-brand-inner {
+    top: 28px;
+    left: 24px;
+    right: auto;
+    width: 62%;
+  }
+  .sz-auth-greeting {
+    margin-top: 30px;
+    font-size: 28px;
+  }
+  .sz-auth-body {
+    display: none;
+  }
+  .sz-auth-ball.is-big,
+  .sz-auth-card.is-sign-up .sz-auth-ball.is-big {
+    width: 96px;
+    height: 96px;
+    left: auto;
+    right: 22px;
+    bottom: 54px;
+  }
+  .sz-auth-ball.is-small,
+  .sz-auth-card.is-sign-up .sz-auth-ball.is-small {
+    display: none;
+  }
+  .sz-auth-forms,
+  .sz-auth-card.is-sign-up .sz-auth-forms {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8px 22px 32px;
+  }
+  .sz-auth-pane {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sz-auth-brand,
+  .sz-auth-ball,
+  .sz-auth-ball::after,
+  .sz-auth-bg-ball,
+  .sz-auth-pane {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* The single-form card (new password): no brand panel, form centred. */
+.sz-auth-card-single {
+  width: min(460px, 100%);
+  min-height: 0;
+}
+.sz-auth-card-single .sz-auth-forms {
+  position: relative;
+  justify-content: center;
+}
+.sz-auth-card-single .sz-auth-pane {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .sz-auth-card-single {
+    justify-content: center;
+  }
+}

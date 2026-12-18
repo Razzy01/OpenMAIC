@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChatInputAttribution } from '@/lib/types/chat';
+
 import { DockResizeHandle, useDockBox } from '@/components/classroom/dock-box';
 import { dockBubbleVars } from '@/lib/edit/dock-height';
 import {
@@ -35,6 +37,13 @@ import type { ChatAreaRef } from '@/components/chat/chat-area';
 import { MobileRoundtable } from './mobile-roundtable';
 import { useAudioRecorder } from '@/lib/hooks/use-audio-recorder';
 import { useI18n } from '@/lib/hooks/use-i18n';
+import { useStageStore } from '@/lib/store';
+import { VisualiseDialog } from '@/components/visualise/visualise-dialog';
+import {
+  canVisualiseScene,
+  useStartVisualiseScene,
+} from '@/components/visualise/visualise-scene-jobs';
+import { parseVisualiseOffer } from '@/lib/visualise/offer';
 import { toast } from 'sonner';
 import { useSettingsStore, PLAYBACK_SPEEDS } from '@/lib/store/settings';
 import { useModelCapabilities } from '@/lib/model-settings/use-model-settings';
@@ -98,7 +107,8 @@ interface RoundtableProps {
   readonly softCloseDeadline?: number;
   readonly isTopicPending?: boolean;
   readonly canSendMessage?: () => boolean;
-  readonly onMessageSend?: (message: string) => void;
+  readonly onMessageSend?: (message: string, attribution?: ChatInputAttribution) => void;
+  readonly transcriptionFields?: Readonly<Record<string, string>>;
   readonly onDiscussionStart?: (request: DiscussionAction) => void;
   readonly onDiscussionSkip?: () => void;
   readonly onStopDiscussion?: () => void;
@@ -187,6 +197,7 @@ export function Roundtable({
   softCloseDeadline,
   isTopicPending,
   onMessageSend,
+  transcriptionFields,
   canSendMessage,
   onDiscussionStart,
   onDiscussionSkip,
@@ -249,6 +260,20 @@ export function Roundtable({
   const setPlaybackSpeed = useSettingsStore((s) => s.setPlaybackSpeed);
   const [isInputOpen, setIsInputOpen] = useState(false);
   const [isVoiceOpen, setIsVoiceOpen] = useState(false);
+  // The teacher's "Show me visually" chip opens the Visualise player.
+  const [visualiseOffer, setVisualiseOffer] = useState<{ topic: string; key: number } | null>(null);
+  const stageName = useStageStore((s) => s.stage?.name);
+  const currentSceneTitle = useStageStore(
+    (s) => s.scenes.find((scene) => scene.id === s.currentSceneId)?.title,
+  );
+  const startVisualiseScene = useStartVisualiseScene();
+  // A video scene after the current slide when videos are switched on, else the board.
+  const showVisually = async (topic: string) => {
+    const { currentSceneId, getSceneById } = useStageStore.getState();
+    const scene = currentSceneId ? getSceneById(currentSceneId) : null;
+    if (canVisualiseScene(scene) && (await startVisualiseScene(scene, topic))) return;
+    setVisualiseOffer({ topic, key: Date.now() });
+  };
   const [inputValue, setInputValue] = useState('');
   const [userMessage, setUserMessage] = useState<string | null>(null);
   const nonPresentationInputRef = useRef<HTMLTextAreaElement>(null);
@@ -402,16 +427,28 @@ export function Roundtable({
   const teacherName = teacherParticipant?.name || t('roundtable.teacher');
   const userAvatar = userParticipant?.avatar || DEFAULT_USER_AVATAR;
 
+  const transcriptionCalls = useRef<string[]>([]);
+  const hasSpeechInput = useRef(false);
+  useEffect(() => {
+    if (!inputValue.trim()) {
+      transcriptionCalls.current = [];
+      hasSpeechInput.current = false;
+    }
+  }, [inputValue]);
+
   // Audio recording
   const { isStarting, isRecording, isProcessing, startRecording, stopRecording, cancelRecording } =
     useAudioRecorder({
-      onTranscription: (text) => {
+      transcriptionFields,
+      onTranscription: (text, attribution) => {
         if (!text.trim()) {
           toast.info(t('roundtable.noSpeechDetected'));
           setIsVoiceOpen(false);
           return;
         }
         if (mobile) {
+          hasSpeechInput.current = true;
+          if (attribution?.callId) transcriptionCalls.current.push(attribution.callId);
           const transcript = text.trim();
           setInputValue((draft) => {
             const separator = draft && !/\s$/.test(draft) ? ' ' : '';
@@ -425,6 +462,9 @@ export function Roundtable({
           setIsVoiceOpen(false);
           return;
         }
+        hasSpeechInput.current = true;
+        // Desktop replaces the draft; only mobile appends successive transcripts.
+        transcriptionCalls.current = attribution?.callId ? [attribution.callId] : [];
         if (canSendMessage?.() === false) {
           setInputValue(text);
           setIsInputOpen(true);
@@ -432,7 +472,14 @@ export function Roundtable({
           return;
         }
         showLocalUserMessage(text);
-        onMessageSend?.(text);
+        onMessageSend?.(text, {
+          inputSource: 'speech',
+          ...(transcriptionCalls.current.length
+            ? { transcriptionCallIds: [...transcriptionCalls.current] }
+            : {}),
+        });
+        transcriptionCalls.current = [];
+        hasSpeechInput.current = false;
         setIsSendCooldown(true);
         isSendCooldownRef.current = true;
         setIsVoiceOpen(false);
@@ -447,7 +494,16 @@ export function Roundtable({
     if (!inputValue.trim() || isSendCooldown || canSendMessage?.() === false) return;
 
     showLocalUserMessage(inputValue);
-    onMessageSend?.(inputValue);
+    if (hasSpeechInput.current)
+      onMessageSend?.(inputValue, {
+        inputSource: 'speech',
+        ...(transcriptionCalls.current.length
+          ? { transcriptionCallIds: [...transcriptionCalls.current] }
+          : {}),
+      });
+    else onMessageSend?.(inputValue);
+    transcriptionCalls.current = [];
+    hasSpeechInput.current = false;
     setIsSendCooldown(true);
     isSendCooldownRef.current = true;
     setInputValue('');
@@ -455,6 +511,11 @@ export function Roundtable({
   };
 
   const handleQuickReply = (label: string) => {
+    const offerTopic = parseVisualiseOffer(label);
+    if (offerTopic) {
+      void showVisually(offerTopic);
+      return;
+    }
     if (isSendCooldownRef.current || canSendMessage?.() === false) return;
 
     isSendCooldownRef.current = true;
@@ -2405,6 +2466,18 @@ export function Roundtable({
         </div>
         {/* close interaction row */}
       </div>
+      {visualiseOffer ? (
+        <VisualiseDialog
+          key={visualiseOffer.key}
+          open
+          onOpenChange={(open) => {
+            if (!open) setVisualiseOffer(null);
+          }}
+          initialTopic={visualiseOffer.topic}
+          context={[stageName, currentSceneTitle].filter(Boolean).join(' · ')}
+          autoStart
+        />
+      ) : null}
     </>
   );
 }

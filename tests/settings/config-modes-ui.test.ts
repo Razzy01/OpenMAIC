@@ -334,22 +334,15 @@ describe('the settings sections', () => {
     expect(document.body.textContent).not.toContain('settings.addProviderButton');
   });
 
-  it('shows the diagram with every card read-only when the administrator fixed everything', async () => {
+  it('lists no model settings at all when the administrator fixed everything', async () => {
     const nav = await openDialog(
       viewFor({ providers, slots: { llm: 'operator:deepseek-v4-pro' }, lock: 'all' }),
     );
-    expect(nav).toEqual(['course-models', 'general']);
-    expect(document.body.querySelector('[data-admin-notice]')?.textContent).toContain(
-      'settings.modelSettings.adminNotice',
-    );
-    expect(document.body.querySelector('[data-locked-slot="llm"]')?.textContent).toMatch(
-      /DeepSeek V4 Pro/,
-    );
-    expect(document.body.querySelector('[data-locked-slot="image"]')?.textContent).toContain(
-      'settings.modelSettings.card.unassigned',
-    );
-    expect(document.body.querySelector('[data-slot-id]')).toBeNull();
-    expect(document.body.querySelector('[role="switch"]')).toBeNull();
+    // Nothing is left to choose, so learners are not shown the model map.
+    expect(nav).toEqual(['general']);
+    expect(document.body.querySelector('[data-admin-notice]')).toBeNull();
+    expect(document.body.querySelector('[data-locked-slot]')).toBeNull();
+    expect(document.body.textContent).not.toContain('DeepSeek V4 Pro');
   });
 });
 
@@ -385,8 +378,11 @@ describe('labels without user keys or with everything locked', () => {
     ).toBe('DeepSeek');
   });
 
-  it('names them on the read-only diagram', async () => {
-    await openDialog(viewFor({ ...labelled, lock: 'all' }));
+  it('names them on the read-only diagram', () => {
+    // Settings no longer lists the map when everything is fixed; the map
+    // itself still names every provider read-only.
+    const view = viewFor({ ...labelled, lock: 'all' });
+    mount(createElement(ModelMap, { view, apply: recordingApply(view).apply, t: T }));
     const line = (slot: string) =>
       document.body.querySelector(`[data-locked-slot="${slot}"]`)?.textContent;
     expect(line('document')).toContain('MinerU');

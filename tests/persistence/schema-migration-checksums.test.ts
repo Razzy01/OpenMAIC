@@ -438,6 +438,27 @@ const SHIPPED: readonly (readonly [
     true,
     'd47e3610f9b09b887fbf0d11ed6cb39f9254df599fb8a51d9a1ec5cd4d90988e',
   ],
+  [
+    'studyzi-credits',
+    1,
+    'baseline',
+    false,
+    'afc5292f2b47f02ab8fd2190a2fb451caab3078ad88e66c96b55ed4acca2a2db',
+  ],
+  [
+    'studyzi-credits',
+    2,
+    'account-details',
+    true,
+    '0e4544907f9c389f0864047d444cb9e72250655d5460819252da893b13a66650',
+  ],
+  [
+    'studyzi-credits',
+    3,
+    'payments',
+    true,
+    '7995746624eb372806a2d2fef62c555e5c529eb756366c0a0a0360e63975ddd5',
+  ],
 ];
 
 /**

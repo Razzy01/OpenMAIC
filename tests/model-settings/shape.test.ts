@@ -76,6 +76,7 @@ describe('settingsShape', () => {
       shape: 'choose',
       tokenPlan: false,
       modelServices: [],
+      courseModels: true,
     });
     expect(canAddService(view, 'chat')).toBe(false);
     // The deployment's providers are still there to choose among.
@@ -83,13 +84,14 @@ describe('settingsShape', () => {
     expect(slotEditable(slot(view, 'document'))).toBe(false);
   });
 
-  it('is "configured by the administrator" when every slot is locked', () => {
+  it('is "configured by the administrator" when every slot is locked, with no model map', () => {
     const view = viewFor({ providers, slots: { llm: 'operator:deepseek-v4-pro' }, lock: 'all' });
     expect(settingsShape(view)).toBe('admin');
     expect(settingsSections(view)).toEqual({
       shape: 'admin',
       tokenPlan: false,
       modelServices: [],
+      courseModels: false,
     });
     // Unwritten roots resolve to nothing, and are shown so.
     expect(slot(view, 'image')).toMatchObject({
