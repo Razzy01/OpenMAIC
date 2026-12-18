@@ -125,10 +125,12 @@ export function tutorUserPrompt(request: TutorChatRequest): string {
   }
 
   parts.push(
-    'The student now says (their words, between the markers):',
-    '<<<MESSAGE',
-    latest?.text ?? '',
-    'MESSAGE>>>',
+    [
+      'The student now says (their words, between the markers):',
+      '<<<MESSAGE',
+      latest?.text ?? '',
+      'MESSAGE>>>',
+    ].join('\n'),
     `Write in: ${request.language || 'English'}`,
   );
   return parts.join('\n\n');
