@@ -1284,6 +1284,20 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
     icon: '/logos/openrouter.svg',
     models: [
       {
+        id: 'google/gemini-helium',
+        name: 'Gemini Helium',
+        contextWindow: 1048576,
+        outputWindow: 65536,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
+        id: 'google/gemini-3.8-flash',
+        name: 'Gemini 3.8 Flash',
+        contextWindow: 1048576,
+        outputWindow: 65536,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
         id: 'deepseek/deepseek-v4-pro',
         name: 'DeepSeek V4 Pro',
         contextWindow: 1048576,

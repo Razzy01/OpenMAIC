@@ -704,6 +704,13 @@ describe('OpenAI provider defaults', () => {
       { thinking: { type: 'disabled' } },
     ],
     [
+      // Gemini cannot stop reasoning: "off" becomes its lowest effort.
+      'openrouter',
+      'google/gemini-helium',
+      { mode: 'disabled' },
+      { reasoning: { enabled: true, effort: 'minimal' } },
+    ],
+    [
       'openrouter',
       'deepseek/deepseek-v4-pro',
       { mode: 'enabled', effort: 'high' },

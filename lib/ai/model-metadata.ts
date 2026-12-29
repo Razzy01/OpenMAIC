@@ -437,6 +437,17 @@ const THINKING_CAPABILITIES: Record<string, ThinkingCapability> = {
   [getModelMetadataKey('doubao', 'minimax-m3')]: doubaoSeed20Effort,
   [getModelMetadataKey('doubao', 'ark-code-latest')]: doubaoSeed20Effort,
 
+  // Gemini always reasons: OpenRouter refuses to switch it off, so no `none`.
+  [getModelMetadataKey('openrouter', 'google/gemini-helium')]: effortCapability(
+    'openrouter',
+    ['minimal', 'low', 'medium', 'high', 'xhigh'],
+    'medium',
+  ),
+  [getModelMetadataKey('openrouter', 'google/gemini-3.8-flash')]: effortCapability(
+    'openrouter',
+    ['low', 'medium', 'high'],
+    'medium',
+  ),
   [getModelMetadataKey('openrouter', 'deepseek/deepseek-v4-pro')]: effortCapability(
     'openrouter',
     ['low', 'medium', 'high'],

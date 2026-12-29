@@ -10,7 +10,7 @@ name: Preview
 # The address is printed in the "Open the tunnel" step's log and uploaded as
 # the run's "preview-url" artifact. Stop it early by cancelling the run.
 # Everything made in it is gone when the job ends. Anyone with the address can
-# use the app (and the AWS credits) while it runs: share it with no one.
+# use the app (and the OpenRouter credits) while it runs: share it with no one.
 
 on:
   push:
@@ -18,8 +18,6 @@ on:
 
 permissions:
   contents: read
-  # Lets the job swap its GitHub identity for short-lived AWS credentials.
-  id-token: write
 
 concurrency:
   group: preview
@@ -53,22 +51,21 @@ jobs:
       PESEPAY_INTEGRATION_KEY: ${{ secrets.PESEPAY_INTEGRATION_KEY }}
       PESEPAY_ENCRYPTION_KEY: ${{ secrets.PESEPAY_ENCRYPTION_KEY }}
     steps:
-      # Kimi K3.1 on Amazon Bedrock, paid from the AWS credits. No AWS key is
-      # stored: the role trusts only this repository's preview/* branches, may
-      # only call this one model, and its credentials end with the preview.
-      - name: Sign in to AWS
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_PREVIEW_ROLE_ARN }}
-          aws-region: eu-north-1
-          role-duration-seconds: 21600
-          mask-aws-account-id: true
-
+      # Gemini on OpenRouter, paid from the owner's OpenRouter credits. The key
+      # is a repository secret the owner adds.
       - name: Check the model answers
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          aws bedrock-runtime converse --model-id global.moonshotai.kimi-k3.1 \
-            --messages '[{"role":"user","content":[{"text":"Say OK"}]}]' \
-            --inference-config '{"maxTokens":300}' --query stopReason --output text
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::Add the OPENROUTER_API_KEY repository secret first."
+            exit 1
+          fi
+          code=$(curl -s -o answer.json -w '%{http_code}' https://openrouter.ai/api/v1/chat/completions \
+            -H "Authorization: Bearer $OPENROUTER_API_KEY" -H 'Content-Type: application/json' \
+            -d '{"model":"google/gemini-helium","max_tokens":300,"messages":[{"role":"user","content":"Say OK"}]}')
+          echo "Gemini answered HTTP $code"
+          if [ "$code" != 200 ]; then jq -r '.error.message // empty' answer.json; exit 1; fi
 
       # The PostgreSQL that comes with the runner: public image registries
       # limit anonymous pulls from the shared Actions machines.
@@ -93,12 +90,13 @@ jobs:
         run: |
           cat > openmaic.yml <<'EOF'
           providers:
-            bedrock:
-              preset: bedrock
-              models: [global.moonshotai.kimi-k3.1]
+            openrouter:
+              preset: openrouter
+              apiKey: ${OPENROUTER_API_KEY}
+              models: [google/gemini-helium, google/gemini-3.8-flash]
           slots:
-            # No fallback: what the preview shows is Kimi K3.1's own work.
-            llm: bedrock:global.moonshotai.kimi-k3.1
+            # No fallback: what the preview shows is this model's own work.
+            llm: openrouter:google/gemini-helium
             # Qwen's free voice quota is used up: no narration audio.
             tts: null
           # As Studyzi runs for students: models and keys are the server's alone.
@@ -130,6 +128,7 @@ jobs:
 
       - name: Start the app
         env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENMAIC_VISUALISE_ENABLED: 'true'
           RENDER_SERVICE_URL: http://localhost:9000
         run: |
@@ -269,13 +268,13 @@ jobs:
 
       - name: Logs
         if: always()
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          # The credentials never reach the logs; scrub them anyway before upload.
-          for secret in "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY" "$AWS_SESSION_TOKEN"; do
-            if [ -n "$secret" ] && [ -d "$OUT_DIR" ]; then
-              grep -rlF -- "$secret" "$OUT_DIR" 2>/dev/null | xargs -r sed -i "s|$secret|[key]|g"
-            fi
-          done
+          # The key never reaches the logs; scrub it anyway before upload.
+          if [ -n "$OPENROUTER_API_KEY" ] && [ -d "$OUT_DIR" ]; then
+            grep -rlF -- "$OPENROUTER_API_KEY" "$OUT_DIR" 2>/dev/null | xargs -r sed -i "s|$OPENROUTER_API_KEY|[key]|g"
+          fi
 
       - uses: actions/upload-artifact@v7
         if: always()
