@@ -30,22 +30,6 @@ jobs:
     name: Preview
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    services:
-      postgres:
-        # The official image via its public mirror: Docker Hub refuses
-        # anonymous pulls from the runners at times.
-        image: public.ecr.aws/docker/library/postgres:16
-        env:
-          POSTGRES_DB: openmaic
-          POSTGRES_USER: openmaic
-          POSTGRES_PASSWORD: openmaic-preview
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U openmaic -d openmaic"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     env:
       DATABASE_URL: postgres://openmaic:openmaic-preview@localhost:5432/openmaic
       OUT_DIR: ${{ github.workspace }}/preview
@@ -85,6 +69,17 @@ jobs:
           aws bedrock-runtime converse --model-id global.moonshotai.kimi-k3.1 \
             --messages '[{"role":"user","content":[{"text":"Say OK"}]}]' \
             --inference-config '{"maxTokens":300}' --query stopReason --output text
+
+      # The PostgreSQL that comes with the runner: public image registries
+      # limit anonymous pulls from the shared Actions machines.
+      - name: Start the database
+        run: |
+          sudo systemctl start postgresql.service
+          for i in $(seq 1 30); do pg_isready -h localhost -p 5432 && break; sleep 1; done
+          sudo -u postgres psql -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE openmaic LOGIN PASSWORD 'openmaic-preview'" \
+            -c 'CREATE DATABASE openmaic OWNER openmaic'
+          psql "$DATABASE_URL" -Atc 'SHOW server_version'
 
       - uses: actions/checkout@v5
 
