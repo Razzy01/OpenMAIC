@@ -392,7 +392,7 @@ describe('Bedrock output limit', () => {
 
   beforeEach(() => aiMock.generateText.mockClear());
 
-  it('is always sent, so a call never reserves the whole quota', async () => {
+  it('is sent when the caller sets none', async () => {
     await call(kimi);
     expect(aiMock.generateText).toHaveBeenCalledWith(
       expect.objectContaining({ maxOutputTokens: 65536 }),

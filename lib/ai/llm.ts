@@ -253,10 +253,10 @@ export function resolveThinkingProviderOptions(
 }
 
 /**
- * Bedrock reserves a request's whole output limit from the per-minute token
- * quota when the request starts, and takes the model's own maximum when none is
- * sent. For Kimi K3.1 that is more than the entire quota, so one call without a
- * limit gets itself, or every call beside it, refused with "Too many requests".
+ * Bedrock reserves a request's output limit from the per-minute token quota
+ * when the request starts, and takes the model's own maximum when none is sent,
+ * so always send one. This does not prevent every "Too many requests": Bedrock
+ * also refused Kimi K3.1 calls that sent a small limit under light use.
  */
 function withBedrockOutputLimit<T extends GenerateTextParams | StreamTextParams>(params: T): T {
   if (params.maxOutputTokens !== undefined || getModelProviderId(params) !== 'bedrock') {
