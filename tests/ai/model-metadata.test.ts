@@ -17,6 +17,7 @@ const MODELS_WITHOUT_CONFIGURABLE_THINKING = new Set<string>([
   'bedrock:us.amazon.nova-pro-v1:0',
   'bedrock:us.amazon.nova-lite-v1:0',
   'bedrock:us.amazon.nova-micro-v1:0',
+  'bedrock:global.moonshotai.kimi-k3.1',
   'bedrock:us.meta.llama3-3-70b-instruct-v1:0',
   'grok:grok-4.20',
   'atlascloud:qwen/qwen3.5-flash',
