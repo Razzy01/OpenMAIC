@@ -1971,6 +1971,16 @@ function getCompatThinkingBodyParams(
     }
 
     case 'openrouter': {
+      // Gemini always reasons and refuses `enabled: false`: use its lightest effort.
+      if (mode === 'disabled' && modelId.startsWith('google/')) {
+        const lightest = capability.effortValues?.[0];
+        return lightest
+          ? {
+              params: { reasoning: { enabled: true, effort: lightest } },
+              disablesThinking: false,
+            }
+          : undefined;
+      }
       const reasoning: Record<string, unknown> = {};
       if (mode === 'disabled') reasoning.enabled = false;
       if (mode === 'enabled') reasoning.enabled = true;
