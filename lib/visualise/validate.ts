@@ -10,6 +10,24 @@ export type ValidationResult =
   | { ok: true; storyboard: Storyboard }
   | { ok: false; problems: string[] };
 
+/** LaTeX commands that start like JSON's "\n"; a real line break never reads this way. */
+const NEWLINE_LOOKALIKE = /^n(?:eq|abla|otin)(?![a-z])|^ne(?=\s*[-\d\\{])/;
+
+/**
+ * Double the backslash of LaTeX a model forgot to escape inside JSON. "\log" is
+ * invalid JSON, and "\frac" or "\times" silently turn into a control character
+ * and "rac" or "imes". Escaped LaTeX, quotes and line breaks are left alone.
+ */
+export function escapeLooseLatex(json: string): string {
+  return json.replace(/\\(?:\\|u[0-9a-fA-F]{4}|["/]|)/g, (match, at: number) => {
+    if (match !== '\\') return match;
+    const rest = json.slice(at + 1, at + 12);
+    if (/^[bfrt](?![a-zA-Z])/.test(rest)) return match;
+    if (rest.startsWith('n') && !NEWLINE_LOOKALIKE.test(rest)) return match;
+    return '\\\\';
+  });
+}
+
 /** Pull the first JSON object out of a reply that may carry prose or a code fence. */
 export function extractJson(text: string): unknown {
   const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
@@ -17,7 +35,7 @@ export function extractJson(text: string): unknown {
   const start = body.indexOf('{');
   const end = body.lastIndexOf('}');
   if (start < 0 || end <= start) throw new Error('No JSON object found in the reply');
-  return JSON.parse(body.slice(start, end + 1));
+  return JSON.parse(escapeLooseLatex(body.slice(start, end + 1)));
 }
 
 export function checkLatex(source: string, where: string, problems: string[]) {

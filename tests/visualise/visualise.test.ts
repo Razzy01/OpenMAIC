@@ -93,6 +93,27 @@ describe('extractJson', () => {
     expect(extractJson('sure {"a":{"b":2}} done')).toEqual({ a: { b: 2 } });
     expect(() => extractJson('no json here')).toThrow();
   });
+
+  it('repairs LaTeX whose backslashes were not escaped', () => {
+    expect(
+      extractJson(
+        String.raw`{"a":"$\log 20\approx1.3$ and \frac{1}{2}\times\beta \neq 0, x \ne 1"}`,
+      ),
+    ).toEqual({ a: String.raw`$\log 20\approx1.3$ and \frac{1}{2}\times\beta \neq 0, x \ne 1` });
+  });
+
+  it('leaves correct escapes alone', () => {
+    const value = {
+      a: 'He said "hi"\n\nbut\nnever\ne^x\r\n\tnext',
+      b: String.raw`\begin{cases}x \\ y\end{cases} \frac{1}{2} \neq`,
+      c: '\u00e9/',
+    };
+    expect(extractJson(JSON.stringify(value))).toEqual({
+      ...value,
+      a: 'He said "hi"\n\nbut\nnever\ne^x\r\n\\tnext',
+    });
+    expect(extractJson(String.raw`{"c":"\u00e9\/"}`)).toEqual({ c: 'é/' });
+  });
 });
 
 describe('compileStoryboard', () => {

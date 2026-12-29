@@ -253,6 +253,21 @@ export function resolveThinkingProviderOptions(
 }
 
 /**
+ * Bedrock reserves a request's whole output limit from the per-minute token
+ * quota when the request starts, and takes the model's own maximum when none is
+ * sent. For Kimi K3.1 that is more than the entire quota, so one call without a
+ * limit gets itself, or every call beside it, refused with "Too many requests".
+ */
+function withBedrockOutputLimit<T extends GenerateTextParams | StreamTextParams>(params: T): T {
+  if (params.maxOutputTokens !== undefined || getModelProviderId(params) !== 'bedrock') {
+    return params;
+  }
+  const modelId = getModelId(params);
+  const outputWindow = PROVIDERS.bedrock.models.find((m) => m.id === modelId)?.outputWindow;
+  return outputWindow === undefined ? params : { ...params, maxOutputTokens: outputWindow };
+}
+
+/**
  * Inject provider-specific thinking options into LLM call params.
  *
  * For native providers (OpenAI/Anthropic/Google), this sets providerOptions.
@@ -262,9 +277,10 @@ export function resolveThinkingProviderOptions(
  * Priority: caller's providerOptions > ThinkingConfig
  */
 function injectProviderOptions<T extends GenerateTextParams | StreamTextParams>(
-  params: T,
+  requested: T,
   thinking?: ThinkingConfig,
 ): T {
+  const params = withBedrockOutputLimit(requested);
   if ((params as Record<string, unknown>).providerOptions) return params; // caller explicitly set providerOptions
 
   const modelId = getModelId(params);
