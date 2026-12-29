@@ -87,6 +87,11 @@ describe('Bedrock provider defaults', () => {
     ]) {
       expect(getModelInfo('bedrock', modelId)?.outputWindow).toBe(10000);
     }
+    expect(getModelInfo('bedrock', 'global.moonshotai.kimi-k3.1')).toMatchObject({
+      name: 'Kimi K3.1 (Bedrock)',
+      outputWindow: 65536,
+      capabilities: { streaming: true, tools: true, vision: true },
+    });
   });
 
   it('ignores whitespace-only BEDROCK_REGION when resolving the AWS region', () => {

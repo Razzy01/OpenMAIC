@@ -497,6 +497,16 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
         capabilities: { streaming: true, tools: true, vision: false },
       },
       {
+        // Global inference profile: callable from any commercial Region.
+        id: 'global.moonshotai.kimi-k3.1',
+        name: 'Kimi K3.1 (Bedrock)',
+        contextWindow: 1048576,
+        // Below the model's own limit on purpose: Bedrock counts the requested
+        // maximum against the tokens-per-minute quota, and lessons are made in parallel.
+        outputWindow: 65536,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
         id: 'us.meta.llama3-3-70b-instruct-v1:0',
         name: 'Llama 3.3 70B Instruct (Bedrock)',
         contextWindow: 128000,
