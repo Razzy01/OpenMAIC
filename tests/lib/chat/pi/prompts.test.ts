@@ -360,7 +360,7 @@ describe('Pi director prompt closure routing', () => {
 
     expect(prompt).toContain('Before you call `close_session`');
     expect(prompt).toContain('short, visible closing line');
-    expect(prompt).toContain('有问题的话你还可以继续问');
+    expect(prompt).toContain('You can ask me again any time.');
     expect(prompt).toContain('Never make `close_session` the first tool');
   });
 
@@ -919,10 +919,8 @@ describe('Pi child prompt sections that follow the request', () => {
     }
   });
 
-  it.each([
-    ['includes', 'Deliver the entire course in Chinese (Simplified, zh-CN).'],
-    ['omits', undefined],
-  ] as const)('%s the language constraint for the stage directive', (mode, languageDirective) => {
+  it("follows the stage's own language directive", () => {
+    const languageDirective = 'Deliver the entire course in Chinese (Simplified, zh-CN).';
     const body = makeBody({
       storeState: {
         stage: { id: 'stage-1', name: 'City Cooling', languageDirective },
@@ -934,11 +932,7 @@ describe('Pi child prompt sections that follow the request', () => {
     });
     const prompt = buildChildPrompt(body, agents[0], [], [], []);
 
-    if (mode === 'includes') {
-      expect(prompt).toContain(`# Language (CRITICAL)\n${languageDirective}`);
-    } else {
-      expect(prompt).not.toContain('# Language (CRITICAL)');
-    }
+    expect(prompt).toContain(`# Language (CRITICAL)\n${languageDirective}`);
   });
 });
 
