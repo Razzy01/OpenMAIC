@@ -41,6 +41,8 @@ jobs:
       # owner's credits. Calls already under way still finish, so it is set
       # below what a test may really cost ($1.50).
       PREVIEW_MAX_SPEND: '1.20'
+      # The one OpenRouter model this preview runs on.
+      PREVIEW_MODEL: moonshotai/kimi-k3.2-flash
       # Studyzi student accounts (sign-in required). Repository variables, not
       # secrets: both are public by design. Unset, the preview has no accounts.
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
@@ -55,7 +57,7 @@ jobs:
       PESEPAY_INTEGRATION_KEY: ${{ secrets.PESEPAY_INTEGRATION_KEY }}
       PESEPAY_ENCRYPTION_KEY: ${{ secrets.PESEPAY_ENCRYPTION_KEY }}
     steps:
-      # Kimi K3.2 Flash on OpenRouter, paid from the owner's OpenRouter credits. The key
+      # PREVIEW_MODEL on OpenRouter, paid from the owner's OpenRouter credits. The key
       # is the repository secret OPERNROUTER_KEY, which the owner adds.
       - name: Check the model answers
         env:
@@ -81,7 +83,7 @@ jobs:
           ask() { # what is being tried, messages
             code=$(curl -s -o answer.json -w '%{http_code}' https://openrouter.ai/api/v1/chat/completions \
               -H "Authorization: Bearer $OPENROUTER_API_KEY" -H 'Content-Type: application/json' \
-              -d '{"model":"moonshotai/kimi-k3.2-flash","max_tokens":2000,"reasoning":{"enabled":true,"effort":"low"},
+              -d '{"model":"'"$PREVIEW_MODEL"'","max_tokens":2000,"reasoning":{"enabled":true,"effort":"low"},
                 "tools":[{"type":"function","function":{"name":"add","parameters":{"type":"object","properties":{"a":{"type":"number"},"b":{"type":"number"}}}}}],
                 "messages":'"$2"'}')
             echo "$1: the model answered HTTP $code"
@@ -114,15 +116,15 @@ jobs:
 
       - name: Model configuration
         run: |
-          cat > openmaic.yml <<'EOF'
+          sed "s#PREVIEW_MODEL#$PREVIEW_MODEL#" > openmaic.yml <<'EOF'
           providers:
             openrouter:
               preset: openrouter
               apiKey: ${OPENROUTER_API_KEY}
-              models: [moonshotai/kimi-k3.2-flash, google/gemini-helium]
+              models: [PREVIEW_MODEL]
           slots:
             # No fallback: what the preview shows is this model's own work.
-            llm: openrouter:moonshotai/kimi-k3.2-flash
+            llm: openrouter:PREVIEW_MODEL
             # Qwen's free voice quota is used up: no narration audio.
             tts: null
           # As Studyzi runs for students: models and keys are the server's alone.

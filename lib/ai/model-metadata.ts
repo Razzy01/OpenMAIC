@@ -453,6 +453,11 @@ const THINKING_CAPABILITIES: Record<string, ThinkingCapability> = {
     ['low', 'medium', 'high', 'xhigh', 'max'],
     'high',
   ),
+  [getModelMetadataKey('openrouter', 'deepseek/deepseek-v4.1-flash-1214')]: effortCapability(
+    'openrouter',
+    ['low', 'high', 'max'],
+    'high',
+  ),
   [getModelMetadataKey('openrouter', 'deepseek/deepseek-v4-pro')]: effortCapability(
     'openrouter',
     ['low', 'medium', 'high'],

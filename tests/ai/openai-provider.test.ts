@@ -731,6 +731,18 @@ describe('OpenAI provider defaults', () => {
     ],
     [
       'openrouter',
+      'deepseek/deepseek-v4.1-flash-1214',
+      { mode: 'disabled' },
+      { reasoning: { enabled: true, effort: 'low' } },
+    ],
+    [
+      'openrouter',
+      'deepseek/deepseek-v4.1-flash-1214',
+      undefined,
+      { reasoning: { enabled: true, effort: 'high' } },
+    ],
+    [
+      'openrouter',
       'deepseek/deepseek-v4-pro',
       { mode: 'enabled', effort: 'high' },
       { reasoning: { enabled: true, effort: 'high' } },

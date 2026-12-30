@@ -1306,6 +1306,14 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
         capabilities: { streaming: true, tools: true, vision: true },
       },
       {
+        id: 'deepseek/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash',
+        contextWindow: 1048576,
+        // It can write 393,216 tokens; kept lower so a runaway answer stops.
+        outputWindow: 131072,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
         id: 'deepseek/deepseek-v4-pro',
         name: 'DeepSeek V4 Pro',
         contextWindow: 1048576,
@@ -1723,10 +1731,14 @@ export function preservesReasoning(providerId: string, modelId: string): boolean
 /**
  * Whether every request must name a thinking effort, the catalog default when
  * the caller gives none. OpenRouter runs Kimi at `max` when none is named,
- * which is far slower and dearer than a lesson page needs.
+ * which is far slower and dearer than a lesson page needs; DeepSeek V4.1
+ * Flash is served by many hosts, and naming it makes them all think alike.
  */
 function statesThinkingEffort(providerId: string, modelId: string): boolean {
-  return providerId === 'openrouter' && modelId.startsWith('moonshotai/');
+  return (
+    providerId === 'openrouter' &&
+    (modelId.startsWith('moonshotai/') || modelId === 'deepseek/deepseek-v4.1-flash-1214')
+  );
 }
 
 /** {@link preservesReasoning} for the AI SDK model instance the driver holds. */
@@ -1989,8 +2001,12 @@ function getCompatThinkingBodyParams(
 
     case 'openrouter': {
       // Gemini and Kimi always reason and refuse `enabled: false`: use their
-      // lightest effort.
-      const alwaysReasons = modelId.startsWith('google/') || modelId.startsWith('moonshotai/');
+      // lightest effort. DeepSeek V4.1 Flash could stop, but it stands in for
+      // Kimi, and marking a student's working needs some thought.
+      const alwaysReasons =
+        modelId.startsWith('google/') ||
+        modelId.startsWith('moonshotai/') ||
+        modelId === 'deepseek/deepseek-v4.1-flash-1214';
       if (mode === 'disabled' && alwaysReasons) {
         const lightest = capability.effortValues?.[0];
         return lightest
