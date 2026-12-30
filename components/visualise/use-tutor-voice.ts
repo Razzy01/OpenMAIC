@@ -5,10 +5,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ttsSelection } from '@/lib/audio/tts-selection';
 import { loadModelCapabilities } from '@/lib/model-settings/capabilities';
 import { speakingSeconds } from '@/lib/visualise/lesson';
+import { TutorBrowserVoice } from '@/lib/visualise/tutor-browser-voice';
 
 /** Clips already synthesized this session, by text, so "Say that again" costs nothing. */
 const clipCache = new Map<string, Promise<string | null>>();
 const CLIP_CACHE_LIMIT = 80;
+
+/** A server voice slower than this is given up on, so a video never waits on it for ever. */
+const SERVER_VOICE_TIMEOUT_MS = 20_000;
 
 let serverVoiceBroken = false;
 
@@ -29,6 +33,7 @@ function serverClip(text: string): Promise<string | null> {
     const res = await fetch('/api/generate/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(SERVER_VOICE_TIMEOUT_MS),
       body: JSON.stringify({
         text,
         audioId: audioId(text),
@@ -58,6 +63,7 @@ function serverClip(text: string): Promise<string | null> {
 }
 
 function pickBrowserVoice(locale: string): SpeechSynthesisVoice | undefined {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
   const voices = window.speechSynthesis.getVoices();
   const lang = locale.toLowerCase();
   const base = lang.split('-')[0];
@@ -68,33 +74,6 @@ function pickBrowserVoice(locale: string): SpeechSynthesisVoice | undefined {
     matching.find((v) => v.lang.toLowerCase() === lang) ??
     matching[0]
   );
-}
-
-/** Speak sentence by sentence: some browsers cut one long utterance off after ~15 s. */
-function speakInBrowser(text: string, locale: string, isCurrent: () => boolean): Promise<void> {
-  return new Promise((resolve) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setTimeout(resolve, speakingSeconds(text) * 1000);
-      return;
-    }
-    const sentences = text
-      .match(/[^.!?]+[.!?]*\s*/g)
-      ?.map((s) => s.trim())
-      .filter(Boolean) ?? [text];
-    const voice = pickBrowserVoice(locale);
-    let i = 0;
-    const next = () => {
-      if (!isCurrent() || i >= sentences.length) return resolve();
-      const utterance = new SpeechSynthesisUtterance(sentences[i++]);
-      utterance.lang = voice?.lang ?? locale;
-      if (voice) utterance.voice = voice;
-      utterance.rate = 0.95;
-      utterance.onend = next;
-      utterance.onerror = () => resolve();
-      window.speechSynthesis.speak(utterance);
-    };
-    next();
-  });
 }
 
 /**
@@ -109,18 +88,17 @@ export function useTutorVoice(locale: string) {
   const tokenRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const wakeRef = useRef<(() => void) | null>(null);
+  const [browserVoice] = useState(() => new TutorBrowserVoice());
 
   const stop = useCallback(() => {
     tokenRef.current++;
     audioRef.current?.pause();
     audioRef.current = null;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    browserVoice.stop();
     wakeRef.current?.();
     wakeRef.current = null;
     setSpeaking(false);
-  }, []);
+  }, [browserVoice]);
 
   useEffect(() => stop, [stop]);
 
@@ -139,7 +117,7 @@ export function useTutorVoice(locale: string) {
           return;
         }
         const url = await serverClip(text);
-        if (!isCurrent()) return;
+        if (!isCurrent() || mutedRef.current) return;
         if (url) {
           const audio = new Audio(url);
           audioRef.current = audio;
@@ -150,13 +128,13 @@ export function useTutorVoice(locale: string) {
             audio.play().catch(() => resolve());
           });
         } else {
-          await speakInBrowser(text, locale, isCurrent);
+          await browserVoice.speak(text, { locale, voice: pickBrowserVoice(locale)?.voiceURI });
         }
       } finally {
         if (isCurrent()) setSpeaking(false);
       }
     },
-    [locale, stop],
+    [browserVoice, locale, stop],
   );
 
   /** Start synthesizing a line the tutor will say soon. */
@@ -170,11 +148,13 @@ export function useTutorVoice(locale: string) {
     if (mutedRef.current) {
       // Cut the line short; the board moves on as if it had been said.
       audioRef.current?.pause();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      browserVoice.stop();
       wakeRef.current?.();
       wakeRef.current = null;
+    } else {
+      browserVoice.retry();
     }
-  }, []);
+  }, [browserVoice]);
 
   return { speak, stop, prefetch, muted, toggleMuted, speaking };
 }

@@ -173,6 +173,59 @@ describe('the classroom side of a scene job', () => {
     });
   });
 
+  it("sends the lesson's name and the teacher's words for a page without an outline", () => {
+    const page = {
+      ...scene,
+      title: 'Worked example',
+      outlineId: undefined,
+      content: { type: 'slide' },
+      actions: [
+        { id: 'a1', type: 'speech', text: 'Factorise x squared plus seven x plus twelve.' },
+        { id: 'a2', type: 'spotlight', elementId: 'e1' },
+        { id: 'a3', type: 'speech', text: 'Three and four fit.' },
+      ],
+    } as unknown as Scene;
+    expect(
+      sceneJobRequest({ stage: { id: 'stage-1', name: 'Quadratics' }, scene: page, outlines: [] }),
+    ).toEqual({
+      stageId: 'stage-1',
+      sceneId: 'scene-7',
+      title: 'Worked example',
+      description: 'Factorise x squared plus seven x plus twelve. Three and four fit.',
+      keyPoints: [],
+      lesson: 'Quadratics',
+    });
+  });
+
+  it('makes a quiz page a video about the lesson, not about taking a quiz', () => {
+    const quiz = {
+      ...scene,
+      type: 'quiz',
+      title: 'Check Your Mastery',
+      outlineId: undefined,
+      content: {
+        type: 'quiz',
+        questions: [
+          { id: 'q1', type: 'single', question: 'Factorise x² − 7x + 10.', answer: ['B'] },
+        ],
+      },
+      actions: [{ id: 'a1', type: 'speech', text: "Now let's check your skills." }],
+    } as unknown as Scene;
+    const request = sceneJobRequest({
+      stage: { id: 'stage-1', name: 'Factorising Quadratics' },
+      scene: quiz,
+      outlines: [],
+    });
+    expect(request).toMatchObject({
+      title: 'Check Your Mastery',
+      concept: 'Factorising Quadratics',
+      lesson: 'Factorising Quadratics',
+    });
+    expect(request.description).toContain('- Factorise x² − 7x + 10.');
+    expect(request.description).toContain('never show or answer');
+    expect(request.description).not.toContain("let's check");
+  });
+
   it('builds the scene placed after the slide, once per job', () => {
     const job = {
       id: 'job-1',

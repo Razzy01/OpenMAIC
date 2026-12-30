@@ -76,11 +76,16 @@ export async function POST(req: NextRequest) {
 
     const concept = text(body.concept, 200);
     const directive = text(body.languageDirective, 300);
+    const lesson = text(body.lesson, 200);
     const outline: SceneOutline = {
       id: sceneId,
       type: 'interactive',
       title,
-      description: [text(body.description, 1200), directive && `Classroom language: ${directive}`]
+      description: [
+        lesson && `Lesson: ${lesson}`,
+        text(body.description, 1200),
+        directive && `Classroom language: ${directive}`,
+      ]
         .filter(Boolean)
         .join('\n'),
       keyPoints: lines(body.keyPoints, 8),

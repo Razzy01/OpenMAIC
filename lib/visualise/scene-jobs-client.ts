@@ -12,7 +12,7 @@ import { create } from 'zustand';
 
 import { announceCreditsChanged, isCreditsRefusal } from '@/lib/credits/client';
 import { resolveSceneOutline } from '@/lib/agent/client/resolve-scene-outline';
-import type { Scene, Stage } from '@/lib/types/stage';
+import { isQuizContent, type Scene, type Stage } from '@/lib/types/stage';
 import type { SceneOutline } from '@/lib/types/generation';
 import type { SceneJob, SceneJobSummary } from '@/lib/visualise/video/scene-jobs';
 
@@ -33,7 +33,7 @@ interface SceneJobsState {
 }
 
 export interface StartInput {
-  stage: Pick<Stage, 'id' | 'languageDirective'>;
+  stage: Pick<Stage, 'id' | 'languageDirective'> & Partial<Pick<Stage, 'name'>>;
   scene: Scene;
   outlines: SceneOutline[];
   /** The idea to explain, when narrower than the slide (the teacher's offer). */
@@ -42,17 +42,40 @@ export interface StartInput {
   locale?: string;
 }
 
-/** The request body for one slide, from its outline. */
+/** What a page says, for a page whose outline doesn't: its teacher's words. */
+function spokenOn(scene: Scene): string {
+  return (scene.actions ?? [])
+    .flatMap((action) => (action.type === 'speech' ? [action.text] : []))
+    .join(' ')
+    .slice(0, 900);
+}
+
+/**
+ * The request body for one slide: its outline, or for a page without one (the
+ * lessons made in the workspace) what its teacher says. A quiz's title names no
+ * idea to explain, so its video is about the lesson and what the questions test.
+ */
 export function sceneJobRequest(input: StartInput) {
-  const outline = resolveSceneOutline(input.scene, input.outlines);
+  const { stage, scene } = input;
+  const outline = resolveSceneOutline(scene, input.outlines);
+  const lesson = stage.name?.trim();
+  const quiz = scene.content && isQuizContent(scene.content) ? scene.content : null;
+  const concept = input.concept?.trim() || (quiz ? lesson : undefined);
+  const description = quiz
+    ? [
+        'The student is on a quiz. Explain the idea its questions test, with an example of your own; never show or answer these questions:',
+        ...quiz.questions.slice(0, 5).map((question) => `- ${question.question.slice(0, 180)}`),
+      ].join('\n')
+    : outline.description || spokenOn(scene);
   return {
-    stageId: input.stage.id,
-    sceneId: input.scene.id,
-    title: input.scene.title || outline.title,
-    description: outline.description,
+    stageId: stage.id,
+    sceneId: scene.id,
+    title: scene.title || outline.title,
+    description,
     keyPoints: outline.keyPoints,
-    ...(input.concept?.trim() ? { concept: input.concept.trim() } : {}),
-    ...(input.stage.languageDirective ? { languageDirective: input.stage.languageDirective } : {}),
+    ...(lesson ? { lesson } : {}),
+    ...(concept ? { concept } : {}),
+    ...(stage.languageDirective ? { languageDirective: stage.languageDirective } : {}),
     ...(input.locale ? { language: input.locale } : {}),
   };
 }
