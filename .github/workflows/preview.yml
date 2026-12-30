@@ -52,15 +52,20 @@ jobs:
       PESEPAY_ENCRYPTION_KEY: ${{ secrets.PESEPAY_ENCRYPTION_KEY }}
     steps:
       # Gemini on OpenRouter, paid from the owner's OpenRouter credits. The key
-      # is a repository secret the owner adds.
+      # is the repository secret STUDYZI_PREVIEW, which the owner adds.
       - name: Check the model answers
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.STUDYZI_PREVIEW }}
         run: |
           if [ -z "$OPENROUTER_API_KEY" ]; then
-            echo "::error::Add the OPENROUTER_API_KEY repository secret first."
+            echo "::error::Add the OpenRouter key as the repository secret STUDYZI_PREVIEW first."
             exit 1
           fi
+          # Never send a key of some other service to OpenRouter.
+          case "$OPENROUTER_API_KEY" in
+            sk-or-*) ;;
+            *) echo "::error::The secret STUDYZI_PREVIEW does not hold an OpenRouter key."; exit 1 ;;
+          esac
           code=$(curl -s -o answer.json -w '%{http_code}' https://openrouter.ai/api/v1/chat/completions \
             -H "Authorization: Bearer $OPENROUTER_API_KEY" -H 'Content-Type: application/json' \
             -d '{"model":"google/gemini-helium","max_tokens":300,"messages":[{"role":"user","content":"Say OK"}]}')
@@ -128,7 +133,7 @@ jobs:
 
       - name: Start the app
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.STUDYZI_PREVIEW }}
           OPENMAIC_VISUALISE_ENABLED: 'true'
           RENDER_SERVICE_URL: http://localhost:9000
         run: |
@@ -256,12 +261,18 @@ jobs:
 
       - name: Keep it up
         if: ${{ !startsWith(github.ref_name, 'preview/check') }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.STUDYZI_PREVIEW }}
         run: |
           end=$(( $(date +%s) + PREVIEW_MINUTES * 60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
             if ! curl -sf -o /dev/null http://localhost:3000/; then
               echo "::warning::The app stopped answering."; tail -80 "$OUT_DIR/app.log"; exit 1
             fi
+            # What the key has spent so far, in dollars: the real cost of a test.
+            spent=$(curl -s --max-time 15 https://openrouter.ai/api/v1/key \
+              -H "Authorization: Bearer $OPENROUTER_API_KEY" | jq -r '.data.usage // empty' || true)
+            echo "$(date -u +%FT%TZ) ${spent:-unknown}" >> "$OUT_DIR/spent.log"
             sleep 60
           done
           echo "Time is up."
@@ -269,7 +280,7 @@ jobs:
       - name: Logs
         if: always()
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.STUDYZI_PREVIEW }}
         run: |
           # The key never reaches the logs; scrub it anyway before upload.
           if [ -n "$OPENROUTER_API_KEY" ] && [ -d "$OUT_DIR" ]; then
