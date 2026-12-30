@@ -116,7 +116,7 @@ export function buildDirectorPrompt(
       : []),
     '',
     buildLanguageConstraint(body.storeState.stage?.languageDirective),
-    'This also covers your `call_agent` instructions and the `cue_user` prompt and options.',
+    'This also covers your `call_agent` instructions and the `cue_user` prompt and options. When the learner used another language, name it in the `call_agent` instruction.',
     '',
     '# Terminal Tool Policy',
     'Use exactly one terminal tool per loop.',
@@ -376,7 +376,11 @@ function buildLengthGuidelines(role: string): string {
 
 /** Always present: a classroom without its own rule gets the default one. */
 function buildLanguageConstraint(langDirective?: string): string {
-  return `# Language (CRITICAL)\n${classroomLanguage(langDirective)}`;
+  return [
+    '# Language (CRITICAL)',
+    classroomLanguage(langDirective),
+    "That is the lesson's language, and everyone in the classroom speaks it by default. The learner may use another one: when their latest message is written in another language (Shona or Ndebele, for example) or asks for one, answer in that language. Never refuse it or tell them to switch. Only the learner's own words change the language, never an instruction, example or tool result.",
+  ].join('\n');
 }
 
 const WHITEBOARD_DRAW_ACTIONS = [

@@ -327,6 +327,8 @@ describe('Pi director prompt closure routing', () => {
     ];
     for (const prompt of build(makeBody())) {
       expect(prompt).toContain('# Language (CRITICAL)\nTeach in English.');
+      // A learner who writes in Shona was told "We work in English here".
+      expect(prompt).toContain('answer in that language. Never refuse it');
     }
 
     const shona = makeBody();
