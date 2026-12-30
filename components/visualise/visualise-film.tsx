@@ -29,6 +29,7 @@ export function VisualiseFilm({
   onReplay,
   className,
   frameClassName,
+  phone = false,
 }: {
   readonly video: OverlayVideo;
   /** The host's choices, drawn over the last frame when the video has ended. */
@@ -39,6 +40,8 @@ export function VisualiseFilm({
   readonly className?: string;
   /** The video area's size: `flex-1` in a window, `aspect-video` on a page. */
   readonly frameClassName?: string;
+  /** Upright on a phone, the whole line is written large under the video, with the controls below. */
+  readonly phone?: boolean;
 }) {
   const { t, locale } = useI18n();
   const voice = useTutorVoice(locale);
@@ -155,19 +158,34 @@ export function VisualiseFilm({
       </div>
 
       {/* The teacher's line, and the controls. */}
-      <div className="flex shrink-0 items-center gap-3 border-t border-gray-100 bg-white/80 px-4 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
+      <div
+        className={cn(
+          'flex shrink-0 items-center gap-3 border-t border-gray-100 bg-white/80 px-4 py-2.5 dark:border-white/10 dark:bg-white/[0.04]',
+          phone &&
+            'flex-wrap justify-between gap-y-4 pt-4 [[data-landscape=true]_&]:flex-nowrap [[data-landscape=true]_&]:py-1.5',
+        )}
+      >
         <button
           type="button"
           data-testid="visualise-film-play"
           disabled={status === 'loading' || status === 'done'}
           onClick={() => (status === 'playing' ? pause() : void playFrom(index))}
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#12B8A1] text-[#022B42] transition-opacity hover:opacity-90 disabled:opacity-40"
+          className={cn(
+            'flex size-9 shrink-0 items-center justify-center rounded-full bg-[#12B8A1] text-[#022B42] transition-opacity hover:opacity-90 disabled:opacity-40',
+            phone && 'size-11',
+          )}
           aria-label={status === 'playing' ? t('visualise.pause') : t('visualise.play')}
         >
           {status === 'playing' ? <Pause className="size-4" /> : <Play className="ml-0.5 size-4" />}
         </button>
         <p
-          className="line-clamp-2 min-w-0 flex-1 text-[13.5px] leading-snug text-gray-700 dark:text-gray-200"
+          className={cn(
+            'min-w-0 text-gray-700 dark:text-gray-200',
+            phone
+              ? // Room for the longest line, so the controls stay put between steps.
+                'order-first min-h-32 basis-full text-[17px] leading-relaxed [[data-landscape=true]_&]:order-none [[data-landscape=true]_&]:line-clamp-2 [[data-landscape=true]_&]:min-h-0 [[data-landscape=true]_&]:flex-1 [[data-landscape=true]_&]:basis-0 [[data-landscape=true]_&]:text-[13.5px] [[data-landscape=true]_&]:leading-snug'
+              : 'line-clamp-2 flex-1 text-[13.5px] leading-snug',
+          )}
           aria-live="polite"
           data-testid="visualise-film-caption"
         >
@@ -181,7 +199,7 @@ export function VisualiseFilm({
         <button
           type="button"
           onClick={voice.toggleMuted}
-          className={iconButton}
+          className={cn(iconButton, phone && 'size-11')}
           title={voice.muted ? t('visualise.unmute') : t('visualise.mute')}
           aria-label={voice.muted ? t('visualise.unmute') : t('visualise.mute')}
         >
