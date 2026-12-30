@@ -42,7 +42,7 @@ jobs:
       # below what a test may really cost ($1.50).
       PREVIEW_MAX_SPEND: '1.20'
       # The one OpenRouter model this preview runs on.
-      PREVIEW_MODEL: moonshotai/kimi-k3.2-flash
+      PREVIEW_MODEL: deepseek/deepseek-v4.1-flash-1214
       # Studyzi student accounts (sign-in required). Repository variables, not
       # secrets: both are public by design. Unset, the preview has no accounts.
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
