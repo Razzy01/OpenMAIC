@@ -14,6 +14,7 @@ import type { AgentTool } from '@earendil-works/pi-agent-core';
 import { DocumentFolderLimitError, isDocumentWriteRefusedError } from '@openmaic/storage';
 import type { Queryable } from '@openmaic/storage/document/pg';
 import type { StageLinkLifecycleData } from '@/lib/agent-runtime/lifecycle';
+import { classroomLanguage } from '@/lib/classroom-language';
 import type { ChargeNewStage } from '@/lib/server/credits/agent-stage';
 
 import type { AppDocumentOutline } from '@/lib/document-store/persistence-types';
@@ -140,6 +141,12 @@ const CreateStageParams = Type.Object({
     Type.String({
       description:
         'An owner folder id from create_folder or list_folder_stages. Omit to create an ungrouped stage.',
+    }),
+  ),
+  languageDirective: Type.Optional(
+    Type.String({
+      description:
+        'Only when the user writes in, or asks for, a language other than English: one or two sentences naming the language the course is taught in. Omit it for a course in English.',
     }),
   ),
 });
@@ -288,6 +295,8 @@ export function buildCurriculumTools(deps: CurriculumToolDeps): AgentTool<never,
           id: stageId,
           name: title,
           ...(params.brief?.trim() ? { description: params.brief.trim() } : {}),
+          // Every page, narration and classroom reply follows this.
+          languageDirective: classroomLanguage(params.languageDirective),
           createdAt: now,
           updatedAt: now,
         },

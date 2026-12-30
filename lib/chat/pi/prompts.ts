@@ -5,6 +5,7 @@ import { buildPeerContextSection } from '@/lib/orchestration/summarizers/peer-co
 import { buildStateContext } from '@/lib/orchestration/summarizers/state-context';
 import { buildVirtualWhiteboardContext } from '@/lib/orchestration/summarizers/whiteboard-ledger';
 import { getActionDescriptions } from '@/lib/chat/pi/tool-schemas';
+import { classroomLanguage } from '@/lib/classroom-language';
 import type { AgentTurnSummary, WhiteboardActionRecord } from '@/lib/orchestration/types';
 import type { StatelessChatRequest } from '@/lib/types/chat';
 
@@ -114,6 +115,9 @@ export function buildDirectorPrompt(
         ]
       : []),
     '',
+    buildLanguageConstraint(body.storeState.stage?.languageDirective),
+    'This also covers your `call_agent` instructions and the `cue_user` prompt and options.',
+    '',
     '# Terminal Tool Policy',
     'Use exactly one terminal tool per loop.',
     'Use `cue_user` when the classroom should wait for the user to continue, ask something new, or answer a visible follow-up.',
@@ -123,7 +127,7 @@ export function buildDirectorPrompt(
     'Use `close_session` when the latest user message or immediate history clearly indicates goodbye, no more, thanks-and-done, conclusion, wrap-up, an explicit end, or a request to return to the lesson.',
     '`close_session` closes only the current Q&A/discussion side session. It does NOT mean the whole class is over unless the user explicitly says the lesson/class is over.',
     'When ending a Q&A/discussion, keep the visible agent response brief and avoid saying "class dismissed", "下课", "再见", or equivalent whole-class farewell language unless the user explicitly asks to end the entire class.',
-    'Before you call `close_session`, the current turn MUST already contain a short, visible closing line spoken by a classroom agent (normally the teacher). If this turn has not produced any visible agent response yet, first `call_agent` the teacher for ONE short, natural closing sentence such as "好的，这次问答先到这里，有问题的话你还可以继续问", and only then call `close_session`. Never make `close_session` the first tool of a turn with no preceding visible agent response.',
+    'Before you call `close_session`, the current turn MUST already contain a short, visible closing line spoken by a classroom agent (normally the teacher). If this turn has not produced any visible agent response yet, first `call_agent` the teacher for ONE short, natural closing sentence such as "Good, we can stop there. You can ask me again any time.", and only then call `close_session`. Never make `close_session` the first tool of a turn with no preceding visible agent response.',
     'Treat low-intent finishers as closure, not continuation: a satisfied acknowledgment after an answer (e.g. 我知道了 / 明白了 / 懂了 / 清楚了 / 没问题了 / 没有其他问题了) and any request to return to or resume the lesson (e.g. 可以继续下课 / 继续课程 / 回到课程 / 继续上课). For these call `close_session`, not `cue_user`.',
     'Use endReason `user_done` for a satisfied/no-more-questions acknowledgment and `back_to_lesson` for a resume-the-lesson request.',
     'Only route an acknowledgment to `cue_user` when it clearly invites more classroom talk (e.g. 明白了，那再讲讲X). A bare acknowledgment with no new request is closure.',
@@ -221,7 +225,7 @@ export function buildChildPrompt(
     buildSmartWhiteboardGuidelines(agent.role, availableActions),
     buildLiveSessionContext(body.piSessionBoundary),
     'Example:',
-    '[{"type":"action","name":"spotlight","params":{"elementId":"text_1"}},{"type":"text","content":"看这里，这一步是后面机制成立的关键。"}]',
+    '[{"type":"action","name":"spotlight","params":{"elementId":"text_1"}},{"type":"text","content":"Look here: this step is what makes the next one work."}]',
     '',
     '# Current State',
     buildThinChildContext(body),
@@ -349,7 +353,7 @@ function buildRoleGuideline(role: string): string {
 function buildLengthGuidelines(role: string): string {
   if (role === 'teacher') {
     return [
-      '- Keep your TOTAL visible speech around 70 Chinese characters or 1-2 short sentences.',
+      '- Keep your TOTAL visible speech around 70 Chinese characters (about 45 English words) or 1-2 short sentences.',
       '- This is a hard cap, not a suggestion.',
       '- Give the key insight in one crisp sentence, then optionally ask one short question.',
       '- Avoid exhaustive explanations unless the user explicitly asks for depth.',
@@ -357,21 +361,22 @@ function buildLengthGuidelines(role: string): string {
   }
   if (role === 'assistant') {
     return [
-      '- Keep your TOTAL visible speech around 60 Chinese characters or 1-2 short sentences.',
+      '- Keep your TOTAL visible speech around 60 Chinese characters (about 40 English words) or 1-2 short sentences.',
       '- This is a hard cap, not a suggestion.',
       '- One key point per response. Do not repeat the teacher fully.',
     ].join('\n');
   }
   return [
-    '- Keep your TOTAL visible speech around 40 Chinese characters. Prefer 1 short sentence.',
+    '- Keep your TOTAL visible speech around 40 Chinese characters (about 25 English words). Prefer 1 short sentence.',
     '- This is a hard cap, not a suggestion.',
     '- Quick natural reaction only: one misconception, one follow-up question, or one concrete example.',
     '- If your response is as long as the teacher response, it is wrong.',
   ].join('\n');
 }
 
+/** Always present: a classroom without its own rule gets the default one. */
 function buildLanguageConstraint(langDirective?: string): string {
-  return langDirective ? `# Language (CRITICAL)\n${langDirective}` : '';
+  return `# Language (CRITICAL)\n${classroomLanguage(langDirective)}`;
 }
 
 const WHITEBOARD_DRAW_ACTIONS = [

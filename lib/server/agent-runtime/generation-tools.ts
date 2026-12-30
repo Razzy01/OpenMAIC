@@ -36,6 +36,7 @@ import { interactiveRuntimeFeedback } from './interactive-runtime';
 import { mayNameAPoolAsset } from '@/lib/media/media-placeholder';
 import { isMediaPlaceholder } from '@/lib/store/media-generation';
 import { createLogger } from '@/lib/logger';
+import { classroomLanguage } from '@/lib/classroom-language';
 import { createClassroomVisualise, isVisualiseConfigured } from '@/lib/visualise/video/classroom';
 
 const MAX_GENERATE_SCENE_MEDIA = 8;
@@ -478,7 +479,7 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
       try {
         content = await generateSceneContent(outline, aiCallFor(sceneContentStage(params.type)), {
           agents,
-          languageDirective: doc.stage.languageDirective ?? '',
+          languageDirective: classroomLanguage(doc.stage.languageDirective),
           allowProceduralSkill: true,
           // A Visualise page: the same video maker the classroom generation uses.
           ...(wantsVideo
@@ -548,7 +549,7 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
       const actions = filterKnownActions(
         await actionGenerator(outline, content, aiCallFor('scene-actions'), {
           agents,
-          languageDirective: doc.stage.languageDirective ?? '',
+          languageDirective: classroomLanguage(doc.stage.languageDirective),
         }),
       );
       const built = buildCompleteScene(outline, content, actions, params.stageId, {
@@ -640,7 +641,7 @@ export function buildGenerationTools(deps: GenerationToolDeps): AgentTool<never,
           {
             ctx: actionContext(doc.scenes, scene),
             agents: doc.stage.generatedAgentConfigs,
-            languageDirective: doc.stage.languageDirective ?? '',
+            languageDirective: classroomLanguage(doc.stage.languageDirective),
             userProfile: params.styleDirective,
           },
         ),

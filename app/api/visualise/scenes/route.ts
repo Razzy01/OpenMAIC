@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
     }
 
     const concept = text(body.concept, 200);
-    const directive = text(body.languageDirective, 300);
+    const directive = text(body.languageDirective, 600);
     const lesson = text(body.lesson, 200);
     const outline: SceneOutline = {
       id: sceneId,

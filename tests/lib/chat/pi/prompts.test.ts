@@ -319,6 +319,28 @@ describe('Pi director prompt closure routing', () => {
     );
   });
 
+  it('always gives the classroom a language, English when the lesson names none', () => {
+    const build = (body: StatelessChatRequest) => [
+      buildDirectorPrompt(body, agents),
+      buildChildPrompt(body, agents[0], [], []),
+      buildNativeChildPrompt(body, agents[0], [], []),
+    ];
+    for (const prompt of build(makeBody())) {
+      expect(prompt).toContain('# Language (CRITICAL)\nTeach in English.');
+    }
+
+    const shona = makeBody();
+    shona.storeState.stage!.languageDirective = 'Teach in Shona.';
+    for (const prompt of build(shona)) {
+      expect(prompt).toContain('# Language (CRITICAL)\nTeach in Shona.');
+      expect(prompt).not.toContain('Teach in English.');
+    }
+  });
+
+  it('shows the characters no Chinese sentence to copy', () => {
+    expect(buildChildPrompt(makeBody(), agents[0], [], [])).not.toMatch(/[\u4e00-\u9fff]/);
+  });
+
   it('teaches close_session as the terminal alternative to cue_user', () => {
     const prompt = buildDirectorPrompt(makeBody(), agents);
 
