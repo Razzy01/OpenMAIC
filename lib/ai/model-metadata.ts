@@ -448,6 +448,11 @@ const THINKING_CAPABILITIES: Record<string, ThinkingCapability> = {
     ['low', 'medium', 'high'],
     'medium',
   ),
+  [getModelMetadataKey('openrouter', 'moonshotai/kimi-k3.2-flash')]: effortCapability(
+    'openrouter',
+    ['low', 'medium', 'high', 'xhigh', 'max'],
+    'high',
+  ),
   [getModelMetadataKey('openrouter', 'deepseek/deepseek-v4-pro')]: effortCapability(
     'openrouter',
     ['low', 'medium', 'high'],

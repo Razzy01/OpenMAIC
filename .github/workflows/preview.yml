@@ -55,7 +55,7 @@ jobs:
       PESEPAY_INTEGRATION_KEY: ${{ secrets.PESEPAY_INTEGRATION_KEY }}
       PESEPAY_ENCRYPTION_KEY: ${{ secrets.PESEPAY_ENCRYPTION_KEY }}
     steps:
-      # Gemini on OpenRouter, paid from the owner's OpenRouter credits. The key
+      # Kimi K3.2 Flash on OpenRouter, paid from the owner's OpenRouter credits. The key
       # is the repository secret OPERNROUTER_KEY, which the owner adds.
       - name: Check the model answers
         env:
@@ -78,11 +78,20 @@ jobs:
             exit 1
           fi
           echo "SPENT_BEFORE=$before" >> "$GITHUB_ENV"
-          code=$(curl -s -o answer.json -w '%{http_code}' https://openrouter.ai/api/v1/chat/completions \
-            -H "Authorization: Bearer $OPENROUTER_API_KEY" -H 'Content-Type: application/json' \
-            -d '{"model":"google/gemini-helium","max_tokens":300,"messages":[{"role":"user","content":"Say OK"}]}')
-          echo "Gemini answered HTTP $code"
-          if [ "$code" != 200 ]; then jq -r '.error.message // empty' answer.json; exit 1; fi
+          ask() { # what is being tried, messages
+            code=$(curl -s -o answer.json -w '%{http_code}' https://openrouter.ai/api/v1/chat/completions \
+              -H "Authorization: Bearer $OPENROUTER_API_KEY" -H 'Content-Type: application/json' \
+              -d '{"model":"moonshotai/kimi-k3.2-flash","max_tokens":2000,"reasoning":{"enabled":true,"effort":"low"},
+                "tools":[{"type":"function","function":{"name":"add","parameters":{"type":"object","properties":{"a":{"type":"number"},"b":{"type":"number"}}}}}],
+                "messages":'"$2"'}')
+            echo "$1: the model answered HTTP $code"
+            if [ "$code" != 200 ]; then jq -r '.error.message, .error.metadata.raw // empty' answer.json; exit 1; fi
+          }
+          ask "A question" '[{"role":"user","content":"Say OK"}]'
+          # The lesson builder calls tools and does not send the thinking back.
+          ask "After a tool call" '[{"role":"user","content":"Add 2 and 3"},
+            {"role":"assistant","content":null,"tool_calls":[{"id":"add:0","type":"function","function":{"name":"add","arguments":"{\"a\":2,\"b\":3}"}}]},
+            {"role":"tool","tool_call_id":"add:0","content":"5"}]'
 
       # The PostgreSQL that comes with the runner: public image registries
       # limit anonymous pulls from the shared Actions machines.
@@ -110,10 +119,10 @@ jobs:
             openrouter:
               preset: openrouter
               apiKey: ${OPENROUTER_API_KEY}
-              models: [google/gemini-helium, google/gemini-3.8-flash]
+              models: [moonshotai/kimi-k3.2-flash, google/gemini-helium]
           slots:
             # No fallback: what the preview shows is this model's own work.
-            llm: openrouter:google/gemini-helium
+            llm: openrouter:moonshotai/kimi-k3.2-flash
             # Qwen's free voice quota is used up: no narration audio.
             tts: null
           # As Studyzi runs for students: models and keys are the server's alone.

@@ -712,6 +712,25 @@ describe('OpenAI provider defaults', () => {
     ],
     [
       'openrouter',
+      'moonshotai/kimi-k3.2-flash',
+      { mode: 'disabled' },
+      { reasoning: { enabled: true, effort: 'low' } },
+    ],
+    [
+      // Kimi thinks at `max` when no effort is named, so one always is.
+      'openrouter',
+      'moonshotai/kimi-k3.2-flash',
+      { mode: 'enabled' },
+      { reasoning: { enabled: true, effort: 'high' } },
+    ],
+    [
+      'openrouter',
+      'moonshotai/kimi-k3.2-flash',
+      undefined,
+      { reasoning: { enabled: true, effort: 'high' } },
+    ],
+    [
+      'openrouter',
       'deepseek/deepseek-v4-pro',
       { mode: 'enabled', effort: 'high' },
       { reasoning: { enabled: true, effort: 'high' } },

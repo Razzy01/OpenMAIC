@@ -1298,6 +1298,14 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
         capabilities: { streaming: true, tools: true, vision: true },
       },
       {
+        id: 'moonshotai/kimi-k3.2-flash',
+        name: 'Kimi K3.2 Flash',
+        contextWindow: 1048576,
+        // It can write 943,718 tokens; kept lower so a runaway answer stops.
+        outputWindow: 131072,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
         id: 'deepseek/deepseek-v4-pro',
         name: 'DeepSeek V4 Pro',
         contextWindow: 1048576,
@@ -1712,6 +1720,15 @@ export function preservesReasoning(providerId: string, modelId: string): boolean
   return getCatalogThinkingCapability(providerId, modelId)?.requestAdapter === 'deepseek';
 }
 
+/**
+ * Whether every request must name a thinking effort, the catalog default when
+ * the caller gives none. OpenRouter runs Kimi at `max` when none is named,
+ * which is far slower and dearer than a lesson page needs.
+ */
+function statesThinkingEffort(providerId: string, modelId: string): boolean {
+  return providerId === 'openrouter' && modelId.startsWith('moonshotai/');
+}
+
 /** {@link preservesReasoning} for the AI SDK model instance the driver holds. */
 export function preservesReasoningForModel(model: LanguageModel | string): boolean {
   if (typeof model === 'string') return false;
@@ -1971,8 +1988,10 @@ function getCompatThinkingBodyParams(
     }
 
     case 'openrouter': {
-      // Gemini always reasons and refuses `enabled: false`: use its lightest effort.
-      if (mode === 'disabled' && modelId.startsWith('google/')) {
+      // Gemini and Kimi always reason and refuse `enabled: false`: use their
+      // lightest effort.
+      const alwaysReasons = modelId.startsWith('google/') || modelId.startsWith('moonshotai/');
+      if (mode === 'disabled' && alwaysReasons) {
         const lightest = capability.effortValues?.[0];
         return lightest
           ? {
@@ -1985,6 +2004,9 @@ function getCompatThinkingBodyParams(
       if (mode === 'disabled') reasoning.enabled = false;
       if (mode === 'enabled') reasoning.enabled = true;
       if (config.effort) reasoning.effort = config.effort;
+      else if (mode === 'enabled' && statesThinkingEffort(providerId, modelId)) {
+        reasoning.effort = capability.defaultEffort;
+      }
       if (budget !== undefined) reasoning.max_tokens = budget;
       if (typeof config.excludeReasoningOutput === 'boolean') {
         reasoning.exclude = config.excludeReasoningOutput;
@@ -2555,7 +2577,9 @@ export function getModel(config: ModelConfig): ModelWithInfo {
           // (which decides whether reasoning_content must round-trip at all).
           const thinking =
             thinkingFromContext ??
-            (providerId === 'lemonade' || roundTripProvider
+            (providerId === 'lemonade' ||
+            roundTripProvider ||
+            statesThinkingEffort(providerId, config.modelId)
               ? getDefaultThinkingConfig(getCatalogThinkingCapability(providerId, config.modelId))
               : undefined);
 
