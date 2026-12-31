@@ -7,7 +7,7 @@ vi.mock('@/lib/server/usage-storage', () => usageMock);
 import { APICallError, stepCountIs, tool } from 'ai';
 import { z } from 'zod';
 import { streamLLM } from '@/lib/ai/llm';
-import { PROVIDERS } from '@/lib/ai/providers';
+import { getModel, PROVIDERS } from '@/lib/ai/providers';
 import { attachModelFallback } from '@/lib/ai/model-fallbacks';
 
 const usage = {
@@ -139,6 +139,39 @@ describe('streamLLM slot fallback', () => {
     attach(badRequest);
     await expect(textOf(badRequest)).rejects.toBeDefined();
     expect(fallback.doStreamCalls).toHaveLength(3);
+  });
+
+  it("reads OpenRouter's own failure chunk, which also carries an empty answer", async () => {
+    // As OpenRouter documents it, through the real provider adapter.
+    const chunk = {
+      id: 'gen-1',
+      object: 'chat.completion.chunk',
+      created: 1,
+      model: 'moonshotai/kimi-k3.2-flash',
+      provider: 'Moonshot',
+      error: {
+        code: 502,
+        message: 'Provider returned error',
+        metadata: { error_type: 'provider_unavailable' },
+      },
+      choices: [{ index: 0, delta: { content: '' }, finish_reason: 'error' }],
+    };
+    const fetchImpl = vi.fn(
+      async () =>
+        new Response(
+          `: OPENROUTER PROCESSING\n\ndata: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`,
+          { status: 200, headers: { 'content-type': 'text/event-stream' } },
+        ),
+    );
+    const { model } = getModel({
+      providerId: 'openrouter',
+      modelId: 'moonshotai/kimi-k3.2-flash',
+      apiKey: 'sk-test',
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+    attachModelFallback(model, async () => ({ model: fallback, modelString: 'mock:backup' }));
+    expect(await textOf(model)).toBe('from fallback');
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the primary once it has streamed content', async () => {
