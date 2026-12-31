@@ -9,6 +9,13 @@ const MAIN = process.env.PREVIEW_MODEL;
 let healthy = Number(process.env.OUTAGE_AFTER ?? 4);
 const modes = new Map(); // request body -> how it fails, the same on a retry
 let next = 0;
+const OUTAGE_MS = 7 * 60_000;
+let downSince = 0;
+const isDown = () => {
+  if (healthy > 0) return false;
+  downSince ||= Date.now();
+  return Date.now() - downSince < OUTAGE_MS;
+};
 
 const say = (...words) => console.log(new Date().toISOString(), ...words);
 
@@ -24,7 +31,7 @@ http
       /* no body */
     }
     const kind = body.stream ? 'stream' : 'plain';
-    if (body.model === MAIN && healthy <= 0) {
+    if (body.model === MAIN && isDown()) {
       const key = createHash('sha1').update(raw).digest('hex');
       if (!modes.has(key)) modes.set(key, next++ % 2 ? 'inside a 200' : 'http 503');
       const mode = modes.get(key);
