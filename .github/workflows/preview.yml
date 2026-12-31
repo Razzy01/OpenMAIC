@@ -125,6 +125,7 @@ jobs:
           providers:
             openrouter:
               preset: openrouter
+              baseUrl: http://127.0.0.1:4010/api/v1
               apiKey: ${OPENROUTER_API_KEY}
               models: [PREVIEW_MODEL, PREVIEW_BACKUP]
           slots:
@@ -143,6 +144,7 @@ jobs:
         run: |
           # Shows what the preview has cost so far, at /logos/spent.txt.
           echo 0 > public/logos/spent.txt
+          echo waiting > public/logos/outage.txt
           pnpm build
 
       - name: Start the render service
@@ -169,6 +171,7 @@ jobs:
           OPENMAIC_VISUALISE_ENABLED: 'true'
           RENDER_SERVICE_URL: http://localhost:9000
         run: |
+          (nohup node .github/preview/outage.mjs 2>&1 | tee public/logos/outage.txt > "$OUT_DIR/outage.log") &
           nohup pnpm start > "$OUT_DIR/app.log" 2>&1 &
           for i in $(seq 1 90); do
             if curl -sf -o /dev/null http://localhost:3000/; then echo "app up"; exit 0; fi
