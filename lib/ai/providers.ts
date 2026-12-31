@@ -2290,6 +2290,31 @@ function getLlmDispatcher(): Promise<unknown> {
   return llmDispatcherPromise;
 }
 
+/**
+ * OpenRouter answers 200 as soon as a host accepts the request. When every
+ * host then fails, the body of a non-streaming answer holds only an `error`
+ * whose `code` is the HTTP status it stands for. Give the response that
+ * status, so the call is retried, or served by the slot's fallback, like any
+ * other failed one. (In a stream the error is a part: see lib/ai/llm.ts.)
+ */
+async function withOpenRouterErrorStatus(response: Response): Promise<Response> {
+  if (!response.ok) return response;
+  const text = await response.text();
+  let status = response.status;
+  try {
+    const body = JSON.parse(text) as { error?: { code?: unknown }; choices?: unknown } | null;
+    const code = body?.choices === undefined ? body?.error?.code : undefined;
+    if (typeof code === 'number' && code >= 400 && code <= 599) status = code;
+  } catch {
+    /* not JSON: the SDK reports it */
+  }
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('transfer-encoding');
+  return new Response(text, { status, headers });
+}
+
 async function fetchCustomOpenAIChat(
   input: RequestInfo | URL,
   init?: RequestInit,
@@ -2693,6 +2718,9 @@ export function getModel(config: ModelConfig): ModelWithInfo {
             } catch {
               /* ignore request-body inspection failure */
             }
+          }
+          if (providerId === 'openrouter' && !streaming) {
+            response = await withOpenRouterErrorStatus(response);
           }
           const normalizedReasoningResponse = streaming
             ? wrapResponseWithReasoning(response)

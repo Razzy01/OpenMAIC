@@ -113,6 +113,34 @@ describe('streamLLM slot fallback', () => {
     expect(fallback.doStreamCalls).toHaveLength(1);
   });
 
+  it("falls back on OpenRouter's error inside a 200 stream, by its HTTP code", async () => {
+    const refusedWith = (code: number) =>
+      new MockLanguageModelV3({
+        provider: 'mock',
+        modelId: 'main',
+        doStream: async () => ({
+          stream: simulateReadableStream({
+            chunks: [
+              { type: 'stream-start', warnings: [] },
+              { type: 'error', error: { code, message: 'Provider returned error' } },
+            ],
+          }),
+        }),
+      });
+    for (const code of [429, 502, 503]) {
+      const down = refusedWith(code);
+      attach(down);
+      expect(await textOf(down)).toBe('from fallback');
+    }
+    expect(fallback.doStreamCalls).toHaveLength(3);
+
+    // A request the model refuses as such is not another model's to answer.
+    const badRequest = refusedWith(400);
+    attach(badRequest);
+    await expect(textOf(badRequest)).rejects.toBeDefined();
+    expect(fallback.doStreamCalls).toHaveLength(3);
+  });
+
   it('keeps the primary once it has streamed content', async () => {
     const primary = textModel('main', 'from primary');
     attach(primary);

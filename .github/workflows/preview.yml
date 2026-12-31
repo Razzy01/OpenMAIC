@@ -41,8 +41,11 @@ jobs:
       # owner's credits. Calls already under way still finish, so it is set
       # below what a test may really cost ($1.50).
       PREVIEW_MAX_SPEND: '1.20'
-      # The one OpenRouter model this preview runs on.
+      # The OpenRouter model this preview runs on, and the backup that answers
+      # when it fails (no host up, too busy). app.log says "falling back once"
+      # each time the backup is used.
       PREVIEW_MODEL: moonshotai/kimi-k3.2-flash
+      PREVIEW_BACKUP: deepseek/deepseek-v4.1-flash-1214
       # Studyzi student accounts (sign-in required). Repository variables, not
       # secrets: both are public by design. Unset, the preview has no accounts.
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
@@ -80,20 +83,22 @@ jobs:
             exit 1
           fi
           echo "SPENT_BEFORE=$before" >> "$GITHUB_ENV"
-          ask() { # what is being tried, messages
+          ask() { # what is being tried, messages, model
             code=$(curl -s -o answer.json -w '%{http_code}' https://openrouter.ai/api/v1/chat/completions \
               -H "Authorization: Bearer $OPENROUTER_API_KEY" -H 'Content-Type: application/json' \
-              -d '{"model":"'"$PREVIEW_MODEL"'","max_tokens":2000,"reasoning":{"enabled":true,"effort":"low"},
+              -d '{"model":"'"$3"'","max_tokens":2000,"reasoning":{"enabled":true,"effort":"low"},
                 "tools":[{"type":"function","function":{"name":"add","parameters":{"type":"object","properties":{"a":{"type":"number"},"b":{"type":"number"}}}}}],
                 "messages":'"$2"'}')
-            echo "$1: the model answered HTTP $code"
+            echo "$1: $3 answered HTTP $code"
             if [ "$code" != 200 ]; then jq -r '.error.message, .error.metadata.raw // empty' answer.json; exit 1; fi
           }
-          ask "A question" '[{"role":"user","content":"Say OK"}]'
-          # The lesson builder calls tools and does not send the thinking back.
-          ask "After a tool call" '[{"role":"user","content":"Add 2 and 3"},
-            {"role":"assistant","content":null,"tool_calls":[{"id":"add:0","type":"function","function":{"name":"add","arguments":"{\"a\":2,\"b\":3}"}}]},
-            {"role":"tool","tool_call_id":"add:0","content":"5"}]'
+          for model in "$PREVIEW_MODEL" "$PREVIEW_BACKUP"; do
+            ask "A question" '[{"role":"user","content":"Say OK"}]' "$model"
+            # The lesson builder calls tools and does not send the thinking back.
+            ask "After a tool call" '[{"role":"user","content":"Add 2 and 3"},
+              {"role":"assistant","content":null,"tool_calls":[{"id":"add:0","type":"function","function":{"name":"add","arguments":"{\"a\":2,\"b\":3}"}}]},
+              {"role":"tool","tool_call_id":"add:0","content":"5"}]' "$model"
+          done
 
       # The PostgreSQL that comes with the runner: public image registries
       # limit anonymous pulls from the shared Actions machines.
@@ -116,15 +121,16 @@ jobs:
 
       - name: Model configuration
         run: |
-          sed "s#PREVIEW_MODEL#$PREVIEW_MODEL#" > openmaic.yml <<'EOF'
+          sed -e "s#PREVIEW_MODEL#$PREVIEW_MODEL#" -e "s#PREVIEW_BACKUP#$PREVIEW_BACKUP#" > openmaic.yml <<'EOF'
           providers:
             openrouter:
               preset: openrouter
               apiKey: ${OPENROUTER_API_KEY}
-              models: [PREVIEW_MODEL]
+              models: [PREVIEW_MODEL, PREVIEW_BACKUP]
           slots:
-            # No fallback: what the preview shows is this model's own work.
-            llm: openrouter:PREVIEW_MODEL
+            llm:
+              model: openrouter:PREVIEW_MODEL
+              fallback: openrouter:PREVIEW_BACKUP
             # Qwen's free voice quota is used up: no narration audio.
             tts: null
           # As Studyzi runs for students: models and keys are the server's alone.

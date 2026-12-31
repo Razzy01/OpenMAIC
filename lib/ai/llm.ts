@@ -771,12 +771,17 @@ function streamPartError(error: unknown): unknown {
   if (error instanceof Error || !error || typeof error !== 'object') return error;
   const payload = ((error as { error?: unknown }).error ?? error) as {
     type?: unknown;
+    code?: unknown;
     message?: unknown;
   };
   const type = typeof payload?.type === 'string' ? payload.type : undefined;
-  const statusCode = type ? TRANSIENT_STREAM_ERROR_STATUS[type] : undefined;
+  // OpenRouter answers 200 before the model does, so a refusal of every host
+  // arrives in the stream, with the HTTP status it would have had as `code`.
+  const code = payload?.code;
+  const httpStatus = typeof code === 'number' && code >= 400 && code <= 599 ? code : undefined;
+  const statusCode = (type ? TRANSIENT_STREAM_ERROR_STATUS[type] : undefined) ?? httpStatus;
   if (!statusCode) return error;
-  const message = typeof payload.message === 'string' ? payload.message : type!;
+  const message = typeof payload.message === 'string' ? payload.message : (type ?? 'stream error');
   return Object.assign(new Error(message), { statusCode, cause: error });
 }
 
