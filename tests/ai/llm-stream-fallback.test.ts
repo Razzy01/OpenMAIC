@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MockLanguageModelV3, simulateReadableStream } from 'ai/test';
 
 const usageMock = vi.hoisted(() => ({ recordUsage: vi.fn(async () => undefined) }));
@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { streamLLM } from '@/lib/ai/llm';
 import { getModel, PROVIDERS } from '@/lib/ai/providers';
 import { attachModelFallback } from '@/lib/ai/model-fallbacks';
+import { forgetModelOutages } from '@/lib/ai/model-outage';
 
 const usage = {
   inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 },
@@ -54,7 +55,11 @@ async function textOf(model: unknown, enabled?: boolean, extra: Record<string, u
 describe('streamLLM slot fallback', () => {
   let fallback: MockLanguageModelV3;
   beforeEach(() => {
+    forgetModelOutages();
     fallback = textModel('backup', 'from fallback');
+  });
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   const attach = (primary: MockLanguageModelV3) =>
@@ -135,6 +140,7 @@ describe('streamLLM slot fallback', () => {
     expect(fallback.doStreamCalls).toHaveLength(3);
 
     // A request the model refuses as such is not another model's to answer.
+    forgetModelOutages();
     const badRequest = refusedWith(400);
     attach(badRequest);
     await expect(textOf(badRequest)).rejects.toBeDefined();
@@ -249,6 +255,64 @@ describe('streamLLM slot fallback', () => {
     await expect(textOf(again, undefined, { maxRetries: 1 })).rejects.toThrow('overloaded');
     expect(fallback.doStreamCalls).toHaveLength(1);
   }, 20_000);
+
+  it('goes straight to the fallback while the primary is down, and back after', async () => {
+    let down = true;
+    let asked = 0;
+    // Each call resolves its own model instance, as a request does.
+    const ask = async (extra: Record<string, unknown> = {}) => {
+      const answering = textModel('main', 'from primary');
+      const primary = new MockLanguageModelV3({
+        provider: 'mock',
+        modelId: 'main',
+        doStream: async (options) => {
+          asked += 1;
+          if (down) throw refused();
+          return answering.doStream(options);
+        },
+      });
+      attach(primary);
+      asked = 0;
+      return [await textOf(primary, undefined, extra), asked];
+    };
+    vi.useFakeTimers({ toFake: ['Date'] });
+    expect(await ask()).toEqual(['from fallback', 1]);
+    expect(await ask()).toEqual(['from fallback', 1]);
+    expect(await ask()).toEqual(['from fallback', 0]);
+
+    // A minute on, one call asks once, and the others still do not wait.
+    vi.advanceTimersByTime(60_000);
+    expect(await ask({ maxRetries: 2 })).toEqual(['from fallback', 1]);
+    expect(await ask()).toEqual(['from fallback', 0]);
+
+    // The primary is back: the next check finds out and every call uses it.
+    down = false;
+    expect(await ask()).toEqual(['from fallback', 0]);
+    vi.advanceTimersByTime(60_000);
+    expect(await ask()).toEqual(['from primary', 1]);
+    expect(await ask()).toEqual(['from primary', 1]);
+  });
+
+  it('asks a primary that was down after all when the fallback fails', async () => {
+    const failing = (modelId: string) =>
+      new MockLanguageModelV3({
+        provider: 'mock',
+        modelId,
+        doStream: async () => {
+          throw refused();
+        },
+      });
+    for (let call = 0; call < 2; call += 1) {
+      const primary = failing('main');
+      attach(primary);
+      await textOf(primary);
+    }
+    fallback = failing('backup');
+    const back = textModel('main', 'from primary');
+    attach(back);
+    expect(await textOf(back)).toBe('from primary');
+    expect(fallback.doStreamCalls).toHaveLength(1);
+  });
 
   it('does not fall back in a later step once content reached the caller', async () => {
     let calls = 0;

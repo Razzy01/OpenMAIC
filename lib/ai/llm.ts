@@ -26,6 +26,7 @@ import {
   type FallbackLoader,
   type FallbackModel,
 } from '@/lib/ai/model-fallbacks';
+import { modelState, outageKey, reportModelDown, reportModelUp } from '@/lib/ai/model-outage';
 import { getModelMetadataKey } from './model-metadata';
 import { getCanonicalModelId } from './model-aliases';
 import type { ThinkingCapability, ThinkingConfig } from '@/lib/types/provider';
@@ -369,10 +370,35 @@ export async function callLLM<T extends GenerateTextParams>(
   const maxAttempts = (retryOptions?.retries ?? 0) + 1;
   const validate = retryOptions?.validate ?? (maxAttempts > 1 ? DEFAULT_VALIDATE : undefined);
   const attached = attachedModelFallback(params.model);
-  const fallback =
+  let fallback =
     attached && fallbackOptions?.enabled !== false && !requiresExactModel(source)
       ? await loadFallbackSafe(attached, source)
       : null;
+
+  // While the model is known to be down, the fallback answers in its place,
+  // with the caller's own retries. Should it fail too, the model gets its turn
+  // below, and the fallback no second one.
+  const key = outageKey(params.model);
+  if (fallback && modelState(key) === 'down') {
+    log.warn(`[${source}] ${key} is down; going straight to ${fallback.modelString}`);
+    try {
+      return await callLLM(
+        {
+          ...params,
+          model: fallback.model,
+          maxOutputTokens: fallbackMaxOutputTokens(params.maxOutputTokens, fallback.outputWindow),
+        } as T,
+        source,
+        retryOptions,
+        thinking,
+        { ...fallbackOptions, enabled: false },
+      );
+    } catch (error) {
+      if (isNonRetryableHostFailure(error) || params.abortSignal?.aborted) throw error;
+      log.warn(`[${source}] ${fallback.modelString} failed too; asking ${key} after all`, error);
+      fallback = null;
+    }
+  }
 
   // A fallback model answers sooner than waiting out a throttled one, and a
   // check of one exact model wants its answer as it is.
@@ -448,7 +474,10 @@ export async function callLLM<T extends GenerateTextParams>(
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const round = await runRound(params, `attempt ${attempt}/${maxAttempts}`);
-    if (round.ok) return round.result;
+    if (round.ok) {
+      reportModelUp(key);
+      return round.result;
+    }
     if (round.error !== undefined) {
       lastError = round.error;
       // A host failure no retry helps (lib/server/generation-run-hooks):
@@ -470,6 +499,7 @@ export async function callLLM<T extends GenerateTextParams>(
       if (fallback && shouldFallbackFor(round.error, undefined)) {
         triggerFallback = true;
         fallbackCause = round.error;
+        if (!quotaRefused) reportModelDown(key);
       }
       break;
     } else {
@@ -791,6 +821,8 @@ interface StreamFallbackState {
   contentStarted: boolean;
   /** Primary attempts for the current step (the SDK retries a step itself). */
   primaryAttempts: number;
+  /** The primary was down and this call asks whether it is back: one attempt. */
+  recheck?: boolean;
   /** The fallback, once it took over: later steps stay on it. */
   fallback?: FallbackModel;
   /** The fallback's own failure: never retried, never called again. */
@@ -810,7 +842,8 @@ const NON_CONTENT_PARTS = new Set([...PREAMBLE_PARTS, 'error', 'finish', 'raw'])
  * it. A failure after content has reached the caller in any step is the
  * caller's, as before: what was sent cannot be taken back, and a tool that ran
  * must not run again on another model. Once the fallback took over, the
- * call's later steps stay on it.
+ * call's later steps stay on it. While the primary is known to be down
+ * (model-outage.ts) the fallback goes first, and the primary only if it fails.
  */
 function withStreamFallback(
   model: ModelV3,
@@ -825,6 +858,7 @@ function withStreamFallback(
   },
 ): ModelV3 {
   const { load, source, maxRetries, providerOptionsFor, state } = options;
+  const key = outageKey(model);
 
   /** Mark content as it passes and remember which model served the step. */
   const track = (result: StreamResultV3, served: ModelV3): StreamResultV3 => {
@@ -861,6 +895,24 @@ function withStreamFallback(
     specificationVersion: 'v3',
     wrapStream: async ({ doStream, params }) => {
       if (state.fallback) return serveFallback(state.fallback, params);
+      if (!state.contentStarted && state.primaryAttempts === 0 && !state.fallbackFailure) {
+        const primaryState = modelState(key);
+        state.recheck = primaryState === 'recheck';
+        const standIn = primaryState === 'down' ? await loadFallbackSafe(load, source) : null;
+        if (standIn && typeof standIn.model === 'object') {
+          log.warn(`[${source}] ${key} is down; going straight to ${standIn.modelString}`);
+          try {
+            const result = await serveFallback(standIn, params);
+            state.fallback = standIn;
+            return result;
+          } catch (error) {
+            log.warn(
+              `[${source}] ${standIn.modelString} failed too; asking ${key} after all`,
+              error,
+            );
+          }
+        }
+      }
       let failure: unknown;
       try {
         const result = await doStream();
@@ -873,6 +925,7 @@ function withStreamFallback(
           !shouldFallbackFor(firstError, undefined)
         ) {
           state.primaryAttempts = 0;
+          if (firstError === undefined) reportModelUp(key);
           return track({ ...result, stream: peeked.stream }, model);
         }
         await peeked.stream.cancel().catch(() => undefined);
@@ -883,12 +936,13 @@ function withStreamFallback(
         // fallback is its last attempt. No retry serves an exhausted quota.
         state.primaryAttempts += 1;
         if (APICallError.isInstance(error) && error.isRetryable && !isProviderQuotaRefusal(error)) {
-          if (state.primaryAttempts <= maxRetries) throw error;
+          if (state.primaryAttempts <= (state.recheck ? 0 : maxRetries)) throw error;
         }
         failure = error;
       }
       const fallback = await loadFallbackSafe(load, source);
       if (!fallback || typeof fallback.model !== 'object') throw failure;
+      if (!isProviderQuotaRefusal(failure)) reportModelDown(key);
       logFallbackFired(source, failure, `${model.provider}:${model.modelId}`, fallback.modelString);
       state.fallback = fallback;
       return serveFallback(fallback, params);
