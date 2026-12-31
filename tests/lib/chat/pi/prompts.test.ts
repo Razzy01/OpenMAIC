@@ -297,18 +297,18 @@ describe('Pi director prompt closure routing', () => {
     expect(system).toContain(
       'Before each model request, a fresh whiteboard state is appended as data at the end of the context',
     );
-    expect(system).toContain(
-      'The tail contains `whiteboard.lastSeq`, not a `nextMutation` receipt',
-    );
+    expect(system).toContain('The host tracks the board version');
+    expect(system).toContain('mutations in one reply apply in order on top of each other');
+    expect(system).not.toContain('nextMutation');
+    expect(system).not.toContain('expectedLastSeq');
     expect(system).not.toContain('read again between successful mutations');
     expect(system).toContain(
       'visibility result of `closed` means the Browser whiteboard is currently hidden',
     );
     expect(system).toContain('it does not mean whiteboard tools are unavailable');
     expect(system).toContain(
-      'copy `nextMutation.expectedLastSeq` exactly from the latest successful `wb_read` or mutation result',
+      'After `STALE_STATE` the board changed since you last saw it and nothing was written',
     );
-    expect(system).toContain('use `null` only when that value is `null`');
     expect(system).toContain('A `closed` visibility must not stop the requested mutation');
     expect(system).toContain('call `wb_open` before the first mutation');
     expect(system).toContain('even when you have not observed the current visibility');
@@ -317,6 +317,30 @@ describe('Pi director prompt closure routing', () => {
     expect(system).toContain(
       'do not claim the requested drawing is complete until the required mutation tool results succeed',
     );
+  });
+
+  it('always gives the classroom a language, English when the lesson names none', () => {
+    const build = (body: StatelessChatRequest) => [
+      buildDirectorPrompt(body, agents),
+      buildChildPrompt(body, agents[0], [], []),
+      buildNativeChildPrompt(body, agents[0], [], []),
+    ];
+    for (const prompt of build(makeBody())) {
+      expect(prompt).toContain('# Language (CRITICAL)\nTeach in English.');
+      // A learner who writes in Shona was told "We work in English here".
+      expect(prompt).toContain('answer in that language. Never refuse it');
+    }
+
+    const shona = makeBody();
+    shona.storeState.stage!.languageDirective = 'Teach in Shona.';
+    for (const prompt of build(shona)) {
+      expect(prompt).toContain('# Language (CRITICAL)\nTeach in Shona.');
+      expect(prompt).not.toContain('Teach in English.');
+    }
+  });
+
+  it('shows the characters no Chinese sentence to copy', () => {
+    expect(buildChildPrompt(makeBody(), agents[0], [], [])).not.toMatch(/[\u4e00-\u9fff]/);
   });
 
   it('teaches close_session as the terminal alternative to cue_user', () => {
@@ -338,7 +362,7 @@ describe('Pi director prompt closure routing', () => {
 
     expect(prompt).toContain('Before you call `close_session`');
     expect(prompt).toContain('short, visible closing line');
-    expect(prompt).toContain('有问题的话你还可以继续问');
+    expect(prompt).toContain('You can ask me again any time.');
     expect(prompt).toContain('Never make `close_session` the first tool');
   });
 
@@ -897,10 +921,8 @@ describe('Pi child prompt sections that follow the request', () => {
     }
   });
 
-  it.each([
-    ['includes', 'Deliver the entire course in Chinese (Simplified, zh-CN).'],
-    ['omits', undefined],
-  ] as const)('%s the language constraint for the stage directive', (mode, languageDirective) => {
+  it("follows the stage's own language directive", () => {
+    const languageDirective = 'Deliver the entire course in Chinese (Simplified, zh-CN).';
     const body = makeBody({
       storeState: {
         stage: { id: 'stage-1', name: 'City Cooling', languageDirective },
@@ -912,11 +934,7 @@ describe('Pi child prompt sections that follow the request', () => {
     });
     const prompt = buildChildPrompt(body, agents[0], [], [], []);
 
-    if (mode === 'includes') {
-      expect(prompt).toContain(`# Language (CRITICAL)\n${languageDirective}`);
-    } else {
-      expect(prompt).not.toContain('# Language (CRITICAL)');
-    }
+    expect(prompt).toContain(`# Language (CRITICAL)\n${languageDirective}`);
   });
 });
 

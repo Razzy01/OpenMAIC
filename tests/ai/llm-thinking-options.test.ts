@@ -384,3 +384,37 @@ describe('LLM thinking provider options', () => {
     );
   });
 });
+
+describe('Bedrock output limit', () => {
+  const call = (model: { provider: string; modelId: string }, extra = {}) =>
+    callLLM({ model, prompt: 'hi', ...extra } as Parameters<typeof callLLM>[0], 'test');
+  const kimi = { provider: 'amazon-bedrock', modelId: 'global.moonshotai.kimi-k3.1' };
+
+  beforeEach(() => aiMock.generateText.mockClear());
+
+  it('is sent when the caller sets none', async () => {
+    await call(kimi);
+    expect(aiMock.generateText).toHaveBeenCalledWith(
+      expect.objectContaining({ maxOutputTokens: 65536 }),
+    );
+  });
+
+  it("keeps the caller's own limit, also beside provider options", async () => {
+    await call(kimi, { maxOutputTokens: 64 });
+    expect(aiMock.generateText).toHaveBeenLastCalledWith(
+      expect.objectContaining({ maxOutputTokens: 64 }),
+    );
+    await call(kimi, { providerOptions: { bedrock: {} } });
+    expect(aiMock.generateText).toHaveBeenLastCalledWith(
+      expect.objectContaining({ maxOutputTokens: 65536 }),
+    );
+  });
+
+  it('is not added for other providers or unknown models', async () => {
+    await call({ provider: 'openai.responses', modelId: 'gpt-5.6' });
+    await call({ provider: 'amazon-bedrock', modelId: 'some.other-model' });
+    for (const [params] of aiMock.generateText.mock.calls) {
+      expect(params).not.toHaveProperty('maxOutputTokens');
+    }
+  });
+});

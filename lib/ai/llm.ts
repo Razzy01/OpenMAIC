@@ -26,6 +26,7 @@ import {
   type FallbackLoader,
   type FallbackModel,
 } from '@/lib/ai/model-fallbacks';
+import { modelState, outageKey, reportModelDown, reportModelUp } from '@/lib/ai/model-outage';
 import { getModelMetadataKey } from './model-metadata';
 import { getCanonicalModelId } from './model-aliases';
 import type { ThinkingCapability, ThinkingConfig } from '@/lib/types/provider';
@@ -253,6 +254,21 @@ export function resolveThinkingProviderOptions(
 }
 
 /**
+ * Bedrock reserves a request's output limit from the per-minute token quota
+ * when the request starts, and takes the model's own maximum when none is sent,
+ * so always send one. This does not prevent every "Too many requests": Bedrock
+ * also refused Kimi K3.1 calls that sent a small limit under light use.
+ */
+function withBedrockOutputLimit<T extends GenerateTextParams | StreamTextParams>(params: T): T {
+  if (params.maxOutputTokens !== undefined || getModelProviderId(params) !== 'bedrock') {
+    return params;
+  }
+  const modelId = getModelId(params);
+  const outputWindow = PROVIDERS.bedrock.models.find((m) => m.id === modelId)?.outputWindow;
+  return outputWindow === undefined ? params : { ...params, maxOutputTokens: outputWindow };
+}
+
+/**
  * Inject provider-specific thinking options into LLM call params.
  *
  * For native providers (OpenAI/Anthropic/Google), this sets providerOptions.
@@ -262,9 +278,10 @@ export function resolveThinkingProviderOptions(
  * Priority: caller's providerOptions > ThinkingConfig
  */
 function injectProviderOptions<T extends GenerateTextParams | StreamTextParams>(
-  params: T,
+  requested: T,
   thinking?: ThinkingConfig,
 ): T {
+  const params = withBedrockOutputLimit(requested);
   if ((params as Record<string, unknown>).providerOptions) return params; // caller explicitly set providerOptions
 
   const modelId = getModelId(params);
@@ -353,10 +370,39 @@ export async function callLLM<T extends GenerateTextParams>(
   const maxAttempts = (retryOptions?.retries ?? 0) + 1;
   const validate = retryOptions?.validate ?? (maxAttempts > 1 ? DEFAULT_VALIDATE : undefined);
   const attached = attachedModelFallback(params.model);
-  const fallback =
+  let fallback =
     attached && fallbackOptions?.enabled !== false && !requiresExactModel(source)
       ? await loadFallbackSafe(attached, source)
       : null;
+
+  // While the model is known to be down, the fallback answers in its place,
+  // with the caller's own retries. Should it fail too, the model gets its turn
+  // below, and the fallback no second one.
+  const key = outageKey(params.model);
+  if (fallback && modelState(key) === 'down') {
+    log.warn(`[${source}] ${key} is down; going straight to ${fallback.modelString}`);
+    try {
+      return await callLLM(
+        {
+          ...params,
+          model: fallback.model,
+          maxOutputTokens: fallbackMaxOutputTokens(params.maxOutputTokens, fallback.outputWindow),
+        } as T,
+        source,
+        retryOptions,
+        thinking,
+        { ...fallbackOptions, enabled: false },
+      );
+    } catch (error) {
+      if (isNonRetryableHostFailure(error) || params.abortSignal?.aborted) throw error;
+      log.warn(`[${source}] ${fallback.modelString} failed too; asking ${key} after all`, error);
+      fallback = null;
+    }
+  }
+
+  // A fallback model answers sooner than waiting out a throttled one, and a
+  // check of one exact model wants its answer as it is.
+  const waitForThrottle = async () => !fallback && !requiresExactModel(source);
 
   /** One generateText round for the given params; validates when asked to. */
   async function runRound(
@@ -376,7 +422,7 @@ export async function callLLM<T extends GenerateTextParams>(
       // can read the config and inject vendor-specific body params for
       // OpenAI-compatible providers.
       const result = await thinkingContext.run(effectiveThinking, () =>
-        generateText(withRetryGate(injectedParams)),
+        generateText(withRetryGate(injectedParams, waitForThrottle)),
       );
 
       // Record before validating: every attempt that got this far was billed,
@@ -428,7 +474,10 @@ export async function callLLM<T extends GenerateTextParams>(
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const round = await runRound(params, `attempt ${attempt}/${maxAttempts}`);
-    if (round.ok) return round.result;
+    if (round.ok) {
+      reportModelUp(key);
+      return round.result;
+    }
     if (round.error !== undefined) {
       lastError = round.error;
       // A host failure no retry helps (lib/server/generation-run-hooks):
@@ -450,6 +499,7 @@ export async function callLLM<T extends GenerateTextParams>(
       if (fallback && shouldFallbackFor(round.error, undefined)) {
         triggerFallback = true;
         fallbackCause = round.error;
+        if (!quotaRefused) reportModelDown(key);
       }
       break;
     } else {
@@ -554,6 +604,43 @@ function retryGatedError(error: unknown): unknown {
   });
 }
 
+/**
+ * How long one call waits, in turn, while Bedrock answers "Too many requests".
+ * Bedrock refuses bursts for several seconds at a time, longer than the SDK's
+ * own retries last, and page generation asks the SDK for none.
+ */
+const THROTTLE_WAITS_MS = [5_000, 10_000, 20_000, 30_000];
+
+/** Whether a throttled call should wait; asked when it is refused. */
+type WaitForThrottle = () => Promise<boolean>;
+
+/** Bedrock's rate refusal, which passes with time (unlike a used-up quota). */
+function isBedrockThrottle(model: Record<PropertyKey, unknown>, error: unknown): boolean {
+  return (
+    model.provider === 'amazon-bedrock' &&
+    APICallError.isInstance(error) &&
+    error.statusCode === 429 &&
+    !isNonRetryableHostFailure(error) &&
+    !isProviderQuotaRefusal(error)
+  );
+}
+
+/** Wait `ms`; false as soon as `signal` aborts. */
+function waitUnlessAborted(ms: number, signal: AbortSignal | undefined): Promise<boolean> {
+  if (signal?.aborted) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      resolve(false);
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve(true);
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
 /** Models already behind the retry gate. */
 const RETRY_GATED_MODELS = new WeakSet<object>();
 
@@ -568,24 +655,46 @@ const RETRY_GATED_MODELS = new WeakSet<object>();
  * proxy over an empty object of its own, not over the model: a proxy's
  * answers must agree with its target's non-configurable properties, so a
  * proxy over a frozen model could not answer `doGenerate` with the gate.
+ *
+ * When `waitForThrottle` says so, a call Bedrock throttles waits and asks again
+ * ({@link THROTTLE_WAITS_MS}). The SDK's retries of a call share its waits.
  */
-function retryGatedModel<M>(model: M): M {
+function retryGatedModel<M>(model: M, waitForThrottle: WaitForThrottle): M {
   if (!model || typeof model !== 'object') return model;
   const target = model as unknown as Record<PropertyKey, unknown>;
   if (RETRY_GATED_MODELS.has(target)) return model;
   if (typeof target.doGenerate !== 'function' || typeof target.doStream !== 'function') {
     return model;
   }
+  let waits = 0;
   const gate =
     (property: 'doGenerate' | 'doStream') =>
     async (...args: unknown[]): Promise<unknown> => {
-      try {
-        return await (target[property] as (...a: unknown[]) => Promise<unknown>).apply(
-          target,
-          args,
-        );
-      } catch (error) {
-        throw retryGatedError(error);
+      const signal = (args[0] as { abortSignal?: AbortSignal } | undefined)?.abortSignal;
+      for (;;) {
+        try {
+          const answer = await (target[property] as (...a: unknown[]) => Promise<unknown>).apply(
+            target,
+            args,
+          );
+          waits = 0;
+          return answer;
+        } catch (error) {
+          if (
+            waits >= THROTTLE_WAITS_MS.length ||
+            !isBedrockThrottle(target, error) ||
+            !(await waitForThrottle())
+          ) {
+            throw retryGatedError(error);
+          }
+          // Spread out, so calls refused together do not come back together.
+          const ms = Math.round(THROTTLE_WAITS_MS[waits] * (0.8 + Math.random() * 0.4));
+          waits += 1;
+          log.warn(
+            `Bedrock is limiting requests; asking again in ${Math.round(ms / 1000)}s (wait ${waits}/${THROTTLE_WAITS_MS.length})`,
+          );
+          if (!(await waitUnlessAborted(ms, signal))) throw signal?.reason ?? error;
+        }
       }
     };
   const gatedCalls = { doGenerate: gate('doGenerate'), doStream: gate('doStream') };
@@ -604,12 +713,12 @@ function retryGatedModel<M>(model: M): M {
 }
 
 /** A `prepareStep` whose step model goes behind the retry gate too. */
-function retryGatedPrepareStep(prepare: unknown): unknown {
+function retryGatedPrepareStep(prepare: unknown, waitForThrottle: WaitForThrottle): unknown {
   if (typeof prepare !== 'function') return prepare;
   return async (...args: unknown[]) => {
     const prepared = (await prepare(...args)) as { model?: unknown } | undefined | null;
     return prepared && prepared.model !== undefined
-      ? { ...prepared, model: retryGatedModel(prepared.model) }
+      ? { ...prepared, model: retryGatedModel(prepared.model, waitForThrottle) }
       : prepared;
   };
 }
@@ -620,11 +729,17 @@ function retryGatedPrepareStep(prepare: unknown): unknown {
  * raise a provider error no retry helps ({@link retryGatedError}) as not
  * retryable, so the SDK does not retry it.
  */
-function withRetryGate<T extends GenerateTextParams | StreamTextParams>(params: T): T {
+function withRetryGate<T extends GenerateTextParams | StreamTextParams>(
+  params: T,
+  waitForThrottle: WaitForThrottle,
+): T {
   const record = params as Record<string, unknown>;
-  const gated: Record<string, unknown> = { ...record, model: retryGatedModel(record.model) };
+  const gated: Record<string, unknown> = {
+    ...record,
+    model: retryGatedModel(record.model, waitForThrottle),
+  };
   for (const key of ['prepareStep', 'experimental_prepareStep']) {
-    if (record[key] !== undefined) gated[key] = retryGatedPrepareStep(record[key]);
+    if (record[key] !== undefined) gated[key] = retryGatedPrepareStep(record[key], waitForThrottle);
   }
   return gated as T;
 }
@@ -686,12 +801,17 @@ function streamPartError(error: unknown): unknown {
   if (error instanceof Error || !error || typeof error !== 'object') return error;
   const payload = ((error as { error?: unknown }).error ?? error) as {
     type?: unknown;
+    code?: unknown;
     message?: unknown;
   };
   const type = typeof payload?.type === 'string' ? payload.type : undefined;
-  const statusCode = type ? TRANSIENT_STREAM_ERROR_STATUS[type] : undefined;
+  // OpenRouter answers 200 before the model does, so a refusal of every host
+  // arrives in the stream, with the HTTP status it would have had as `code`.
+  const code = payload?.code;
+  const httpStatus = typeof code === 'number' && code >= 400 && code <= 599 ? code : undefined;
+  const statusCode = (type ? TRANSIENT_STREAM_ERROR_STATUS[type] : undefined) ?? httpStatus;
   if (!statusCode) return error;
-  const message = typeof payload.message === 'string' ? payload.message : type!;
+  const message = typeof payload.message === 'string' ? payload.message : (type ?? 'stream error');
   return Object.assign(new Error(message), { statusCode, cause: error });
 }
 
@@ -701,6 +821,8 @@ interface StreamFallbackState {
   contentStarted: boolean;
   /** Primary attempts for the current step (the SDK retries a step itself). */
   primaryAttempts: number;
+  /** The primary was down and this call asks whether it is back: one attempt. */
+  recheck?: boolean;
   /** The fallback, once it took over: later steps stay on it. */
   fallback?: FallbackModel;
   /** The fallback's own failure: never retried, never called again. */
@@ -720,7 +842,8 @@ const NON_CONTENT_PARTS = new Set([...PREAMBLE_PARTS, 'error', 'finish', 'raw'])
  * it. A failure after content has reached the caller in any step is the
  * caller's, as before: what was sent cannot be taken back, and a tool that ran
  * must not run again on another model. Once the fallback took over, the
- * call's later steps stay on it.
+ * call's later steps stay on it. While the primary is known to be down
+ * (model-outage.ts) the fallback goes first, and the primary only if it fails.
  */
 function withStreamFallback(
   model: ModelV3,
@@ -735,6 +858,7 @@ function withStreamFallback(
   },
 ): ModelV3 {
   const { load, source, maxRetries, providerOptionsFor, state } = options;
+  const key = outageKey(model);
 
   /** Mark content as it passes and remember which model served the step. */
   const track = (result: StreamResultV3, served: ModelV3): StreamResultV3 => {
@@ -771,6 +895,24 @@ function withStreamFallback(
     specificationVersion: 'v3',
     wrapStream: async ({ doStream, params }) => {
       if (state.fallback) return serveFallback(state.fallback, params);
+      if (!state.contentStarted && state.primaryAttempts === 0 && !state.fallbackFailure) {
+        const primaryState = modelState(key);
+        state.recheck = primaryState === 'recheck';
+        const standIn = primaryState === 'down' ? await loadFallbackSafe(load, source) : null;
+        if (standIn && typeof standIn.model === 'object') {
+          log.warn(`[${source}] ${key} is down; going straight to ${standIn.modelString}`);
+          try {
+            const result = await serveFallback(standIn, params);
+            state.fallback = standIn;
+            return result;
+          } catch (error) {
+            log.warn(
+              `[${source}] ${standIn.modelString} failed too; asking ${key} after all`,
+              error,
+            );
+          }
+        }
+      }
       let failure: unknown;
       try {
         const result = await doStream();
@@ -783,6 +925,7 @@ function withStreamFallback(
           !shouldFallbackFor(firstError, undefined)
         ) {
           state.primaryAttempts = 0;
+          if (firstError === undefined) reportModelUp(key);
           return track({ ...result, stream: peeked.stream }, model);
         }
         await peeked.stream.cancel().catch(() => undefined);
@@ -793,12 +936,13 @@ function withStreamFallback(
         // fallback is its last attempt. No retry serves an exhausted quota.
         state.primaryAttempts += 1;
         if (APICallError.isInstance(error) && error.isRetryable && !isProviderQuotaRefusal(error)) {
-          if (state.primaryAttempts <= maxRetries) throw error;
+          if (state.primaryAttempts <= (state.recheck ? 0 : maxRetries)) throw error;
         }
         failure = error;
       }
       const fallback = await loadFallbackSafe(load, source);
       if (!fallback || typeof fallback.model !== 'object') throw failure;
+      if (!isProviderQuotaRefusal(failure)) reportModelDown(key);
       logFallbackFired(source, failure, `${model.provider}:${model.modelId}`, fallback.modelString);
       state.fallback = fallback;
       return serveFallback(fallback, params);
@@ -882,8 +1026,11 @@ export function streamLLM<T extends StreamTextParams>(
   }
 
   const injectedParams = injectProviderOptions(wrappedParams, effectiveThinking);
+  // As in callLLM. A slot attaches its loader even when it has no fallback.
+  const waitForThrottle = async () =>
+    !requiresExactModel(source) && !(attached && (await loadFallbackSafe(attached, source)));
   const result = thinkingContext.run(effectiveThinking, () =>
-    streamText(withRetryGate(injectedParams)),
+    streamText(withRetryGate(injectedParams, waitForThrottle)),
   );
 
   return result;

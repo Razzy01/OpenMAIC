@@ -42,6 +42,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { HomeLibrary } from '@/components/home/home-library';
+import { HomeVisualiseBox } from '@/components/visualise/home-visualise-box';
 import { useMobileLayout } from '@/lib/adaptive/adaptive-provider';
 import { installPageScrollBoundary } from '@/lib/adaptive/page-scroll-boundary';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -1071,6 +1072,9 @@ export function ClassicHomePage({ maxDocumentBytes }: { maxDocumentBytes: number
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* ── Visualise any topic ── */}
+        <HomeVisualiseBox className={cn('mt-4', heroEnter('fade-in duration-300 delay-350'))} />
       </div>
 
       {/* ═══ Recent classrooms — collapsible ═══ */}

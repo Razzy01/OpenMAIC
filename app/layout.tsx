@@ -16,8 +16,13 @@ import { ModelSettingsInit } from '@/components/model-settings-init';
 import { StorageHealthNotice } from '@/components/storage-health-notice';
 import { AccessCodeGuard } from '@/components/access-code-guard';
 import { WorkbenchShellExtensionsProvider } from '@/lib/workbench/shell-extensions';
+import { AccountShellExtension } from '@/components/auth/account-shell-extension';
+import { VisualiseShellExtension } from '@/components/visualise/visualise-shell-extension';
+import { CreditsShellExtension } from '@/components/credits/credits-shell-extension';
 import { loadLocaleResource } from '@/lib/i18n/load-resource';
 import { LOCALE_COOKIE, resolveRequestLocale } from '@/lib/i18n/resolve-locale';
+import { isExporterSdkEnabled } from '@/lib/config/feature-flags';
+import { ExporterSdkProvider } from '@/lib/export/exporter-sdk-provider';
 
 // The UI font is loaded from @fontsource's stylesheet rather than next/font,
 // because only the stylesheet carries the per-subset `unicode-range`
@@ -93,7 +98,17 @@ export default async function RootLayout({
                   account summary provides them here (see
                   `lib/workbench/shell-extensions.tsx`). */}
               <WorkbenchShellExtensionsProvider>
-                <AccessCodeGuard>{children}</AccessCodeGuard>
+                {/* Studyzi: Visualise as a rail destination, the signed-in
+                    student in the account block, and their credits. */}
+                <VisualiseShellExtension>
+                  <AccountShellExtension>
+                    <CreditsShellExtension>
+                      <ExporterSdkProvider enabled={isExporterSdkEnabled()}>
+                        <AccessCodeGuard>{children}</AccessCodeGuard>
+                      </ExporterSdkProvider>
+                    </CreditsShellExtension>
+                  </AccountShellExtension>
+                </VisualiseShellExtension>
               </WorkbenchShellExtensionsProvider>
               <Toaster position="top-center" />
               {/* After the Toaster: this one raises a toast on mount when

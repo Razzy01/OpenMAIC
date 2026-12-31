@@ -14,6 +14,8 @@ import type { AgentTool } from '@earendil-works/pi-agent-core';
 import { DocumentFolderLimitError, isDocumentWriteRefusedError } from '@openmaic/storage';
 import type { Queryable } from '@openmaic/storage/document/pg';
 import type { StageLinkLifecycleData } from '@/lib/agent-runtime/lifecycle';
+import { classroomLanguage } from '@/lib/classroom-language';
+import type { ChargeNewStage } from '@/lib/server/credits/agent-stage';
 
 import type { AppDocumentOutline } from '@/lib/document-store/persistence-types';
 import { getServerPersistenceProvider } from '@/lib/persistence/server-provider';
@@ -99,6 +101,12 @@ export interface CurriculumToolDeps {
   onLibraryChanged?: (change: LibraryChange) => void;
   /** The owner's courses a generation run is still producing (read-only until it completes). */
   courseGenerations?: CourseGenerationLookup;
+  /**
+   * Studyzi credits: hold the classroom price before a new stage is saved.
+   * A refusal (not enough credits) makes nothing; `undo` gives the credits
+   * back when the save then fails. Absent: classrooms are free.
+   */
+  chargeNewStage?: ChargeNewStage;
   /** Fired after a successful stage-document write. */
   onCheckpoint?: (info: {
     tool: string;
@@ -133,6 +141,12 @@ const CreateStageParams = Type.Object({
     Type.String({
       description:
         'An owner folder id from create_folder or list_folder_stages. Omit to create an ungrouped stage.',
+    }),
+  ),
+  languageDirective: Type.Optional(
+    Type.String({
+      description:
+        'Only when the user writes in, or asks for, a language other than English: one or two sentences naming the language the course is taught in. Omit it for a course in English.',
     }),
   ),
 });
@@ -281,6 +295,8 @@ export function buildCurriculumTools(deps: CurriculumToolDeps): AgentTool<never,
           id: stageId,
           name: title,
           ...(params.brief?.trim() ? { description: params.brief.trim() } : {}),
+          // Every page, narration and classroom reply follows this.
+          languageDirective: classroomLanguage(params.languageDirective),
           createdAt: now,
           updatedAt: now,
         },
@@ -303,6 +319,14 @@ export function buildCurriculumTools(deps: CurriculumToolDeps): AgentTool<never,
         } satisfies AppDocumentOutline,
       };
       if (signal?.aborted) throw new Error('aborted');
+      // Studyzi: the classroom's price is held before anything is saved.
+      const charge = deps.chargeNewStage ? await deps.chargeNewStage(stageId) : undefined;
+      if (charge && !charge.ok) {
+        return toolResult(charge.message, { refused: true, error: 'insufficient-credits' }, true);
+      }
+      const undoCharge = async () => {
+        if (charge?.ok) await charge.undo().catch(() => undefined);
+      };
       // `saveDocument` on the owner-bound store mints the document AND claims
       // the owner scope in one transaction. A concurrent mint of the same id
       // is refused by the store's owner scope; the replay is sequential, so
@@ -310,6 +334,7 @@ export function buildCurriculumTools(deps: CurriculumToolDeps): AgentTool<never,
       try {
         await runStageMutation(signal, () => deps.store.saveDocument(document));
       } catch (error) {
+        await undoCharge();
         // The deployment's creation policy refused the course (a host
         // authorizeCreate hook). A stable, generic result: the host's own
         // refusal text is for its clients, not for the model.

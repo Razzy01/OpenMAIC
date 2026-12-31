@@ -79,6 +79,71 @@ test.describe('Mobile classroom with the shared playback surface', () => {
     }
   });
 
+  test('gives a Visualise video the full screen, upright and sideways', async ({
+    page,
+  }, testInfo) => {
+    const id = uniqueStageId('visualise-phone');
+    const slide = guide.scenes.find((scene) => scene.type === 'slide')!;
+    await page.goto('/');
+    await seedServerDocument(page, {
+      stage: { ...guide.stage, id },
+      scenes: [{ ...slide, stageId: id }],
+    });
+    await setCurrentScene(page, id, slide.id);
+    // A video already made for the slide, as this browser remembers it.
+    await page.evaluate(
+      ([stageId, sceneId]) => {
+        localStorage.setItem(
+          'studyzi.visualise.slideVideos.v1',
+          JSON.stringify({
+            [`${stageId}::${sceneId}`]: {
+              title: 'How osmosis works',
+              html: '<!doctype html><html><body style="background:#022B42"></body></html>',
+              steps: [
+                {
+                  say: 'Water moves across the membrane, from where there is more water to where there is less, until both sides match.',
+                  start: 0,
+                  end: 60,
+                },
+              ],
+              savedAt: 1,
+            },
+          }),
+        );
+      },
+      [id, slide.id],
+    );
+    await page.goto(`/classroom/${id}`);
+    await expect(page.locator('.mobile-roundtable-input textarea')).toBeVisible();
+    await page
+      .getByTestId('mobile-classroom-visualise')
+      .evaluate((button) => (button as HTMLButtonElement).click());
+
+    const overlay = page.getByTestId('visualise-overlay');
+    const picture = overlay.locator('iframe');
+    const caption = page.getByTestId('visualise-film-caption');
+    const close = page.getByTestId('visualise-overlay-close');
+    await expect(caption).toContainText('until both sides match');
+    const upright = (await picture.boundingBox())!;
+    expect(upright.width).toBeCloseTo(390, 0);
+    expect(upright.width / upright.height).toBeCloseTo(16 / 9, 1);
+    // The whole line can be read: nothing is cut off.
+    expect(await caption.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+    await expect(page.getByTestId('visualise-film-play')).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: testInfo.outputPath('visualise-upright.png') });
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('[data-playback-stage]')).toHaveAttribute('data-landscape', 'true');
+    await expect.poll(async () => (await picture.boundingBox())!.height).toBeGreaterThan(300);
+    await expect(close).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('visualise-film-play')).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: testInfo.outputPath('visualise-sideways.png') });
+
+    await close.click();
+    await expect(overlay).toHaveCount(0);
+    await expect(page.locator('.mobile-roundtable-input textarea')).toBeAttached();
+  });
+
   test('fills portrait, keeps the interactive frame across panels and rotation, and focuses quizzes', async ({
     page,
   }, testInfo) => {

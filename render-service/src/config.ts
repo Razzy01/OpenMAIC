@@ -107,6 +107,12 @@ export const config = {
   previewMaxPerUser: intEnvAllowZero('RENDER_PREVIEW_MAX_PER_USER', 2),
   /** Max JSON request size for a synchronous preview (bytes). */
   previewMaxJsonBytes: intEnv('RENDER_PREVIEW_MAX_JSON_BYTES', 32 * MB),
+  /** Wall-clock deadline for one Visualise check or snapshot (the CLI checks a whole video). */
+  visualiseDeadlineMs: intEnv('RENDER_VISUALISE_TIMEOUT_MS', 4 * 60 * 1000),
+  /** Visualise checks running Chromium at once; later ones wait for a slot within their deadline. */
+  visualiseMaxConcurrency: intEnv('RENDER_VISUALISE_MAX_CONCURRENCY', 1),
+  /** Max JSON request size for a Visualise check (one generated page). */
+  visualiseMaxJsonBytes: intEnv('RENDER_VISUALISE_MAX_JSON_BYTES', 4 * MB),
   /** Root dir for unzipped projects and rendered outputs. */
   tmpDir: process.env.PRODUCER_TMP_PROJECT_DIR || '/tmp/openmaic-renders',
 

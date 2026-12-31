@@ -24,6 +24,7 @@ import { resolveVocationalActive } from '@/lib/config/feature-flags';
 import { MAX_VISION_IMAGES } from '@/lib/constants/generation';
 import { sortDocumentImagesForVision } from '@/lib/document/bundle';
 import { generatePBLV2Project } from '@/lib/pbl/v2/agents/planner';
+import { createClassroomVisualise, isVisualiseConfigured } from '@/lib/visualise/video/classroom';
 
 import {
   StepRefusal,
@@ -97,8 +98,19 @@ export async function generateSceneContent(
 
   // ── Apply fallbacks ──
   const vocationalActive = resolveVocationalActive(requirements);
+  // A Visualise video needs the switch, the render service and a model.
+  const visualise =
+    !!languageModel && isVisualiseConfigured() && outline.widgetType === 'visualise'
+      ? createClassroomVisualise({
+          callModel: (system, prompt) => aiCall(system, prompt),
+          language: input.targetLanguage || undefined,
+          signal: ctx.signal,
+          log,
+        })
+      : null;
   const effectiveOutline = applyOutlineFallbacks(outline, !!languageModel, {
     allowProceduralSkill: vocationalActive,
+    allowVisualise: !!visualise,
   });
 
   // ── Filter images assigned to this outline ──
@@ -259,6 +271,7 @@ export async function generateSceneContent(
     targetLanguage: input.targetLanguage || undefined,
     userRequirements: requirements,
     allowProceduralSkill: vocationalActive,
+    ...(visualise ? { generateVisualise: visualise } : {}),
     ...(effectiveOutline.type === 'pbl'
       ? {
           pblLoopFallback: (plannerInput) =>

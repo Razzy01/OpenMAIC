@@ -196,8 +196,15 @@ export function wrapResponseWithReasoning(response: Response): Response {
     const payload = line.slice(5).trim();
     if (payload === '' || payload === '[DONE]') return line;
     try {
-      const obj = rewrite(JSON.parse(payload) as Record<string, unknown>);
-      return 'data: ' + JSON.stringify(obj);
+      const chunk = JSON.parse(payload) as Record<string, unknown>;
+      // OpenRouter reports a failure in a chunk that also carries an empty
+      // choice. The SDK would read it as that empty answer and drop the error,
+      // so pass on the error alone.
+      const failure = chunk.error as { message?: unknown } | null | undefined;
+      if (typeof failure?.message === 'string') {
+        return 'data: ' + JSON.stringify({ error: failure });
+      }
+      return 'data: ' + JSON.stringify(rewrite(chunk));
     } catch {
       return line; // keep-alive / non-JSON / partial — leave as-is
     }

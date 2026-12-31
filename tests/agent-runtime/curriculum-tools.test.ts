@@ -243,6 +243,21 @@ describe('create_stage', () => {
     });
   });
 
+  it('teaches in English unless the call names another language', async () => {
+    const languageOf = async (params: Record<string, unknown>) => {
+      const store = makeStore();
+      await runTool(makeDeps({ store }), 'create_stage', { title: 'Course', ...params });
+      const saved = await (
+        store as unknown as { loadDocument(): Promise<CourseDocument | null> }
+      ).loadDocument();
+      return saved?.stage.languageDirective;
+    };
+
+    expect(await languageOf({})).toMatch(/^Teach in English\./);
+    expect(await languageOf({ languageDirective: '  ' })).toMatch(/^Teach in English\./);
+    expect(await languageOf({ languageDirective: 'Teach in Shona.' })).toBe('Teach in Shona.');
+  });
+
   it('omits description and producerRef when not provided', async () => {
     const store = makeStore();
     const deps = makeDeps({ store, sessionId: '' });

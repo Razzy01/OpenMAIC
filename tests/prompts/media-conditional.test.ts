@@ -209,3 +209,38 @@ describe('slide-content media prompt conditions', () => {
     expect(noMedia.length).toBeLessThan(allMedia.length - 1000);
   });
 });
+
+describe('interactive-outlines Visualise option', () => {
+  // Interactive classrooms use their own outline template, so it must offer the
+  // Visualise video exactly when the host can make one, like the standard one.
+  function interactivePrompt(visualiseEnabled?: boolean) {
+    return buildAppPrompt(APP_PROMPT_IDS.INTERACTIVE_OUTLINES, {
+      requirement: 'How an electric motor works',
+      pdfContent: 'None',
+      availableImages: 'No images available',
+      userProfile: '',
+      researchContext: 'None',
+      teacherContext: '',
+      hasSourceImages: false,
+      imageEnabled: false,
+      videoEnabled: false,
+      mediaEnabled: false,
+      ...(visualiseEnabled === undefined ? {} : { visualiseEnabled }),
+    });
+  }
+
+  test('offers the visualise widget when videos can be made', () => {
+    const text = combined(interactivePrompt(true));
+    expect(text).toContain('`visualise`');
+    expect(text).toContain('"picture"');
+    expect(text).not.toContain('{{');
+  });
+
+  test('leaves the visualise widget out otherwise', () => {
+    for (const flag of [false, undefined]) {
+      const text = combined(interactivePrompt(flag));
+      expect(text).not.toContain('`visualise`');
+      expect(text).not.toContain('{{');
+    }
+  });
+});

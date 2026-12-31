@@ -92,7 +92,9 @@ export function SettingsDialog({ open, onOpenChange, initialSection }: SettingsD
           ? !sections || sections.tokenPlan
           : id === 'model-services'
             ? serviceTabs.length > 0
-            : true;
+            : id === 'course-models'
+              ? !sections || sections.courseModels
+              : true;
   const nav = NAV.filter(({ id }) => listed(id));
   // A section that is not listed (asked for, or the default) lands on the first one.
   const activeSection = listed(requestedSection) ? requestedSection : nav[0].id;

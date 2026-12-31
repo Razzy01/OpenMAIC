@@ -704,6 +704,44 @@ describe('OpenAI provider defaults', () => {
       { thinking: { type: 'disabled' } },
     ],
     [
+      // Gemini cannot stop reasoning: "off" becomes its lowest effort.
+      'openrouter',
+      'google/gemini-helium',
+      { mode: 'disabled' },
+      { reasoning: { enabled: true, effort: 'minimal' } },
+    ],
+    [
+      'openrouter',
+      'moonshotai/kimi-k3.2-flash',
+      { mode: 'disabled' },
+      { reasoning: { enabled: true, effort: 'low' } },
+    ],
+    [
+      // Kimi thinks at `max` when no effort is named, so one always is.
+      'openrouter',
+      'moonshotai/kimi-k3.2-flash',
+      { mode: 'enabled' },
+      { reasoning: { enabled: true, effort: 'high' } },
+    ],
+    [
+      'openrouter',
+      'moonshotai/kimi-k3.2-flash',
+      undefined,
+      { reasoning: { enabled: true, effort: 'high' } },
+    ],
+    [
+      'openrouter',
+      'deepseek/deepseek-v4.1-flash-1214',
+      { mode: 'disabled' },
+      { reasoning: { enabled: true, effort: 'low' } },
+    ],
+    [
+      'openrouter',
+      'deepseek/deepseek-v4.1-flash-1214',
+      undefined,
+      { reasoning: { enabled: true, effort: 'high' } },
+    ],
+    [
       'openrouter',
       'deepseek/deepseek-v4-pro',
       { mode: 'enabled', effort: 'high' },
@@ -1065,6 +1103,42 @@ describe('OpenAI provider defaults', () => {
 
     expect(body).toMatchObject({ enable_thinking: false });
     expect(body).not.toHaveProperty('thinking_budget');
+  });
+
+  it("gives OpenRouter's error inside a 200 answer the HTTP status it stands for", async () => {
+    const originalFetch = globalThis.fetch;
+    const answerTo = async (body: unknown, providerId: ProviderId = 'openrouter') => {
+      globalThis.fetch = vi.fn(
+        async () =>
+          new Response(JSON.stringify(body), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          }),
+      ) as typeof fetch;
+      getModel({ providerId, modelId: 'moonshotai/kimi-k3.2-flash', apiKey: 'sk-test' });
+      const options = openAiMock.createOpenAI.mock.calls.at(-1)?.[0] as { fetch: typeof fetch };
+      return options.fetch('https://example.test/v1/chat/completions', {
+        method: 'POST',
+        body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }),
+      });
+    };
+    try {
+      const failure = { id: 'gen-1', error: { code: 502, message: 'Provider returned error' } };
+      const failed = await answerTo(failure);
+      expect(failed.status).toBe(502);
+      expect(await failed.json()).toEqual(failure);
+
+      const answer = { id: 'gen-2', choices: [{ index: 0, message: { content: 'OK' } }] };
+      const answered = await answerTo(answer);
+      expect(answered.status).toBe(200);
+      expect(await answered.json()).toEqual(answer);
+
+      // A vendor's own error numbers are not HTTP statuses.
+      expect((await answerTo({ error: { code: 1302, message: 'busy' } })).status).toBe(200);
+      expect((await answerTo(failure, 'siliconflow')).status).toBe(200);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 
   it('attaches the extended-timeout LLM dispatcher to compat-transport requests', async () => {

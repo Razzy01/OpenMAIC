@@ -31,7 +31,8 @@ export type SnippetId =
   | 'slide-image-instructions'
   | 'slide-generated-image-instructions'
   | 'slide-video-instructions'
-  | 'speech-tts-readability';
+  | 'speech-tts-readability'
+  | 'visualise-instructions';
 
 /** Loaded prompt template. */
 export interface LoadedPrompt {

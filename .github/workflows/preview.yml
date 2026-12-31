@@ -1,0 +1,346 @@
+name: Preview
+
+# A temporary, browsable copy of the app with Visualise switched on: the app,
+# its database and the render service run on the Actions machine, and a
+# Cloudflare quick tunnel (no account) gives it a random public
+# https://<words>.trycloudflare.com address for as long as the job runs.
+#
+# Start it by pushing a branch named preview/<anything>:
+#   git push origin HEAD:refs/heads/preview/try-1
+# The address is printed in the "Open the tunnel" step's log and uploaded as
+# the run's "preview-url" artifact. Stop it early by cancelling the run.
+# Everything made in it is gone when the job ends. Anyone with the address can
+# use the app (and the OpenRouter credits) while it runs: share it with no one.
+
+on:
+  push:
+    branches: ['preview/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      DATABASE_URL: postgres://openmaic:openmaic-preview@localhost:5432/openmaic
+      OUT_DIR: ${{ github.workspace }}/preview
+      # The new home (the workbench and its chat box), as the codespace runs it:
+      # the first is read when the app is built, the second when it runs.
+      NEXT_PUBLIC_WORKBENCH_ENABLED: 'true'
+      OPENMAIC_AGENT_RUNTIME_ENABLED: 'true'
+      # How long the address stays up once the app is running.
+      PREVIEW_MINUTES: 240
+      # The preview shuts down once it has spent this many dollars of the
+      # owner's credits. Calls already under way still finish, so it is set
+      # below what a test may really cost ($1.50).
+      PREVIEW_MAX_SPEND: '1.20'
+      # The OpenRouter model this preview runs on, and the backup that answers
+      # when it fails (no host up, too busy). app.log says "falling back once"
+      # each time the backup is used.
+      PREVIEW_MODEL: moonshotai/kimi-k3.2-flash
+      PREVIEW_BACKUP: deepseek/deepseek-v4.1-flash-1214
+      # Studyzi student accounts (sign-in required). Repository variables, not
+      # secrets: both are public by design. Unset, the preview has no accounts.
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      # "Continue with Google" (the Google provider is switched on in Supabase).
+      NEXT_PUBLIC_SUPABASE_GOOGLE: 'true'
+      # Studyzi credits: charging on (prices start at 0, so all free until set).
+      CREDITS_ENABLED: 'true'
+      # Buying credits: Pesepay's SANDBOX (test payments only). The keys are
+      # repository secrets the owner adds; unset, students see no plans.
+      PESEPAY_MODE: sandbox
+      PESEPAY_INTEGRATION_KEY: ${{ secrets.PESEPAY_INTEGRATION_KEY }}
+      PESEPAY_ENCRYPTION_KEY: ${{ secrets.PESEPAY_ENCRYPTION_KEY }}
+    steps:
+      # PREVIEW_MODEL on OpenRouter, paid from the owner's OpenRouter credits. The key
+      # is the repository secret OPERNROUTER_KEY, which the owner adds.
+      - name: Check the model answers
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPERNROUTER_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::Add the OpenRouter key as the repository secret OPERNROUTER_KEY first."
+            exit 1
+          fi
+          # Never send a key of some other service to OpenRouter.
+          case "$OPENROUTER_API_KEY" in
+            sk-or-*) ;;
+            *) echo "::error::The secret OPERNROUTER_KEY does not hold an OpenRouter key."; exit 1 ;;
+          esac
+          # What the key had spent before this preview: its own cost is the rest.
+          before=$(curl -s --max-time 15 https://openrouter.ai/api/v1/key \
+            -H "Authorization: Bearer $OPENROUTER_API_KEY" | jq -r '.data.usage // empty')
+          if [ -z "$before" ]; then
+            echo "::error::OpenRouter did not accept the key."
+            exit 1
+          fi
+          echo "SPENT_BEFORE=$before" >> "$GITHUB_ENV"
+          ask() { # what is being tried, messages, model
+            code=$(curl -s -o answer.json -w '%{http_code}' https://openrouter.ai/api/v1/chat/completions \
+              -H "Authorization: Bearer $OPENROUTER_API_KEY" -H 'Content-Type: application/json' \
+              -d '{"model":"'"$3"'","max_tokens":2000,"reasoning":{"enabled":true,"effort":"low"},
+                "tools":[{"type":"function","function":{"name":"add","parameters":{"type":"object","properties":{"a":{"type":"number"},"b":{"type":"number"}}}}}],
+                "messages":'"$2"'}')
+            echo "$1: $3 answered HTTP $code"
+            if [ "$code" != 200 ]; then jq -r '.error.message, .error.metadata.raw // empty' answer.json; exit 1; fi
+          }
+          for model in "$PREVIEW_MODEL" "$PREVIEW_BACKUP"; do
+            ask "A question" '[{"role":"user","content":"Say OK"}]' "$model"
+            # The lesson builder calls tools and does not send the thinking back.
+            ask "After a tool call" '[{"role":"user","content":"Add 2 and 3"},
+              {"role":"assistant","content":null,"tool_calls":[{"id":"add:0","type":"function","function":{"name":"add","arguments":"{\"a\":2,\"b\":3}"}}]},
+              {"role":"tool","tool_call_id":"add:0","content":"5"}]' "$model"
+          done
+
+      # The PostgreSQL that comes with the runner: public image registries
+      # limit anonymous pulls from the shared Actions machines.
+      - name: Start the database
+        run: |
+          sudo systemctl start postgresql.service
+          for i in $(seq 1 30); do pg_isready -h localhost -p 5432 && break; sleep 1; done
+          sudo -u postgres psql -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE openmaic LOGIN PASSWORD 'openmaic-preview'" \
+            -c 'CREATE DATABASE openmaic OWNER openmaic'
+          psql "$DATABASE_URL" -Atc 'SHOW server_version'
+
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup-workspace
+
+      - name: Install the render service
+        working-directory: render-service
+        run: npm ci
+
+      - name: Model configuration
+        run: |
+          sed -e "s#PREVIEW_MODEL#$PREVIEW_MODEL#" -e "s#PREVIEW_BACKUP#$PREVIEW_BACKUP#" > openmaic.yml <<'EOF'
+          providers:
+            openrouter:
+              preset: openrouter
+              apiKey: ${OPENROUTER_API_KEY}
+              models: [PREVIEW_MODEL, PREVIEW_BACKUP]
+          slots:
+            llm:
+              model: openrouter:PREVIEW_MODEL
+              fallback: openrouter:PREVIEW_BACKUP
+            # Qwen's free voice quota is used up: no narration audio.
+            tts: null
+          # As Studyzi runs for students: models and keys are the server's alone.
+          # Settings shows them read-only; students add no keys and change no model.
+          allowUserKeys: false
+          lock: all
+          EOF
+
+      - name: Build the app
+        run: |
+          # Shows what the preview has cost so far, at /logos/spent.txt.
+          echo 0 > public/logos/spent.txt
+          pnpm build
+
+      - name: Start the render service
+        working-directory: render-service
+        run: |
+          mkdir -p "$OUT_DIR"
+          shell=$(find ~/.cache -type f \( -name chrome-headless-shell -o -name headless_shell \) 2>/dev/null | head -1)
+          if [ -z "$shell" ]; then
+            npx --yes @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/.cache/headless-shell"
+            shell=$(find "$HOME/.cache/headless-shell" -type f -name chrome-headless-shell | head -1)
+          fi
+          export PRODUCER_HEADLESS_SHELL_PATH="$shell"
+          nohup npm start > "$OUT_DIR/render-service.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:9000/health > /dev/null; then echo "render service up"; exit 0; fi
+            sleep 2
+          done
+          tail -50 "$OUT_DIR/render-service.log"
+          exit 1
+
+      - name: Start the app
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPERNROUTER_KEY }}
+          OPENMAIC_VISUALISE_ENABLED: 'true'
+          RENDER_SERVICE_URL: http://localhost:9000
+        run: |
+          nohup pnpm start > "$OUT_DIR/app.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://localhost:3000/; then echo "app up"; exit 0; fi
+            sleep 2
+          done
+          tail -80 "$OUT_DIR/app.log"
+          exit 1
+
+      # On a preview/check-* branch: no tunnel; a browser on this machine
+      # looks around Visualise and saves screenshots to the preview-logs artifact.
+      - name: Look around
+        if: startsWith(github.ref_name, 'preview/check')
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          node .github/preview/look.mjs
+
+      - name: Open the tunnel
+        if: ${{ !startsWith(github.ref_name, 'preview/check') }}
+        env:
+          NGROK_AUTHTOKEN: ${{ secrets.NGROK_AUTHTOKEN }}
+        run: |
+          # Free tunnels that need no account, best first. Cloudflare refuses
+          # the shared Actions machines (HTTP 429) most of the time; Pinggy
+          # gives an hour per link; localhost.run is throttled when busy.
+          url=""
+          try() { # name, log, url pattern, command...
+            local name=$1 log=$2 pattern=$3; shift 3
+            echo "Trying $name"
+            nohup "$@" > "$log" 2>&1 < /dev/null &
+            local pid=$!
+            for i in $(seq 1 30); do
+              url=$(sed 's/\x1b\[[0-9;]*m//g' "$log" | grep -oE "$pattern" | head -1)
+              [ -n "$url" ] && break
+              sleep 2
+            done
+            if [ -n "$url" ] && [ -n "${READY:-}" ]; then
+              # The address comes before the tunnel is up, and is only
+              # published once a connection is registered: wait for that first.
+              for i in $(seq 1 45); do
+                grep -q "$READY" "$log" && break
+                sleep 2
+              done
+              grep -q "$READY" "$log" ||
+                echo "$name gave $url but never connected: $(grep -m2 -E 'ERR|error' "$log" | tr '\n' ' ')"
+            fi
+            if [ -n "$url" ]; then
+              # Give it out only once it opens from outside, and quickly: an
+              # address can be handed out and never published, or be throttled.
+              # The new name is published a few seconds after the tunnel
+              # starts, and a lookup made before that is cached as "not found"
+              # by the runner's resolver. So wait first, and ask Cloudflare's DNS
+              # over HTTPS each time, pinning curl to the address it gives.
+              sleep 15
+              local host=${url#https://}
+              for i in $(seq 1 12); do
+                ip=$(curl -s --max-time 10 -H 'accept: application/dns-json' \
+                  "https://cloudflare-dns.com/dns-query?name=$host&type=A" |
+                  grep -oE '"data":"[0-9.]+"' | head -1 | grep -oE '[0-9.]+' || true)
+                if [ -n "$ip" ]; then
+                  got=$(curl -sS -o /dev/null -w '%{http_code} %{time_total}' --max-time 20 \
+                    --resolve "$host:443:$ip" "$url/" 2>&1 || true)
+                else
+                  got="no DNS answer yet"
+                fi
+                echo "$name: $url answered ${got:-nothing}"
+                case "$got" in [23]0[0-9]\ [0-9].*|[23]0[0-9]\ 1[0-4].*) return 0 ;; esac
+                sleep 10
+              done
+              echo "$name gave $url but it did not open quickly from outside"
+              kill "$pid" 2>/dev/null || true
+              url=""
+              return 1
+            fi
+            echo "$name gave no address: $(sed 's/\x1b\[[0-9;]*m//g' "$log" | grep -iE 'fail|error|denied' | head -1)"
+            return 1
+          }
+          curl -fsSL -o cloudflared \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          SSH="ssh -T -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30"
+          # Cloudflare's refusals are mostly brief: ask it a few times, a short
+          # wait apart, before settling for a slower tunnel.
+          cloudflare() {
+            for attempt in 1 2 3 4; do
+              READY='Registered tunnel connection' try Cloudflare "$OUT_DIR/tunnel-cf.log" \
+                'https://[a-z0-9-]+\.trycloudflare\.com' \
+                ./cloudflared tunnel --no-autoupdate --url http://localhost:3000 && return 0
+              pkill -f 'cloudflared tunnel' || true
+              [ "$attempt" -lt 4 ] && sleep 25
+            done
+            return 1
+          }
+          # ngrok first when its token is set (a free account): the tunnels
+          # that need none have been refusing GitHub's machines.
+          ngrok_tunnel() {
+            [ -n "${NGROK_AUTHTOKEN:-}" ] || return 1
+            curl -fsSL -o ngrok.tgz https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz &&
+              tar -xzf ngrok.tgz || return 1
+            ./ngrok config add-authtoken "$NGROK_AUTHTOKEN" > /dev/null || return 1
+            try ngrok "$OUT_DIR/tunnel-ngrok.log" 'https://[a-z0-9.-]+\.ngrok-free\.(app|dev)' \
+              ./ngrok http 3000 --log stdout --log-format logfmt
+          }
+          ngrok_tunnel ||
+            cloudflare ||
+            try Pinggy "$OUT_DIR/tunnel-pinggy.log" 'https://[a-z0-9.-]+\.pinggy\.link' \
+              $SSH -p 443 -R0:localhost:3000 a.pinggy.io ||
+            try localhost.run "$OUT_DIR/tunnel-lhr.log" 'https://[a-z0-9.-]+\.lhr\.life' \
+              $SSH -R 80:localhost:3000 nokey@localhost.run ||
+            { echo "::error::No tunnel gave an address."; exit 1; }
+          echo "$url" > "$OUT_DIR/url.txt"
+          echo "::notice title=Preview address::$url"
+          echo "Preview: $url (up for $PREVIEW_MINUTES minutes)"
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !startsWith(github.ref_name, 'preview/check') }}
+        with:
+          name: preview-url
+          path: preview/url.txt
+          retention-days: 1
+
+      - name: Keep it up
+        if: ${{ !startsWith(github.ref_name, 'preview/check') }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPERNROUTER_KEY }}
+        run: |
+          end=$(( $(date +%s) + PREVIEW_MINUTES * 60 ))
+          unread=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            if ! curl -sf -o /dev/null http://localhost:3000/; then
+              echo "::warning::The app stopped answering."; tail -80 "$OUT_DIR/app.log"; exit 1
+            fi
+            # What this preview has cost so far, in dollars, as OpenRouter bills it.
+            usage=$(curl -s --max-time 15 https://openrouter.ai/api/v1/key \
+              -H "Authorization: Bearer $OPENROUTER_API_KEY" | jq -r '.data.usage // empty' || true)
+            if [ -n "$usage" ]; then
+              unread=0
+              spent=$(awk -v a="$usage" -v b="$SPENT_BEFORE" 'BEGIN { printf "%.4f", a - b }')
+              echo "$(date -u +%FT%TZ) $spent" >> "$OUT_DIR/spent.log"
+              echo "$spent" > public/logos/spent.txt
+              if awk -v s="$spent" -v m="$PREVIEW_MAX_SPEND" 'BEGIN { exit !(s >= m) }'; then
+                echo "::warning::Stopped: this preview has spent \$$spent of its \$$PREVIEW_MAX_SPEND."
+                exit 0
+              fi
+            else
+              unread=$((unread + 1))
+              if [ "$unread" -ge 15 ]; then
+                echo "::warning::Stopped: the spending could not be read for 5 minutes."; exit 1
+              fi
+            fi
+            sleep 20
+          done
+          echo "Time is up."
+
+      - name: Stop the app
+        if: always()
+        run: pkill -f next-server || true
+
+      - name: Logs
+        if: always()
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPERNROUTER_KEY }}
+        run: |
+          # The key never reaches the logs; scrub it anyway before upload.
+          if [ -n "$OPENROUTER_API_KEY" ] && [ -d "$OUT_DIR" ]; then
+            grep -rlF -- "$OPENROUTER_API_KEY" "$OUT_DIR" 2>/dev/null | xargs -r sed -i "s|$OPENROUTER_API_KEY|[key]|g"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: preview-logs
+          path: preview/
+          retention-days: 7

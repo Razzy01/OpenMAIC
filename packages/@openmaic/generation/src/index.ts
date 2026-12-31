@@ -14,12 +14,15 @@ export {
   generateWidgetContent,
   PBLGenerationError,
   resolveImageIds,
+  visualiseActions,
 } from './scene-generator.js';
 export type {
   SceneActionsOptions,
   SceneContentFailure,
   SceneContentFailureCode,
   SceneContentOptions,
+  VisualiseGenerator,
+  VisualiseVideo,
 } from './scene-generator.js';
 export { renderScenePrompt } from './scene-prompts.js';
 export type {

@@ -35,6 +35,7 @@ vi.mock('@/lib/server/llm-fallback', () => fallbackMock);
 
 import { callLLM } from '@/lib/ai/llm';
 import { attachModelFallback } from '@/lib/ai/model-fallbacks';
+import { forgetModelOutages } from '@/lib/ai/model-outage';
 import type { GenerateTextResult } from 'ai';
 
 function okResult(): GenerateTextResult<never, never> {
@@ -43,6 +44,7 @@ function okResult(): GenerateTextResult<never, never> {
 
 describe('callLLM retryable-failure fallback', () => {
   beforeEach(() => {
+    forgetModelOutages();
     aiMock.generateText.mockReset();
     fallbackMock.isRetryableLlmError.mockReset();
     fallbackMock.shouldFallbackFor.mockReset();
@@ -321,6 +323,38 @@ describe('callLLM retryable-failure fallback', () => {
     );
     expect(calledModels.every((m) => m !== 'fallback-model')).toBe(true);
     expect(fallbackMock.logFallbackFired).not.toHaveBeenCalled();
+  });
+
+  it('goes straight to the fallback while the model is down', async () => {
+    fallbackMock.shouldFallbackFor.mockReturnValue(true);
+    const primary = { provider: 'openrouter.chat', modelId: 'main' };
+    attachModelFallback(primary as never, async () => ({
+      model: 'backup' as never,
+      modelString: 'openrouter:backup',
+    }));
+    const down = new Set<unknown>([primary]);
+    aiMock.generateText.mockImplementation(async (params: { model: { modelId?: string } }) => {
+      const failing = params.model.modelId === 'main' ? down.has(primary) : down.has('backup');
+      if (failing) throw Object.assign(new Error('unavailable'), { statusCode: 503 });
+      return okResult();
+    });
+    const asked = async () => {
+      aiMock.generateText.mockClear();
+      await callLLM({ model: primary, prompt: 'hi' } as never, 'quiz-grade');
+      return aiMock.generateText.mock.calls.map((call) => {
+        const { model } = call[0] as { model: { modelId?: string } | string };
+        return typeof model === 'string' ? model : model.modelId;
+      });
+    };
+    expect(await asked()).toEqual(['main', 'backup']);
+    expect(await asked()).toEqual(['main', 'backup']);
+    expect(await asked()).toEqual(['backup']);
+
+    // The fallback fails as well: the model gets its turn, and is back.
+    down.delete(primary);
+    down.add('backup');
+    expect(await asked()).toEqual(['backup', 'main']);
+    expect(await asked()).toEqual(['main']);
   });
 
   it('keeps existing behaviour when no fallback configured', async () => {

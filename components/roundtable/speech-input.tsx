@@ -2,10 +2,11 @@
 
 import { useCallback, useState } from 'react';
 import { motion } from 'motion/react';
-import { Loader2, Mic, Send } from 'lucide-react';
+import { Eye, Loader2, Mic, Send } from 'lucide-react';
 import { AvatarDisplay } from '@/components/ui/avatar-display';
 import { useI18n } from '@/lib/hooks/use-i18n';
 import { cn } from '@/lib/utils';
+import { parseVisualiseOffer } from '@/lib/visualise/offer';
 
 const VOICE_WAVE_BARS = [
   { peak: 18, duration: 0.55 },
@@ -249,22 +250,32 @@ export function QuickReplyOptions({
           '[mask-image:linear-gradient(to_bottom,#000_calc(100%-16px),transparent)]',
       )}
     >
-      {labels.map((label, index) => (
-        <button
-          key={`${index}-${label}`}
-          type="button"
-          title={label}
-          aria-label={label}
-          disabled={disabled}
-          onClick={(event) => {
-            event.stopPropagation();
-            onPick(label);
-          }}
-          className="h-[1.6875rem] max-w-full shrink-0 truncate rounded-full border border-purple-200 bg-white px-3 @max-[36rem]:px-2 text-[13px] leading-[1.5625rem] text-purple-700 shadow-[0_1px_2px_rgba(88,28,135,0.06)] transition-colors hover:border-purple-400 hover:bg-purple-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-purple-500 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-700/70 dark:bg-gray-900/70 dark:text-purple-200 dark:hover:border-purple-400 dark:hover:bg-purple-500 dark:hover:text-white"
-        >
-          {label}
-        </button>
-      ))}
+      {labels.map((label, index) => {
+        const offerTopic = parseVisualiseOffer(label);
+        const text = offerTopic ? t('visualise.offer') : label;
+        const hint = offerTopic ? `${text}: ${offerTopic}` : label;
+        return (
+          <button
+            key={`${index}-${label}`}
+            type="button"
+            title={hint}
+            aria-label={hint}
+            disabled={disabled}
+            onClick={(event) => {
+              event.stopPropagation();
+              onPick(label);
+            }}
+            className={cn(
+              'h-[1.6875rem] max-w-full shrink-0 truncate rounded-full border border-purple-200 bg-white px-3 @max-[36rem]:px-2 text-[13px] leading-[1.5625rem] text-purple-700 shadow-[0_1px_2px_rgba(88,28,135,0.06)] transition-colors hover:border-purple-400 hover:bg-purple-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-purple-500 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-700/70 dark:bg-gray-900/70 dark:text-purple-200 dark:hover:border-purple-400 dark:hover:bg-purple-500 dark:hover:text-white',
+              offerTopic &&
+                'inline-flex items-center gap-1 border-teal-300 text-teal-700 hover:border-teal-500 hover:bg-teal-600 dark:border-teal-600/70 dark:text-teal-200 dark:hover:bg-teal-500',
+            )}
+          >
+            {offerTopic ? <Eye className="size-3.5 shrink-0" aria-hidden="true" /> : null}
+            {text}
+          </button>
+        );
+      })}
     </div>
   );
 }

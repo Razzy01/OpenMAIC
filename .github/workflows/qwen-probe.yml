@@ -1,0 +1,42 @@
+name: Qwen model probe
+
+# Lists the models the QWEN_API_KEY can use and sends each chat model one
+# tiny request, to see which still have free allowance. Push a branch named
+# qwen-probe/<anything> to run it.
+on:
+  push:
+    branches: ['qwen-probe/**']
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Probe
+        env:
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+        run: |
+          base=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+          curl -s "$base/models" -H "Authorization: Bearer $QWEN_API_KEY" > models.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('models.json'))
+          ids = sorted(m['id'] for m in d.get('data', []))
+          print(f"{len(ids)} models listed")
+          skip = ('tts', 'asr', 'embedding', 'rerank', 'image', 'wan', 'audio', 'omni', 'realtime', 'livetranslate', 'mt-', 'ocr', 'vl', 'gui', 'flux', 'stable', 'sambert', 'cosyvoice', 'paraformer', 'deep-research', 'qvq')
+          chat = [i for i in ids if not any(s in i.lower() for s in skip)]
+          open('chat.txt', 'w').write('\n'.join(chat))
+          print('ALL:', ' '.join(ids))
+          PY
+          echo "=== probing chat models"
+          while read -r m; do
+            [ -z "$m" ] && continue
+            code=$(curl -s -o r.json -w '%{http_code}' --max-time 60 "$base/chat/completions" \
+              -H "Authorization: Bearer $QWEN_API_KEY" -H 'Content-Type: application/json' \
+              -d "{\"model\":\"$m\",\"max_tokens\":5,\"messages\":[{\"role\":\"user\",\"content\":\"Say OK\"}]}")
+            why=$(python3 -c "import json;e=json.load(open('r.json')).get('error') or {};print((e.get('code') or '')[:40])" 2>/dev/null)
+            echo "PROBE $m => $code $why"
+          done < chat.txt

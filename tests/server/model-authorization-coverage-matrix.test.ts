@@ -22,6 +22,52 @@ vi.mock('@/lib/ai/llm', () => ({
     return { text: '{"score":1,"comment":"OK"}' };
   },
 }));
+// The Visualise routes validate what the model writes; here only the model call matters.
+vi.mock('@/lib/visualise/lesson-generate', () => ({
+  generateLesson: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => {
+    await call('system', 'prompt');
+    return { lesson: { title: 'T', steps: [] }, attempts: 1 };
+  },
+  explainStep: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => call('system', 'prompt'),
+}));
+vi.mock('@/lib/visualise/answer-check', async (original) => ({
+  ...(await original<typeof import('@/lib/visualise/answer-check')>()),
+  markAnswer: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => {
+    await call('system', 'prompt');
+    return { correct: true, feedback: 'Yes.' };
+  },
+}));
+vi.mock('@/lib/visualise/tutor-chat', async (original) => ({
+  ...(await original<typeof import('@/lib/visualise/tutor-chat')>()),
+  tutorReply: async (
+    _request: unknown,
+    call: (system: string, prompt: string) => Promise<string>,
+  ) => {
+    await call('system', 'prompt');
+    return { reply: 'Yes.', action: 'none' };
+  },
+}));
+// Videos are switched on here; making one only needs to reach the model.
+vi.mock('@/lib/visualise/video/classroom', async (original) => ({
+  ...(await original<typeof import('@/lib/visualise/video/classroom')>()),
+  isVisualiseConfigured: () => true,
+  makeVisualiseScene: async (
+    _outline: unknown,
+    options: { callModel: (system: string, prompt: string) => Promise<string> },
+  ) => {
+    await options.callModel('system', 'prompt');
+    return null;
+  },
+}));
 vi.mock('@/lib/chat/pi/director-loop', () => ({
   runPiDirectorLoop: async () => {
     mocks.upstream();
@@ -202,9 +248,8 @@ function request(
     body: JSON.stringify(body),
   });
 }
-function chatBody(model: string) {
+function chatBody(_model: string) {
   return {
-    model: `openai:${model}`,
     messages: [],
     storeState: { scenes: [] },
     config: {
@@ -261,6 +306,53 @@ const ROUTES: RouteCase[] = [
       ),
   },
   {
+    path: 'visualise',
+    invoke: async () =>
+      (await import('@/app/api/visualise/route')).POST(
+        request('/api/visualise', { topic: 'Partial fractions' }),
+      ),
+  },
+  {
+    path: 'visualise/explain',
+    invoke: async () =>
+      (await import('@/app/api/visualise/explain/route')).POST(
+        request('/api/visualise/explain', { lessonTitle: 'Partial fractions', said: 'Split it.' }),
+      ),
+  },
+  {
+    // A reply the quick check cannot match goes to the model.
+    path: 'visualise/check',
+    invoke: async () =>
+      (await import('@/app/api/visualise/check/route')).POST(
+        request('/api/visualise/check', {
+          lessonTitle: 'Water',
+          question: 'How many water molecules give 12 hydrogens?',
+          expected: '6 water molecules',
+          reply: 'half of twelve',
+        }),
+      ),
+  },
+  {
+    path: 'visualise/ask',
+    invoke: async () =>
+      (await import('@/app/api/visualise/ask/route')).POST(
+        request('/api/visualise/ask', {
+          turns: [{ role: 'student', text: 'Why does the curve cross zero twice?' }],
+        }),
+      ),
+  },
+  {
+    path: 'visualise/scenes',
+    invoke: async () =>
+      (await import('@/app/api/visualise/scenes/route')).POST(
+        request('/api/visualise/scenes', {
+          stageId: 'stage-1',
+          sceneId: 'scene-1',
+          title: 'Partial fractions',
+        }),
+      ),
+  },
+  {
     path: 'generate/image',
     invoke: async () =>
       (await import('@/app/api/generate/image/route')).POST(
@@ -290,36 +382,31 @@ const ROUTES: RouteCase[] = [
   },
   {
     path: 'generate/tts',
-    invoke: async (m) =>
+    invoke: async () =>
       (await import('@/app/api/generate/tts/route')).POST(
         request('/api/generate/tts', {
           text: 'Hello',
           audioId: 'a',
-          ttsProviderId: 'openai-tts',
-          ttsModelId: m,
           ttsVoice: 'alloy',
         }),
       ),
   },
   {
     path: 'generate/voice',
-    invoke: async (m) =>
+    invoke: async () =>
       (await import('@/app/api/generate/voice/route')).POST(
         request('/api/generate/voice', {
-          providerId: 'openai-tts',
+          expectedProviderId: 'openai-tts',
           voiceId: 'voice',
-          ttsModelId: m,
           referenceAudioBase64: 'AQ==',
         }),
       ),
   },
   {
     path: 'transcription',
-    invoke: async (m) => {
+    invoke: async () => {
       const form = new FormData();
       form.set('audio', new File([new Uint8Array([1])], 'a.wav'));
-      form.set('providerId', 'openai-whisper');
-      form.set('modelId', m);
       return (await import('@/app/api/transcription/route')).POST(
         new NextRequest('http://localhost/api/transcription', { method: 'POST', body: form }),
       );
@@ -585,8 +672,6 @@ describe('server model authorization coverage matrix', () => {
     ).POST(
       request('/api/chat/pi', {
         ...chatBody('allowed'),
-        webSearchProviderId: 'claude',
-        webSearchModelId: 'unlisted',
       }),
     );
     expect(response.status).toBe(403);

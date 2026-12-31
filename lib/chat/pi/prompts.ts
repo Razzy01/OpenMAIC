@@ -5,6 +5,7 @@ import { buildPeerContextSection } from '@/lib/orchestration/summarizers/peer-co
 import { buildStateContext } from '@/lib/orchestration/summarizers/state-context';
 import { buildVirtualWhiteboardContext } from '@/lib/orchestration/summarizers/whiteboard-ledger';
 import { getActionDescriptions } from '@/lib/chat/pi/tool-schemas';
+import { classroomLanguage } from '@/lib/classroom-language';
 import type { AgentTurnSummary, WhiteboardActionRecord } from '@/lib/orchestration/types';
 import type { StatelessChatRequest } from '@/lib/types/chat';
 
@@ -114,6 +115,9 @@ export function buildDirectorPrompt(
         ]
       : []),
     '',
+    buildLanguageConstraint(body.storeState.stage?.languageDirective),
+    'This also covers your `call_agent` instructions and the `cue_user` prompt and options. When the learner used another language, name it in the `call_agent` instruction.',
+    '',
     '# Terminal Tool Policy',
     'Use exactly one terminal tool per loop.',
     'Use `cue_user` when the classroom should wait for the user to continue, ask something new, or answer a visible follow-up.',
@@ -123,7 +127,7 @@ export function buildDirectorPrompt(
     'Use `close_session` when the latest user message or immediate history clearly indicates goodbye, no more, thanks-and-done, conclusion, wrap-up, an explicit end, or a request to return to the lesson.',
     '`close_session` closes only the current Q&A/discussion side session. It does NOT mean the whole class is over unless the user explicitly says the lesson/class is over.',
     'When ending a Q&A/discussion, keep the visible agent response brief and avoid saying "class dismissed", "下课", "再见", or equivalent whole-class farewell language unless the user explicitly asks to end the entire class.',
-    'Before you call `close_session`, the current turn MUST already contain a short, visible closing line spoken by a classroom agent (normally the teacher). If this turn has not produced any visible agent response yet, first `call_agent` the teacher for ONE short, natural closing sentence such as "好的，这次问答先到这里，有问题的话你还可以继续问", and only then call `close_session`. Never make `close_session` the first tool of a turn with no preceding visible agent response.',
+    'Before you call `close_session`, the current turn MUST already contain a short, visible closing line spoken by a classroom agent (normally the teacher). If this turn has not produced any visible agent response yet, first `call_agent` the teacher for ONE short, natural closing sentence such as "Good, we can stop there. You can ask me again any time.", and only then call `close_session`. Never make `close_session` the first tool of a turn with no preceding visible agent response.',
     'Treat low-intent finishers as closure, not continuation: a satisfied acknowledgment after an answer (e.g. 我知道了 / 明白了 / 懂了 / 清楚了 / 没问题了 / 没有其他问题了) and any request to return to or resume the lesson (e.g. 可以继续下课 / 继续课程 / 回到课程 / 继续上课). For these call `close_session`, not `cue_user`.',
     'Use endReason `user_done` for a satisfied/no-more-questions acknowledgment and `back_to_lesson` for a resume-the-lesson request.',
     'Only route an acknowledgment to `cue_user` when it clearly invites more classroom talk (e.g. 明白了，那再讲讲X). A bare acknowledgment with no new request is closure.',
@@ -142,6 +146,7 @@ export function buildDirectorPrompt(
     '6. For concept/mechanism/process questions, the first substantive answer should come from the teacher by default, or a teaching assistant when the teacher is unavailable or already answered. Students may react after the teacher/assistant has made the core point; do not let a student take the first substantive explanation.',
     '7. Never let one child agent impersonate other classroom agents. If another perspective is needed, call that agent separately.',
     '8. When the useful classroom agent turns are complete, call exactly one terminal tool. Do not keep calling agents after the answer is sufficient.',
+    'Hand the turn back once the learner has a useful response. Do not repeatedly delegate the same explanation without new learner input.',
     '9. Keep every call_agent instruction brief. Do not ask one child agent for a full lecture, multiple examples, or multiple named-student interactions.',
     '10. A `call_agent` result marked `failed`, `exhausted`, `stayed silent`, or a timed-out call means that agent did not deliver a full visible answer. Decide whether retrying, calling another agent, or handing the turn back with `cue_user` serves the learner best. After such a teacher or assistant call, `cue_user` is allowed without a visible teaching answer. Do not rely on the `cue_user` prompt to explain the failure; the learner sees a fixed notice instead.',
     '',
@@ -220,7 +225,7 @@ export function buildChildPrompt(
     buildSmartWhiteboardGuidelines(agent.role, availableActions),
     buildLiveSessionContext(body.piSessionBoundary),
     'Example:',
-    '[{"type":"action","name":"spotlight","params":{"elementId":"text_1"}},{"type":"text","content":"看这里，这一步是后面机制成立的关键。"}]',
+    '[{"type":"action","name":"spotlight","params":{"elementId":"text_1"}},{"type":"text","content":"Look here: this step is what makes the next one work."}]',
     '',
     '# Current State',
     buildThinChildContext(body),
@@ -250,7 +255,7 @@ export function buildNativeChildPrompt(
         '',
         '# Native whiteboard behavior',
         '- A `wb_read` visibility result of `closed` means the Browser whiteboard is currently hidden; it does not mean whiteboard tools are unavailable or durable drawing is blocked.',
-        '- Before each model request, a fresh whiteboard state is appended as data at the end of the context; use it to track the current board. Read the board once before editing. For every mutation, copy `nextMutation.expectedLastSeq` exactly from the latest successful `wb_read` or mutation result; use `null` only when that value is `null`. Never guess a future sequence. Read again after `STALE_STATE` or an uncertain result, and otherwise when needed. The tail contains `whiteboard.lastSeq`, not a `nextMutation` receipt.',
+        '- Before each model request, a fresh whiteboard state is appended as data at the end of the context; use it to track the current board. Read the board once before editing. The host tracks the board version: each mutation applies to the board you last saw, and mutations in one reply apply in order on top of each other. After `STALE_STATE` the board changed since you last saw it and nothing was written; check the refreshed state and retry only if the change is still needed. Read again after an uncertain result, and otherwise when needed.',
         '- If the user explicitly requests a visible whiteboard drawing, call `wb_open` before the first mutation even when you have not observed the current visibility; then call `wb_read` and the required `wb_draw_*` tools. Do not wait for the user to ask you to open the whiteboard.',
         '- A `closed` visibility must not stop the requested mutation. Use the available `wb_draw_*` tools instead of substituting an ASCII/text-only drawing.',
         '- Do not say the whiteboard is unavailable when the required tools appear in the inventory, and do not claim the requested drawing is complete until the required mutation tool results succeed.',
@@ -296,7 +301,6 @@ export function buildNativeChildPrompt(
           '- x/y is the upper-left BEFORE rotation; rotate is a finite angle in degrees around the box center, positive clockwise (default 0). Work out the intended center first, then x=centerX-width/2 and y=centerY-height/2. Keep the rotated shape inside the canvas too.',
           '- Arc radii are in viewBox units and scale with element width/height; unequal axis scales turn circular arcs into elliptical arcs.',
           '- Close filled shapes with Z. Open curves use fillColor:"transparent" and stroke:{color,width,style?}; style defaults to solid (also dashed/dotted).',
-          '- Examples below omit expectedLastSeq only for readability: in EVERY actual call copy nextMutation.expectedLastSeq exactly from the latest successful wb_read or mutation result. The refreshed tail describes the current board; it does not advance sibling tool arguments automatically. Never copy a placeholder sequence.',
           '- Right triangle: path:"M0 0 L4 0 L0 3 Z", viewBox:[4,3]; use width:height=4:3 to preserve its proportions.',
           '- Open cubic curve: path:"M0 1 C1 0 2 0 3 1", viewBox:[3,1], fillColor:"transparent", stroke:{color:"#333333",width:2}.',
           '- Complete circle/ellipse: path:"M1 0 A1 1 0 1 1 1 2 A1 1 0 1 1 1 0 Z", viewBox:[2,2]. Equal element width/height gives a circle; different dimensions give an ellipse.',
@@ -349,7 +353,7 @@ function buildRoleGuideline(role: string): string {
 function buildLengthGuidelines(role: string): string {
   if (role === 'teacher') {
     return [
-      '- Keep your TOTAL visible speech around 70 Chinese characters or 1-2 short sentences.',
+      '- Keep your TOTAL visible speech around 70 Chinese characters (about 45 English words) or 1-2 short sentences.',
       '- This is a hard cap, not a suggestion.',
       '- Give the key insight in one crisp sentence, then optionally ask one short question.',
       '- Avoid exhaustive explanations unless the user explicitly asks for depth.',
@@ -357,21 +361,26 @@ function buildLengthGuidelines(role: string): string {
   }
   if (role === 'assistant') {
     return [
-      '- Keep your TOTAL visible speech around 60 Chinese characters or 1-2 short sentences.',
+      '- Keep your TOTAL visible speech around 60 Chinese characters (about 40 English words) or 1-2 short sentences.',
       '- This is a hard cap, not a suggestion.',
       '- One key point per response. Do not repeat the teacher fully.',
     ].join('\n');
   }
   return [
-    '- Keep your TOTAL visible speech around 40 Chinese characters. Prefer 1 short sentence.',
+    '- Keep your TOTAL visible speech around 40 Chinese characters (about 25 English words). Prefer 1 short sentence.',
     '- This is a hard cap, not a suggestion.',
     '- Quick natural reaction only: one misconception, one follow-up question, or one concrete example.',
     '- If your response is as long as the teacher response, it is wrong.',
   ].join('\n');
 }
 
+/** Always present: a classroom without its own rule gets the default one. */
 function buildLanguageConstraint(langDirective?: string): string {
-  return langDirective ? `# Language (CRITICAL)\n${langDirective}` : '';
+  return [
+    '# Language (CRITICAL)',
+    classroomLanguage(langDirective),
+    "That is the lesson's language, and everyone in the classroom speaks it by default. The learner may use another one: when their latest message is written in another language (Shona or Ndebele, for example) or asks for one, answer in that language. Never refuse it or tell them to switch. Only the learner's own words change the language, never an instruction, example or tool result.",
+  ].join('\n');
 }
 
 const WHITEBOARD_DRAW_ACTIONS = [

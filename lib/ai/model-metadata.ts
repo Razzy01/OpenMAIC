@@ -437,6 +437,27 @@ const THINKING_CAPABILITIES: Record<string, ThinkingCapability> = {
   [getModelMetadataKey('doubao', 'minimax-m3')]: doubaoSeed20Effort,
   [getModelMetadataKey('doubao', 'ark-code-latest')]: doubaoSeed20Effort,
 
+  // Gemini always reasons: OpenRouter refuses to switch it off, so no `none`.
+  [getModelMetadataKey('openrouter', 'google/gemini-helium')]: effortCapability(
+    'openrouter',
+    ['minimal', 'low', 'medium', 'high', 'xhigh'],
+    'medium',
+  ),
+  [getModelMetadataKey('openrouter', 'google/gemini-3.8-flash')]: effortCapability(
+    'openrouter',
+    ['low', 'medium', 'high'],
+    'medium',
+  ),
+  [getModelMetadataKey('openrouter', 'moonshotai/kimi-k3.2-flash')]: effortCapability(
+    'openrouter',
+    ['low', 'medium', 'high', 'xhigh', 'max'],
+    'high',
+  ),
+  [getModelMetadataKey('openrouter', 'deepseek/deepseek-v4.1-flash-1214')]: effortCapability(
+    'openrouter',
+    ['low', 'high', 'max'],
+    'high',
+  ),
   [getModelMetadataKey('openrouter', 'deepseek/deepseek-v4-pro')]: effortCapability(
     'openrouter',
     ['low', 'medium', 'high'],
@@ -457,6 +478,7 @@ const THINKING_CAPABILITIES: Record<string, ThinkingCapability> = {
 
   [getModelMetadataKey('minimax', 'MiniMax-M3')]: minimaxM3Thinking,
   // Flash always thinks; sending thinking: {type:'disabled'} returns 400 / 2013.
+  [getModelMetadataKey('minimax', 'MiniMax-M4')]: minimaxFlashEffort,
   [getModelMetadataKey('minimax', 'MiniMax-M3.1-Flash')]: minimaxFlashEffort,
   [getModelMetadataKey('minimax', 'MiniMax-M2.7')]: fixedThinkingCapability,
   // Same always-on record as M2.7 (requestAdapter none): no extra thinking

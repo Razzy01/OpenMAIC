@@ -18,7 +18,11 @@ const ALLOWLIST: Record<string, { kind: 'render-calls' | 'reviewed'; reason: str
     reason: 'agent whiteboard tool',
   },
   'lib/edit/slide-edit-elements.ts': { kind: 'render-calls', reason: 'slide latex elements' },
-  'lib/export/latex-to-omml.ts': { kind: 'render-calls', reason: 'PPTX export via Temml' },
+  'lib/export/latex-to-omml.ts': { kind: 'render-calls', reason: 'legacy PPTX export via Temml' },
+  'packages/@openmaic/exporter/src/latex-to-omml.ts': {
+    kind: 'render-calls',
+    reason: 'PPTX export via Temml',
+  },
   'lib/quiz/math-text.ts': {
     kind: 'render-calls',
     reason: 'quiz math (also the standalone player)',
@@ -46,6 +50,19 @@ const ALLOWLIST: Record<string, { kind: 'render-calls' | 'reviewed'; reason: str
   'packages/@openmaic/importer/src/serializer/textSerializer.ts': {
     kind: 'render-calls',
     reason: 'imported inline formulas',
+  },
+  'lib/visualise/latex.ts': { kind: 'render-calls', reason: 'Visualise storyboard formulas' },
+  'lib/visualise/video/board.ts': {
+    kind: 'reviewed',
+    reason:
+      'only asks KaTeX whether a model-written formula parses (the output is discarded); the ' +
+      'video page typesets it in its own sandboxed frame, where \\htmlClass tags its parts',
+  },
+  'lib/visualise/video/static-check.ts': {
+    kind: 'reviewed',
+    reason:
+      'the same parse-only check as video/board.ts, run on each formula before the page is ' +
+      'checked; nothing it renders is kept',
   },
   'lib/markdown/safe-math-plugin.ts': {
     kind: 'reviewed',

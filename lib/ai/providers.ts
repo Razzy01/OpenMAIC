@@ -497,6 +497,16 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
         capabilities: { streaming: true, tools: true, vision: false },
       },
       {
+        // Global inference profile: callable from any commercial Region.
+        id: 'global.moonshotai.kimi-k3.1',
+        name: 'Kimi K3.1 (Bedrock)',
+        contextWindow: 1048576,
+        // Below the model's own limit on purpose: Bedrock counts the requested
+        // maximum against the tokens-per-minute quota, and lessons are made in parallel.
+        outputWindow: 65536,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
         id: 'us.meta.llama3-3-70b-instruct-v1:0',
         name: 'Llama 3.3 70B Instruct (Bedrock)',
         contextWindow: 128000,
@@ -1098,6 +1108,13 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
     icon: '/logos/minimax.svg',
     models: [
       {
+        id: 'MiniMax-M4',
+        name: 'MiniMax M4',
+        contextWindow: 1000000,
+        outputWindow: 131072,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
         id: 'MiniMax-M3.1-Flash',
         name: 'MiniMax M3.1 Flash',
         contextWindow: 1000000,
@@ -1266,6 +1283,36 @@ export const PROVIDERS: Record<ProviderId, ProviderConfig> = {
     requiresApiKey: true,
     icon: '/logos/openrouter.svg',
     models: [
+      {
+        id: 'google/gemini-helium',
+        name: 'Gemini Helium',
+        contextWindow: 1048576,
+        outputWindow: 65536,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
+        id: 'google/gemini-3.8-flash',
+        name: 'Gemini 3.8 Flash',
+        contextWindow: 1048576,
+        outputWindow: 65536,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
+        id: 'moonshotai/kimi-k3.2-flash',
+        name: 'Kimi K3.2 Flash',
+        contextWindow: 1048576,
+        // It can write 943,718 tokens; kept lower so a runaway answer stops.
+        outputWindow: 131072,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
+      {
+        id: 'deepseek/deepseek-v4.1-flash-1214',
+        name: 'DeepSeek V4.1 Flash',
+        contextWindow: 1048576,
+        // It can write 393,216 tokens; kept lower so a runaway answer stops.
+        outputWindow: 131072,
+        capabilities: { streaming: true, tools: true, vision: true },
+      },
       {
         id: 'deepseek/deepseek-v4-pro',
         name: 'DeepSeek V4 Pro',
@@ -1681,6 +1728,19 @@ export function preservesReasoning(providerId: string, modelId: string): boolean
   return getCatalogThinkingCapability(providerId, modelId)?.requestAdapter === 'deepseek';
 }
 
+/**
+ * Whether every request must name a thinking effort, the catalog default when
+ * the caller gives none. OpenRouter runs Kimi at `max` when none is named,
+ * which is far slower and dearer than a lesson page needs; DeepSeek V4.1
+ * Flash is served by many hosts, and naming it makes them all think alike.
+ */
+function statesThinkingEffort(providerId: string, modelId: string): boolean {
+  return (
+    providerId === 'openrouter' &&
+    (modelId.startsWith('moonshotai/') || modelId === 'deepseek/deepseek-v4.1-flash-1214')
+  );
+}
+
 /** {@link preservesReasoning} for the AI SDK model instance the driver holds. */
 export function preservesReasoningForModel(model: LanguageModel | string): boolean {
   if (typeof model === 'string') return false;
@@ -1940,10 +2000,29 @@ function getCompatThinkingBodyParams(
     }
 
     case 'openrouter': {
+      // Gemini and Kimi always reason and refuse `enabled: false`: use their
+      // lightest effort. DeepSeek V4.1 Flash could stop, but it stands in for
+      // Kimi, and marking a student's working needs some thought.
+      const alwaysReasons =
+        modelId.startsWith('google/') ||
+        modelId.startsWith('moonshotai/') ||
+        modelId === 'deepseek/deepseek-v4.1-flash-1214';
+      if (mode === 'disabled' && alwaysReasons) {
+        const lightest = capability.effortValues?.[0];
+        return lightest
+          ? {
+              params: { reasoning: { enabled: true, effort: lightest } },
+              disablesThinking: false,
+            }
+          : undefined;
+      }
       const reasoning: Record<string, unknown> = {};
       if (mode === 'disabled') reasoning.enabled = false;
       if (mode === 'enabled') reasoning.enabled = true;
       if (config.effort) reasoning.effort = config.effort;
+      else if (mode === 'enabled' && statesThinkingEffort(providerId, modelId)) {
+        reasoning.effort = capability.defaultEffort;
+      }
       if (budget !== undefined) reasoning.max_tokens = budget;
       if (typeof config.excludeReasoningOutput === 'boolean') {
         reasoning.exclude = config.excludeReasoningOutput;
@@ -2209,6 +2288,31 @@ function getLlmDispatcher(): Promise<unknown> {
       throw error;
     });
   return llmDispatcherPromise;
+}
+
+/**
+ * OpenRouter answers 200 as soon as a host accepts the request. When every
+ * host then fails, the body of a non-streaming answer holds only an `error`
+ * whose `code` is the HTTP status it stands for. Give the response that
+ * status, so the call is retried, or served by the slot's fallback, like any
+ * other failed one. (In a stream the error is a part: see lib/ai/llm.ts.)
+ */
+async function withOpenRouterErrorStatus(response: Response): Promise<Response> {
+  if (!response.ok) return response;
+  const text = await response.text();
+  let status = response.status;
+  try {
+    const body = JSON.parse(text) as { error?: { code?: unknown }; choices?: unknown } | null;
+    const code = body?.choices === undefined ? body?.error?.code : undefined;
+    if (typeof code === 'number' && code >= 400 && code <= 599) status = code;
+  } catch {
+    /* not JSON: the SDK reports it */
+  }
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('transfer-encoding');
+  return new Response(text, { status, headers });
 }
 
 async function fetchCustomOpenAIChat(
@@ -2514,7 +2618,9 @@ export function getModel(config: ModelConfig): ModelWithInfo {
           // (which decides whether reasoning_content must round-trip at all).
           const thinking =
             thinkingFromContext ??
-            (providerId === 'lemonade' || roundTripProvider
+            (providerId === 'lemonade' ||
+            roundTripProvider ||
+            statesThinkingEffort(providerId, config.modelId)
               ? getDefaultThinkingConfig(getCatalogThinkingCapability(providerId, config.modelId))
               : undefined);
 
@@ -2612,6 +2718,9 @@ export function getModel(config: ModelConfig): ModelWithInfo {
             } catch {
               /* ignore request-body inspection failure */
             }
+          }
+          if (providerId === 'openrouter' && !streaming) {
+            response = await withOpenRouterErrorStatus(response);
           }
           const normalizedReasoningResponse = streaming
             ? wrapResponseWithReasoning(response)

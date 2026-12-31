@@ -24,6 +24,7 @@ const CONSUMED_WIDGET_OUTLINE_KEYS: Record<WidgetType, readonly string[]> = {
     'successCriteria',
     'errorConsequences',
   ],
+  visualise: ['concept', 'picture'],
 };
 
 const NAME_KEYS = ['name', 'label', 'title', 'id', 'variable', 'key'] as const;

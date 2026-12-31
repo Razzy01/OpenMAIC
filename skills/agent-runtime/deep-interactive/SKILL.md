@@ -30,6 +30,7 @@ learner has nothing to manipulate on it.
 | `code`            | read, modify and run a short program that embodies the idea      |
 | `game`            | make repeated decisions under a rule set and see the score move  |
 | `visualization3d` | inspect a spatial object or scene from angles a slide cannot show |
+| `visualise`       | watch a process that is hard to picture unfold, as a short narrated explainer video |
 
 ## widgetOutline
 
@@ -42,6 +43,10 @@ defeats the whole point.
 - `code`: `language`, `concept`
 - `game`: `gameType`, `challenge`, `playerControls`
 - `visualization3d`: `visualizationType`, `objects`, `interactions`
+- `visualise`: `concept`, `picture` (what the diagram shows and how it moves). A video, not a
+  hands-on widget: use it at most once or twice, for the mechanism learners most need to see
+  move, never two in a row. Where videos are not available, generate_scene refuses it; pick
+  another type then.
 
 ## Scene naming
 
